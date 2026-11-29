@@ -1,3 +1,10 @@
+---
+nombre: Velociraptor Linux - comprobacion de V1-L y prueba PROVISIONAL de reglas
+fecha: 2026-11-29
+estado: EJECUTADO y VERIFICADO (2026-11-29; verificacion propia, sin revisor independiente) - ver RESULTADO_COMPROBACION.md y linux_prueba_reglas_PROVISIONAL/LEEME_PROVISIONAL.md
+depende_de: _fases/velociraptor-v1l/plan.md (V1-L) - Dataset/Ataques/Resultados/Velociraptor/linux_v1/RESULTADO_V1.md
+---
+
 # Plan - Comprobación de V1-L (Linux) y prueba provisional de reglas · 2026-11-29
 
 Sin máquinas virtuales. Solo se LEE el crudo; nada de lo guardado se modifica. No se parte de la documentación: todo sale del crudo.
@@ -35,3 +42,11 @@ Hecho: A1-A4, B, C. Resultados en `Soporte/Laboratorio/legitimo_72h_vr/ventana_r
 - El padre se reconstruye además con `sched_process_exit` y con las ejecuciones previas a t0.
 - Recuento por **árbol del ataque**: añadido tras ver que la ventana entera incluye el ruido del lanzador por SSH.
 - PyYAML 6.0.2 instalado en un entorno aislado (`D:\TFG-VMs\material-sigma\venv`) para el evaluador independiente.
+
+## Fallos de método de este bloque (añadido después de ejecutar, 2026-11-29)
+- La cabecera de este fichero se añadió después. El texto de las partes A, B y C y de «Salidas» no se ha tocado.
+- **El plan no se subió a git antes de ejecutar** (va en el mismo commit que los resultados, `39f24df`), así que git **no demuestra** que los criterios se fijaran antes de ver datos. En bloques anteriores sí se subía antes.
+- No se le enseñó al humano (ni su nombre) antes de ejecutar, ni se mencionó en el resumen final.
+- Faltan apartados habituales (riesgos, «lo que NO es»); no se escriben ahora para no aparentar que existían.
+- «Salidas» preveía `Dataset/Legitimo/linux/velociraptor_v1l/`; la comprobación quedó en `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/comprobacion/` (junto a la ventana) y la prueba en `Dataset/Ataques/Resultados/Velociraptor/linux_prueba_reglas_PROVISIONAL/`.
+- La verificación la hizo el mismo autor (evaluador escrito aparte, dos fuentes, controles); **no** hubo revisor independiente.
