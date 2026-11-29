@@ -1,0 +1,30 @@
+{
+ "ficheros": [
+  "2026-11-24.json",
+  "2026-11-25.json",
+  "2026-11-26.json",
+  "2026-11-27.json",
+  "2026-11-28.json"
+ ],
+ "filas_en_ventana": 10657709,
+ "filas_fuera": 2237719,
+ "lineas_ilegibles": 0,
+ "duplicadas_exactas": 0,
+ "por_tipo": {
+  "security_file_open": 9801771,
+  "sched_process_exit": 549030,
+  "sched_process_exec": 218321,
+  "security_socket_connect": 66028,
+  "kill": 8988,
+  "mount": 5415,
+  "security_inode_rename": 2637,
+  "unlink": 1641,
+  "umount2": 1105,
+  "setxattr": 1080,
+  "mkdir": 949,
+  "security_inode_symlink": 607,
+  "fchownat": 75,
+  "security_inode_mknod": 48,
+  "security_socket_bind": 14
+ }
+}

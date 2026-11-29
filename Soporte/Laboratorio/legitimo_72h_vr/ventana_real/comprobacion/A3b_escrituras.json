@@ -1,0 +1,21 @@
+{
+ "acciones_sin_programas_hijos": 52,
+ "con_la_escritura_vista_en_EBPF": 52,
+ "sin_ver": [],
+ "control_negativo_67min_coincidencias": [
+  [
+   "2026-11-27 11:19:58",
+   "cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt",
+   [
+    "25 09:59:00",
+    "25 10:46:03",
+    "25 10:57:59",
+    "25 11:07:20",
+    "25 11:11:57",
+    "25 11:21:52",
+    "25 11:48:01",
+    "25 11:50:28"
+   ]
+  ]
+ ]
+}

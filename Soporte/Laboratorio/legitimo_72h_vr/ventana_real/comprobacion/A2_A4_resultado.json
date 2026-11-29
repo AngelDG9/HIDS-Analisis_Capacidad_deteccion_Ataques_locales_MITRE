@@ -1,0 +1,254 @@
+{
+ "libro_acciones": 504,
+ "ebpf_exec": 218321,
+ "auditd_execve_ok": 218375,
+ "auditd_execve_fallidos": 219,
+ "ebpf": {
+  "emparejadas": 504,
+  "sin_pareja": [],
+  "desfase_s": {
+   "min": -1.977,
+   "mediana": 0.144,
+   "max": 0.407
+  },
+  "procesos_padre_por_dia": {
+   "11-25 pid 15379": 163,
+   "11-26 pid 262424": 178,
+   "11-27 pid 445461": 163
+  },
+  "bash_c_del_simulador_sin_accion_en_el_libro": [],
+  "n_sobrantes": 0,
+  "control_negativo_hora_desplazada_67min": 1,
+  "control_negativo_comando_alterado": 0
+ },
+ "auditd": {
+  "emparejadas": 504,
+  "sin_pareja": [],
+  "desfase_s": {
+   "min": -1.979,
+   "mediana": 0.143,
+   "max": 0.405
+  },
+  "procesos_padre_por_dia": {
+   "11-25 pid 15379": 163,
+   "11-26 pid 262424": 178,
+   "11-27 pid 445461": 163
+  },
+  "bash_c_del_simulador_sin_accion_en_el_libro": [],
+  "n_sobrantes": 0,
+  "control_negativo_hora_desplazada_67min": 1,
+  "control_negativo_comando_alterado": 0
+ },
+ "A3": {
+  "acciones_con_el_mismo_arbol_en_las_dos_fuentes": 504,
+  "distintas": 0,
+  "ejemplos_distintas": [],
+  "programas_capturados_total_ebpf": 678,
+  "programas_capturados_total_auditd": 678,
+  "acciones_sin_programas_hijos_en_ninguna": 52,
+  "ejemplos_sin_hijos": [
+   "cd /home/angel/Documentos/correo && echo 're: estado del informe mensual' > /home/angel/Documentos/correo/borrador_1.txt",
+   "cd /home/angel/Documentos/correo && echo 'ronda 1: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_1.txt",
+   "cd /home/angel/Documentos/correo && echo 'ronda 2: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_2.txt",
+   "cd /home/angel/Documentos/correo && echo 'ronda 3: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_3.txt",
+   "cd /home/angel/Documentos/correo && echo 'ronda 4: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_4.txt",
+   "cd /home/angel/Documentos/informes && echo 'informe del area - jornada 1' > /home/angel/Documentos/informes/informe.txt",
+   "cd /home/angel/Documentos/informes && echo 'referencia;area;importe' > /home/angel/Documentos/informes/export.csv",
+   "cd /home/angel/Documentos/informes && echo '1. alcance del informe (dia 1)' >> /home/angel/Documentos/informes/informe.txt",
+   "cd /home/angel/Documentos/informes && echo '2. actividades del area (dia 1)' >> /home/angel/Documentos/informes/informe.txt",
+   "cd /home/angel/Documentos/informes && echo '3. incidencias de la semana (dia 1)' >> /home/angel/Documentos/informes/informe.txt",
+   "cd /home/angel/Documentos/informes && echo '4. indicadores del mes (dia 1)' >> /home/angel/Documentos/informes/informe.txt",
+   "cd /home/angel/Documentos/informes && echo '5. riesgos identificados (dia 1)' >> /home/angel/Documentos/informes/informe.txt"
+  ]
+ },
+ "A4_auditd_sin_pareja_en_ebpf": {
+  "total": 218375,
+  "sin_pareja": 56,
+  "porcentaje": 0.0256,
+  "programas_mas_frecuentes": [
+   [
+    "date",
+    38
+   ],
+   [
+    "sleep",
+    13
+   ],
+   [
+    "curl",
+    1
+   ],
+   [
+    "head",
+    1
+   ],
+   [
+    "cut",
+    1
+   ],
+   [
+    "bash",
+    1
+   ],
+   [
+    "stat",
+    1
+   ]
+  ],
+  "horas_con_mas": [
+   [
+    "26 08h",
+    6
+   ],
+   [
+    "27 06h",
+    6
+   ],
+   [
+    "26 15h",
+    4
+   ],
+   [
+    "27 07h",
+    4
+   ],
+   [
+    "25 06h",
+    3
+   ],
+   [
+    "25 21h",
+    3
+   ]
+  ],
+  "ejemplos": [
+   [
+    "2026-11-25T00:04:32.852000+00:00",
+    17126,
+    "/usr/bin/date",
+    [
+     "date",
+     "-u",
+     "+%s"
+    ]
+   ],
+   [
+    "2026-11-25T00:04:32.853000+00:00",
+    17127,
+    "/usr/bin/sleep",
+    [
+     "sleep",
+     "30"
+    ]
+   ],
+   [
+    "2026-11-25T06:46:40.694000+00:00",
+    71587,
+    "/usr/bin/date",
+    [
+     "date",
+     "-u",
+     "+%s"
+    ]
+   ],
+   [
+    "2026-11-25T06:46:40.696000+00:00",
+    71588,
+    "/usr/bin/date",
+    [
+     "date",
+     "-u",
+     "+%s"
+    ]
+   ],
+   [
+    "2026-11-25T06:46:40.697000+00:00",
+    71589,
+    "/usr/bin/sleep",
+    [
+     "sleep",
+     "30"
+    ]
+   ],
+   [
+    "2026-11-25T12:41:37.848000+00:00",
+    114793,
+    "/usr/bin/sleep",
+    [
+     "sleep",
+     "30"
+    ]
+   ],
+   [
+    "2026-11-25T19:01:37.596000+00:00",
+    157926,
+    "/usr/bin/date",
+    [
+     "date",
+     "-u",
+     "+%s"
+    ]
+   ],
+   [
+    "2026-11-25T19:01:37.597000+00:00",
+    157927,
+    "/usr/bin/sleep",
+    [
+     "sleep",
+     "30"
+    ]
+   ]
+  ]
+ },
+ "A4_ebpf_sin_pareja_en_auditd": {
+  "total": 218321,
+  "sin_pareja": 2,
+  "porcentaje": 0.0009,
+  "programas_mas_frecuentes": [
+   [
+    "python3.12",
+    2
+   ]
+  ],
+  "horas_con_mas": [
+   [
+    "26 07h",
+    1
+   ],
+   [
+    "27 07h",
+    1
+   ]
+  ],
+  "ejemplos": [
+   [
+    "2026-11-26T07:45:24.235230+00:00",
+    262393,
+    "/usr/bin/python3.12",
+    [
+     "/usr/bin/python3",
+     "/usr/share/apport/apport",
+     "-p15379",
+     "-s6",
+     "-c0",
+     "-d1"
+    ]
+   ],
+   [
+    "2026-11-27T07:45:18.937109+00:00",
+    445443,
+    "/usr/bin/python3.12",
+    [
+     "/usr/bin/python3",
+     "/usr/share/apport/apport",
+     "-p262424",
+     "-s6",
+     "-c0",
+     "-d1"
+    ]
+   ]
+  ]
+ },
+ "A4_sin_pareja_en_ebpf_con_margen_10s": 56,
+ "A4_sin_pareja_en_auditd_con_margen_10s": 2
+}

@@ -1,0 +1,16 @@
+{
+ "ataques": {
+  "ejecuciones": 55254,
+  "sin_padre": 2364,
+  "via_subshell": 7087,
+  "control_ok": 52140,
+  "control_mal": 750
+ },
+ "legitimo": {
+  "ejecuciones": 218321,
+  "sin_padre": 2163,
+  "via_subshell": 144564,
+  "control_ok": 216150,
+  "control_mal": 8
+ }
+}

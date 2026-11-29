@@ -1,0 +1,145 @@
+{
+ "legitimo_por_origen": {
+  "instrumentacion del laboratorio (vigilante del simulador)": 861,
+  "resto (sistema u otros)": 60,
+  "actividad simulada (las 504 acciones)": 194
+ },
+ "legitimo_por_regla": {
+  "Curl Usage on Linux": {
+   "instrumentacion del laboratorio (vigilante del simulador)": 861,
+   "actividad simulada (las 504 acciones)": 66,
+   "resto (sistema u otros)": 4
+  },
+  "System Information Discovery": {
+   "resto (sistema u otros)": 30
+  },
+  "File Deletion": {
+   "resto (sistema u otros)": 9,
+   "actividad simulada (las 504 acciones)": 27
+  },
+  "File and Directory Discovery - Linux": {
+   "resto (sistema u otros)": 12,
+   "actividad simulada (las 504 acciones)": 5
+  },
+  "Suspicious Curl Change User Agents - Linux": {
+   "actividad simulada (las 504 acciones)": 64,
+   "resto (sistema u otros)": 3
+  },
+  "Suspicious Curl File Upload - Linux": {
+   "actividad simulada (las 504 acciones)": 21
+  },
+  "System Network Discovery - Linux": {
+   "actividad simulada (las 504 acciones)": 5
+  },
+  "Bash Interactive Shell": {
+   "actividad simulada (las 504 acciones)": 4
+  },
+  "Crontab Enumeration": {
+   "actividad simulada (las 504 acciones)": 1
+  },
+  "Nohup Execution": {
+   "resto (sistema u otros)": 2
+  },
+  "Execution Of Script Located In Potentially Suspicious Directory": {
+   "actividad simulada (las 504 acciones)": 1
+  }
+ },
+ "ataques_reglas_genericas": {
+  "File and Directory Discovery - Linux": [
+   {
+    "padre": "/bin/sh /etc/update-motd.d/95-hwe-eol",
+    "comando": "find /var/lib/update-notifier/hwe-eol -newermt now-1 days",
+    "avisos": 194,
+    "casos": 55
+   },
+   {
+    "padre": "/bin/sh /etc/update-motd.d/90-updates-available",
+    "comando": "find /var/lib/update-notifier/updates-available -newermt now",
+    "avisos": 184,
+    "casos": 54
+   },
+   {
+    "padre": "/bin/sh /etc/update-motd.d/50-landscape-sysinfo",
+    "comando": "find /var/lib/landscape/landscape-sysinfo.cache -newermt now",
+    "avisos": 180,
+    "casos": 53
+   },
+   {
+    "padre": "/usr/bin/bash ATA012_ataque.sh",
+    "comando": "find /etc -maxdepth 2 -type f -readable ( -name *.conf -o -n",
+    "avisos": 2,
+    "casos": 1
+   },
+   {
+    "padre": "/usr/bin/bash ATA012_ataque.sh",
+    "comando": "find /home/angel/lab-attack/ATA012/collected -type f",
+    "avisos": 2,
+    "casos": 1
+   }
+  ],
+  "Local System Accounts Discovery Attempt - Linux": [
+   {
+    "padre": "/bin/sh /usr/lib/update-notifier/update-motd-fsck-at-reboot",
+    "comando": "id -u",
+    "avisos": 199,
+    "casos": 55
+   },
+   {
+    "padre": "/bin/sh /etc/update-motd.d/91-release-upgrade",
+    "comando": "id -u",
+    "avisos": 190,
+    "casos": 55
+   },
+   {
+    "padre": "/usr/bin/bash ATA024_ataque.sh",
+    "comando": "id tfg-victim01",
+    "avisos": 6,
+    "casos": 1
+   },
+   {
+    "padre": "bash ATA004_ataque.sh",
+    "comando": "id -u",
+    "avisos": 2,
+    "casos": 1
+   },
+   {
+    "padre": "bash",
+    "comando": "id",
+    "avisos": 2,
+    "casos": 1
+   }
+  ],
+  "System Information Discovery": [
+   {
+    "padre": "/bin/sh /etc/update-motd.d/00-header",
+    "comando": "uname -o",
+    "avisos": 179,
+    "casos": 53
+   },
+   {
+    "padre": "/bin/sh /etc/update-motd.d/00-header",
+    "comando": "uname -m",
+    "avisos": 179,
+    "casos": 53
+   },
+   {
+    "padre": "/bin/sh /etc/update-motd.d/00-header",
+    "comando": "uname -r",
+    "avisos": 179,
+    "casos": 53
+   },
+   {
+    "padre": "/usr/bin/bash ATA038_ataque.sh",
+    "comando": "hostname",
+    "avisos": 4,
+    "casos": 1
+   },
+   {
+    "padre": "bash",
+    "comando": "hostname",
+    "avisos": 2,
+    "casos": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,56 @@
+caso,raices_iter1,raices_iter2,reglas_iter1,reglas_iter2,mismas_reglas_en_las_dos,reglas_del_arbol_del_ataque,de_nivel_medio_o_mas
+ATA001,1,1,0,0,1,,
+ATA002,1,1,1,1,1,DD File Overwrite,
+ATA003,1,1,1,1,1,File Deletion,
+ATA004,1,1,2,2,1,Disable Or Stop Services | Local System Accounts Discovery Attempt - Linux,Disable Or Stop Services
+ATA005,1,1,2,2,1,DD File Overwrite | File Deletion,
+ATA006,1,1,0,0,1,,
+ATA007,1,1,0,0,1,,
+ATA008,1,1,0,0,1,,
+ATA009,1,1,2,2,1,Curl Usage on Linux | Suspicious Curl File Upload - Linux,Suspicious Curl File Upload - Linux
+ATA010,1,1,2,2,1,Curl Usage on Linux | Suspicious Curl File Upload - Linux,Suspicious Curl File Upload - Linux
+ATA011,1,1,0,0,1,,
+ATA012,1,1,1,1,1,File and Directory Discovery - Linux,
+ATA013,1,1,0,0,1,,
+ATA014,1,1,0,0,1,,
+ATA015,1,1,0,0,1,,
+ATA016,1,1,0,0,1,,
+ATA017,1,1,0,0,1,,
+ATA018,1,1,3,3,1,File Deletion | Local System Accounts Discovery Attempt - Linux | System Information Discovery,
+ATA019,1,1,0,0,1,,
+ATA020,1,1,2,2,1,Curl Usage on Linux | Suspicious Curl File Upload - Linux,Suspicious Curl File Upload - Linux
+ATA021,1,1,3,3,1,Crontab Enumeration | File Deletion | Remove Scheduled Cron Task/Job,Remove Scheduled Cron Task/Job
+ATA022,1,1,0,0,1,,
+ATA023,1,1,2,2,1,Curl Usage on Linux | Suspicious Curl File Upload - Linux,Suspicious Curl File Upload - Linux
+ATA024,1,1,2,2,1,Local System Accounts Discovery Attempt - Linux | User Has Been Deleted Via Userdel,User Has Been Deleted Via Userdel
+ATA025,1,1,0,0,1,,
+ATA026,1,1,0,0,1,,
+ATA027,1,1,2,2,1,DD File Overwrite | File Deletion,
+ATA028,1,1,1,1,1,Curl Usage on Linux,
+ATA029,1,1,0,0,1,,
+ATA030,1,1,1,1,1,File Deletion,
+ATA031,1,1,0,0,1,,
+ATA032,1,1,0,0,1,,
+ATA033,1,1,0,0,1,,
+ATA034,1,1,1,1,1,File Deletion,
+ATA035,1,1,1,1,1,Decode Base64 Encoded Text,
+ATA036,1,1,1,1,1,Decode Base64 Encoded Text,
+ATA037,1,1,3,3,1,DD File Overwrite | File Deletion | Local System Accounts Discovery Attempt - Linux,
+ATA038,1,1,1,1,1,System Information Discovery,
+ATA039,1,1,2,2,1,File Deletion | File and Directory Discovery - Linux,
+ATA040,1,1,1,1,1,File and Directory Discovery - Linux,
+ATA041,1,1,2,2,1,Curl Usage on Linux | Suspicious Curl File Upload - Linux,Suspicious Curl File Upload - Linux
+ATA042,1,1,0,0,1,,
+ATA043,1,1,0,0,1,,
+ATA044,1,1,1,1,1,File and Directory Discovery - Linux,
+ATA045,1,1,2,2,1,DD File Overwrite | File Deletion,
+ATA046,1,1,1,1,1,Curl Usage on Linux,
+ATA047,1,1,1,1,1,Curl Usage on Linux,
+ATA048,1,1,0,0,1,,
+ATA049,1,1,0,0,1,,
+ATA050,1,1,2,2,1,Curl Usage on Linux | Suspicious Curl File Upload - Linux,Suspicious Curl File Upload - Linux
+ATA051,1,1,0,0,1,,
+ATA052,1,1,1,1,1,Clipboard Collection with Xclip Tool,
+ATA053,1,1,0,0,1,,
+ATA054,1,1,1,1,1,System Network Discovery - Linux,
+ATA055,1,1,2,2,1,File Deletion | System Network Discovery - Linux,

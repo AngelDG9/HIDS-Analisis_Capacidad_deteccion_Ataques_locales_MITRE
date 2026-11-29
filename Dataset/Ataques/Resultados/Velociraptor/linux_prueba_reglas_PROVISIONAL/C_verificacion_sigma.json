@@ -1,0 +1,29 @@
+{
+ "reglas": 123,
+ "ataques": {
+  "eventos": 55254,
+  "avisos_motor_VR": 8102,
+  "avisos_evaluador_propio": 8102,
+  "coinciden": 8102,
+  "solo_evaluador_propio": 0,
+  "solo_motor_VR": 0,
+  "repetidos_en_motor": 0,
+  "reglas_solo_propio": [],
+  "reglas_solo_motor": [],
+  "ejemplos_solo_propio": [],
+  "ejemplos_solo_motor": []
+ },
+ "legitimo": {
+  "eventos": 218321,
+  "avisos_motor_VR": 1115,
+  "avisos_evaluador_propio": 1115,
+  "coinciden": 1115,
+  "solo_evaluador_propio": 0,
+  "solo_motor_VR": 0,
+  "repetidos_en_motor": 0,
+  "reglas_solo_propio": [],
+  "reglas_solo_motor": [],
+  "ejemplos_solo_propio": [],
+  "ejemplos_solo_motor": []
+ }
+}

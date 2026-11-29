@@ -1,0 +1,1113 @@
+[
+ {
+  "id": "bb382fd5-b454-47ea-a264-1828e4c766d6",
+  "titulo": "Shell Invocation via Apt - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_apt_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "d2d642d7-b393-43fe-bae4-e81ed5915c4b",
+  "titulo": "Scheduled Task/Job At",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_at_command.yml",
+  "etiquetas": [
+   "attack.t1053.002"
+  ]
+ },
+ {
+  "id": "bed26dea-4525-47f4-b24a-76e30e44ffb0",
+  "titulo": "Audit Rules Deleted Via Auditctl",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_auditctl_clear_rules.yml",
+  "etiquetas": [
+   "attack.t1685.004"
+  ]
+ },
+ {
+  "id": "36388120-b3f1-4ce9-b50b-280d9a7f4c04",
+  "titulo": "Kaspersky Endpoint Security Stopped Via CommandLine - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_av_kaspersky_av_disabled.yml",
+  "etiquetas": [
+   "attack.t1685"
+  ]
+ },
+ {
+  "id": "8c1a5675-cb85-452f-a298-b01b22a51856",
+  "titulo": "Suspicious Invocation of Shell via AWK - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_awk_shell_spawn.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "e2072cab-8c9a-459b-b63c-40ae79e27031",
+  "titulo": "Decode Base64 Encoded Text",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_base64_decode.yml",
+  "etiquetas": [
+   "attack.t1027"
+  ]
+ },
+ {
+  "id": "ba592c6d-6888-43c3-b8c6-689b8fe47337",
+  "titulo": "Linux Base64 Encoded Pipe to Shell",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_base64_execution.yml",
+  "etiquetas": [
+   "attack.t1140"
+  ]
+ },
+ {
+  "id": "fe2f9663-41cb-47e2-b954-8a228f3b9dff",
+  "titulo": "Linux Base64 Encoded Shebang In CLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_base64_shebang_cli.yml",
+  "etiquetas": [
+   "attack.t1140"
+  ]
+ },
+ {
+  "id": "6104e693-a7d6-4891-86cb-49a258523559",
+  "titulo": "Bash Interactive Shell",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_bash_interactive_shell.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "7692f583-bd30-4008-8615-75dab3f08a99",
+  "titulo": "Enable BPF Kprobes Tracing",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_bpf_kprob_tracing_enabled.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "f8341cb2-ee25-43fa-a975-d8a5a9714b39",
+  "titulo": "BPFtrace Unsafe Option Usage",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_bpftrace_unsafe_option_usage.yml",
+  "etiquetas": [
+   "attack.t1059.004"
+  ]
+ },
+ {
+  "id": "3a716279-c18c-4488-83be-f9ececbfb9fc",
+  "titulo": "Linux Setgid Capability Set on a Binary via Setcap Utility",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_cap_setgid.yml",
+  "etiquetas": [
+   "attack.t1548",
+   "attack.t1554"
+  ]
+ },
+ {
+  "id": "ed447910-bc30-4575-a598-3a2e49516a7a",
+  "titulo": "Linux Setuid Capability Set on a Binary via Setcap Utility",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_cap_setuid.yml",
+  "etiquetas": [
+   "attack.t1548",
+   "attack.t1554"
+  ]
+ },
+ {
+  "id": "d8d97d51-122d-4cdd-9e2f-01b4b4933530",
+  "titulo": "Capabilities Discovery - Linux",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_capa_discovery.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "db1ac3be-f606-4e3a-89e0-9607cbe6b98a",
+  "titulo": "Capsh Shell Invocation - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_capsh_shell_invocation.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "904f6442-3b57-4b3f-987c-1559f58ce8d8",
+  "titulo": "Shell Spawned by Celery Worker Process",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_celery_worker_shell_spawn.yml",
+  "etiquetas": [
+   "attack.t1059.004"
+  ]
+ },
+ {
+  "id": "34979410-e4b5-4e5d-8cfb-389fdff05c12",
+  "titulo": "Remove Immutable File Attribute",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_chattr_immutable_removal.yml",
+  "etiquetas": [
+   "attack.t1222.002"
+  ]
+ },
+ {
+  "id": "6419afd1-3742-47a5-a7e6-b50386cd15f8",
+  "titulo": "Chmod Targeting Sensitive Directories",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_chmod_targeting_sensitive_directories.yml",
+  "etiquetas": [
+   "attack.t1222.002"
+  ]
+ },
+ {
+  "id": "f2bed782-994e-4f40-9cd5-518198cb3fba",
+  "titulo": "Linux Sudo Chroot Execution",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_chroot_execution.yml",
+  "etiquetas": [
+   "attack.t1068"
+  ]
+ },
+ {
+  "id": "80915f59-9b56-4616-9de0-fd0dea6c12fe",
+  "titulo": "Linux Logs Clearing Attempts",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_clear_logs.yml",
+  "etiquetas": [
+   "attack.t1685.006"
+  ]
+ },
+ {
+  "id": "3fcc9b35-39e4-44c0-a2ad-9e82b6902b31",
+  "titulo": "Syslog Clearing or Removal Via System Utilities",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_clear_syslog.yml",
+  "etiquetas": [
+   "attack.t1685.006"
+  ]
+ },
+ {
+  "id": "ec127035-a636-4b9a-8555-0efd4e59f316",
+  "titulo": "Clipboard Collection with Xclip Tool",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_clipboard_collection.yml",
+  "etiquetas": [
+   "attack.t1115"
+  ]
+ },
+ {
+  "id": "fa4aaed5-4fe0-498d-bbc0-08e3346387ba",
+  "titulo": "Copy Passwd Or Shadow From TMP Path",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_cp_passwd_or_shadow_tmp.yml",
+  "etiquetas": [
+   "attack.t1552.001"
+  ]
+ },
+ {
+  "id": "403ed92c-b7ec-4edd-9947-5b535ee12d46",
+  "titulo": "Crontab Enumeration",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_crontab_enumeration.yml",
+  "etiquetas": [
+   "attack.t1007"
+  ]
+ },
+ {
+  "id": "c2e234de-03a3-41e1-b39a-1e56dc17ba67",
+  "titulo": "Remove Scheduled Cron Task/Job",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_crontab_removal.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "9069ea3c-b213-4c52-be13-86506a227ab1",
+  "titulo": "Linux Crypto Mining Indicators",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_crypto_mining.yml",
+  "etiquetas": [
+   "attack.t1496"
+  ]
+ },
+ {
+  "id": "ea34fb97-e2c4-4afb-810f-785e4459b194",
+  "titulo": "Curl Usage on Linux",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_curl_usage.yml",
+  "etiquetas": [
+   "attack.t1105"
+  ]
+ },
+ {
+  "id": "a2d9e2f3-0f43-4c7a-bcd9-9acfc0d723aa",
+  "titulo": "Suspicious Download and Execute Pattern via Curl/Wget",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_curl_wget_exec_tmp.yml",
+  "etiquetas": [
+   "attack.t1059.004",
+   "attack.t1203"
+  ]
+ },
+ {
+  "id": "2953194b-e33c-4859-b9e8-05948c167447",
+  "titulo": "DD File Overwrite",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_dd_file_overwrite.yml",
+  "etiquetas": [
+   "attack.t1485"
+  ]
+ },
+ {
+  "id": "4cad6c64-d6df-42d6-8dae-eb78defdc415",
+  "titulo": "Potential Linux Process Code Injection Via DD Utility",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_dd_process_injection.yml",
+  "etiquetas": [
+   "attack.t1055.009"
+  ]
+ },
+ {
+  "id": "84c9e83c-599a-458a-a0cb-0ecce44e807a",
+  "titulo": "UFW Disable Attempt",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_disable_ufw.yml",
+  "etiquetas": [
+   "attack.t1686"
+  ]
+ },
+ {
+  "id": "067d8238-7127-451c-a9ec-fa78045b618b",
+  "titulo": "Linux Doas Tool Execution",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_doas_execution.yml",
+  "etiquetas": [
+   "attack.t1548"
+  ]
+ },
+ {
+  "id": "bed978f8-7f3a-432b-82c5-9286a9b3031a",
+  "titulo": "Shell Invocation via Env Command - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_env_shell_invocation.yml",
+  "etiquetas": [
+   "attack.t1059.004"
+  ]
+ },
+ {
+  "id": "33e814e0-1f00-4e43-9c34-31fb7ae2b174",
+  "titulo": "ESXi Network Configuration Discovery Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_network_discovery.yml",
+  "etiquetas": [
+   "attack.t1033",
+   "attack.t1007",
+   "attack.t1059.012"
+  ]
+ },
+ {
+  "id": "9691f58d-92c1-4416-8bf3-2edd753ec9cf",
+  "titulo": "ESXi Admin Permission Assigned To Account Via ESXCLI",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_esxcli_permission_change_admin.yml",
+  "etiquetas": [
+   "attack.t1059.012",
+   "attack.t1098"
+  ]
+ },
+ {
+  "id": "f41dada5-3f56-4232-8503-3fb7f9cf2d60",
+  "titulo": "ESXi Storage Information Discovery Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_storage_discovery.yml",
+  "etiquetas": [
+   "attack.t1033",
+   "attack.t1007",
+   "attack.t1059.012"
+  ]
+ },
+ {
+  "id": "38eb1dbb-011f-40b1-a126-cf03a0210563",
+  "titulo": "ESXi Syslog Configuration Change Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_syslog_config_change.yml",
+  "etiquetas": [
+   "attack.t1685",
+   "attack.t1690",
+   "attack.t1059.012"
+  ]
+ },
+ {
+  "id": "e80273e1-9faf-40bc-bd85-dbaff104c4e9",
+  "titulo": "ESXi System Information Discovery Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_system_discovery.yml",
+  "etiquetas": [
+   "attack.t1033",
+   "attack.t1007",
+   "attack.t1059.012"
+  ]
+ },
+ {
+  "id": "b28e4eb3-8bbc-4f0c-819f-edfe8e2f25db",
+  "titulo": "ESXi Account Creation Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_user_account_creation.yml",
+  "etiquetas": [
+   "attack.t1136",
+   "attack.t1059.012"
+  ]
+ },
+ {
+  "id": "5f1573a7-363b-4114-9208-ad7a61de46eb",
+  "titulo": "ESXi VM List Discovery Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_vm_discovery.yml",
+  "etiquetas": [
+   "attack.t1033",
+   "attack.t1007",
+   "attack.t1059.012"
+  ]
+ },
+ {
+  "id": "2992ac4d-31e9-4325-99f2-b18a73221bb2",
+  "titulo": "ESXi VM Kill Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_vm_kill.yml",
+  "etiquetas": [
+   "attack.t1059.012",
+   "attack.t1529"
+  ]
+ },
+ {
+  "id": "d54c2f06-aca9-4e2b-81c9-5317858f4b79",
+  "titulo": "ESXi VSAN Information Discovery Via ESXCLI",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_esxcli_vsan_discovery.yml",
+  "etiquetas": [
+   "attack.t1033",
+   "attack.t1007",
+   "attack.t1059.012"
+  ]
+ },
+ {
+  "id": "d3feb4ee-ff1d-4d3d-bd10-5b28a238cc72",
+  "titulo": "File and Directory Discovery - Linux",
+  "nivel": "informational",
+  "fichero": "proc_creation_lnx_file_and_directory_discovery.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "30aed7b6-d2c1-4eaf-9382-b6bc43e50c57",
+  "titulo": "File Deletion",
+  "nivel": "informational",
+  "fichero": "proc_creation_lnx_file_deletion.yml",
+  "etiquetas": [
+   "attack.t1070.004"
+  ]
+ },
+ {
+  "id": "6adfbf8f-52be-4444-9bac-81b539624146",
+  "titulo": "Shell Execution via Find - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_find_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "4b09c71e-4269-4111-9cdd-107d8867f0cc",
+  "titulo": "Shell Execution via Flock - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_flock_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "9b5de532-a757-4d70-946c-1f3e44f48b4d",
+  "titulo": "Shell Execution GCC  - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_gcc_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "47b3bbd4-1bf7-48cc-84ab-995362aaa75a",
+  "titulo": "Shell Execution via Git - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_git_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "d27ab432-2199-483f-a297-03633c05bae6",
+  "titulo": "OS Architecture Discovery Via Grep",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_grep_os_arch_discovery.yml",
+  "etiquetas": [
+   "attack.t1082"
+  ]
+ },
+ {
+  "id": "8a46f16c-8c4c-82d1-b121-0fdd3ba70a84",
+  "titulo": "Group Has Been Deleted Via Groupdel",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_groupdel.yml",
+  "etiquetas": [
+   "attack.t1531"
+  ]
+ },
+ {
+  "id": "78a80655-a51e-4669-bc6b-e9d206a462ee",
+  "titulo": "Install Root Certificate",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_install_root_certificate.yml",
+  "etiquetas": [
+   "attack.t1553.004"
+  ]
+ },
+ {
+  "id": "700fb7e8-2981-401c-8430-be58e189e741",
+  "titulo": "Suspicious Package Installed - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_install_suspicious_packages.yml",
+  "etiquetas": [
+   "attack.t1553.004"
+  ]
+ },
+ {
+  "id": "3be619f4-d9ec-4ea8-a173-18fdd01996ab",
+  "titulo": "Flush Iptables Ufw Chain",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_iptables_flush_ufw.yml",
+  "etiquetas": [
+   "attack.t1686"
+  ]
+ },
+ {
+  "id": "b45e3d6f-42c6-47d8-a478-df6bd6cf534c",
+  "titulo": "Local System Accounts Discovery Attempt - Linux",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_local_account.yml",
+  "etiquetas": [
+   "attack.t1087.001"
+  ]
+ },
+ {
+  "id": "676381a6-15ca-4d73-a9c8-6a22e970b90d",
+  "titulo": "Local Groups Discovery Attempt - Linux",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_local_groups.yml",
+  "etiquetas": [
+   "attack.t1069.001"
+  ]
+ },
+ {
+  "id": "e34cfa0c-0a50-4210-9cb3-5632d08eb041",
+  "titulo": "Potential GobRAT File Discovery Via Grep",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_malware_gobrat_grep_payload_discovery.yml",
+  "etiquetas": [
+   "attack.t1082"
+  ]
+ },
+ {
+  "id": "9d779ce8-5256-4b13-8b6f-b91c602b43f4",
+  "titulo": "Named Pipe Created Via Mkfifo",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_mkfifo_named_pipe_creation.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "999c3b12-0a8c-40b6-8e13-dd7d62b75c7a",
+  "titulo": "Potentially Suspicious Named Pipe Created Via Mkfifo",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_mkfifo_named_pipe_creation_susp_location.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "ec52985a-d024-41e3-8ff6-14169039a0b3",
+  "titulo": "Mount Execution With Hidepid Parameter",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_mount_hidepid.yml",
+  "etiquetas": [
+   "attack.t1564"
+  ]
+ },
+ {
+  "id": "7f734ed0-4f47-46c0-837f-6ee62505abd9",
+  "titulo": "Potential Netcat Reverse Shell Execution",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_netcat_reverse_shell.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "093d68c7-762a-42f4-9f46-95e79142571a",
+  "titulo": "Shell Execution via Nice - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_nice_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "e4ffe466-6ff8-48d4-94bd-e32d1a6061e2",
+  "titulo": "Nohup Execution",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_nohup.yml",
+  "etiquetas": [
+   "attack.t1059.004"
+  ]
+ },
+ {
+  "id": "457df417-8b9d-4912-85f3-9dbda39c3645",
+  "titulo": "Suspicious Nohup Execution",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_nohup_susp_execution.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "6eea1bf6-f8d2-488a-a742-e6ef6c1b67db",
+  "titulo": "OMIGOD SCX RunAsProvider ExecuteScript",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_omigod_scx_runasprovider_executescript.yml",
+  "etiquetas": [
+   "attack.t1068",
+   "attack.t1190",
+   "attack.t1203"
+  ]
+ },
+ {
+  "id": "21541900-27a9-4454-9c4c-3f0a4240344a",
+  "titulo": "OMIGOD SCX RunAsProvider ExecuteShellCommand",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_omigod_scx_runasprovider_executeshellcommand.yml",
+  "etiquetas": [
+   "attack.t1068",
+   "attack.t1190",
+   "attack.t1203"
+  ]
+ },
+ {
+  "id": "259df6bc-003f-4306-9f54-4ff1a08fa38e",
+  "titulo": "Potential Perl Reverse Shell Execution",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_perl_reverse_shell.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "c6714a24-d7d5-4283-a36b-3ffd091d5f7e",
+  "titulo": "Potential PHP Reverse Shell",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_php_reverse_shell.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "97de11cd-4b67-4abf-9a8b-1020e670aa9e",
+  "titulo": "Pnscan Binary Data Transmission Activity",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_pnscan_binary_cli_pattern.yml",
+  "etiquetas": [
+   "attack.t1046"
+  ]
+ },
+ {
+  "id": "72f4ab3f-787d-495d-a55d-68c2ff46cf4c",
+  "titulo": "Connection Proxy",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_proxy_connection.yml",
+  "etiquetas": [
+   "attack.t1090"
+  ]
+ },
+ {
+  "id": "d7a650c4-226c-451e-948f-cc490db506aa",
+  "titulo": "PUA - TruffleHog Execution - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_pua_trufflehog.yml",
+  "etiquetas": [
+   "attack.t1083",
+   "attack.t1552.001"
+  ]
+ },
+ {
+  "id": "55e862a8-dd9c-4651-807a-f21fcad56716",
+  "titulo": "Python One-Liners with Base64 Decoding - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_python_base64_encoded_execution.yml",
+  "etiquetas": [
+   "attack.t1059.006",
+   "attack.t1027.010"
+  ]
+ },
+ {
+  "id": "3f0f5957-04f8-4792-ad89-192b0303bde6",
+  "titulo": "Python WebServer Execution - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_python_http_server_execution.yml",
+  "etiquetas": [
+   "attack.t1048.003"
+  ]
+ },
+ {
+  "id": "c4042d54-110d-45dd-a0e1-05c47822c937",
+  "titulo": "Python Spawning Pretty TTY Via PTY Module",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_python_pty_spawn.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "32e62bc7-3de0-4bb1-90af-532978fe42c0",
+  "titulo": "Python Reverse Shell Execution Via PTY And Socket Modules",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_python_reverse_shell.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "2d2f44ff-4611-4778-a8fc-323a0e9850cc",
+  "titulo": "Inline Python Execution - Spawn Shell Via OS System Library",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_python_shell_os_system.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "1f6b8cd4-3e60-47cc-b282-5aa1cbc9182d",
+  "titulo": "Remote Access Tool - Team Viewer Session Started On Linux Host",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_remote_access_tools_teamviewer_incoming_connection.yml",
+  "etiquetas": [
+   "attack.t1133"
+  ]
+ },
+ {
+  "id": "11063ec2-de63-4153-935e-b1a8b9e616f1",
+  "titulo": "Linux Remote System Discovery",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_remote_system_discovery.yml",
+  "etiquetas": [
+   "attack.t1018"
+  ]
+ },
+ {
+  "id": "95d61234-7f56-465c-6f2d-b562c6fedbc4",
+  "titulo": "Linux Package Uninstall",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_remove_package.yml",
+  "etiquetas": [
+   "attack.t1070"
+  ]
+ },
+ {
+  "id": "e2326866-609f-4015-aea9-7ec634e8aa04",
+  "titulo": "Shell Execution via Rsync - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_rsync_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "297241f3-8108-4b3a-8c15-2dda9f844594",
+  "titulo": "Suspicious Invocation of Shell via Rsync",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_rsync_shell_spawn.yml",
+  "etiquetas": [
+   "attack.t1059",
+   "attack.t1203"
+  ]
+ },
+ {
+  "id": "b8bdac18-c06e-4016-ac30-221553e74f59",
+  "titulo": "Potential Ruby Reverse Shell",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_ruby_reverse_shell.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "6b14bac8-3e3a-4324-8109-42f0546a347f",
+  "titulo": "Scheduled Cron Task/Job - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_schedule_task_job_cron.yml",
+  "etiquetas": [
+   "attack.t1053.003"
+  ]
+ },
+ {
+  "id": "c9d8b7fd-78e4-44fe-88f6-599135d46d60",
+  "titulo": "Security Software Discovery - Linux",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_security_software_discovery.yml",
+  "etiquetas": [
+   "attack.t1518.001"
+  ]
+ },
+ {
+  "id": "e3a8a052-111f-4606-9aee-f28ebeb76776",
+  "titulo": "Disabling Security Tools",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_security_tools_disabling.yml",
+  "etiquetas": [
+   "attack.t1686"
+  ]
+ },
+ {
+  "id": "de25eeb8-3655-4643-ac3a-b662d3f26b6b",
+  "titulo": "Disable Or Stop Services",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_services_stop_and_disable.yml",
+  "etiquetas": [
+   "attack.t1685",
+   "attack.t1489"
+  ]
+ },
+ {
+  "id": "c21c4eaa-ba2e-419a-92b2-8371703cbe21",
+  "titulo": "Setuid and Setgid",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_setgid_setuid.yml",
+  "etiquetas": [
+   "attack.t1548.001"
+  ]
+ },
+ {
+  "id": "8737b7f6-8df3-4bb7-b1da-06019b99b687",
+  "titulo": "Shell Invocation Via Ssh - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_ssh_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "f9b3edc5-3322-4fc7-8aa3-245d646cc4b7",
+  "titulo": "Potential Linux Amazon SSM Agent Hijacking",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_ssm_agent_abuse.yml",
+  "etiquetas": [
+   "attack.t1219.002"
+  ]
+ },
+ {
+  "id": "746c86fb-ccda-4816-8997-01386263acc4",
+  "titulo": "Container Residence Discovery Via Proc Virtual FS",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_susp_container_residence_discovery.yml",
+  "etiquetas": [
+   "attack.t1082"
+  ]
+ },
+ {
+  "id": "00b90cc1-17ec-402c-96ad-3a8117d7a582",
+  "titulo": "Suspicious Curl File Upload - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_curl_fileupload.yml",
+  "etiquetas": [
+   "attack.t1567",
+   "attack.t1105"
+  ]
+ },
+ {
+  "id": "b86d356d-6093-443d-971c-9b07db583c68",
+  "titulo": "Suspicious Curl Change User Agents - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_curl_useragent.yml",
+  "etiquetas": [
+   "attack.t1071.001"
+  ]
+ },
+ {
+  "id": "11701de9-d5a5-44aa-8238-84252f131895",
+  "titulo": "Docker Container Discovery Via Dockerenv Listing",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_susp_dockerenv_recon.yml",
+  "etiquetas": [
+   "attack.t1082"
+  ]
+ },
+ {
+  "id": "5cd16c8f-44a6-4654-81e7-a84d6db507d4",
+  "titulo": "Process Execution From Shared Memory Directory",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_susp_exec_from_dev_shm.yml",
+  "etiquetas": [
+   "attack.t1027.011"
+  ]
+ },
+ {
+  "id": "312b42b1-bded-4441-8b58-163a3af58775",
+  "titulo": "Potentially Suspicious Execution From Tmp Folder",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_execution_tmp_folder.yml",
+  "etiquetas": [
+   "attack.t1036"
+  ]
+ },
+ {
+  "id": "8344c0e5-5783-47cc-9cf9-a0f7fd03e6cf",
+  "titulo": "Potential Discovery Activity Using Find - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_find_execution.yml",
+  "etiquetas": [
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "cfec9d29-64ec-4a0f-9ffe-0fdb856d5446",
+  "titulo": "Suspicious Git Clone - Linux",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_git_clone.yml",
+  "etiquetas": [
+   "attack.t1593.003"
+  ]
+ },
+ {
+  "id": "1182f3b3-e716-4efa-99ab-d2685d04360f",
+  "titulo": "History File Deletion",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_susp_history_delete.yml",
+  "etiquetas": [
+   "attack.t1565.001"
+  ]
+ },
+ {
+  "id": "d7821ff1-4527-4e33-9f84-d0d57fa2fb66",
+  "titulo": "Print History File Contents",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_history_recon.yml",
+  "etiquetas": [
+   "attack.t1592.004"
+  ]
+ },
+ {
+  "id": "a015e032-146d-4717-8944-7a1884122111",
+  "titulo": "Linux HackTool Execution",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_susp_hktl_execution.yml",
+  "etiquetas": [
+   "attack.t1587"
+  ]
+ },
+ {
+  "id": "43e26eb5-cd58-48d1-8ce9-a273f5d298d8",
+  "titulo": "Potential Container Discovery Via Inodes Listing",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_susp_inod_listing.yml",
+  "etiquetas": [
+   "attack.t1082"
+  ]
+ },
+ {
+  "id": "ea3ecad2-db86-4a89-ad0b-132a10d2db55",
+  "titulo": "Interactive Bash Suspicious Children",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_interactive_bash.yml",
+  "etiquetas": [
+   "attack.t1059.004",
+   "attack.t1036"
+  ]
+ },
+ {
+  "id": "d292e0af-9a18-420c-9525-ec0ac3936892",
+  "titulo": "Suspicious Java Children Processes",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_susp_java_children.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ },
+ {
+  "id": "3e102cd9-a70d-4a7a-9508-403963092f31",
+  "titulo": "Linux Network Service Scanning Tools Execution",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_susp_network_utilities_execution.yml",
+  "etiquetas": [
+   "attack.t1046"
+  ]
+ },
+ {
+  "id": "880973f3-9708-491c-a77b-2a35a1921158",
+  "titulo": "Linux Shell Pipe to Shell",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_pipe_shell.yml",
+  "etiquetas": [
+   "attack.t1140"
+  ]
+ },
+ {
+  "id": "0f79c4d2-4e1f-4683-9c36-b5469a665e06",
+  "titulo": "Access of Sudoers File Content",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_process_reading_sudoers.yml",
+  "etiquetas": [
+   "attack.t1592.004"
+  ]
+ },
+ {
+  "id": "0cf7a157-8879-41a2-8f55-388dd23746b7",
+  "titulo": "Linux Recon Indicators",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_susp_recon_indicators.yml",
+  "etiquetas": [
+   "attack.t1592.004",
+   "attack.t1552.001"
+  ]
+ },
+ {
+  "id": "f0025a69-e1b7-4dda-a53c-db21fa2d4071",
+  "titulo": "Script Interpreter Spawning Credential Scanner - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_susp_script_interpretor_spawn_credential_scanner.yml",
+  "etiquetas": [
+   "attack.t1552",
+   "attack.t1005",
+   "attack.t1059.004"
+  ]
+ },
+ {
+  "id": "86157017-c2b1-4d4a-8c33-93b8e67e4af4",
+  "titulo": "Potential Suspicious Change To Sensitive/Critical Files",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_sensitive_file_access.yml",
+  "etiquetas": [
+   "attack.t1565.001"
+  ]
+ },
+ {
+  "id": "2fade0b6-7423-4835-9d4f-335b39b83867",
+  "titulo": "Shell Execution Of Process Located In Tmp Directory",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_susp_shell_child_process_from_parent_tmp_folder.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "30bcce26-51c5-49f2-99c8-7b59e3af36c7",
+  "titulo": "Execution Of Script Located In Potentially Suspicious Directory",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_susp_shell_script_exec_from_susp_location.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "42df45e7-e6e9-43b5-8f26-bec5b39cc239",
+  "titulo": "System Information Discovery",
+  "nivel": "informational",
+  "fichero": "proc_creation_lnx_system_info_discovery.yml",
+  "etiquetas": [
+   "attack.t1082"
+  ]
+ },
+ {
+  "id": "4c519226-f0cd-4471-bd2f-6fbb2bb68a79",
+  "titulo": "System Network Connections Discovery - Linux",
+  "nivel": "low",
+  "fichero": "proc_creation_lnx_system_network_connections_discovery.yml",
+  "etiquetas": [
+   "attack.t1049"
+  ]
+ },
+ {
+  "id": "e7bd1cfa-b446-4c88-8afb-403bcd79e3fa",
+  "titulo": "System Network Discovery - Linux",
+  "nivel": "informational",
+  "fichero": "proc_creation_lnx_system_network_discovery.yml",
+  "etiquetas": [
+   "attack.t1016"
+  ]
+ },
+ {
+  "id": "c172b7b5-f3a1-4af2-90b7-822c63df86cb",
+  "titulo": "Mask System Power Settings Via Systemctl",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_systemctl_mask_power_settings.yml",
+  "etiquetas": [
+   "attack.t1653"
+  ]
+ },
+ {
+  "id": "31545105-3444-4584-bebf-c466353230d2",
+  "titulo": "Touch Suspicious Service File",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_touch_susp.yml",
+  "etiquetas": [
+   "attack.t1070.006"
+  ]
+ },
+ {
+  "id": "0326c3c8-7803-4a0f-8c5c-368f747f7c3e",
+  "titulo": "Triple Cross eBPF Rootkit Execve Hijack",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_triple_cross_rootkit_execve_hijack.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "22236d75-d5a0-4287-bf06-c93b1770860f",
+  "titulo": "Triple Cross eBPF Rootkit Install Commands",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_triple_cross_rootkit_install.yml",
+  "etiquetas": [
+   "attack.t1014"
+  ]
+ },
+ {
+  "id": "08f26069-6f80-474b-8d1f-d971c6fedea0",
+  "titulo": "User Has Been Deleted Via Userdel",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_userdel.yml",
+  "etiquetas": [
+   "attack.t1531"
+  ]
+ },
+ {
+  "id": "6a50f16c-3b7b-42d1-b081-0fdd3ba70a73",
+  "titulo": "User Added To Root/Sudoers Group Using Usermod",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_usermod_susp_group.yml",
+  "etiquetas": []
+ },
+ {
+  "id": "7ab8f73a-fcff-428b-84aa-6a5ff7877dea",
+  "titulo": "Vim GTFOBin Abuse - Linux",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_vim_shell_execution.yml",
+  "etiquetas": [
+   "attack.t1059",
+   "attack.t1083"
+  ]
+ },
+ {
+  "id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
+  "titulo": "Linux Webshell Indicators",
+  "nivel": "high",
+  "fichero": "proc_creation_lnx_webshell_detection.yml",
+  "etiquetas": [
+   "attack.t1505.003"
+  ]
+ },
+ {
+  "id": "cf610c15-ed71-46e1-bdf8-2bd1a99de6c4",
+  "titulo": "Download File To Potentially Suspicious Directory Via Wget",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_wget_download_suspicious_directory.yml",
+  "etiquetas": [
+   "attack.t1105"
+  ]
+ },
+ {
+  "id": "4e25af4b-246d-44ea-8563-e42aacab006b",
+  "titulo": "Potential Xterm Reverse Shell",
+  "nivel": "medium",
+  "fichero": "proc_creation_lnx_xterm_reverse_shell.yml",
+  "etiquetas": [
+   "attack.t1059"
+  ]
+ }
+]

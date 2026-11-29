@@ -1,0 +1,68 @@
+{
+ "ventanas": 110,
+ "ventanas_sin_raiz_del_ataque": [],
+ "ejecuciones_en_los_arboles": 2533,
+ "casos_con_algun_aviso_del_ataque": 31,
+ "casos_con_aviso_en_las_dos_repeticiones": 31,
+ "casos_con_aviso_nivel_medio_o_mas": 9,
+ "casos_con_aviso_nivel_alto_o_critico": 0,
+ "casos_con_las_mismas_reglas_en_las_dos_repeticiones": 55,
+ "reglas_distintas_que_disparan_en_arboles_de_ataque": [
+  [
+   "File Deletion",
+   11
+  ],
+  [
+   "Curl Usage on Linux",
+   9
+  ],
+  [
+   "Suspicious Curl File Upload - Linux",
+   6
+  ],
+  [
+   "DD File Overwrite",
+   5
+  ],
+  [
+   "Local System Accounts Discovery Attempt - Linux",
+   4
+  ],
+  [
+   "File and Directory Discovery - Linux",
+   4
+  ],
+  [
+   "System Information Discovery",
+   2
+  ],
+  [
+   "Decode Base64 Encoded Text",
+   2
+  ],
+  [
+   "System Network Discovery - Linux",
+   2
+  ],
+  [
+   "Disable Or Stop Services",
+   1
+  ],
+  [
+   "Crontab Enumeration",
+   1
+  ],
+  [
+   "Remove Scheduled Cron Task/Job",
+   1
+  ],
+  [
+   "User Has Been Deleted Via Userdel",
+   1
+  ],
+  [
+   "Clipboard Collection with Xclip Tool",
+   1
+  ]
+ ]
+}
