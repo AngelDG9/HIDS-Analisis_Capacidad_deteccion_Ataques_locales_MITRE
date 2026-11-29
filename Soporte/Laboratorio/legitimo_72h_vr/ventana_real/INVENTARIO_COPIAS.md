@@ -36,3 +36,11 @@ b0c59b5bfb0b4ef97140b2412afe2c81ec00ba8f1b40488d2ce0b6c51ccf4bc9  velociraptor-v
 ## Extra (2026-11-28, tras cerrar la ventana)
 Logs de la VM no incluidos en la cosecha (`/var/log` sin audit, journal de todos los arranques, dmesg, last, dpkg, servicios): original `D:\TFG-VMs\legitimo-vr-2026-11-25\evidencia_vm_extra` -> copia `C:\TFG-copiaelociraptor-v1l\VM_evidencia_extra_post_ventana.zip`. Se extrajeron encendiendo la VM despues de t1 (servidor VR parado para no ensuciar el datastore); el journal cubre 22/09 -> 28/11 00:36Z. La VM quedo apagada; el estado de referencia sigue siendo el snapshot `post-legit-vr-2026-11-28`.
 `a62fa2fd238274696554ad8c1617968db1ef76adf16a9af2f55d52ca14dadadb  VM_evidencia_extra_post_ventana.zip`
+
+## Revision del 2026-11-29 (tras reiniciar el PC): huecos encontrados y cerrados
+Se comparo **cada fichero original con su copia** (tamano + CRC32). Correctas desde el principio: cosecha V1-L, las 11 de Wazuh, ojos, piloto y lab-logs; las 9 huellas sha256 anteriores siguen iguales.
+**Faltaban:** `crudo_v1_completo.zip` NO era completo (usa otra estructura y 1 338 de 3 497 ficheros no estaban dentro); 16 ficheros del ensayo E0 posteriores a su zip; los ficheros ignorados por git (solo en D:).
+**Copias nuevas, verificadas contra el original (0 distintos o ausentes):** `velociraptor-v1\ataques-velociraptor-linux-v1_COMPLETO.zip` (3 497) · `velociraptor-v1l\E0_COMPLETO.zip` (236) · `velociraptor-v1l\VR_servidor_ENTERO.zip` (4 509, todos los clientes; contiene claves) · `velociraptor-v1l\GHOSTS_pgdata_y_logs_VERIF.zip` (4 749) · `proyecto\repo_ignorados_por_git.zip` (326, 2,7 GB) · `proyecto\repo_historial_completo.bundle` · `proyecto\memoria_claude.zip`.
+Huellas: `C:\TFG-copia\SHA256_copias_completas_2026-11-29.txt`.
+
+**Sin copia (solo caben en el disco externo):** maquinas virtuales `wazuh-server` 71,7 GB, `victima-windows` 21,3 GB, `victima-linux` 14,1 GB; `ISO` 8,4 GB; `material-ghosts` 7,5 GB (salvo pgdata/logs/api), resto de `material-*` ~1 GB. `Soporte\Ataques\atomic-red-team` es un repo publico sin cambios locales (se puede volver a descargar).
