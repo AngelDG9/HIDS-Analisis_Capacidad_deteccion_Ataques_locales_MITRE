@@ -1,7 +1,7 @@
 ---
 nombre: Limpieza de la documentacion y de la forma de organizarse
 fecha: 2026-12-01
-estado: PENDIENTE DE APROBACION. Solo se ha revisado; no se ha movido, borrado ni reescrito nada.
+estado: APROBADO (2026-12-01). Respuestas del usuario: ya no se usa opencode; lo viejo se archiva (no se borra).
 depende_de: _fases/velociraptor-windows/mapa.md
 ---
 
