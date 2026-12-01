@@ -158,8 +158,10 @@ SEPARACION_MOMENTOS = 10.0  # segundos
 
 
 def clave_grupo(a):
-    """Lo que debe coincidir para que dos alertas compartan juicio: aviso, objeto y QUIEN lo causo."""
-    return R.clave_fondo(a) + (a["origen"], P.normalizar_objeto(a["orden"])[:300])
+    """Lo que debe coincidir para que dos alertas compartan juicio: aviso, objeto, QUIEN lo causo y, en los
+    sucesos de Windows, el numero de suceso (la limpieza de numeros del objeto no debe confundirlos)."""
+    m = re.match(r"\w+/(\d+)(?:\s|$)", a["objeto"])
+    return R.clave_fondo(a) + (a["origen"], P.normalizar_objeto(a["orden"])[:300], m.group(1) if m else "")
 
 
 def marcar_momentos(alertas):
@@ -175,10 +177,18 @@ def marcar_momentos(alertas):
                 momento += 1
             anterior = a["seg"] if a["seg"] is not None else anterior
             a["momento"] = momento
+        # ejecuciones distintas (ordenes distintas sin limpiar, p. ej. dos compilaciones) no se juntan:
+        # se numeran por orden de aparicion dentro de cada momento, igual en las dos repeticiones
+        vistas = collections.defaultdict(list)
+        for a in sorted(lista, key=lambda x: float("-inf") if x["seg"] is None else x["seg"]):
+            ordenes = vistas[a["momento"]]
+            if a["orden"] not in ordenes:
+                ordenes.append(a["orden"])
+            a["ejecucion"] = ordenes.index(a["orden"])
 
 
 def id_candidato(plataforma, guion, a):
-    k = "|".join((plataforma, guion) + clave_grupo(a) + (str(a["momento"]),))
+    k = "|".join((plataforma, guion) + clave_grupo(a) + (str(a["momento"]), str(a["ejecucion"])))
     return "C" + hashlib.sha1(k.encode("utf-8")).hexdigest()[:10]
 
 

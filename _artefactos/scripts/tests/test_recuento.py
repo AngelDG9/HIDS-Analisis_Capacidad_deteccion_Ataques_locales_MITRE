@@ -201,3 +201,16 @@ def test_un_grupo_no_junta_causas_distintas_ni_momentos_separados():
     assert ids[0] != ids[1], "causas distintas"
     assert ids[0] != ids[2], "momentos separados"
     assert ids[0] == ids[3], "misma causa y mismo momento"
+
+
+def test_dos_compilaciones_o_dos_sucesos_distintos_no_comparten_juicio():
+    import recuento_extraer as E
+    base = dict(grupo="R5_candidato", origen="ARBOL", seg=1.0)
+    c1 = alerta(**dict(base, objeto=r"C:\Temp\aaaaaaaa\aaaaaaaa.dll", orden=r"csc @c:\temp\aaaaaaaa\aaaaaaaa.cmdline"))
+    c2 = alerta(**dict(base, seg=2.0, objeto=r"C:\Temp\bbbbbbbb\bbbbbbbb.dll",
+                       orden=r"csc @c:\temp\bbbbbbbb\bbbbbbbb.cmdline"))
+    e1 = alerta(**dict(base, origen="SIN_PROCESO", orden="", objeto="Security/4720 targetUserName=x"))
+    e2 = alerta(**dict(base, origen="SIN_PROCESO", orden="", objeto="Security/4722 targetUserName=x"))
+    E.marcar_momentos([c1, c2, e1, e2])
+    ids = [E.id_candidato("windows", "g", x) for x in (c1, c2, e1, e2)]
+    assert len(set(ids)) == 4

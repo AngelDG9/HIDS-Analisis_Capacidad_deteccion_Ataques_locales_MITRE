@@ -1,0 +1,24 @@
+id,veredicto,linea,motivo
+C865094038a,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C38315fda44,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C72ef2c2575,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C953c780b1e,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C9be69b0714,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+Cadd2b23734,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+Cafb818a311,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+Cd2c3723292,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cd3c11e0e21,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cd9dbee4c87,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+C8a7275ad33,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C36a8c20446,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C65c04c5c24,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C6f8c019252,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc27d947e81,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C2ee893063a,SI,13,Evento 4729: Remove-LocalUser saca la cuenta del grupo None al borrarla.
+C87427998fe,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.
+Ccdb027308f,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.
+Cfdbf332618,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.
+C0903acf0a1,NO,25,csc del proceso Start-Job compila keybd_event para simular tecleo: estimulo.
+C99be9d7e0d,SI,7,csc compila el Add-Type del guion que importa GetAsyncKeyState para capturar.
+C3e3e1744f0,SI,24,csc compila el Add-Type principal con OpenProcess y WriteProcessMemory para manipular.
+Ccd473d52dc,NO,14,Compilacion del proceso victima de juguete ATA097_toy.ps1: preparacion.

@@ -7,5 +7,3 @@ linux,ATA022_iter2,git,,1
 linux,ATA024_rev1,passwd,passwd -S tfg-victim01,1
 linux,ATA024_rev2,passwd,passwd -S tfg-victim01,1
 linux,ATA029_rev1,head,,2
-linux,ATA029_rev2,head,head -c 15 ./art,1
-linux,ATA054_iter1,ip,ip link show vrefa0,1

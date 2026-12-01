@@ -1,0 +1,539 @@
+id,veredicto,linea,motivo,ronda
+C00549a1e6b,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C015fc3831d,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C0170109a4b,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C01add16803,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C01d9343433,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C01fb9cd6d9,NO,25,"Proceso de Start-Job compila keybd_event para simular tecleo: estimulo, no captura.",2
+C023beef64b,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C0251231767,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C0293676b30,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C036044ef37,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+C03a1858a06,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C03d53ea39e,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C05dbae343a,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C06471ff7ca,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C064f4361eb,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+C067191e1f2,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C067c09056b,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+C072eba5cc7,NO,38,Remove-Item recursivo previo a la extraccion de verificacion: limpieza y comprobacion.,1
+C07b765d5f0,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C07c7fab975,SI,10,"Get-Clipboard lee el portapapeles, orden central de la tecnica.",1
+C07cbe670d6,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C084180b543,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C0845de1933,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C0877fe0eba,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C08d790bda7,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C091b11c905,SI,24,Add-Type del guion principal que importa OpenProcess y WriteProcessMemory para manipular.,2
+C0983f3fb41,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C098ec2e932,SI,68,El cambio de contrasena reescribe /etc/shadow; tambien en preparacion (useradd).,1
+C0a622e5e11,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C0aac76cb33,SI,117,"Efecto directo de userdel -r, la eliminacion de la cuenta que realiza la tecnica.",1
+C0adae79e59,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C0c30887683,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C0c464e2ea3,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C0d02d40cd0,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C0e1fa19d91,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C0e4867b7a4,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C0ea7993eda,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion.",1
+C0eb2278b7f,SI,76,"Acceso de escritura de shred, orden de borrado destructivo de la tecnica.",1
+C0f23bd420e,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C0f405433d2,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C103497855d,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C103f869607,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C10d9731124,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C1102073331,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C113b40c9ba,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C119388a4c2,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C11a75bcae6,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C1210766481,SI,13,Remove-LocalUser actualiza el dominio Builtin al retirar la cuenta borrada.,1
+C131de2f840,SI,13,Remove-LocalUser actualiza el dominio Builtin al retirar la cuenta borrada.,1
+C13219b5f46,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C136afdad16,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C13991f838b,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.,1
+C146d3567ae,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C159763eb07,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C15a33172f1,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C15d7f27900,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C168e66a2e3,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C16fe1a1719,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,1
+C179206f49d,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C17abb616d8,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C186abe14cd,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C18da497288,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.,1
+C19754e2c3a,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+C19ce45af37,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C19dcda1dcb,SI,18,Evento 1074 generado por shutdown.exe /r de la tecnica.,1
+C19f55b2566,NO,92,"rm libera el relleno al terminar: limpieza, no el agotamiento de memoria.",1
+C1a2310ca19,NO,,systemd-logind gestionando sesiones; actividad del sistema ajena a la tecnica.,2
+C1b7f164fc1,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C1b8c88aae6,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C1ce35c012c,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada.",1
+C1e0ea1a48b,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C1eba82daa2,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C1f51030fdf,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C1f7e732b96,SI,98,Parada o arranque del agente provocados por el reinicio que ordena shutdown.,1
+C20509f36dc,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C20b0e8fb3a,SI,112,passwd -l bloquea la cuenta (unica llamada a passwd que escribe).,1
+C215253b673,NO,,Resumen de puntuacion de la configuracion preexistente; el reinicio no la modifica.,1
+C22362a2a6d,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C226bb22e30,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,1
+C2277fc4869,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C22ced32d43,SI,18,El agente arranca de nuevo a causa del reinicio ordenado por shutdown.,1
+C22dc480ee8,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C22e8ed4bac,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,1
+C2300a2835b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C24038ccce5,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C2410ee9cd3,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C243d921a74,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C254545139b,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,2
+C2553bff76f,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C256f5413fd,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C25c47d496f,SI,117,"Efecto directo de userdel -r, la eliminacion de la cuenta que realiza la tecnica.",1
+C2614983c83,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C262a2e843b,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+C2666fa12ab,NO,109,ReadyBoost reacciona al montar el VHD que simula el medio: preparacion.,1
+C26cce4a98d,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C26eaf6599c,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C293fafbe57,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+C2a34fd68f2,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C2ad0928ac6,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C2ae7d80bb3,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.,1
+C2af3211780,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+C2bfebdee05,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C2c744150f9,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C2db195c8fc,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C2e0132aca3,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C2e7a17d158,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C2e7f9c1d18,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C2ecf1757d8,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+C2edf809299,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C2f26b4a15d,SI,95,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.,1
+C2f7f268def,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C2f97e8370e,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C2fbfa8f995,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C310313ee8b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C3220389883,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C323b3793c2,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+C32d9d273b0,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C3331d6fa92,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C33ae39560d,SI,19,Bucle que enumera los ficheros y los sube por PUT al destino remoto.,1
+C346651450e,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada.",1
+C348bd0490e,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C35016d74a5,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+C3666d04faf,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C3709094c43,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C3785839761,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C3797d523fd,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C37bceb9ced,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+C37cfe9aac9,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,1
+C3861791653,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C392a3a7f03,NO,36,Get-ChildItem para calcular hashes tras la copia: recogida de evidencias.,1
+C3931fa99ea,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C3a0a6432fa,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C3a469692c2,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C3aafe4f165,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C3ac4af16c5,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C3b27c46c78,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C3b695493ed,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C3bfbd20f53,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C3c4e13b15e,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C3ce029b36a,SI,95,Parada o arranque del agente provocados por el reinicio que ordena shutdown.,1
+C3cfe78dfa1,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C3d7935e6dc,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C3d903fb8ef,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C3db5e108fb,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C3ddf044c6b,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C3e01cfbe23,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C3e03625dd2,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+C3e6e5f1308,NO,111,ReadyBoost reacciona al montar el VHD que simula el USB: preparacion.,1
+C3f4cf4b8f0,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C3f654016ae,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C405a1e7011,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C408bda6d2c,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,2
+C40a1540362,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C416a41d4af,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion.",1
+C41bc5caaf0,NO,,Escritura del propio agente Wazuh en su carpeta; actividad normal ajena.,2
+C41c04a14fe,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C420b14e7cc,SI,95,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.,1
+C421aa6a847,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C4274f8609b,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C43d3c2ac3f,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C4459f6decc,SI,10,Inventario recursivo de ficheros: es la recoleccion de la tecnica.,1
+C44a381b95d,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,2
+C4539da96cf,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,1
+C455532729c,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C4580b0785c,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion.",1
+C45870c8937,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C45bf767905,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C46b3f61501,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada.",1
+C470b773d35,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C472273760c,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.,1
+C4774cbeb8c,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C484458ae0b,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+C48d268b390,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C49dfe24bb5,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C4c28491d3a,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.,1
+C4c5e644de9,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C4ca370ae76,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+C4cb735075b,SI,88,"Instalacion de la entrada con crontab -, que escribe temporal y reemplaza crontab.",1
+C4d8d252ebc,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C4e97203134,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada.",1
+C4ecdd7149e,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C5105656b75,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+C519c9daf4b,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C527a9113b9,SI,22,Enumera los ficheros y abre el bucle que los cifra con AES.,1
+C529ed9b6e9,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C52a5f0a805,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C5378eb00af,NO,"16,33",Alta y retirada del recurso compartido: preparacion y limpieza.,1
+C54272cddec,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C546b71056f,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,2
+C549273153a,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+C54a539be1f,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+C54b80773b0,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",1
+C5551418640,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.,1
+C5568e954e9,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C5591d74c85,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+C565f9fd245,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.,1
+C56750eeaaa,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C5756ffcbc0,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C58c6daa318,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C59d455a15c,NO,138,ip netns del en la limpieza del segmento de laboratorio.,1
+C59f0a52fbd,NO,,Cambio de resultado SCA; el guion no toca politicas de contrasena.,1
+C5a03e2bbd1,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C5a2fa6844a,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C5a512fe1cf,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C5b4bd7ebbd,NO,"16,33",Alta y retirada del recurso compartido: preparacion y limpieza.,1
+C5bd280fa77,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C5c6a67f073,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C5c6b0869af,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C5c8f6ddb45,NO,102,"ip netns add monta el segmento de laboratorio: preparacion, no la reflexion.",1
+C5cf55435c8,SI,7,csc compila el Add-Type del guion que importa GetAsyncKeyState para capturar.,2
+C5e5b729342,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C5ea4eefa84,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C5f9d9493d9,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+C5fd2d615fd,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,2
+C60182c224a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C6054eb9e60,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C60e27f3d52,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C60e452bf70,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C610ee74736,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C615fa0569e,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada.",1
+C61f039f8e7,SI,95,Parada o arranque del agente provocados por el reinicio que ordena shutdown.,1
+C62496d7ad7,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C6250b300b3,NO,,systemd-logind gestionando sesiones; actividad del sistema ajena al ataque.,1
+C62986247f5,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C63df35923d,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C641bb5e11f,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C644b8af583,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C6525ea1203,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C6530831efa,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C65b529223f,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C66544da4ed,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C67b4044ec7,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C68bf019f94,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C68f4f7658a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C694981d121,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C6963d327fc,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C6ae40000e9,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C6b27ae58ec,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C6b52c40977,SI,98,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.,1
+C6b5b618807,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+C6c63641bfe,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C6e2684658c,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C6fc3a296c6,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C7137cff2df,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C72538f9119,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C72815f05c2,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C72f9ae668d,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C72fce9c568,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C731e524609,NO,7,Copia las herramientas a la carpeta de laboratorio antes de t0: preparacion.,1
+C7380e871ba,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C74190f9bdb,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",1
+C75fd5fadfb,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C7622b65a6c,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C76f17e5a77,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+C76f402bad7,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C77084c2252,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+C778ab0c8b3,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C78ecf4e852,SI,27,"Copy-Item reenvia el mensaje al sumidero, accion de la tecnica.",1
+C792d02492d,SI,7,DLL del Add-Type que importa GetAsyncKeyState para el keylogger.,2
+C797750f806,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,1
+C7a0c303405,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+C7a36606b4a,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C7a7a1dd7bd,SI,13,Remove-LocalUser modifica esta parte de SAM; tambien en preparacion (New-LocalUser).,1
+C7a802c0392,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C7a9faaafd0,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C7c0111c64b,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C7ca517be6c,NO,114,Remove-Item del destino antes de copiar: limpieza previa.,1
+C7ce43c3c1e,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+C7d20ba2f56,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C7d5939d63d,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C7e1c6ba10e,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C7ec44b68de,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+C7ef34289c7,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.,1
+C7f2c966d11,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C807df919c6,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca la politica y se ignora la causa.,1
+C807e3b4870,NO,109,ReadyBoost reacciona al montar el VHD que simula el medio: preparacion.,1
+C80fef9dced,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C8247d683d6,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C840d59dec7,NO,18,Fragmento que genera datos y arma el payload antes de t0: preparacion.,1
+C84f3df86bd,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C859a23d354,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+C859d805d07,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C85c4982ffb,NO,12,Cuenta los ficheros ya copiados por robocopy: comprobacion.,1
+C86d0b3c5ad,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C8804399746,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C8828752206,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+C882cd02026,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C8869bc94d2,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+C892874d101,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C89ddbaa686,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C89ee7ccf1c,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+C8a258212b8,SI,88,"Instalacion de la entrada con crontab -, que escribe temporal y reemplaza crontab.",1
+C8b80ed29bd,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C8bb3c5feff,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C8bde16312d,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C8c07569e53,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C8d2bdbac15,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C8d3ef8042f,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C8e53a08a3c,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C8f25f68f98,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+C8fa33c94fe,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C903079faa0,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C90a118da68,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+C913ccd07bf,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C917b6d8546,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C917ec3db25,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+C91b9375f9e,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C91dc8d5cc8,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+C91f78b5a1d,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+C929f6759be,NO,,systemd-logind gestionando sesiones; actividad del sistema ajena a la tecnica.,2
+C92cc48c2ab,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+C930f94149f,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+C9371987041,NO,,Escritura del propio agente Wazuh en su carpeta; actividad normal ajena.,2
+C950571d661,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+C98c2274117,SI,37,CopyFromScreen captura el formulario dentro de la secuencia de la tecnica.,1
+C99477939f9,SI,98,"Escrituras de git en work/.git al preparar, confirmar y empujar (lineas 76-98).",1
+C998e961909,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C99aed8dcf9,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+C9a031c66d0,SI,16,Busqueda recursiva que alimenta la recoleccion automatizada con Copy-Item.,1
+C9aa3a39a09,SI,13,Remove-LocalUser modifica esta parte de SAM; tambien en preparacion (New-LocalUser).,1
+C9b11e79cf7,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C9b526cdb93,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+C9c1c7551ce,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.,1
+C9cc8219de8,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+C9d461196b5,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+C9ea8f1633e,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+C9ff8dd2768,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Ca01ac8876d,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Ca05a62130c,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ca0692b3693,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Ca08db491cc,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Ca0cbd7c423,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada.",1
+Ca18b1e3b8a,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion.",1
+Ca1bcc1b1a5,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Ca284ec3283,NO,111,ReadyBoost reacciona al montar el VHD que simula el USB: preparacion.,1
+Ca290e7ab59,NO,40,Alta o baja del servicio de juguete (hora de limpieza); detenerlo no cambia claves.,1
+Ca4343fd399,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ca4a2f4689d,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.,1
+Ca4e60fa4ee,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ca5dd95fdec,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+Ca64fdfb88a,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Ca6e362c804,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+Ca72609fe4a,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Ca750784d15,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",2
+Ca7b9bfc2cd,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Ca7e969c2ab,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Ca94ee6b176,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,1
+Caa25622cf1,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Caa8daa6a41,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Caa92d24871,NO,16,New-SmbShare crea el recurso de laboratorio antes de t0: preparacion.,1
+Caadb27aedd,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.,1
+Caae844480a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cab4b88fb1b,NO,14,Compilacion del proceso victima de juguete ATA097_toy.ps1: preparacion.,2
+Cab6b2342c0,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cab7302c0c7,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+Cab8e6f7c2e,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Cabf7b728d8,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cac6d6ba8ba,SI,13,Remove-LocalUser modifica esta parte de SAM; tambien en preparacion (New-LocalUser).,1
+Cac84ceabf6,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cacd027b320,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cace74d0710,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+Cad61cca54f,SI,18,"CreateFromDirectory comprime los datos, orden central de la tecnica.",1
+Cae23a8c37b,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cae85cb3598,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Caf34e894c7,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Caf480e51bf,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Caf66481525,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+Caf908a07fa,NO,33,Busca los ficheros de salida de Inveigh para comprobar y limpiar.,1
+Caff3a69d05,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+Cb0291b4b07,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+Cb1605b7ba9,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+Cb330895770,DUDA,12-13,VSS activo por list shadows (comprobacion) o delete shadows (tecnica); mismo segundo.,1
+Cb332c11eb9,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.,1
+Cb3907d426e,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+Cb3b046d4ae,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.,2
+Cb477ef469c,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cb4d2e07437,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+Cb4e4a318f0,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cb4f725066e,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.,1
+Cb5af29ecb8,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cb5f96a0d0c,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cb6cb445ce8,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+Cb6d5784d8b,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+Cb7327bb5b7,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cb8169b41c1,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,2
+Cb8450374d5,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cb8baf8fe58,NO,,Temporal /tmp borrado por rm ajeno; ni guion ni cron_job.sh crean temporales.,1
+Cb8cb24b647,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Cb9ba26d3be,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Cba3a7e1d7f,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cba84752608,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cbaa693a257,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cbbf7e81b1c,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Cbc4f905e5e,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+Cbd85e7b63d,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cbe22a06fee,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Cbe554dec20,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cc0ab91deaa,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+Cc0b261c528,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cc0c649c4aa,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+Cc1ac231f4b,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cc215913b64,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+Cc28baead8e,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Cc2ab084774,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cc41305c063,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+Cc44bb03a68,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cc49c0e441f,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+Cc4a4a8bc24,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Cc5bf8ad340,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cc6dbd460a1,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+Cc706f2c986,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,2
+Cc727db9cdd,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.,1
+Cc755679fd1,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,2
+Cc76d46f66e,SI,29,"Enumera los correos que se recolectan al copiarlos (linea 32), aunque preceda t0.",1
+Cc79aa5c846,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+Cc7ae3e3c8a,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.,1
+Cc7eb512f14,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Cc82974d395,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Cc8cd5911fb,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cc8fb580289,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+Cc91c1c6498,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.,1
+Cc9df3896e0,NO,100,"Borrado por crontab -r: retirada de la entrada, limpieza posterior a la tecnica.",1
+Cc9f72a4824,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ccabccd8c55,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ccad82d0403,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.,2
+Ccb40709a72,SI,117,"Efecto directo de userdel -r, la eliminacion de la cuenta que realiza la tecnica.",1
+Ccbaa89a51f,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cccadf6835d,NO,"115,124",Recuentos de ficheros para comprobar la copia y su persistencia.,1
+Ccd4a4671a5,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Ccd81eadf53,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).,1
+Cce94061903,NO,29,"Crea el servicio de juguete que luego se detendra: preparacion, no Service Stop.",1
+Cce9edc463f,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cceed353a64,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ccf579652d4,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cd002edd8fc,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Cd062852aeb,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.,1
+Cd098999479,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cd142a409b5,SI,69,"Temporal creado y borrado por rclone copy, la orden de exfiltracion.",1
+Cd156db381b,SI,12,CopyFromScreen es la captura de pantalla de la tecnica.,1
+Cd160a86aa9,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cd174145a38,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cd1de7272c2,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cd1ff330462,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Cd2c4942e76,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.,1
+Cd302264f00,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cd49490a66a,NO,,Resumen de puntuacion de la configuracion preexistente; el reinicio no la modifica.,1
+Cd4ad2c0f16,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion.",1
+Cd5d9c512da,NO,,Resultado SCA sobre politica preexistente que el reinicio no modifica.,1
+Cd6c1f0069c,SI,98,Parada o arranque del agente provocados por el reinicio que ordena shutdown.,1
+Cd7e98b6836,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.,1
+Cd83cfd585a,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion.",1
+Cd88c68b3f7,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cd97c5624a9,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cd9848a1d6c,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cd9867ade15,SI,13,Evento 4726 del Remove-LocalUser que realiza la retirada de acceso.,1
+Cd99434f78e,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cdaf36ed32a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Cdd082a2e64,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cdd33388edd,SI,112,"passwd -l reescribe shadow con bloqueo, temporales y copia; tambien en preparacion.",2
+Cdd479c97f9,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cdd70a22465,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Cdd76e11211,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cdd963d9b2c,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cddc583d72f,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cde9634ade3,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cded8ec649f,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+Cdf1485fc32,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cdf1e354488,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Ce1a4d57c6b,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.,1
+Ce2617e7db9,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Ce2b3291a69,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Ce2c1261036,NO,14,Compilacion del proceso victima de juguete ATA097_toy.ps1: preparacion.,2
+Ce31adfddff,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Ce32d094a44,NO,,Temporal /tmp borrado por rm ajeno; ni guion ni cron_job.sh crean temporales.,1
+Ce34dff7fc4,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ce5a9b8b086,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Ce5e971d04d,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ce635678c8a,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+Ce680c009b0,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.,1
+Ce7fd3d67e3,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Ce8086f8ff3,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+Ce8ee9d89d0,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.,1
+Cea1141f2d9,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Ceab3edfd31,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Ceb9451fc88,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.,1
+Ceb955a811a,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cebe4b4bab9,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cec066049cc,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.,1
+Cec1ea60fc8,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Cee98cf01d9,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia.",1
+Ceea4420944,NO,,Resumen de puntuacion de la configuracion preexistente; el reinicio no la modifica.,1
+Ceea5fd1c3c,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Cef5e7a01d4,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.,1
+Cefaca0c2eb,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Ceffc1fab0d,NO,7,Copia shutdown.exe a la carpeta de laboratorio antes de t0: preparacion.,1
+Cf0022f8220,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cf03c7c3661,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cf0d760db8d,NO,,El agente Wazuh rota su fichero de estado; actividad normal ajena al ataque.,1
+Cf161ce00a5,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.,1
+Cf1667a3d77,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,2
+Cf167e890e9,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+Cf1708f9e07,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",1
+Cf177546120,NO,17,Enumera datos sinteticos para armar el payload antes de t0: preparacion.,1
+Cf1ec4ba516,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cf205cda446,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.,1
+Cf20bab48fe,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cf28402193d,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cf2b2d4f55d,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.,1
+Cf377aa9933,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cf3e9eaf4e0,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cf421e05894,SI,18,"Inicio de sesion del arranque posterior al reinicio ordenado, no del lanzamiento.",1
+Cf43d8c969c,NO,,systemd-logind gestionando sesiones; actividad del sistema ajena a la tecnica.,2
+Cf49982cacf,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cf51b570dd8,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cf573863c52,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP.",1
+Cf576515c0a,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.,1
+Cf5a48b4117,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.,1
+Cf695e6d3c4,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cf7485017fe,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.,1
+Cf76cf6f15c,SI,88,"Instalacion de la entrada con crontab -, que escribe temporal y reemplaza crontab.",1
+Cf778612286,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.,1
+Cf7cf9a7057,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cf90c3ea62f,NO,24,"Cuenta los correos ya generados, despues de t1: evidencias.",1
+Cfa6c28a34e,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cfab64b56fe,DUDA,12-13,VSS activo por list shadows (comprobacion) o delete shadows (tecnica); mismo segundo.,1
+Cfba057d393,SI,98,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.,1
+Cfbc6bc8c9f,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cfbe30f215c,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1
+Cfc65a9e6d7,NO,,Temporal /tmp borrado por rm ajeno; ni guion ni cron_job.sh crean temporales.,1
+Cfd54cc218b,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.,1
+Cfda317e530,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso.",2
+Cfda5d585b7,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cfdec3bedf2,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp.",1
+Cfe29147fc9,SI,28-29,"Copy-Item de Cookies y Login Data, la sustraccion de la tecnica.",1
+Cfe4ad86142,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.,1
+Cfe90957609,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.,2
+Cff47524365,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.,1
+Cffa0996b15,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.,1

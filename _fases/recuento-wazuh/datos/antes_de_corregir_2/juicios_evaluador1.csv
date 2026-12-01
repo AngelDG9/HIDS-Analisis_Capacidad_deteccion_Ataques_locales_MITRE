@@ -1,0 +1,539 @@
+id,veredicto,linea,motivo,ronda
+C00549a1e6b,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C015fc3831d,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C0170109a4b,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C01add16803,NO,105-139,"Montaje, desmontaje o loop de montaje previo y comprobación; el borrado (119-120) no usa sudo",1
+C01d9343433,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C01fb9cd6d9,NO,23-25,"Add-Type del job que simula pulsaciones: estímulo de prueba, no keylogger",2
+C023beef64b,NO,70,sudo passwd -S solo comprueba el estado tras el cambio,1
+C0251231767,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C0293676b30,NO,71,sudo grep de shadow para recoger evidencia,1
+C036044ef37,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación,2
+C03a1858a06,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C03d53ea39e,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C05dbae343a,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C06471ff7ca,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C064f4361eb,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C067191e1f2,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C067c09056b,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+C072eba5cc7,NO,38,Borrado de carpeta previo a la verificación de ida y vuelta,1
+C07b765d5f0,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C07c7fab975,SI,10,Get-Clipboard lee el portapapeles: orden de la técnica,1
+C07cbe670d6,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C084180b543,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C0845de1933,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C0877fe0eba,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C08d790bda7,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+C091b11c905,SI,24,Add-Type compila OpenProcess/WriteProcessMemory usados para manipular memoria,2
+C0983f3fb41,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C098ec2e932,SI,68,"passwd cambia shadow en t0; también en preparación (useradd, línea 57)",1
+C0a622e5e11,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C0aac76cb33,SI,117,Escritura o borrado del home causado por userdel -r,1
+C0adae79e59,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C0c30887683,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",2
+C0c464e2ea3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C0d02d40cd0,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+C0e1fa19d91,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C0e4867b7a4,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C0ea7993eda,NO,100-110,udev reacciona a las interfaces veth del montaje o limpieza del laboratorio,1
+C0eb2278b7f,SI,76,shred -z -u sobrescribe y borra el objetivo: orden propia de la técnica,1
+C0f23bd420e,SI,95,Parada de servicios y limpieza propias del apagado ordenado,1
+C0f405433d2,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C103497855d,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C103f869607,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C10d9731124,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C1102073331,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C113b40c9ba,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C119388a4c2,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C11a75bcae6,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C1210766481,DUDA,11/13,SAM cambia al crear (preparación) y al borrar (técnica) en el mismo segundo,1
+C131de2f840,DUDA,11/13,SAM cambia al crear (preparación) y al borrar (técnica) en el mismo segundo,1
+C13219b5f46,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C136afdad16,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C13991f838b,NO,,Gestión de sesión de systemd al conectar o lanzar; ocurriría con cualquier guion,1
+C146d3567ae,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C159763eb07,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C15a33172f1,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C15d7f27900,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C168e66a2e3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C16fe1a1719,SI,18,Arranque de Windows Search y su base de datos tras el reinicio,1
+C179206f49d,NO,,"Unidades del gestor de usuario: apertura de sesión, ocurre al reconectar",1
+C17abb616d8,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C186abe14cd,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C18da497288,NO,,Gestión de sesión de systemd al conectar o lanzar; ocurriría con cualquier guion,1
+C19754e2c3a,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C19ce45af37,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C19dcda1dcb,SI,18,shutdown /r /t 5 /f inicia el reinicio registrado,1
+C19f55b2566,NO,92,"rm libera el relleno tras el agotamiento: limpieza, no la técnica (77)",1
+C1a2310ca19,NO,,systemd-logind gestiona sesiones; ajeno a las órdenes de la técnica,2
+C1b7f164fc1,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C1b8c88aae6,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C1ce35c012c,NO,29-32,Origen de eventos del servicio de juguete al crearlo o arrancarlo: preparación,1
+C1e0ea1a48b,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C1eba82daa2,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C1f51030fdf,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C1f7e732b96,SI,98,El agente se detiene y arranca por el reinicio ordenado,1
+C20509f36dc,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C20b0e8fb3a,SI,112,Acceso de escritura de passwd: solo passwd -l escribe; -S consulta,1
+C215253b673,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C22362a2a6d,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C226bb22e30,SI,18,Arranque de Windows Search y su base de datos tras el reinicio,1
+C2277fc4869,SI,117,sudo userdel -r elimina la cuenta: orden de la técnica,1
+C22ced32d43,SI,18,El agente arranca de nuevo por el reinicio ordenado,1
+C22dc480ee8,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C22e8ed4bac,SI,18,Arranque de Windows Search y su base de datos tras el reinicio,1
+C2300a2835b,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C24038ccce5,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C2410ee9cd3,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C243d921a74,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C254545139b,SI,112,sudo passwd -l bloquea la cuenta: orden de la técnica,2
+C2553bff76f,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C256f5413fd,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C25c47d496f,SI,117,Escritura o borrado del home causado por userdel -r,1
+C2614983c83,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C262a2e843b,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación,2
+C2666fa12ab,NO,109,ReadyBoost reacciona al montar el VHD que simula el medio: andamiaje,1
+C26cce4a98d,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C26eaf6599c,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C293fafbe57,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C2a34fd68f2,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C2ad0928ac6,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",2
+C2ae7d80bb3,NO,,Gestión de sesión de systemd al conectar o lanzar; ocurriría con cualquier guion,1
+C2af3211780,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C2bfebdee05,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C2c744150f9,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C2db195c8fc,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C2e0132aca3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C2e7a17d158,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C2e7f9c1d18,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C2ecf1757d8,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+C2edf809299,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C2f26b4a15d,SI,95,"systemd-logind registra el apagado programado por shutdown (nologin, scheduled)",1
+C2f7f268def,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C2f97e8370e,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C2fbfa8f995,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C310313ee8b,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C3220389883,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C323b3793c2,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+C32d9d273b0,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C3331d6fa92,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C33ae39560d,SI,19,Recorre los ficheros que sube al destino remoto de staging,1
+C346651450e,NO,29,Crea el servicio de juguete víctima: preparación; la técnica es detenerlo,1
+C348bd0490e,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C35016d74a5,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+C3666d04faf,NO,118-153,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+C3709094c43,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C3785839761,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C3797d523fd,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C37bceb9ced,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+C37cfe9aac9,NO,,Aviso de Winlogon ligado al inicio de sesión posterior,1
+C3861791653,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C392a3a7f03,NO,36,Get-ChildItem calcula hashes tras la copia: recogida de evidencias,1
+C3931fa99ea,SI,68,Cambio de contraseña con sudo passwd: orden de la técnica,1
+C3a0a6432fa,NO,118-153,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+C3a469692c2,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C3aafe4f165,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C3ac4af16c5,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",2
+C3b27c46c78,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C3b695493ed,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C3bfbd20f53,SI,95,Parada de servicios y limpieza propias del apagado ordenado,1
+C3c4e13b15e,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C3ce029b36a,SI,95,El agente se detiene y arranca por el reinicio ordenado,1
+C3cfe78dfa1,NO,104-144,"Conectar, montar o desmontar el medio simulado es andamiaje; la recolección es cp (119)",1
+C3d7935e6dc,NO,118-153,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+C3d903fb8ef,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C3db5e108fb,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C3ddf044c6b,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C3e01cfbe23,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C3e03625dd2,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación,2
+C3e6e5f1308,NO,111,ReadyBoost reacciona al montar el VHD que simula el USB: andamiaje,1
+C3f4cf4b8f0,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C3f654016ae,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C405a1e7011,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C408bda6d2c,NO,,Aviso de Winlogon ligado al inicio de sesión posterior,2
+C40a1540362,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C416a41d4af,NO,100-110,udev reacciona a las interfaces veth del montaje o limpieza del laboratorio,1
+C41bc5caaf0,NO,,Escritura interna del agente Wazuh; actividad de monitorización ajena al guion,2
+C41c04a14fe,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C420b14e7cc,SI,95,"systemd-logind registra el apagado programado por shutdown (nologin, scheduled)",1
+C421aa6a847,SI,98,Parada de servicios y limpieza propias del apagado ordenado,2
+C4274f8609b,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C43d3c2ac3f,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C4459f6decc,SI,10,Búsqueda recursiva que recolecta los ficheros locales: técnica,1
+C44a381b95d,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,2
+C4539da96cf,SI,18,Servicio no disponible durante la secuencia de reinicio ordenada,1
+C455532729c,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C4580b0785c,NO,100-110,udev reacciona a las interfaces veth del montaje o limpieza del laboratorio,1
+C45870c8937,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C45bf767905,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C46b3f61501,NO,29-32,Origen de eventos del servicio de juguete al crearlo o arrancarlo: preparación,1
+C470b773d35,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C472273760c,NO,,Gestión de sesión de systemd al conectar o lanzar; ocurriría con cualquier guion,1
+C4774cbeb8c,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C484458ae0b,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+C48d268b390,NO,,"Unidades del gestor de usuario: apertura de sesión, ocurre al reconectar",1
+C49dfe24bb5,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C4c28491d3a,NO,57,passwd no modifica este fichero; cambio del useradd de la preparación,1
+C4c5e644de9,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C4ca370ae76,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C4cb735075b,SI,88,crontab - instala la entrada programada (temporal renombrado o REPLACE),1
+C4d8d252ebc,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C4e97203134,NO,29-32,Origen de eventos del servicio de juguete al crearlo o arrancarlo: preparación,1
+C4ecdd7149e,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C5105656b75,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación,2
+C519c9daf4b,SI,95,sudo shutdown -r +1: orden que realiza el reinicio,1
+C527a9113b9,SI,22,Enumera los ficheros que a continuación cifra: parte de la técnica,1
+C529ed9b6e9,NO,119-150,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+C52a5f0a805,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C5378eb00af,NO,16/33,Alta o baja del recurso compartido: preparación o limpieza,1
+C54272cddec,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C546b71056f,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,2
+C549273153a,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+C54a539be1f,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+C54b80773b0,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",1
+C5551418640,SI,68,Cambio de contraseña con sudo passwd: orden de la técnica,1
+C5568e954e9,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C5591d74c85,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+C565f9fd245,NO,57,passwd no modifica este fichero; cambio del useradd de la preparación,1
+C56750eeaaa,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C5756ffcbc0,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C58c6daa318,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C59d455a15c,NO,102/138,Creación o retirada del netns de laboratorio: preparación y limpieza,1
+C59f0a52fbd,NO,,Evaluación SCA de Wazuh: el guion no cambia esa política,1
+C5a03e2bbd1,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C5a2fa6844a,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C5a512fe1cf,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C5b4bd7ebbd,NO,16/33,Alta o baja del recurso compartido: preparación o limpieza,1
+C5bd280fa77,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C5c6a67f073,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C5c6b0869af,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C5c8f6ddb45,NO,102/138,Creación o retirada del netns de laboratorio: preparación y limpieza,1
+C5cf55435c8,SI,7,DLL compilada por Add-Type que declara GetAsyncKeyState del keylogger,2
+C5e5b729342,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C5ea4eefa84,NO,104-144,"Conectar, montar o desmontar el medio simulado es andamiaje; la recolección es cp (119)",1
+C5f9d9493d9,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C5fd2d615fd,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,2
+C60182c224a,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C6054eb9e60,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C60e27f3d52,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C60e452bf70,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",2
+C610ee74736,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C615fa0569e,NO,29,Crea el servicio de juguete víctima: preparación; la técnica es detenerlo,1
+C61f039f8e7,SI,95,El agente se detiene y arranca por el reinicio ordenado,1
+C62496d7ad7,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C6250b300b3,NO,,Actividad del sistema ajena a las órdenes de la técnica del guion,1
+C62986247f5,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C63df35923d,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C641bb5e11f,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C644b8af583,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C6525ea1203,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C6530831efa,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C65b529223f,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C66544da4ed,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C67b4044ec7,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C68bf019f94,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C68f4f7658a,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+C694981d121,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C6963d327fc,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C6ae40000e9,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C6b27ae58ec,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C6b52c40977,SI,98,"systemd-logind registra el apagado programado por shutdown (nologin, scheduled)",1
+C6b5b618807,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C6c63641bfe,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C6e2684658c,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C6fc3a296c6,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C7137cff2df,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C72538f9119,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C72815f05c2,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C72f9ae668d,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C72fce9c568,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C731e524609,NO,7,Copia de herramientas del sistema a la carpeta: preparación previa,1
+C7380e871ba,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C74190f9bdb,NO,105,Alta de la cuenta desechable con useradd: preparación de la víctima,1
+C75fd5fadfb,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C7622b65a6c,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C76f17e5a77,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+C76f402bad7,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C77084c2252,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+C778ab0c8b3,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C78ecf4e852,SI,27,Copy-Item reenvía el correo al destino: orden de la técnica,1
+C792d02492d,SI,7,DLL compilada por Add-Type que declara GetAsyncKeyState del keylogger,2
+C797750f806,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,1
+C7a0c303405,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+C7a36606b4a,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C7a7a1dd7bd,DUDA,11/13,SAM cambia al crear (preparación) y al borrar (técnica) en el mismo segundo,1
+C7a802c0392,NO,111,sudo para consultar estado con passwd -S: es comprobación,1
+C7a9faaafd0,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C7c0111c64b,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C7ca517be6c,NO,114,Remove-Item de la carpeta de destino antes de copiar: limpieza,1
+C7ce43c3c1e,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+C7d20ba2f56,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C7d5939d63d,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C7e1c6ba10e,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C7ec44b68de,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+C7ef34289c7,SI,68,Cambio de contraseña con sudo passwd: orden de la técnica,1
+C7f2c966d11,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+C807df919c6,NO,,Evaluación SCA de Wazuh: el guion no cambia esa política,1
+C807e3b4870,NO,109,ReadyBoost reacciona al montar el VHD que simula el medio: andamiaje,1
+C80fef9dced,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C8247d683d6,NO,119-150,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+C840d59dec7,NO,18,Enumera datos recién sembrados para armar el payload antes de t0: preparación,1
+C84f3df86bd,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C859a23d354,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe,2
+C859d805d07,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C85c4982ffb,NO,12,Recuento del staging tras robocopy: comprobación,1
+C86d0b3c5ad,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C8804399746,NO,104-144,"Conectar, montar o desmontar el medio simulado es andamiaje; la recolección es cp (119)",1
+C8828752206,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+C882cd02026,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C8869bc94d2,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+C892874d101,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C89ddbaa686,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C89ee7ccf1c,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C8a258212b8,SI,88,crontab - instala la entrada programada (temporal renombrado o REPLACE),1
+C8b80ed29bd,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C8bb3c5feff,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C8bde16312d,SI,98,Parada de servicios y limpieza propias del apagado ordenado,2
+C8c07569e53,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+C8d2bdbac15,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+C8d3ef8042f,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C8e53a08a3c,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C8f25f68f98,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+C8fa33c94fe,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C903079faa0,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C90a118da68,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+C913ccd07bf,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C917b6d8546,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C917ec3db25,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe,2
+C91b9375f9e,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+C91dc8d5cc8,NO,119-150,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+C91f78b5a1d,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+C929f6759be,NO,,systemd-logind gestiona sesiones; ajeno a las órdenes de la técnica,2
+C92cc48c2ab,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+C930f94149f,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+C9371987041,NO,,Escritura interna del agente Wazuh; actividad de monitorización ajena al guion,2
+C950571d661,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",2
+C98c2274117,SI,37,CopyFromScreen captura la pantalla: orden del guion para la técnica,1
+C99477939f9,SI,76,git crea y escribe el repositorio de trabajo con que exfiltra (76-98),1
+C998e961909,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C99aed8dcf9,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+C9a031c66d0,SI,16,Búsqueda recursiva y copia automatizada: la propia técnica,1
+C9aa3a39a09,DUDA,11/13,SAM cambia al crear (preparación) y al borrar (técnica) en el mismo segundo,1
+C9b11e79cf7,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C9b526cdb93,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+C9c1c7551ce,SI,68,Cambio de contraseña con sudo passwd: orden de la técnica,1
+C9cc8219de8,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación,2
+C9d461196b5,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+C9ea8f1633e,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+C9ff8dd2768,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Ca01ac8876d,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Ca05a62130c,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Ca0692b3693,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",2
+Ca08db491cc,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Ca0cbd7c423,NO,29-32,Origen de eventos del servicio de juguete al crearlo o arrancarlo: preparación,1
+Ca18b1e3b8a,NO,100-110,udev reacciona a las interfaces veth del montaje o limpieza del laboratorio,1
+Ca1bcc1b1a5,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Ca284ec3283,NO,111,ReadyBoost reacciona al montar el VHD que simula el USB: andamiaje,1
+Ca290e7ab59,NO,29/40,"Cambio de clave Services; detener (36) no la altera: alta, baja o sistema",1
+Ca4343fd399,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Ca4a2f4689d,NO,,Registro BAM de ejecución de programas por Windows; actividad normal o arranque,1
+Ca4e60fa4ee,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+Ca5dd95fdec,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Ca64fdfb88a,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Ca6e362c804,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Ca72609fe4a,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Ca750784d15,NO,,Demonio upowerd del sistema; el guion solo lee y copia el buzón,2
+Ca7b9bfc2cd,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Ca7e969c2ab,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Ca94ee6b176,DUDA,18,Fallo de activación tras arrancar; quizá ocurre también sin reinicio,1
+Caa25622cf1,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+Caa8daa6a41,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Caa92d24871,NO,16,New-SmbShare monta el recurso víctima antes de t0: preparación,1
+Caadb27aedd,NO,,Gestión de sesión de systemd al conectar o lanzar; ocurriría con cualquier guion,1
+Caae844480a,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cab4b88fb1b,NO,14,DLL compilada por el proceso víctima de juguete (toy.ps1): preparación,2
+Cab6b2342c0,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cab7302c0c7,NO,119-150,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+Cab8e6f7c2e,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cabf7b728d8,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cac6d6ba8ba,DUDA,11/13,SAM cambia al crear (preparación) y al borrar (técnica) en el mismo segundo,1
+Cac84ceabf6,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cacd027b320,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cace74d0710,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Cad61cca54f,SI,18,CreateFromDirectory comprime los datos: orden de la técnica,1
+Cae23a8c37b,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+Cae85cb3598,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Caf34e894c7,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+Caf480e51bf,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Caf66481525,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+Caf908a07fa,NO,33,Busca los registros de Inveigh para evidencia y limpieza,1
+Caff3a69d05,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Cb0291b4b07,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+Cb1605b7ba9,SI,98,sudo shutdown -r +1: orden que realiza el reinicio,1
+Cb330895770,DUDA,12-13,"VSS pudo escribirlo con list shadows (comprobación, 12) o delete shadows (13)",1
+Cb332c11eb9,NO,57,passwd no modifica este fichero; cambio del useradd de la preparación,1
+Cb3907d426e,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+Cb3b046d4ae,SI,18,Servicio no disponible durante la secuencia de reinicio ordenada,2
+Cb477ef469c,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+Cb4d2e07437,NO,118-153,"Andamiaje del disco simulado (loop, mount, chown, umount) o comprobación; no sobrescribe contenido",1
+Cb4e4a318f0,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cb4f725066e,NO,80-109,udev reacciona a crear o borrar el veth: preparación y limpieza,1
+Cb5af29ecb8,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cb5f96a0d0c,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cb6cb445ce8,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+Cb6d5784d8b,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cb7327bb5b7,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cb8169b41c1,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,2
+Cb8450374d5,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+Cb8baf8fe58,NO,,rm del sistema sobre /tmp/tmp.*; ni el guion ni cron_job.sh crean temporales,1
+Cb8cb24b647,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Cb9ba26d3be,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Cba3a7e1d7f,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cba84752608,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+Cbaa693a257,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cbbf7e81b1c,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+Cbc4f905e5e,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+Cbd85e7b63d,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cbe22a06fee,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cbe554dec20,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cc0ab91deaa,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cc0b261c528,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cc0c649c4aa,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación,2
+Cc1ac231f4b,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cc215913b64,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cc28baead8e,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cc2ab084774,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cc41305c063,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+Cc44bb03a68,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cc49c0e441f,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cc4a4a8bc24,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+Cc5bf8ad340,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cc6dbd460a1,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cc706f2c986,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,2
+Cc727db9cdd,NO,80-109,udev reacciona a crear o borrar el veth: preparación y limpieza,1
+Cc755679fd1,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,2
+Cc76d46f66e,SI,29,Enumera los correos que Copy-Item (32) recolecta,1
+Cc79aa5c846,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+Cc7ae3e3c8a,NO,11,Evento del alta de la cuenta víctima con New-LocalUser: preparación,1
+Cc7eb512f14,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cc82974d395,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cc8cd5911fb,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cc8fb580289,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+Cc91c1c6498,NO,80-109,udev reacciona a crear o borrar el veth: preparación y limpieza,1
+Cc9df3896e0,NO,100,crontab -r retira la entrada tras el disparo: es limpieza,1
+Cc9f72a4824,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+Ccabccd8c55,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+Ccad82d0403,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque,2
+Ccb40709a72,SI,117,userdel -r borra la cuenta: orden de la técnica,1
+Ccbaa89a51f,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cccadf6835d,NO,115/124,Recuento y verificación de persistencia tras copiar: comprobación,1
+Ccd4a4671a5,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Ccd81eadf53,DUDA,105/112/117,"Mismo segundo: useradd (preparación), passwd -l y userdel tocan estas bases; indistinguible",1
+Cce94061903,NO,29,Crea el servicio de juguete víctima: preparación; la técnica es detenerlo,1
+Cce9edc463f,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cceed353a64,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+Ccf579652d4,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cd002edd8fc,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cd062852aeb,NO,,Reglas de cortafuegos de apps del sistema; el guion solo hace HTTP local,1
+Cd098999479,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cd142a409b5,SI,69,Temporal propio de rclone al ejecutar la copia a la nube,1
+Cd156db381b,SI,12,CopyFromScreen realiza la captura de pantalla,1
+Cd160a86aa9,DUDA,95,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+Cd174145a38,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cd1de7272c2,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cd1ff330462,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+Cd2c4942e76,NO,11,Evento del alta de la cuenta víctima con New-LocalUser: preparación,1
+Cd302264f00,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cd49490a66a,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Cd4ad2c0f16,NO,,Texto de consulta secedit ajeno al guion: comprobación SCA del agente,1
+Cd5d9c512da,NO,,Evaluación SCA de Wazuh: el guion no cambia esa política,1
+Cd6c1f0069c,SI,98,El agente se detiene y arranca por el reinicio ordenado,1
+Cd7e98b6836,NO,,Registro BAM de ejecución de programas por Windows; actividad normal o arranque,1
+Cd83cfd585a,NO,100-110,udev reacciona a las interfaces veth del montaje o limpieza del laboratorio,1
+Cd88c68b3f7,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cd97c5624a9,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cd9848a1d6c,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cd9867ade15,SI,13,Remove-LocalUser elimina la cuenta: orden de la técnica,1
+Cd99434f78e,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cdaf36ed32a,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+Cdd082a2e64,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cdd33388edd,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación,2
+Cdd479c97f9,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cdd70a22465,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Cdd76e11211,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cdd963d9b2c,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cddc583d72f,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cde9634ade3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cded8ec649f,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Cdf1485fc32,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cdf1e354488,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Ce1a4d57c6b,NO,57,passwd no modifica este fichero; cambio del useradd de la preparación,1
+Ce2617e7db9,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Ce2b3291a69,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Ce2c1261036,NO,14,DLL compilada por el proceso víctima de juguete (toy.ps1): preparación,2
+Ce31adfddff,SI,117,Cambio hecho por userdel -r al eliminar la cuenta,2
+Ce32d094a44,NO,,rm del sistema sobre /tmp/tmp.*; ni el guion ni cron_job.sh crean temporales,1
+Ce34dff7fc4,SI,95,Parada de servicios y limpieza propias del apagado ordenado,1
+Ce5a9b8b086,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio",2
+Ce5e971d04d,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Ce635678c8a,NO,105-139,"Montaje, desmontaje o loop de montaje previo y comprobación; el borrado (119-120) no usa sudo",1
+Ce680c009b0,SI,68,Cambio de contraseña con sudo passwd: orden de la técnica,1
+Ce7fd3d67e3,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Ce8086f8ff3,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Ce8ee9d89d0,NO,105-139,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cea1141f2d9,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Ceab3edfd31,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Ceb9451fc88,SI,68,Cambio de contraseña con sudo passwd: orden de la técnica,1
+Ceb955a811a,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cebe4b4bab9,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cec066049cc,NO,,Servicios por usuario creados al iniciar sesión; apertura de sesión,1
+Cec1ea60fc8,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Cee98cf01d9,NO,104-144,udev reacciona al loop que simula el medio; no es la recolección,1
+Ceea4420944,NO,,Evaluación SCA de Wazuh: el guion no cambia esa política,1
+Ceea5fd1c3c,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Cef5e7a01d4,NO,,Registro BAM de ejecución de programas por Windows; actividad normal o arranque,1
+Cefaca0c2eb,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Ceffc1fab0d,NO,7,Copia shutdown.exe a la carpeta: preparación previa,1
+Cf0022f8220,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+Cf03c7c3661,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cf0d760db8d,NO,,El agente Wazuh actualiza su fichero de estado; ajeno al guion,1
+Cf161ce00a5,NO,,Registro BAM de ejecución de programas por Windows; actividad normal o arranque,1
+Cf1667a3d77,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",2
+Cf167e890e9,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Cf1708f9e07,NO,105,Alta de la cuenta desechable con useradd: preparación de la víctima,1
+Cf177546120,NO,17,Enumera datos recién sembrados para armar el payload antes de t0: preparación,1
+Cf1ec4ba516,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cf205cda446,NO,80-109,udev reacciona a crear o borrar el veth: preparación y limpieza,1
+Cf20bab48fe,NO,,"Unidades del gestor de usuario: apertura de sesión, ocurre al reconectar",1
+Cf28402193d,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cf2b2d4f55d,NO,,"Cortafuegos: efecto del recurso preparado o del sistema, no de la copia (21)",1
+Cf377aa9933,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+Cf3e9eaf4e0,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cf421e05894,NO,,Inicio de sesión de angel: abrir sesión queda excluido,1
+Cf43d8c969c,NO,,systemd-logind gestiona sesiones; ajeno a las órdenes de la técnica,2
+Cf49982cacf,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+Cf51b570dd8,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+Cf573863c52,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cf576515c0a,NO,80-109,udev reacciona a crear o borrar el veth: preparación y limpieza,1
+Cf5a48b4117,NO,,"udev reacciona al loop de andamiaje y comprobación, no a la sobrescritura",1
+Cf695e6d3c4,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cf7485017fe,NO,,Evaluación SCA de Wazuh: el guion no cambia la configuración evaluada,1
+Cf76cf6f15c,SI,88,crontab - instala la entrada programada (temporal renombrado o REPLACE),1
+Cf778612286,NO,,Gestión de sesión de systemd al conectar o lanzar; ocurriría con cualquier guion,1
+Cf7cf9a7057,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cf90c3ea62f,NO,24,"Recuento de correos creados, posterior a t1: comprobación",1
+Cfa6c28a34e,SI,98,Parada de servicios y limpieza propias del apagado ordenado,1
+Cfab64b56fe,DUDA,12-13,"VSS pudo escribirlo con list shadows (comprobación, 12) o delete shadows (13)",1
+Cfba057d393,SI,98,"systemd-logind registra el apagado programado por shutdown (nologin, scheduled)",1
+Cfbc6bc8c9f,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cfbe30f215c,NO,105,"sudo useradd crea la cuenta víctima: preparación, no retirada de acceso",1
+Cfc65a9e6d7,NO,,rm del sistema sobre /tmp/tmp.*; ni el guion ni cron_job.sh crean temporales,1
+Cfd54cc218b,NO,11,Evento del alta de la cuenta víctima con New-LocalUser: preparación,1
+Cfda317e530,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica",2
+Cfda5d585b7,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado",1
+Cfdec3bedf2,NO,,"Demonios del sistema (udev, upower, fwupd, runtime-dir); el guion solo envía o copia datos",1
+Cfe29147fc9,SI,28-29,Copy-Item roba Cookies y Login Data: orden de la técnica,1
+Cfe4ad86142,NO,57,passwd no modifica este fichero; cambio del useradd de la preparación,1
+Cfe90957609,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación,2
+Cff47524365,DUDA,98,"Actividad tardía tras arrancar (snapd, timedated, udev); quizá habitual sin reinicio",1
+Cffa0996b15,NO,105-139,"Montaje, desmontaje o loop de montaje previo y comprobación; el borrado (119-120) no usa sudo",1
