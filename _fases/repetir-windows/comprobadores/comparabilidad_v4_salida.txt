@@ -1,0 +1,21 @@
+== 1. ¿Son las mismas tecnicas? (identificador de tecnica o subtecnica)
+  Linux 54 tecnicas en 55 casos | Windows 54 en 54 | identicas en los dos: 45
+  solo Linux: ['T1048', 'T1056', 'T1074', 'T1114', 'T1213', 'T1491', 'T1560', 'T1565', 'T1567']
+  solo Windows: ['T1052.001', 'T1056.001', 'T1074.001', 'T1114.001', 'T1114.003', 'T1185', 'T1213.006', 'T1557.001', 'T1560.002']
+
+== 1b. En las tecnicas comunes (caso a caso, Windows ejecutado)
+  {'Linux si / Windows si': 16, 'Linux si / Windows no': 28, 'Linux no / Windows no': 1}
+
+== 2. ¿Estan hechos igual los ataques? (guiones que abren algun programa externo para la tecnica, segun los dos evaluadores)
+  linux   ejecutados 55 | abren programa 54 (de ellos detectados 53) | todo dentro del interprete  1 (de ellos detectados  0)
+  windows ejecutados 54 | abren programa  9 (de ellos detectados  9) | todo dentro del interprete 45 (de ellos detectados 15)
+
+== 3. ¿La deteccion distingue un ataque de la actividad normal? Solo avisos de reglas que NUNCA salieron en las 72 h normales de ese sistema
+  linux: reglas que salen en la actividad normal: 11
+     nivel 0+: detectados 53 de 55 | con alguna regla que no sale en lo normal:  3  ATA021 ATA024 ATA038
+     nivel 7+: detectados  1 de 55 | con alguna regla que no sale en lo normal:  1  ATA024
+     detectados SOLO con reglas que tambien saltan en la actividad normal: 50
+  windows: reglas que salen en la actividad normal: 24
+     nivel 0+: detectados 24 de 54 | con alguna regla que no sale en lo normal: 12  ATA061 ATA065 ATA067 ATA071 ATA072 ATA081 ATA082 ATA091 ATA093 ATA104 ATA107 ATA109
+     nivel 7+: detectados  7 de 54 | con alguna regla que no sale en lo normal:  5  ATA065 ATA071 ATA091 ATA093 ATA104
+     detectados SOLO con reglas que tambien saltan en la actividad normal: 12

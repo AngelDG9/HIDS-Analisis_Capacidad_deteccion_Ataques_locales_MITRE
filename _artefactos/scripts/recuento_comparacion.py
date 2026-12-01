@@ -45,14 +45,18 @@ def main():
     if viejo != original:
         raise SystemExit("NO reproduce la tabla v2; no se escribe nada")
     print("tabla v2 reproducida: identica")
-    ent = {"linux": "T4_rendimiento_v3.csv", "windows": "T4_rendimiento_windows_v3.csv"}
-    cab = ("# comparacion_linux_windows_v3.csv | recuento-wazuh (pertenencia causal v1) | NO comparar M en bruto | "
-           "AVISO: en Windows 10 de los 54 casos NO se ejecutaron (sus guiones se pararon); aqui cuentan en N=54 "
-           "como no detectados y NO son una medida valida | "
+    suf = os.environ.get("TFG_RECUENTO_SUFIJO", "v3")
+    ent = {"linux": "T4_rendimiento_%s.csv" % suf, "windows": "T4_rendimiento_windows_%s.csv" % suf}
+    aviso = ("AVISO: en Windows 10 de los 54 casos NO se ejecutaron (sus guiones se pararon); aqui cuentan en N=54 "
+             "como no detectados y NO son una medida valida" if suf == "v3" else
+             "los 54 casos de Windows se ejecutaron (10 repetidos el 1-dic-2026); parciales declarados: ATA063, ATA091, "
+             "ATA106; Linux 55 casos (ATA049 repetido con el receptor correcto)")
+    cab = ("# comparacion_linux_windows_%s.csv | recuento-wazuh (pertenencia causal v1) | NO comparar M en bruto | %s | "
+           % (suf, aviso)
            + " | ".join("sha256_%s=%s" % (f.split(".")[0], V2.sha(f)) for f in list(ent.values()) + list(T3.values())))
-    with open(os.path.join(V2.H, "comparacion_linux_windows_v3.csv"), "w", encoding="utf-8", newline="") as fh:
+    with open(os.path.join(V2.H, "comparacion_linux_windows_%s.csv" % suf), "w", encoding="utf-8", newline="") as fh:
         fh.write(cab + "\n" + cuerpo(filas(ent)))
-    print("escrita Hojas/comparacion_linux_windows_v3.csv")
+    print("escrita Hojas/comparacion_linux_windows_%s.csv" % suf)
 
 
 if __name__ == "__main__":

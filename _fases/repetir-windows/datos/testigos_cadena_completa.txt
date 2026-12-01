@@ -1,0 +1,14 @@
+# Testigos del 1-dic frente al 20-nov, por la cadena completa del recuento (misma regla, mismos juicios). N0,N3,N7,N10,N12 y reglas contadas.
+ATA061 principal canonica ['1', '1', '0', '0', '0'] 91819 | ['1', '1', '0', '0', '0'] 91819 IGUAL
+ATA061 principal segunda ['1', '1', '0', '0', '0'] 91819 | ['1', '1', '0', '0', '0'] 91819 IGUAL
+ATA061 alta canonica ['1', '1', '0', '0', '0'] 91819 | ['1', '1', '0', '0', '0'] 91819 IGUAL
+ATA061 alta segunda ['1', '1', '0', '0', '0'] 91819 | ['1', '1', '0', '0', '0'] 91819 IGUAL
+ATA069 principal canonica ['0', '0', '0', '0', '0'] - | ['0', '0', '0', '0', '0'] - IGUAL
+ATA069 principal segunda ['0', '0', '0', '0', '0'] - | ['0', '0', '0', '0', '0'] - IGUAL
+ATA069 alta canonica ['0', '0', '0', '0', '0'] - | ['0', '0', '0', '0', '0'] - IGUAL
+ATA069 alta segunda ['0', '0', '0', '0', '0'] - | ['0', '0', '0', '0', '0'] - IGUAL
+ATA070 principal canonica ['1', '1', '0', '0', '0'] 67027 | ['1', '1', '0', '0', '0'] 67027 IGUAL
+ATA070 principal segunda ['1', '1', '0', '0', '0'] 67027 | ['1', '1', '0', '0', '0'] 67027 IGUAL
+ATA070 alta canonica ['1', '1', '0', '0', '0'] 67027 | ['1', '1', '0', '0', '0'] 67027 IGUAL
+ATA070 alta segunda ['1', '1', '0', '0', '0'] 67027 | ['1', '1', '0', '0', '0'] 67027 IGUAL
+iguales: 12 de 12

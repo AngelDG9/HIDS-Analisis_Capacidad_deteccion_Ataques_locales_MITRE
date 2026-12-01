@@ -1,0 +1,122 @@
+# ATA098_iter1-Audited.csv | TFG HIDS - B1.0 filtro Windows (H4-W) | ata=ATA098 iter=1 | modo=ataque | operador=on | alerta=Dataset/Ataques/Resultados/Wazuh/windows_v4/CSV/ATA098_iter1-Detalle.csv sha256=bf9eba1f48dd4aec1f7656e2d70f11c8363f1489be8c7f15faec2c942a6f57c9 | catalogo=Dataset/Ataques/Resultados/Wazuh/windows_v2/catalogo_M1b_windows_v2.csv sha256=e902248a5c958c9a2f263871eae6ed763a221bce80ccce2bc27601c4a6a3869c | esperado=Dataset/Ataques/Comandos/windows\T1561-Disk_Wipe\ATA098_esperado.csv sha256=caf34939cbc0a0ee276db42a45d1f36c591e3f527e778f092c76c60ae56ed680 | conteos: filas=120 deteccion=8 auto_ruido=12 ruido_conocido=83 dudosa=15 artefacto_ataque=2 | columnas: ata_id,iter,timestamp_utc,agent_name,rule_id,rule_level,rule_groups,rs_origen,rule_description,categoria,motivo,atribucion,revision,veredicto_humano,evidencia
+ata_id,iter,timestamp_utc,agent_name,rule_id,rule_level,rule_groups,rs_origen,rule_description,categoria,motivo,atribucion,revision,veredicto_humano,evidencia
+ATA098,1,2026-12-01T20:30:22.013Z,victima-windows,67023,3,windows| WEF,RS1,Non service account logged off.,ruido_conocido,operador:67023,,,,win_user=sshd_3788
+ATA098,1,2026-12-01T20:30:22.029Z,victima-windows,60137,3,windows|windows_security,RS1,Windows User Logoff,ruido_conocido,operador:60137,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:22.044Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:22.070Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:30:22.124Z,victima-windows,67024,3,windows| WEF,RS1,Service logon event registered from non standard service account.,ruido_conocido,operador:67024,,,,win_user=sshd_524
+ATA098,1,2026-12-01T20:30:22.155Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=sshd_524
+ATA098,1,2026-12-01T20:30:22.201Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:22.233Z,victima-windows,60106,3,windows|windows_security|authentication_success,RS1,Windows Logon Success,ruido_conocido,operador:60106,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:22.264Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=angel
+ATA098,1,2026-12-01T20:30:22.279Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:22.295Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,deteccion,senal:T1561-S2,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:22.322Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,deteccion,senal:T1561-S1,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe
+ATA098,1,2026-12-01T20:30:22.372Z,victima-windows,92052,4,sysmon|sysmon_eid1_detections|windows,RS1,Windows command prompt started by an abnormal process,dudosa,sin_ancla:T1561-S2,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:22.388Z,victima-windows,92032,3,sysmon|sysmon_eid1_detections|windows,RS1,Suspicious Windows cmd shell execution,ruido_conocido,baseline,,,,rule_id=92032
+ATA098,1,2026-12-01T20:30:22.466Z,victima-windows,92052,4,sysmon|sysmon_eid1_detections|windows,RS1,Windows command prompt started by an abnormal process,dudosa,sin_ancla:T1561-S2,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:22.482Z,victima-windows,92032,3,sysmon|sysmon_eid1_detections|windows,RS1,Suspicious Windows cmd shell execution,ruido_conocido,baseline,,,,rule_id=92032
+ATA098,1,2026-12-01T20:30:22.577Z,victima-windows,92052,4,sysmon|sysmon_eid1_detections|windows,RS1,Windows command prompt started by an abnormal process,deteccion,senal:T1561-S2,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:22.609Z,victima-windows,92213,15,sysmon|sysmon_eid11_detections|windows,RS1,Executable file dropped in folder commonly used by malware,dudosa,sin_ancla:T1561-S1,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe
+ATA098,1,2026-12-01T20:30:22.779Z,victima-windows,60137,3,windows|windows_security,RS1,Windows User Logoff,ruido_conocido,operador:60137,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:22.779Z,victima-windows,67023,3,windows| WEF,RS1,Non service account logged off.,ruido_conocido,operador:67023,,,,win_user=sshd_524
+ATA098,1,2026-12-01T20:30:22.794Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:22.826Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:30:22.857Z,victima-windows,67024,3,windows| WEF,RS1,Service logon event registered from non standard service account.,ruido_conocido,operador:67024,,,,win_user=sshd_1164
+ATA098,1,2026-12-01T20:30:22.872Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=sshd_1164
+ATA098,1,2026-12-01T20:30:22.951Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:22.983Z,victima-windows,60106,3,windows|windows_security|authentication_success,RS1,Windows Logon Success,ruido_conocido,operador:60106,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:23.013Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=angel
+ATA098,1,2026-12-01T20:30:23.044Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,deteccion,senal:T1561-S2,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:23.045Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:23.060Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,artefacto_ataque,del_ataque,,,,"win_command_line=schtasks  /create /tn TFG-Attack-ATA098 /tr \""C:\lab-attack\ATA098\run.cmd\"" /sc once /st 23:59 /ru angel /it /rl highest /f"
+ATA098,1,2026-12-01T20:30:23.091Z,victima-windows,60137,3,windows|windows_security,RS1,Windows User Logoff,ruido_conocido,operador:60137,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:23.092Z,victima-windows,67023,3,windows| WEF,RS1,Non service account logged off.,ruido_conocido,operador:67023,,,,win_user=sshd_1164
+ATA098,1,2026-12-01T20:30:23.107Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:23.138Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:30:23.169Z,victima-windows,67024,3,windows| WEF,RS1,Service logon event registered from non standard service account.,ruido_conocido,operador:67024,,,,win_user=sshd_5304
+ATA098,1,2026-12-01T20:30:23.185Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=sshd_5304
+ATA098,1,2026-12-01T20:30:23.217Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:23.335Z,victima-windows,92052,4,sysmon|sysmon_eid1_detections|windows,RS1,Windows command prompt started by an abnormal process,deteccion,senal:T1561-S2,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:23.342Z,victima-windows,92032,3,sysmon|sysmon_eid1_detections|windows,RS1,Suspicious Windows cmd shell execution,artefacto_ataque,del_ataque,,,,"win_command_line=schtasks  /create /tn TFG-Attack-ATA098 /tr \""C:\lab-attack\ATA098\run.cmd\"" /sc once /st 23:59 /ru angel /it /rl highest /f"
+ATA098,1,2026-12-01T20:30:23.732Z,victima-windows,60106,3,windows|windows_security|authentication_success,RS1,Windows Logon Success,ruido_conocido,operador:60106,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:23.748Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=angel
+ATA098,1,2026-12-01T20:30:23.781Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:23.781Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,dudosa,sin_ancla:T1561-S2,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:23.810Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:30:23.843Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,deteccion,senal:T1561-S2,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:23.844Z,victima-windows,67023,3,windows| WEF,RS1,Non service account logged off.,ruido_conocido,operador:67023,,,,win_user=sshd_5304
+ATA098,1,2026-12-01T20:30:23.873Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:30:23.906Z,victima-windows,60137,3,windows|windows_security,RS1,Windows User Logoff,ruido_conocido,operador:60137,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:23.906Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,deteccion,senal:T1561-S1,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe
+ATA098,1,2026-12-01T20:30:23.935Z,victima-windows,92052,4,sysmon|sysmon_eid1_detections|windows,RS1,Windows command prompt started by an abnormal process,dudosa,sin_ancla:T1561-S2,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:23.976Z,victima-windows,92032,3,sysmon|sysmon_eid1_detections|windows,RS1,Suspicious Windows cmd shell execution,ruido_conocido,baseline,,,,rule_id=92032
+ATA098,1,2026-12-01T20:30:23.983Z,victima-windows,92052,4,sysmon|sysmon_eid1_detections|windows,RS1,Windows command prompt started by an abnormal process,deteccion,senal:T1561-S2,T1561|Process Creation,,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:24.030Z,victima-windows,92213,15,sysmon|sysmon_eid11_detections|windows,RS1,Executable file dropped in folder commonly used by malware,dudosa,sin_ancla:T1561-S1,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe
+ATA098,1,2026-12-01T20:30:29.740Z,victima-windows,550,7,ossec|syscheck|syscheck_entry_modified|syscheck_file,RS1,Integrity checksum changed.,dudosa,ambigua:T1561-S4,T1561|File Integrity Monitoring,pendiente,,syscheck_path=c:\lab-attack\ata098\labdisk100.vhd
+ATA098,1,2026-12-01T20:30:31.370Z,victima-windows,550,7,ossec|syscheck|syscheck_entry_modified|syscheck_file,RS1,Integrity checksum changed.,dudosa,ambigua:T1561-S4,T1561|File Integrity Monitoring,pendiente,,syscheck_path=c:\lab-attack\ata098\labdisk100.vhd
+ATA098,1,2026-12-01T20:30:32.829Z,victima-windows,60642,3,windows|windows_application,RS1,Software protection service scheduled successfully.,dudosa,sin_campos,,pendiente,,
+ATA098,1,2026-12-01T20:30:38.546Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:38.560Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:30:38.607Z,victima-windows,67024,3,windows| WEF,RS1,Service logon event registered from non standard service account.,ruido_conocido,operador:67024,,,,win_user=sshd_904
+ATA098,1,2026-12-01T20:30:38.622Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=sshd_904
+ATA098,1,2026-12-01T20:30:38.654Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:38.685Z,victima-windows,60106,3,windows|windows_security|authentication_success,RS1,Windows Logon Success,ruido_conocido,operador:60106,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:38.701Z,victima-windows,67028,3,windows| WEF,RS1,Special privileges assigned to new logon.,ruido_conocido,operador:67028,,,,win_user=angel
+ATA098,1,2026-12-01T20:30:38.732Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,auto_ruido,auto_ruido:canal-ssh,,,,win_image=C:\\Windows\\System32\\OpenSSH\\sshd.exe
+ATA098,1,2026-12-01T20:30:38.732Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,dudosa,sin_ancla:T1561-S2,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:38.748Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:30:38.779Z,victima-windows,67023,3,windows| WEF,RS1,Non service account logged off.,ruido_conocido,operador:67023,,,,win_user=sshd_904
+ATA098,1,2026-12-01T20:30:38.826Z,victima-windows,92032,3,sysmon|sysmon_eid1_detections|windows,RS1,Suspicious Windows cmd shell execution,ruido_conocido,baseline,,,,rule_id=92032
+ATA098,1,2026-12-01T20:30:38.826Z,victima-windows,92052,4,sysmon|sysmon_eid1_detections|windows,RS1,Windows command prompt started by an abnormal process,dudosa,sin_ancla:T1561-S2,T1561|Process Creation,pendiente,,win_image=C:\\Windows\\System32\\cmd.exe
+ATA098,1,2026-12-01T20:30:38.842Z,victima-windows,60137,3,windows|windows_security,RS1,Windows User Logoff,ruido_conocido,operador:60137,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:30:39.029Z,victima-windows,554,5,ossec|syscheck|syscheck_entry_added|syscheck_file,RS1,File added to the system.,dudosa,ambigua:T1561-S4,T1561|File Integrity Monitoring,pendiente,,syscheck_path=c:\lab-attack\ata098\ata098_ataque.ps1
+ATA098,1,2026-12-01T20:30:39.044Z,victima-windows,554,5,ossec|syscheck|syscheck_entry_added|syscheck_file,RS1,File added to the system.,dudosa,ambigua:T1561-S4,T1561|File Integrity Monitoring,pendiente,,syscheck_path=c:\lab-attack\ata098\evidencias\efecto_local.txt
+ATA098,1,2026-12-01T20:30:39.060Z,victima-windows,554,5,ossec|syscheck|syscheck_entry_added|syscheck_file,RS1,File added to the system.,dudosa,ambigua:T1561-S4,T1561|File Integrity Monitoring,pendiente,,syscheck_path=c:\lab-attack\ata098\evidencias\ejecucion.out
+ATA098,1,2026-12-01T20:30:39.357Z,victima-windows,554,5,ossec|syscheck|syscheck_entry_added|syscheck_file,RS1,File added to the system.,dudosa,ambigua:T1561-S4,T1561|File Integrity Monitoring,pendiente,,syscheck_path=c:\lab-attack\ata098\run.cmd
+ATA098,1,2026-12-01T20:30:40.703Z,victima-windows,594,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Key Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=594
+ATA098,1,2026-12-01T20:30:40.721Z,victima-windows,594,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Key Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=594
+ATA098,1,2026-12-01T20:30:46.018Z,victima-windows,594,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Key Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=594
+ATA098,1,2026-12-01T20:30:46.018Z,victima-windows,750,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Value Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=750
+ATA098,1,2026-12-01T20:30:46.029Z,victima-windows,750,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Value Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=750
+ATA098,1,2026-12-01T20:30:46.044Z,victima-windows,750,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Value Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=750
+ATA098,1,2026-12-01T20:30:46.060Z,victima-windows,752,5,ossec|syscheck|syscheck_entry_added|syscheck_registry,RS1,Registry Value Entry Added to the System,ruido_conocido,baseline,,,,rule_id=752
+ATA098,1,2026-12-01T20:30:46.076Z,victima-windows,752,5,ossec|syscheck|syscheck_entry_added|syscheck_registry,RS1,Registry Value Entry Added to the System,ruido_conocido,baseline,,,,rule_id=752
+ATA098,1,2026-12-01T20:30:49.926Z,victima-windows,594,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Key Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=594
+ATA098,1,2026-12-01T20:30:49.926Z,victima-windows,750,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Value Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=750
+ATA098,1,2026-12-01T20:30:49.935Z,victima-windows,594,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Key Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=594
+ATA098,1,2026-12-01T20:30:49.950Z,victima-windows,750,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Value Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=750
+ATA098,1,2026-12-01T20:30:49.966Z,victima-windows,750,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Value Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=750
+ATA098,1,2026-12-01T20:30:49.982Z,victima-windows,750,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Value Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=750
+ATA098,1,2026-12-01T20:30:51.886Z,victima-windows,598,5,ossec|syscheck|syscheck_entry_added|syscheck_registry,RS1,Registry Key Entry Added to the System,ruido_conocido,baseline,,,,rule_id=598
+ATA098,1,2026-12-01T20:30:51.927Z,victima-windows,594,5,ossec|syscheck|syscheck_entry_modified|syscheck_registry,RS1,Registry Key Integrity Checksum Changed,ruido_conocido,baseline,,,,rule_id=594
+ATA098,1,2026-12-01T20:31:01.251Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.263Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.357Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.389Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.435Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.451Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.483Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.591Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.623Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.670Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.685Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.732Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.747Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.779Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.779Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.795Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.826Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.826Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.841Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.873Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.919Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:01.920Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:03.858Z,victima-windows,60137,3,windows|windows_security,RS1,Windows User Logoff,ruido_conocido,operador:60137,,,,win_user=angel|logon_type=3
+ATA098,1,2026-12-01T20:31:03.873Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:03.873Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:03.888Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:06.515Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:06.546Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:06.607Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027
+ATA098,1,2026-12-01T20:31:07.860Z,victima-windows,67027,3,windows| WEF,RS1,A process was created.,ruido_conocido,baseline,,,,rule_id=67027

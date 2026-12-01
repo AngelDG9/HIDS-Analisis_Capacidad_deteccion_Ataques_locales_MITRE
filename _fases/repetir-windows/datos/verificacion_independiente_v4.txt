@@ -1,0 +1,7 @@
+celdas comparadas: 1090 | distintas: 0
+  linux   principal mias  4429  suyas  4433  en comun  4419  solo mias  10  solo suyas  14
+      ATA con diferencias de alertas: {'ATA022': 11, 'ATA024': 2, 'ATA026': 1, 'ATA029': 7, 'ATA048': 3}
+  linux   alta      mias  4671  suyas  4670  en comun  4656  solo mias  15  solo suyas  14
+      ATA con diferencias de alertas: {'ATA022': 11, 'ATA038': 5, 'ATA024': 2, 'ATA026': 1, 'ATA029': 7, 'ATA048': 3}
+  windows principal mias   170  suyas   170  en comun   170  solo mias   0  solo suyas   0
+  windows alta      mias   248  suyas   248  en comun   248  solo mias   0  solo suyas   0

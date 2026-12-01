@@ -1,0 +1,51 @@
+id,veredicto,linea,motivo
+C865094038a,NO,,Demonio upowerd del sistema; el guion solo lee y copia el buzón
+C38315fda44,SI,112,sudo passwd -l bloquea la cuenta: orden de la técnica
+C72ef2c2575,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C953c780b1e,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C9be69b0714,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cadd2b23734,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+Cafb818a311,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+Cd2c3723292,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cd3c11e0e21,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cd9dbee4c87,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C8a7275ad33,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C36a8c20446,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+C65c04c5c24,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C6f8c019252,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Cc27d947e81,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Cc03796e7ac,SI,69,Temporal propio de rclone al ejecutar la copia a la nube
+C328d97944c,NO,36,Get-ChildItem calcula hashes tras la copia: recogida de evidencias
+C3e5e78a0ee,NO,,Clave de rendimiento WMI cambiada por el sistema; el guion solo usa git
+C041f5277a4,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C08517ada9f,NO,33,Busca los registros de Inveigh para evidencia y limpieza
+C0e32934131,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C184d6a8386,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C1b15fd1542,SI,21,Regla de cortafuegos que Windows crea al escuchar powershell; solo Inveigh escucha
+C3c221d753c,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C3ff0d1cbf6,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C4454e3da6e,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C600d776ade,NO,,Registro BAM de ejecución de rundll32 por Windows; actividad normal
+C6a67e01f56,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C7f372545b8,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C852d46004d,SI,21,Regla de cortafuegos que Windows crea al escuchar powershell; solo Inveigh escucha
+C8b7faedcde,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+Ca2ad28263a,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+Cf3877b26bb,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+Cf5dcb158b9,SI,17-22,"Texto de Inveigh, la herramienta que el job ejecuta para suplantar y capturar"
+C06e35f8fb7,NO,68/130,VSS registra el montaje del VHD que simula el medio: andamiaje
+C77aae61a8a,NO,68/130,VSS registra el montaje del VHD que simula el medio: andamiaje
+C8cf2ae7762,NO,68,ReadyBoost reacciona al montar el VHD que simula el medio: andamiaje
+C8d2da3df6a,NO,68,ReadyBoost reacciona al montar el VHD que simula el medio: andamiaje
+C8d80de93e5,NO,68/130,VSS registra el montaje del VHD que simula el medio: andamiaje
+Cc4687c312a,NO,68,ReadyBoost reacciona al montar el VHD que simula el medio: andamiaje
+Cc4a1fe18b6,NO,114,Remove-Item de la carpeta de destino antes de copiar: limpieza
+Cfb687975e3,NO,,Registro BAM de ejecución de programas por Windows; actividad normal
+C2de470dd30,NO,,Registro BAM de ejecución de programas por Windows; actividad normal
+C4548538adb,NO,68/119,VSS registra el montaje del VHD que simula el USB: andamiaje
+C5c2b8df3c1,NO,68,ReadyBoost reacciona al montar el VHD que simula el USB: andamiaje
+C90b7d1c05f,NO,68/119,VSS registra el montaje del VHD que simula el USB: andamiaje
+Cbc4b303544,NO,68,ReadyBoost reacciona al montar el VHD que simula el USB: andamiaje
+Cc4872548d6,NO,115/124,Recuento y verificación de persistencia tras copiar: comprobación
+Ccc20e60f53,NO,68/119,VSS registra el montaje del VHD que simula el USB: andamiaje
+Ccf8698f701,NO,68,ReadyBoost reacciona al montar el VHD que simula el USB: andamiaje

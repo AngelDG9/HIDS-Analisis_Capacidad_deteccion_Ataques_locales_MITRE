@@ -1,0 +1,62 @@
+# T5_pruning_v4_alta.csv | TFG HIDS - R2 T5 (pruning) | metrica_version=1 | boveda_version=2 | estado=completo | variantes=No Pruning;Pruning 500;Pruning 1000;Conservative;Generalized Conservative;Aggressive (G-Mean) | N=500,1000 (escala NIDS; variante relativa declarada en formula_plantillas.md) | M=342966 | columnas_completadas=GM,#Alertas_FP,Usabilidad (T3/legitimo ya existe) | declaracion=#Alertas_TP es A_TP^c (suma por caso de rule.id distintos) -> Usabilidad correlacionada (no la bruta de T4) | declaracion=Aggressive (G-Mean) real: parte de Conservative, quita mixtas por impacto legitimo desc solo si GM mejora (empate -> conservar) | layout=largo(1 fila por variante x config x umbral) | t2=Hojas/T2_ataques_v4_alta.csv | t3=Hojas/T3_legitimo.csv | auditado=Dataset/Ataques/Resultados/Wazuh/linux_v4/Auditado_alta | sha256_entradas=8364ac192a643486f34cd9aa42f2907fc6338e66eff33f839d4d738fb8069421,b43776a9e7bc47afa1bdb8212c2f3883a48643ecfc69c702cfe6ba16daaf5a3f | columnas=variante,config,umbral,GM,%Deteccion_casos,#reglas_quitadas,lista_rule.id_quitados,#Alertas_total,#Alertas_TP,#Alertas_FP,Usabilidad
+variante,config,umbral,GM,%Deteccion_casos,#reglas_quitadas,lista_rule.id_quitados,#Alertas_total,#Alertas_TP,#Alertas_FP,Usabilidad
+No Pruning,C0,0,0.233533,5.45,0,,9,9,50,5.5556
+Pruning 500,C0,0,0.233533,5.45,0,,9,9,50,5.5556
+Pruning 1000,C0,0,0.233533,5.45,0,,9,9,50,5.5556
+Conservative,C0,0,0.233550,5.45,2,554 591,9,9,0,0.0000
+Generalized Conservative,C0,0,0.233550,5.45,2,554 591,9,9,0,0.0000
+Aggressive (G-Mean),C0,0,0.233550,5.45,2,554 591,9,9,0,0.0000
+No Pruning,C0,3,0.233533,5.45,0,,9,9,50,5.5556
+Pruning 500,C0,3,0.233533,5.45,0,,9,9,50,5.5556
+Pruning 1000,C0,3,0.233533,5.45,0,,9,9,50,5.5556
+Conservative,C0,3,0.233550,5.45,2,554 591,9,9,0,0.0000
+Generalized Conservative,C0,3,0.233550,5.45,2,554 591,9,9,0,0.0000
+Aggressive (G-Mean),C0,3,0.233550,5.45,2,554 591,9,9,0,0.0000
+No Pruning,C0,7,0.190693,3.64,0,,2,2,0,0.0000
+Pruning 500,C0,7,0.190693,3.64,0,,2,2,0,0.0000
+Pruning 1000,C0,7,0.190693,3.64,0,,2,2,0,0.0000
+Conservative,C0,7,0.190693,3.64,0,,2,2,0,0.0000
+Generalized Conservative,C0,7,0.190693,3.64,0,,2,2,0,0.0000
+Aggressive (G-Mean),C0,7,0.190693,3.64,0,,2,2,0,0.0000
+No Pruning,C0,10,0.000000,0.00,0,,0,0,0,0.0000
+Pruning 500,C0,10,0.000000,0.00,0,,0,0,0,0.0000
+Pruning 1000,C0,10,0.000000,0.00,0,,0,0,0,0.0000
+Conservative,C0,10,0.000000,0.00,0,,0,0,0,0.0000
+Generalized Conservative,C0,10,0.000000,0.00,0,,0,0,0,0.0000
+Aggressive (G-Mean),C0,10,0.000000,0.00,0,,0,0,0,0.0000
+No Pruning,C0,12,0.000000,0.00,0,,0,0,0,0.0000
+Pruning 500,C0,12,0.000000,0.00,0,,0,0,0,0.0000
+Pruning 1000,C0,12,0.000000,0.00,0,,0,0,0,0.0000
+Conservative,C0,12,0.000000,0.00,0,,0,0,0,0.0000
+Generalized Conservative,C0,12,0.000000,0.00,0,,0,0,0,0.0000
+Aggressive (G-Mean),C0,12,0.000000,0.00,0,,0,0,0,0.0000
+No Pruning,C1,0,0.369963,96.36,0,,73,73,294252,4030.8493
+Pruning 500,C1,0,0.269501,7.27,3,80780 80791 80792,14,14,455,32.5000
+Pruning 1000,C1,0,0.269501,7.27,3,80780 80791 80792,14,14,455,32.5000
+Conservative,C1,0,0.370433,96.36,4,554 591 80711 80730,73,73,294128,4029.1507
+Generalized Conservative,C1,0,0.233550,5.45,10,554 591 80711 80730 80780 80781 80782 80790 80791 80792,9,9,0,0.0000
+Aggressive (G-Mean),C1,0,0.547509,96.36,9,554 591 80711 80730 80780 80781 80782 80790 80791,62,62,236277,3810.9194
+No Pruning,C1,3,0.369963,96.36,0,,73,73,294252,4030.8493
+Pruning 500,C1,3,0.269501,7.27,3,80780 80791 80792,14,14,455,32.5000
+Pruning 1000,C1,3,0.269501,7.27,3,80780 80791 80792,14,14,455,32.5000
+Conservative,C1,3,0.370433,96.36,4,554 591 80711 80730,73,73,294128,4029.1507
+Generalized Conservative,C1,3,0.233550,5.45,10,554 591 80711 80730 80780 80781 80782 80790 80791 80792,9,9,0,0.0000
+Aggressive (G-Mean),C1,3,0.547509,96.36,9,554 591 80711 80730 80780 80781 80782 80790 80791,62,62,236277,3810.9194
+No Pruning,C1,7,0.190692,3.64,0,,2,2,2,1.0000
+Pruning 500,C1,7,0.190692,3.64,0,,2,2,2,1.0000
+Pruning 1000,C1,7,0.190692,3.64,0,,2,2,2,1.0000
+Conservative,C1,7,0.190693,3.64,1,80711,2,2,0,0.0000
+Generalized Conservative,C1,7,0.190693,3.64,1,80711,2,2,0,0.0000
+Aggressive (G-Mean),C1,7,0.190693,3.64,1,80711,2,2,0,0.0000
+No Pruning,C1,10,0.000000,0.00,0,,0,0,2,0.0000
+Pruning 500,C1,10,0.000000,0.00,0,,0,0,2,0.0000
+Pruning 1000,C1,10,0.000000,0.00,0,,0,0,2,0.0000
+Conservative,C1,10,0.000000,0.00,1,80711,0,0,0,0.0000
+Generalized Conservative,C1,10,0.000000,0.00,1,80711,0,0,0,0.0000
+Aggressive (G-Mean),C1,10,0.000000,0.00,1,80711,0,0,0,0.0000
+No Pruning,C1,12,0.000000,0.00,0,,0,0,0,0.0000
+Pruning 500,C1,12,0.000000,0.00,0,,0,0,0,0.0000
+Pruning 1000,C1,12,0.000000,0.00,0,,0,0,0,0.0000
+Conservative,C1,12,0.000000,0.00,0,,0,0,0,0.0000
+Generalized Conservative,C1,12,0.000000,0.00,0,,0,0,0,0.0000
+Aggressive (G-Mean),C1,12,0.000000,0.00,0,,0,0,0,0.0000

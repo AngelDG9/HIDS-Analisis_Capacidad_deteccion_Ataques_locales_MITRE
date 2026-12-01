@@ -1,0 +1,258 @@
+
+######## linux CONTADAS (todas las de las ventanas nuevas, variante principal)
+ATA049_iter1  80792  programa:cat                                 origen=ARBOL
+               pid 3390<-3388 cat | /home/angel/lab-attack/ATA049
+ATA049_iter1  80792  programa:rclone                              origen=ARBOL
+               pid 3391<-3388 ./rclone --config /home/angel/lab-attack/ATA049/rclone.conf copy /home/angel/lab-attack/AT | /home/angel/lab-attack/ATA049
+ATA049_iter1  80791  juicio:SI/SI                                 origen=ARBOL
+               pid 3391<-3388 /home/angel/lab-attack/ATA049/rclone | /home/angel/lab-attack/ATA049
+ATA049_iter2  80791  juicio:SI/SI                                 origen=ARBOL
+               pid 3470<-3467 /home/angel/lab-attack/ATA049/rclone | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  programa:rclone                              origen=ARBOL
+               pid 3470<-3467 ./rclone --config /home/angel/lab-attack/ATA049/rclone.conf copy /home/angel/lab-attack/AT | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  programa:cat                                 origen=ARBOL
+               pid 3469<-3467 cat | /home/angel/lab-attack/ATA049
+
+######## linux DESCARTADAS
+ATA049_iter1  80792  R1:preparacion_lanzador_o_arranque           origen=SSH
+               pid 3227<-3226 chmod +x /home/angel/lab-attack/ATA049/ATA049_ataque.sh /home/angel/lab-attack/ATA049/ATA0 | /home/angel
+ATA049_iter1  80791  R2:fuera_de_la_ejecucion                     origen=SISTEMA
+               pid 918<-1 /usr/lib/systemd/systemd-logind | /
+ATA049_iter1  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3389<-3388 date -u +%Y-%m-%dT%H:%M:%SZ | /home/angel/lab-attack/ATA049
+ATA049_iter1  5402   R1:preparacion_lanzador_o_arranque           origen=SSH
+               Dec 01 21:35:44 victima-linux sudo[3386]:    angel : PWD=/home/angel ; USER=root ; COMMAND=/usr/bin/systemd-run --uid=angel --gid=angel --pi
+ATA049_iter1  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3398<-3388 sha256sum /home/angel/lab-attack/ATA049/exfil/clientes_2026.csv /home/angel/lab-attack/ATA | /home/angel/lab-attack/ATA049
+ATA049_iter1  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3399<-3388 pgrep -x rclone | /home/angel/lab-attack/ATA049
+ATA049_iter1  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3400<-3388 wc -l | /home/angel/lab-attack/ATA049
+ATA049_iter1  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3401<-3388 sleep 1 | /home/angel/lab-attack/ATA049
+ATA049_iter1  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3402<-3388 date -u +%Y-%m-%dT%H:%M:%SZ | /home/angel/lab-attack/ATA049
+ATA049_iter1  80792  R3:programa_no_lanzado_por_el_guion          origen=SISTEMA
+               pid 3406<-1349 sh -c -- /bin/ps -p 1 > /dev/null 2>&1 | /var/ossec
+ATA049_iter1  80792  R3:programa_no_lanzado_por_el_guion          origen=SISTEMA
+               pid 3734<-1349 sh -c -- /bin/ps -p 244 > /dev/null 2>&1 | /var/ossec
+ATA049_iter2  80792  R1:preparacion_lanzador_o_arranque           origen=SSH
+               pid 3401<-3362 /bin/sh /etc/update-motd.d/98-fsck-at-reboot | /
+ATA049_iter2  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3468<-3467 date -u +%Y-%m-%dT%H:%M:%SZ | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3477<-3467 sha256sum /home/angel/lab-attack/ATA049/exfil/clientes_2026.csv /home/angel/lab-attack/ATA | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3479<-3467 wc -l | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3478<-3467 pgrep -x rclone | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3480<-3467 sleep 1 | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  R3:programa_no_es_de_la_tecnica              origen=ARBOL
+               pid 3481<-3467 date -u +%Y-%m-%dT%H:%M:%SZ | /home/angel/lab-attack/ATA049
+ATA049_iter2  80792  R3:programa_no_lanzado_por_el_guion          origen=SISTEMA
+               pid 3567<-1336 sh -c -- /bin/ps -p 42 > /dev/null 2>&1 | /var/ossec
+ATA049_iter2  80792  R3:programa_no_lanzado_por_el_guion          origen=SISTEMA
+               pid 3942<-3941 /bin/ps -p 601 | /var/ossec
+
+######## windows CONTADAS (todas las de las ventanas nuevas, variante principal)
+ATA058_iter1  67027  programa:rclone.exe                          origen=ARBOL
+               Security/4688 \"C:\\lab-attack\\_tools\\rclone.exe\" copy --max-size 1700k C:\\lab-attack\\ATA058\\loot nube:ATA058/run_20261201T19353
+ATA058_iter2  67027  programa:rclone.exe                          origen=ARBOL
+               Security/4688 \"C:\\lab-attack\\_tools\\rclone.exe\" copy --max-size 1700k C:\\lab-attack\\ATA058\\loot nube:ATA058/run_20261201T19403
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" init --bare C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe init --bare C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" init
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe init
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" config user.email tfg@local
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe config user.email tfg@local
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" config user.name TFG
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe config user.name TFG
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" add .
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe add .
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" commit -m \"TFG exfil ATA078\"
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe commit -m \"TFG exfil ATA078\"
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" remote add origin C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" remote add origin C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe remote add origin C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" branch -M main
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" branch -M main
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" push -u origin main
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe push -u origin main
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\mingw64\\bin\\git.exe\" receive-pack C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git pack-objects --all-progress-implied --revs --stdout --thin --delta-base-offset -q
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git unpack-objects --pack_header=2,23 -q
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git rev-list --objects --stdin --not --exclude-hidden=receive --all --quiet --alternate-refs
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git --git-dir=C:/lab-attack/ATA078/repo.git for-each-ref --format=%(objectname)
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git maintenance run --auto --quiet --detach
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" -C C:\\lab-attack\\ATA078\\repo.git log --oneline -1 main
+ATA078_iter1  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe -C C:\\lab-attack\\ATA078\\repo.git log --oneline -1 main
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" init --bare C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe init --bare C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe init --bare C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe init
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" config user.email tfg@local
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe config user.email tfg@local
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" config user.name TFG
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe config user.name TFG
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" add .
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe add .
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" commit -m \"TFG exfil ATA078\"
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe commit -m \"TFG exfil ATA078\"
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git maintenance run --auto --no-quiet --detach
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" remote add origin C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe remote add origin C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" branch -M main
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe branch -M main
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" push -u origin main
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe push -u origin main
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\mingw64\\bin\\git.exe\" receive-pack C:\\lab-attack\\ATA078\\repo.git
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git pack-objects --all-progress-implied --revs --stdout --thin --delta-base-offset -q
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git unpack-objects --pack_header=2,23 -q
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git rev-list --objects --stdin --not --exclude-hidden=receive --all --quiet --alternate-refs
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git --git-dir=C:/lab-attack/ATA078/repo.git for-each-ref --format=%(objectname)
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git maintenance run --auto --quiet --detach
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\PortableGit\\bin\\git.exe\" -C C:\\lab-attack\\ATA078\\repo.git log --oneline -1 main
+ATA078_iter2  67027  programa:git.exe                             origen=ARBOL
+               Security/4688 git.exe -C C:\\lab-attack\\ATA078\\repo.git log --oneline -1 main
+ATA080_iter1  67027  programa:sqlite3.exe                         origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\sqlite3\\sqlite3.exe\" C:\\lab-attack\\ATA080\\datos.db \".read C:\\lab-attack\\ATA080\\crear.sql\"
+ATA080_iter1  67027  programa:sqlite3.exe                         origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\sqlite3\\sqlite3.exe\" C:\\lab-attack\\ATA080\\datos.db .dump
+ATA080_iter1  67027  programa:sqlite3.exe                         origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\sqlite3\\sqlite3.exe\" C:\\lab-attack\\ATA080\\datos.db \"SELECT COUNT(*) FROM clientes;\"
+ATA080_iter2  67027  programa:sqlite3.exe                         origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\sqlite3\\sqlite3.exe\" C:\\lab-attack\\ATA080\\datos.db \".read C:\\lab-attack\\ATA080\\crear.sql\"
+ATA080_iter2  67027  programa:sqlite3.exe                         origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\sqlite3\\sqlite3.exe\" C:\\lab-attack\\ATA080\\datos.db .dump
+ATA080_iter2  67027  programa:sqlite3.exe                         origen=ARBOL
+               Security/4688 \"C:\\tfg-tools\\sqlite3\\sqlite3.exe\" C:\\lab-attack\\ATA080\\datos.db \"SELECT COUNT(*) FROM clientes;\"
+ATA091_iter1  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104 q 'Y') { $firewall_status = netsh advfirewall show allprofiles state | Where-Object {$_ -match 'ON'} if($HTTP -eq 'Y') {
+ATA091_iter1  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104 data = $certificate_enrollment.CreateRequest(0) $certificate_enrollment.InstallResponse(2,$certificate_data,0,\"\") $inv
+ATA091_iter1  91809  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104  $SSL_cert = (Get-ChildItem Cert:\\LocalMachine\\My | Where-Object {$_.Subject -match $inveigh.certificate_CN}) $HTTP_st
+ATA091_iter1  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104 h.running) { :NBNS_spoofer_loop while (!$inveigh.hostname_spoof -and $inveigh.running) { if($NBNS_paused) { $inveigh.out
+ATA091_iter1  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104  param ($ADIDNSACE,$ADIDNSCleanup,[System.Management.Automation.PSCredential]$ADIDNSCredential,$ADIDNSDomain, $ADIDNSDom
+ATA091_iter2  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104  $inveigh.HTTP_challenge_queue = New-Object System.Collections.ArrayList $inveigh.log_file_queue = New-Object System.Col
+ATA091_iter2  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104  \"X509Enrollment.CX500DistinguishedName\" $certificate_issuer_distinguished_name.Encode(\"CN=\" + $inveigh.certificate_
+ATA091_iter2  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104 put_directory,$Proxy,$ProxyIgnore,$proxy_listener,$WPADAuth, $WPADAuthIgnore,$WPADResponse) function Get-NTLMChallengeBa
+ATA091_iter2  91809  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104 ent -match $_}))) { $HTTP_response_status_code = 0x32,0x30,0x30 $HTTP_response_phrase = 0x4f,0x4b $HTTP_client_close = $
+ATA091_iter2  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104 h.output_queue.Count -gt 0) { $inveigh.console_queue.Add($inveigh.output_queue[0]) &gt; $null if($inveigh.file_output) {
+ATA091_iter2  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104  param ($Challenge,$Kerberos,$KerberosCount,$KerberosCredential,$KerberosHash,$KerberosHostHeader,$HTTPAuth, $HTTPBasicR
+ATA091_iter2  91809  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104 P_source_port`:`n$HTTP_header_user_agent\") &gt; $null } if($Proxy -eq 'Y' -and $ProxyIgnore.Count -gt 0 -and ($ProxyIgn
+ATA091_iter2  91819  juicio:SI/SI                                 origen=ARBOL
+               PowerShell/Operational/4104  param ($ADIDNSACE,$ADIDNSCleanup,[System.Management.Automation.PSCredential]$ADIDNSCredential,$ADIDNSDomain, $ADIDNSDom
+ATA091_iter2  752    juicio:SI/SI                                 origen=SIN_PROCESO
+               FIM added ntrolSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules mtime=None
+ATA091_iter2  752    juicio:SI/SI                                 origen=SIN_PROCESO
+               FIM added ntrolSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules mtime=None
+ATA106_iter1  67027  programa:mavinject.exe                       origen=ARBOL
+               Security/4688 \"C:\\Windows\\System32\\mavinject.exe\" 3548 /INJECTRUNNING C:\\lab-attack\\ATA106\\T1056.004x64.dll
+ATA106_iter2  67027  programa:mavinject.exe                       origen=ARBOL
+               Security/4688 \"C:\\Windows\\System32\\mavinject.exe\" 428 /INJECTRUNNING C:\\lab-attack\\ATA106\\T1056.004x64.dll
+
+######## windows DESCARTADAS
+ATA078_iter1  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added tack\ata078\repo.git\objects\18\d44211a1cc3c2393e3ebc684642b0e81041ab8 mtime=2026-12-01T19:58:40
+ATA078_iter1  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added c:\lab-attack\ata078\work\datos\exfil_19.txt mtime=2026-12-01T19:58:40
+ATA078_iter2  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added tack\ata078\repo.git\objects\6c\b7a8c0b88c11af2a6d31968048bda4ae8e60e5 mtime=2026-12-01T20:05:44
+ATA078_iter2  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added tack\ata078\repo.git\objects\e0\8ee989ded1d9417fcd36c6dcb2d074b2e61df4 mtime=2026-12-01T20:05:44
+ATA078_iter2  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added c:\lab-attack\ata078\work\.git\hooks\sendemail-validate.sample mtime=2026-12-01T20:05:43
+ATA078_iter2  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added ack\ata078\work\.git\objects\8a\edbaf1a497a9c55de1e1f15a7c1a702e529c32 mtime=2026-12-01T20:05:43
+ATA078_iter2  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added c:\lab-attack\ata078\work\datos\exfil_14.txt mtime=2026-12-01T20:05:43
+ATA080_iter1  67027  R1:preparacion_lanzador_o_arranque           origen=SSH
+               Security/4688 \"C:\\Windows\\System32\\OpenSSH\\sshd.exe\" \"-z\"
+ATA080_iter1  553    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM deleted c:\lab-attack\ata080\datos.db-journal mtime=2026-12-01T20:10:49
+ATA098_iter2  60642  R5:fondo                                     origen=SIN_PROCESO
+               Application/16384 
+ATA098_iter2  550    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM modified c:\lab-attack\ata098\labdisk100.vhd mtime=2026-12-01T20:35:31
+ATA100_iter1  594    R5:fondo                                     origen=SIN_PROCESO
+               FIM modified HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\vhdmp\Parameters mtime=2026-12-01T20:51:16
+ATA101_iter1  67027  R1:preparacion_lanzador_o_arranque           origen=SSH
+               Security/4688 \\??\\C:\\Windows\\system32\\conhost.exe 0xffffffff -ForceV1
+ATA101_iter1  752    juicio:NO/NO                                 origen=SIN_PROCESO
+               FIM added HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\VSS\Diag\VolSnap mtime=None
+ATA101_iter2  550    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM modified c:\lab-attack\ata101\labdisk100.vhd mtime=2026-12-01T21:07:21
+ATA101_iter2  554    R4:fichero_del_laboratorio                   origen=SIN_PROCESO
+               FIM added c:\lab-attack\ata101\copiados\doc_03.txt mtime=2026-12-01T21:07:26
+ATA102_iter1  594    R2:fuera_de_la_ejecucion                     origen=SIN_PROCESO
+               FIM modified HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\VSS\Diag mtime=2026-12-01T21:10:27
+ATA102_iter2  67027  R1:preparacion_lanzador_o_arranque           origen=LANZADOR
+               Security/4688 C:\\Windows\\SYSTEM32\\cmd.exe /c \"\"C:\\lab-attack\\ATA102\\run.cmd\"\"
+ATA102_iter2  750    R5:fondo                                     origen=SIN_PROCESO
+               FIM modified es\bam\State\UserSettings\S-1-5-21-1482043165-117683334-829309250-1001 mtime=None
+ATA106_iter2  92213  R5:fondo                                     origen=ARBOL
+               Sysmon/Operational/11 C:\\Users\\angel\\AppData\\Local\\Temp\\__PSScriptPolicyTest_ueshfo2x.btl.ps1

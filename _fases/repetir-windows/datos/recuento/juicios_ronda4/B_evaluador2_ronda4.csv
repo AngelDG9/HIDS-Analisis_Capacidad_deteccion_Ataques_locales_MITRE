@@ -1,0 +1,51 @@
+id,veredicto,linea,motivo
+C865094038a,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C38315fda44,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C72ef2c2575,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C953c780b1e,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C9be69b0714,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+Cadd2b23734,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+Cafb818a311,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+Cd2c3723292,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cd3c11e0e21,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cd9dbee4c87,SI,117,userdel -r elimina la cuenta y toca este fichero; tambien en preparacion.
+C8a7275ad33,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C36a8c20446,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C65c04c5c24,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C6f8c019252,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc27d947e81,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc03796e7ac,SI,69,"Temporal creado y borrado por rclone copy, la orden de exfiltracion."
+C328d97944c,NO,36,Get-ChildItem para calcular hashes tras la copia: recogida de evidencias.
+C3e5e78a0ee,NO,,Contadores de rendimiento WMI del sistema; ni git ni el guion tocan esta clave.
+C041f5277a4,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C08517ada9f,NO,33,Busca los ficheros de salida de Inveigh para comprobar y limpiar.
+C0e32934131,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C184d6a8386,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C1b15fd1542,SI,21,Regla Query User creada al escuchar powershell.exe con el listener de Inveigh del job.
+C3c221d753c,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C3ff0d1cbf6,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C4454e3da6e,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C600d776ade,NO,,Registro BAM de rundll32 ejecutado por el sistema; ajeno a las ordenes del guion.
+C6a67e01f56,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C7f372545b8,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C852d46004d,SI,21,Regla Query User creada al escuchar powershell.exe con el listener de Inveigh del job.
+C8b7faedcde,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+Ca2ad28263a,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+Cf3877b26bb,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+Cf5dcb158b9,SI,20-21,"Codigo de Inveigh ejecutado en el job que lanza Invoke-Inveigh, la herramienta de la tecnica."
+C06e35f8fb7,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+C77aae61a8a,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+C8cf2ae7762,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+C8d2da3df6a,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+C8d80de93e5,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+Cc4687c312a,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+Cc4a1fe18b6,NO,114,Remove-Item del destino antes de copiar: limpieza previa.
+Cfb687975e3,NO,,Registro BAM de una aplicacion del sistema; ajeno a las ordenes del guion.
+C2de470dd30,NO,,Registro BAM de una aplicacion del sistema; ajeno a las ordenes del guion.
+C4548538adb,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+C5c2b8df3c1,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+C90b7d1c05f,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+Cbc4b303544,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+Cc4872548d6,NO,"115,124",Recuentos de ficheros para comprobar la copia y su persistencia.
+Ccc20e60f53,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."
+Ccf8698f701,NO,"109,111,130","Conectar o expulsar el VHD que simula el medio: preparacion y limpieza, no la copia."

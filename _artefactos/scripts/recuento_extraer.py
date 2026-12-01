@@ -25,6 +25,8 @@ import recuento_regla as R  # noqa: E402
 
 RAW = {"linux": r"D:\TFG-VMs\ataques-linux-v2-2026-11-20\raw", "windows": r"D:\TFG-VMs\ataques-windows-v2-2026-11-20\raw"}
 BASE = {"linux": "Dataset/Ataques/Resultados/Wazuh/linux_v2", "windows": "Dataset/Ataques/Resultados/Wazuh/windows_v2"}
+BASE = {k: os.environ.get("TFG_RECUENTO_BASE_" + k.upper(), v) for k, v in BASE.items()}
+RAW = {k: os.environ.get("TFG_RECUENTO_RAW_" + k.upper(), v) for k, v in RAW.items()}
 MARGEN_FIN = 2.0  # segundos: t1 lo sella el servidor, ~1 s adelantado respecto a la victima
 
 

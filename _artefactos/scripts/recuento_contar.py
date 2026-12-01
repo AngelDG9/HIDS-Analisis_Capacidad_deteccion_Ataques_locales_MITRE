@@ -29,6 +29,8 @@ import recuento_procedencia as P  # noqa: E402
 import recuento_regla as R  # noqa: E402
 
 BASE_V2 = {"linux": "Dataset/Ataques/Resultados/Wazuh/linux_v2", "windows": "Dataset/Ataques/Resultados/Wazuh/windows_v2"}
+BASE_V2 = {k: os.environ.get("TFG_RECUENTO_BASE_" + k.upper(), v) for k, v in BASE_V2.items()}
+SUF = os.environ.get("TFG_RECUENTO_SUFIJO", "v3")   # v3 por defecto; v4 en la repeticion
 UMBRALES = (0, 3, 7, 10, 12)
 RS_VIRGEN = ("RS1", "RS2")
 VARIANTES = ("principal", "alta", "con-interpretes", "con-ficheros-lab", "sin-texto-de-guiones",
@@ -222,7 +224,7 @@ def main(argv=None) -> int:
                                          programas=",".join(f["programas"]), objeto=f["objeto"][:200]))
             contadas[variante][(so, tag)] = [n for n in nuevas if n["categoria"] == "deteccion"]
             if variante in VARIANTES_CON_AUDITADO:
-                destino = os.path.join(a.salida, so + "_v3", VARIANTES_CON_AUDITADO[variante], tag + "-Audited.csv")
+                destino = os.path.join(a.salida, so + "_" + SUF, VARIANTES_CON_AUDITADO[variante], tag + "-Audited.csv")
                 comentario = ("%s-Audited.csv | recuento-wazuh, pertenencia causal v1 | variante=%s | rastro_sha256=%s | "
                               "auditado_v2_sha256=%s | %s" % (tag, variante, huella_rastro, sha256(os.path.join(
                                   BASE_V2[so], "M1b", "Auditado", tag + "-Audited.csv")), huellas))
@@ -254,7 +256,7 @@ def main(argv=None) -> int:
     escribir_csv(os.path.join(a.resumen, "casos_por_variante.csv"), "recuento-wazuh | rastro_sha256=%s | %s" % (
         huella_rastro, huellas), ["plataforma", "ata_id", "variante", "ventana", "tag"] +
         ["N%d" % u for u in UMBRALES] + ["n_alertas", "rule_ids"], filas_res)
-    escribir_csv(os.path.join(a.resumen, "repeticiones_v3.csv"), "", list(repro[0]), repro)
+    escribir_csv(os.path.join(a.resumen, "repeticiones_%s.csv" % SUF), "", list(repro[0]), repro)
     registro.sort(key=lambda r: (r["variante"], r["plataforma"], r["tag"], r["ts"], r["rule_id"], r["objeto"]))
     escribir_csv(os.path.join(a.resumen, "alertas_contadas.csv"), "", list(registro[0]), registro)
 
@@ -266,10 +268,10 @@ def main(argv=None) -> int:
         for it in b.get("iteraciones", []):
             nombre = os.path.basename(str(it.get("audited", "")))
             if nombre:
-                it["audited"] = "%s/%s_v3/Auditado/%s" % (a.salida.replace("\\", "/"), so, nombre)
+                it["audited"] = "%s/%s_%s/Auditado/%s" % (a.salida.replace("\\", "/"), so, SUF, nombre)
         b["doble_iteracion"] = dob[(so, ata)]
         b["recuento"] = "pertenencia causal v1 (_fases/recuento-wazuh)"
-        destino = os.path.join(a.salida, so + "_v3", "Bitacora", ata + ".json")
+        destino = os.path.join(a.salida, so + "_" + SUF, "Bitacora", ata + ".json")
         os.makedirs(os.path.dirname(destino), exist_ok=True)
         with open(destino, "wb") as fh:
             fh.write((json.dumps(b, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))

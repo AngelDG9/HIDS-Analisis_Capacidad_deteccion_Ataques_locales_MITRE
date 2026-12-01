@@ -1,0 +1,15 @@
+# ATA049_iter1-Revision.csv | TFG HIDS - Fase 3 A2.1 (R-09/R-13) | ata=ATA049 iter=1 | modo=ataque | alerta=Dataset/Ataques/Resultados/Wazuh/linux_v4/CSV/ATA049_iter1-Detalle.csv sha256=cff16137daf0105dd2d94291a1e3dcf9cf6c41ed312f42626a36f90bb28c63f1 | catalogo=Dataset/Legitimo/legitimo_72h/analisis/catalogo_M1b.csv sha256=72afc1044231d6488caff7664bf157fa63678b906f8ea1e01e63e808a9cdacfc | esperado=Dataset/Ataques/Comandos\T1567.002-Exfiltration_To_Cloud_Storage\ATA049_esperado.csv sha256=b27406fd5278343eed708e60e94b9cd05dc99a46db2d1894d2e19a3173680d86 | conteos: filas=973 deteccion=1 auto_ruido=606 ruido_conocido=341 dudosa=13 artefacto_ataque=12 | columnas: ata_id,iter,timestamp_utc,agent_name,rule_id,rule_level,rule_groups,rs_origen,rule_description,categoria,motivo,atribucion,revision,veredicto_humano,evidencia
+ata_id,iter,timestamp_utc,agent_name,rule_id,rule_level,rule_groups,rs_origen,rule_description,categoria,motivo,atribucion,revision,veredicto_humano,evidencia,veredicto,nota,revisor,fecha
+ATA049,1,2026-12-01T21:35:44.937Z,victima-linux,5502,3,pam|syslog,RS1,PAM: Login session closed.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:44.951Z,victima-linux,5501,3,pam|syslog|authentication_success,RS1,PAM: Login session opened.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:44.964Z,victima-linux,5502,3,pam|syslog,RS1,PAM: Login session closed.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:44.976Z,victima-linux,5501,3,pam|syslog|authentication_success,RS1,PAM: Login session opened.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:44.988Z,victima-linux,5502,3,pam|syslog,RS1,PAM: Login session closed.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:45.001Z,victima-linux,5501,3,pam|syslog|authentication_success,RS1,PAM: Login session opened.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:45.013Z,victima-linux,5502,3,pam|syslog,RS1,PAM: Login session closed.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:45.025Z,victima-linux,5501,3,pam|syslog|authentication_success,RS1,PAM: Login session opened.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:45.033Z,victima-linux,5402,3,syslog|sudo,RS1,Successful sudo to ROOT executed.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:45.035Z,victima-linux,5501,3,pam|syslog|authentication_success,RS1,PAM: Login session opened.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:45.040Z,victima-linux,80791,3,audit|audit_watch_delete|audit_watch_write,RS2,Audit: Deleted: /tmp/rclone4057955544.,dudosa,sin_ancla:T1567.002-S1,T1567.002|Process Creation,pendiente,,audit_exe=/home/angel/lab-attack/ATA049/rclone,,,,
+ATA049,1,2026-12-01T21:35:46.695Z,victima-linux,5502,3,pam|syslog,RS1,PAM: Login session closed.,dudosa,sin_campos,,pendiente,,,,,,
+ATA049,1,2026-12-01T21:35:46.702Z,victima-linux,5502,3,pam|syslog,RS1,PAM: Login session closed.,dudosa,sin_campos,,pendiente,,,,,,

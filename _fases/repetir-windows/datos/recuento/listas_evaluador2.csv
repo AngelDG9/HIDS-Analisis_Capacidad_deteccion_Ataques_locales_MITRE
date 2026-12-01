@@ -1,0 +1,192 @@
+guion,programa,linea,motivo
+ATA001_ataque.sh,openssl,67,cifra el CSV con AES-256-CBC
+ATA002_ataque.sh,dd,38,sobrescribe el fichero objetivo con ceros
+ATA002_ataque.sh,ls,42,auxiliar en sustitución que calcula count de dd
+ATA002_ataque.sh,awk,42,extrae el tamaño para el count de dd
+ATA003_ataque.sh,rm,89,borra recursivamente las copias de seguridad
+ATA004_ataque.sh,systemctl,47,detiene el servicio objetivo
+ATA005_ataque.sh,dd,69,sobrescribe el backup con datos aleatorios
+ATA005_ataque.sh,shred,76,destruye y elimina el fichero de notas
+ATA006_ataque.sh,sed,76,altera y añade registros en el CSV
+ATA007_ataque.sh,cp,41,sustituye la página pública por el defacement
+ATA008_ataque.sh,wget,34,envía el fichero por POST al receptor
+ATA009_ataque.sh,curl,69,exfiltra el CSV por HTTP POST
+ATA010_ataque.sh,curl,70,envía el beacon al canal C2
+ATA011_ataque.sh,mkdir,77,crea el directorio de staging
+ATA011_ataque.sh,cp,80,copia los ficheros recolectados al staging
+ATA012_ataque.sh,mkdir,40,crea el directorio de recolección
+ATA012_ataque.sh,find,43,busca ficheros de /etc a recolectar
+ATA012_ataque.sh,cp,45,lanzado por find -exec para copiar
+ATA012_ataque.sh,tar,48,empaqueta lo recolectado
+ATA012_ataque.sh,gzip,48,compresor que tar invoca por la opción z
+ATA013_ataque.sh,python3,31,comprime /etc/passwd con el módulo gzip
+ATA014_ataque.sh,grep,83,cuenta mensajes y extrae asuntos del buzón
+ATA014_ataque.sh,mkdir,87,crea el directorio de recolección
+ATA014_ataque.sh,cp,91,copia el buzón completo
+ATA014_ataque_rev.sh,grep,61,cuenta mensajes y extrae asuntos del buzón
+ATA014_ataque_rev.sh,mkdir,63,crea el directorio de recolección
+ATA014_ataque_rev.sh,cp,65,copia el buzón completo
+ATA015_ataque.sh,cat,63,escribe las reglas .forward y .procmailrc
+ATA016_ataque.sh,grep,85,identifica la BD y extrae códigos de cliente
+ATA016_ataque.sh,mkdir,89,crea el directorio de recolección
+ATA016_ataque.sh,sort,90,deduplica los códigos en la tubería
+ATA016_ataque.sh,cp,94,copia la base de datos completa
+ATA016_ataque_rev.sh,grep,61,identifica la BD y extrae códigos de cliente
+ATA016_ataque_rev.sh,mkdir,63,crea el directorio de recolección
+ATA016_ataque_rev.sh,sort,64,deduplica los códigos en la tubería
+ATA016_ataque_rev.sh,cp,66,copia la base de datos completa
+ATA017_ataque.sh,sed,75,inserta la transferencia fraudulenta y altera saldo
+ATA017_ataque.sh,mkdir,81,crea el directorio del botín
+ATA017_ataque.sh,cp,82,sustrae libro de cuentas y cartera
+ATA018_ataque.sh,tee,63,captura a fichero la entrada de la sesión
+ATA018_ataque.sh,id,65,orden de la sesión ejecutada por bash
+ATA018_ataque.sh,whoami,66,orden de la sesión ejecutada por bash
+ATA018_ataque.sh,hostname,69,orden de la sesión ejecutada por bash
+ATA018_ataque.sh,logger,73,registra la captura en syslog
+ATA019_ataque.sh,openssl,83,cifra el extracto con clave simétrica
+ATA019_ataque.sh,cat,90,envía el cifrado por el socket TCP
+ATA020_ataque.sh,curl,87,bucle que exfiltra cada fichero del staging
+ATA021_ataque.sh,crontab,88,instala la tarea programada de usuario
+ATA021_ataque.sh,curl,88,"cron ejecuta cron_job.sh (su línea 27), que hace POST"
+ATA022_ataque.sh,git,72,"crea repositorio, hace commit y push"
+ATA022_ataque.sh,mkdir,75,crea el directorio de trabajo
+ATA022_ataque.sh,cp,79,copia el dato secreto al repositorio
+ATA023_ataque.sh,head,70,genera 32 MiB para la tubería
+ATA023_ataque.sh,curl,70,sube el flujo acotado al receptor
+ATA024_ataque.sh,passwd,112,bloquea la cuenta desechable
+ATA024_ataque.sh,userdel,117,"elimina la cuenta, núcleo de la técnica"
+ATA024_ataque_rev.sh,passwd,68,cambia la contraseña de la cuenta víctima
+ATA025_ataque.sh,timeout,76,acota la duración de cada trabajador
+ATA025_ataque.sh,yes,76,genera la carga de CPU
+ATA026_ataque.sh,timeout,89,acota la escucha del proxy local
+ATA026_ataque.sh,nc,89,proxy y emisión del dato por TCP
+ATA026_ataque.sh,sed,90,reescribe el importe en tránsito
+ATA027_ataque.sh,wipefs,119,borra las firmas del sistema de ficheros
+ATA027_ataque.sh,dd,120,sobrescribe la cabecera de la imagen
+ATA028_ataque.sh,sleep,82,auxiliar de la tubería que sirve el portal
+ATA028_ataque.sh,timeout,83,acota la escucha del portal falso
+ATA028_ataque.sh,nc,83,sirve el portal y captura la petición
+ATA028_ataque.sh,curl,89,envía las credenciales de juguete al portal
+ATA029_ataque.sh,mkdir,88,crea el directorio del botín
+ATA029_ataque.sh,cp,91,copia los ficheros dirigidos
+ATA029_ataque_rev.sh,find,82,recorre ficheros y lanza la comprobación
+ATA029_ataque_rev.sh,head,82,lee la cabecera de cada fichero
+ATA029_ataque_rev.sh,strings,82,convierte la cabecera a texto
+ATA029_ataque_rev.sh,sqlite_dump.sh,82,ejecutable del ataque que vuelca cada BD
+ATA029_ataque_rev.sh,sqlite3,82,inferido: sqlite_dump.sh ausente; requisito en línea 73
+ATA030_ataque.sh,tar,80,archiva el staging
+ATA030_ataque.sh,gzip,80,compresor que tar invoca por la opción z
+ATA030_ataque_rev.sh,tar,63,archiva el staging
+ATA030_ataque_rev.sh,gzip,63,compresor que tar invoca por la opción z
+ATA031_ataque.sh,cat,68,escribe la plantilla del mensaje de bombardeo
+ATA031_ataque.sh,cp,87,bucle que inunda el Maildir
+ATA032_ataque.sh,sed,72,manipula asientos del ledger almacenado
+ATA033_ataque.sh,cp,75,sobrescribe la página de la intranet
+ATA034_ataque.sh,NINGUNO,107,archivado propio solo con builtins de bash
+ATA035_ataque.sh,base64,78,decodifica el hook y el binario
+ATA035_ataque.sh,chmod,80,da permisos al payload decodificado
+ATA035_ataque.sh,credfetch,94,binario ejecutado con LD_PRELOAD para el hook
+ATA035_ataque_rev.sh,credfetch,78,binario ejecutado con LD_PRELOAD para el hook
+ATA036_ataque.sh,base64,85,decodifica el binario memedit del ataque
+ATA036_ataque.sh,chmod,86,hace ejecutable el payload decodificado
+ATA036_ataque.sh,memedit,112,modifica la memoria del proceso con ptrace
+ATA036_ataque_rev.sh,memedit,100,modifica la memoria del proceso con ptrace
+ATA037_ataque.sh,losetup,118,asocia la imagen para acceder al contenido
+ATA037_ataque.sh,mount,120,monta el volumen cuyo contenido se borra
+ATA037_ataque.sh,dd,132,sobrescribe el contenido con datos aleatorios
+ATA037_ataque_rev.sh,losetup,119,asocia la imagen para acceder al contenido
+ATA037_ataque_rev.sh,mount,121,monta el volumen cuyo contenido se borra
+ATA037_ataque_rev.sh,dd,128,sobrescribe el contenido con datos aleatorios
+ATA038_ataque.sh,shutdown,98,programa el reinicio de la máquina
+ATA038_ataque_rev.sh,shutdown,95,programa el reinicio de la máquina
+ATA039_ataque.sh,rsync,83,lista y recolecta el recurso compartido
+ATA039_ataque.sh,mkdir,82,crea el destino de la recolección
+ATA040_ataque.sh,rsync,87,envía el staging al recurso remoto
+ATA041_ataque.sh,openssl,87,genera claves RSA y cifra el extracto
+ATA041_ataque.sh,curl,94,exfiltra el cifrado por HTTP POST
+ATA042_ataque.sh,nc.openbsd,79,envía el fichero en claro por TCP
+ATA043_ataque.sh,wget,75,envía el JSON al webhook
+ATA044_ataque.sh,mkdir,103,crea punto de montaje y carpeta de recolección
+ATA044_ataque.sh,losetup,104,conecta el medio extraíble simulado
+ATA044_ataque.sh,mount,106,monta el medio en solo lectura
+ATA044_ataque.sh,cp,119,recopila los documentos del medio
+ATA045_ataque.sh,timeout,77,acota el relleno de memoria
+ATA045_ataque.sh,dd,77,llena /dev/shm para agotar memoria
+ATA046_ataque.sh,seq,80,genera la lista de peticiones de la ráfaga
+ATA046_ataque.sh,timeout,80,acota la duración de la ráfaga
+ATA046_ataque.sh,xargs,80,paraleliza las peticiones de la ráfaga
+ATA046_ataque.sh,curl,81,lanza las peticiones de inundación
+ATA047_ataque.sh,seq,79,genera la lista de peticiones de la ráfaga
+ATA047_ataque.sh,timeout,79,acota la duración de la ráfaga
+ATA047_ataque.sh,xargs,79,paraleliza las peticiones de la ráfaga
+ATA047_ataque.sh,curl,80,lanza las peticiones de inundación
+ATA048_ataque.sh,timeout,78,acota cada conexión del flood
+ATA048_ataque.sh,head,79,genera los bytes de cada conexión
+ATA048_ataque.sh,nc,79,envía el volumen por TCP
+ATA049_ataque.sh,cat,61,escribe la configuración de rclone para exfiltrar
+ATA049_ataque.sh,rclone,69,copia los datos al almacenamiento WebDAV
+ATA050_ataque.sh,curl,55,publica el texto en el paste local
+ATA051_ataque.sh,xwd,40,captura la pantalla del servidor X
+ATA052_ataque.sh,xclip,44,escribe y lee el portapapeles
+ATA053_ataque.sh,xinput,41,captura los eventos de teclado X11
+ATA053_ataque.sh,xdotool,46,inyecta la entrada que se captura
+ATA054_ataque.sh,perl,126,"ejecuta spoofer, reflector y objetivo"
+ATA055_ataque.sh,busybox,88,servidor DHCP señuelo y cliente que pide lease
+ATA055_ataque.sh,timeout,99,acota la petición del cliente DHCP
+ATA056_ataque.ps1,NINGUNO,25,"exfiltra con Invoke-WebRequest, cmdlet interno"
+ATA057_ataque.ps1,NINGUNO,28,envía al webhook con Invoke-RestMethod
+ATA058_ataque.ps1,rclone.exe,30,copia el botín al remoto WebDAV
+ATA059_ataque.ps1,NINGUNO,26,publica el texto con Invoke-RestMethod
+ATA060_ataque.ps1,NINGUNO,24,carga de CPU con runspaces dentro de PowerShell
+ATA061_ataque.ps1,NINGUNO,32,cifra con AES de .NET
+ATA062_ataque.ps1,NINGUNO,19,sobrescribe y borra con .NET y cmdlets
+ATA063_ataque.ps1,vssadmin.exe,13,borra las copias sombra
+ATA063_ataque.ps1,bcdedit.exe,15,desactiva la recuperación de arranque
+ATA063_ataque.ps1,reagentc.exe,18,desactiva el entorno de recuperación
+ATA064_ataque.ps1,NINGUNO,36,para con cmdlet; ToyService.exe es solo servicio víctima
+ATA065_ataque.ps1,NINGUNO,13,elimina la cuenta con cmdlets LocalUser
+ATA066_ataque.ps1,NINGUNO,11,modifica la página con Set-Content
+ATA067_ataque.ps1,shutdown.exe,18,reinicia el equipo de forma forzada
+ATA068_ataque.ps1,NINGUNO,10,recolecta inventario con cmdlets
+ATA069_ataque.ps1,NINGUNO,10,comprime con el cmdlet Compress-Archive
+ATA070_ataque.ps1,robocopy.exe,10,copia los datos al staging
+ATA071_ataque.ps1,NINGUNO,12,captura la pantalla con .NET
+ATA072_ataque.ps1,NINGUNO,8,usa cmdlets de portapapeles
+ATA073_ataque.ps1,NINGUNO,44,keylogger por API y Start-Job en PowerShell
+ATA074_ataque.ps1,curl.exe,28,exfiltra el payload por HTTP POST
+ATA075_ataque.ps1,NINGUNO,33,cifra y envía por TCP con .NET
+ATA076_ataque.ps1,NINGUNO,23,cifra con .NET y envía con cmdlet
+ATA077_ataque.ps1,NINGUNO,21,envía en claro por TcpClient de .NET
+ATA078_ataque.ps1,git.exe,27,commit y push de exfiltración al repositorio
+ATA079_ataque.ps1,schtasks.exe,26,crea la tarea programada de transferencia
+ATA079_ataque.ps1,curl.exe,20,la tarea ejecuta post.cmd que hace POST
+ATA080_ataque.ps1,sqlite3.exe,21,vuelca la base de datos
+ATA081_ataque.ps1,NINGUNO,32,recolecta correo con Copy-Item
+ATA082_ataque.ps1,NINGUNO,28,copia datos del navegador con Copy-Item
+ATA083_ataque.ps1,NINGUNO,21,crea los correos masivos con cmdlets
+ATA084_ataque.ps1,NINGUNO,19,altera el libro con cmdlets CSV
+ATA085_ataque.ps1,NINGUNO,25,inundación TCP con .NET
+ATA086_ataque.ps1,NINGUNO,15,agota memoria con matrices .NET
+ATA087_ataque.ps1,NINGUNO,34,ráfaga de conexiones con TcpClient
+ATA088_ataque.ps1,NINGUNO,22,consume ancho de banda con .NET
+ATA089_ataque.ps1,NINGUNO,52,inunda con Invoke-WebRequest en trabajos PowerShell
+ATA090_ataque.ps1,NINGUNO,47,amplificación UDP con sockets .NET
+ATA091_ataque.ps1,NINGUNO,25,dir es interno de cmd; Inveigh corre en PowerShell
+ATA092_ataque.ps1,NINGUNO,29,servidor DHCP señuelo con sockets .NET
+ATA093_ataque.ps1,NINGUNO,18,comprime con ZipFile de .NET
+ATA094_ataque.ps1,NINGUNO,30,formato de archivo propio con .NET
+ATA095_ataque.ps1,NINGUNO,15,manipula el CSV con cmdlets
+ATA096_ataque.ps1,NINGUNO,59,proxy y petición dentro de PowerShell
+ATA097_ataque.ps1,NINGUNO,42,escribe memoria por API; víctima es otro PowerShell
+ATA098_ataque.ps1,NINGUNO,72,sobrescribe el VHD con .NET
+ATA099_ataque.ps1,NINGUNO,72,borra el contenido del VHD con .NET
+ATA100_ataque.ps1,NINGUNO,77,borra estructuras del VHD con .NET
+ATA101_ataque.ps1,NINGUNO,116,monta con cmdlets y copia con Copy-Item
+ATA102_ataque.ps1,NINGUNO,114,exfiltra al VHD con Copy-Item
+ATA103_ataque.ps1,NINGUNO,21,copia desde el recurso SMB con Copy-Item
+ATA104_ataque.ps1,NINGUNO,30,entrada y captura de pantalla con .NET
+ATA105_ataque.ps1,NINGUNO,32,portal y envío dentro de PowerShell
+ATA106_ataque.ps1,mavinject.exe,54,inyecta la DLL de hooking en el proceso
+ATA107_ataque.ps1,NINGUNO,21,sube ficheros con Invoke-WebRequest
+ATA108_ataque.ps1,NINGUNO,17,recolecta con Copy-Item
+ATA109_ataque.ps1,NINGUNO,27,reenvío simulado con Copy-Item

@@ -1,0 +1,21 @@
+# T4_rendimiento_v4_alta.csv | TFG HIDS - R2 T4 (metricas de rendimiento) | metrica_version=1 | boveda_version=2 | hids=wazuh | M=instrumentado | auditado=Dataset/Ataques/Resultados/Wazuh/linux_v4/Auditado_alta | t2=Hojas/T2_ataques_v4_alta.csv | t3=Hojas/T3_legitimo.csv | sha256_entradas=8364ac192a643486f34cd9aa42f2907fc6338e66eff33f839d4d738fb8069421,b43776a9e7bc47afa1bdb8212c2f3883a48643ecfc69c702cfe6ba16daaf5a3f | columnas=wazuh_C0_N0,wazuh_C0_N3,wazuh_C0_N7,wazuh_C0_N10,wazuh_C0_N12,wazuh_C1_N0,wazuh_C1_N3,wazuh_C1_N7,wazuh_C1_N10,wazuh_C1_N12 | formulas_literales=metrica_hids.py (§2.5) | layout=ancho(1 columna por HIDS x config x umbral; las filas de metrica pueden empezar por '#') | columnas_csv=metrica,excel_profesor,formula_literal,wazuh_C0_N0,wazuh_C0_N3,wazuh_C0_N7,wazuh_C0_N10,wazuh_C0_N12,wazuh_C1_N0,wazuh_C1_N3,wazuh_C1_N7,wazuh_C1_N10,wazuh_C1_N12
+metrica,excel_profesor,formula_literal,wazuh_C0_N0,wazuh_C0_N3,wazuh_C0_N7,wazuh_C0_N10,wazuh_C0_N12,wazuh_C1_N0,wazuh_C1_N3,wazuh_C1_N7,wazuh_C1_N10,wazuh_C1_N12
+#Casos,#Attack flows,N = 55,55,55,55,55,55,55,55,55,55,55
+#Unidades_legitimas (M),#Clear flows,denominador §2.2,342966,342966,342966,342966,342966,342966,342966,342966,342966,342966
+#Total,#Total Flows,#Casos + M,343021,343021,343021,343021,343021,343021,343021,343021,343021,343021
+#Casos_TP,#pcaps TP,§2.3,3,3,2,0,0,53,53,2,0,0
+#Casos_FN,#pcaps FN,N - #Casos_TP,52,52,53,55,55,2,2,53,55,55
+#Alertas_TP,#Alerts TP,A_TP,16,16,2,0,0,2086,2086,2,0,0
+#Alertas_correlacionadas_TP,#Flow-correlated Alerts TP,A_TP^c,9,9,2,0,0,73,73,2,0,0
+#Unidades_FP,#Flows FP,FP_uni,50,50,0,0,0,294252,294252,2,2,0
+#Unidades_TN,#Flows TN,M - FP_uni,342916,342916,342966,342966,342966,48714,48714,342964,342964,342966
+#Alertas_FP,#Alerts FP,A_FP,50,50,0,0,0,294252,294252,2,2,0
+#Alertas_correlacionadas_FP,#Flow-correlated Alerts FP,A_FP^c,50,50,0,0,0,294252,294252,2,2,0
+TPR,TPR,TPR = #Casos_TP / #Casos  (Excel B14 = B6/'T2'!$D$79),0.054545,0.054545,0.036364,0.000000,0.000000,0.963636,0.963636,0.036364,0.000000,0.000000
+FPR,FPR,FPR = #Unidades_FP / M  (Excel B15 = B10/$B$4),0.000146,0.000146,0.000000,0.000000,0.000000,0.857963,0.857963,0.000006,0.000006,0.000000
+TNR,(añadido),TNR = 1 - FPR  (Excel %Flows_TN = 1 - %Flows_FP),0.999854,0.999854,1.000000,1.000000,1.000000,0.142037,0.142037,0.999994,0.999994,1.000000
+Precisión,(bloque fórmulas),P = A_TP / (A_TP + A_FP)  (Excel P = TP/(TP+FP)),0.242424,0.242424,1.000000,0.000000,0.000000,0.007039,0.007039,0.500000,0.000000,0.000000
+F1,(bloque fórmulas),"F1 = 2*P*R / (P + R), R = TPR  (Excel F1 = 2PR/(P+R))",0.089054,0.089054,0.070175,0.000000,0.000000,0.013976,0.013976,0.067797,0.000000,0.000000
+GM,GM,GM = sqrt(TPR * (1 - FPR))  (Excel B16 = SQRT(B14*(1-B15))),0.233533,0.233533,0.190693,0.000000,0.000000,0.369963,0.369963,0.190692,0.000000,0.000000
+Usabilidad,Operational Usability,Usab = A_FP / A_TP  (Excel B17 = B12/B8),3.1250,3.1250,0.0000,0.0000,0.0000,141.0604,141.0604,1.0000,0.0000,0.0000
+Usabilidad (correlacionadas),Operational Usability (correlated alerts),Usab^c = A_FP^c / A_TP^c  (Excel B18 = B13/B9),5.5556,5.5556,0.0000,0.0000,0.0000,4030.8493,4030.8493,1.0000,0.0000,0.0000

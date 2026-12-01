@@ -58,7 +58,7 @@ def cuerpo(ruta):
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--modo", choices=("reproducir", "v3", "alta"), required=True)
+    ap.add_argument("--modo", choices=("reproducir", "v3", "alta", "v4", "v4_alta"), required=True)
     ap.add_argument("--tmp", default="")
     a = ap.parse_args(argv)
     salida = []
@@ -79,13 +79,15 @@ def main(argv=None) -> int:
                 print("  %-40s %s" % (original, "IDENTICO" if not dif else "DIFIERE en %d lineas" % dif))
         print("tablas con diferencias:", malas)
         return 0
-    carpeta, version, destino = (("Auditado", "v3", "Hojas") if a.modo == "v3"
-                                 else ("Auditado_alta", "v3_alta", "Hojas"))
+    carpeta, version, destino = {"v3": ("Auditado", "v3", "Hojas"), "alta": ("Auditado_alta", "v3_alta", "Hojas"),
+                                 "v4": ("Auditado", "v4", "Hojas"), "v4_alta": ("Auditado_alta", "v4_alta", "Hojas")}[a.modo]
+    suf = "v4" if a.modo.startswith("v4") else "v3"
+    alta = a.modo in ("alta", "v4_alta")
     nota = ("recuento-wazuh: pertenencia causal v1 (%s); sustituye al orden de decision de la fase 3 solo en el plano "
             "ataque; formulas, casos y ventanas sin cambios; ver Soporte/Metrica/anexo_pertenencia_causal.md" %
-            ("principal: exige los dos evaluadores" if a.modo == "v3" else "alta: basta un evaluador"))
+            ("principal: exige los dos evaluadores" if not alta else "alta: basta un evaluador"))
     for so in PLATAFORMAS:
-        tablas(so, "%s/%s_v3/%s" % (W, so, carpeta), "%s/%s_v3/Bitacora" % (W, so), destino, version, nota, salida)
+        tablas(so, "%s/%s_%s/%s" % (W, so, suf, carpeta), "%s/%s_%s/Bitacora" % (W, so, suf), destino, version, nota, salida)
     print("\n".join(salida))
     return 0
 
