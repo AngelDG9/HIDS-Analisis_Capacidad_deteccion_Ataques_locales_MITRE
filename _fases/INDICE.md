@@ -1,0 +1,72 @@
+# Índice de bloques
+
+Cada carpeta guarda el plan y el resultado de un bloque **tal como se escribieron entonces**: sus cifras y rutas pueden estar superadas. Para saber qué vale hoy: [`../docs/datos.md`](../docs/datos.md).
+
+**Sigue:** ✅ su resultado se usa hoy · 🔧 preparación, ya aprovechada · 🕰️ superado por otro posterior · ⚠️ en revisión · ⏳ abierto.
+Las cifras «de entonces» salen de los documentos de cada bloque.
+
+## Arranque y laboratorio
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `fase-01` | Catálogo de técnicas de MITRE | ✅ |
+| `fase-02` | Laboratorio Wazuh Linux | ✅ |
+
+## Ataques Linux con Wazuh (versión 1, sept.–2 oct)
+Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición del 20-nov (`cierre-wazuh`); los casos, guiones y criterios siguen.
+
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `fase-03-filtro` | Programa que separa ruido y detección | 🔧 |
+| `fase-03-preflight` | Control para que una regla propia no **tape** una de fábrica | ✅ para C2/C3 |
+| `fase-03-atomic` | Atomic Red Team como fuente de ataques | 🔧 |
+| `fase-03-piloto` · `-afinado` · `-piloto-custom` · `-cabos` · `-cabos-cierre` | Pilotos y arreglos | 🔧 |
+| `fase-03-gitattributes` | Protección de huellas | ✅ |
+| `fase-03-senales` · `-senales-ratificacion` · `-metrica` | Qué cuenta como detección | 🔧 |
+| `fase-03-escalado` · `-ampliacion` · `-ampliacion-2` · `-p1-cierre` | Crecimiento hasta 55 casos (P1 de Linux cerrada) | ✅ casos |
+| `fase-03-auditoria-metodologica` · `-repeticiones` | Auditoría y 9 repeticiones | ✅ |
+
+## Windows: laboratorio y ataques (versión 1)
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `fase-02b-diseno` · `-construccion` | Laboratorio Windows (Windows 10) | ✅ |
+| `fase-02b-baseline` | Ruido de Windows en 2 ventanas de 4 h | 🕰️ por las 72 h |
+| `fase-03b-b1` · `-b2` | 54 casos de Windows | ✅ casos · 🕰️ medidas |
+
+## Cambio de enfoque (16-oct, tras reunión con el tutor)
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `reencuadre` | Nuevo marco: solo P1, dos HIDS, virgen primero, 72 h | ✅ |
+| `reencuadre-docs` | Documentos base de entonces | 🕰️ por `limpieza-documentacion` |
+| `reencuadre-metrica` | **Métrica congelada**, plantillas y programas | ✅ |
+
+## Actividad normal con Wazuh
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `legitimo-infra` | GHOSTS e «internet local» | 🔧 |
+| `legitimo-72h` | Primera ventana: **fallida** (disco lleno) | 🕰️ |
+| `legitimo-fix` | Arreglo y actividad más realista | 🔧 |
+| `legitimo-72h-v2` | Ventana **abortada** a propósito, antes de mirar resultados | 🕰️ |
+| `legitimo-v3` | **72 h de Linux válidas** (2–5 nov) | ✅ |
+| `legitimo-analisis` | Análisis de esas 72 h y recuento de ataques v1 con ellas | ✅ análisis |
+| `windows-legit-prep` | Preparación del equivalente en Windows | 🔧 |
+| `windows-legit` | **72 h de Windows válidas** (17–20 nov); plan con la lista M-1…M-23 para la memoria | ✅ |
+| `analisis-windows-legit` | Programa de análisis de Windows y comparación de variantes (solo con v1) | 🔧 |
+| `cierre-wazuh` | **Ataques repetidos (v2)** guardando todo, y tablas | ✅ Linux (⚠️ nivel 7+) · ⚠️ ataques Windows |
+
+## Velociraptor
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `velociraptor-linux` | Primer diseño | 🕰️ |
+| `velociraptor-linux-montaje` | Montaje en Linux | ✅ |
+| `velociraptor-piloto-procesos` | Piloto y fuente de procesos | 🔧 |
+| `velociraptor-ojos` | Qué sensor usar: auditd principal, EBPF también | ✅ |
+| `auditoria-ventanas-wazuh` | Revisión de las 72 h de Wazuh antes de repetirlas | ✅ |
+| `velociraptor-v1` | **Ataques Linux** (110 de 110 ventanas) | ✅ |
+| `velociraptor-v1l` | **72 h Linux válidas** (25–28 nov) | ✅ |
+| `velociraptor-v1l-comprobacion` | Comprobación de las 72 h y prueba **provisional** de reglas | ✅ comprobación |
+| `velociraptor-windows` | Solo el **mapa previo** (29-nov): destapó el error del recuento de Windows | ⏳ |
+
+## Organización
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `limpieza-documentacion` | Documentos nuevos de entrada y archivo de los viejos (1-dic) | ✅ |
