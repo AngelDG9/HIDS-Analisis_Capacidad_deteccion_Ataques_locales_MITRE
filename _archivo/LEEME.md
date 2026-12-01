@@ -15,4 +15,7 @@ Un agente **no debe leer esta carpeta** para saber cómo está el TFG ni cómo t
 
 El `plan.md` que estaba suelto en la raíz (ventana legítima de Windows) está en `../_fases/windows-legit/plan.md`.
 
+## Identificadores de commits
+El 1-dic-2026 se reescribieron **solo los mensajes** del historial para quitar las líneas de coautoría de Claude, a petición del usuario. Contenido, autor, fechas y títulos no cambiaron, pero 73 commits tienen **identificador nuevo**. Los documentos que citan los antiguos se traducen con [`mapa_commits_reescritos.tsv`](mapa_commits_reescritos.tsv). El historial original está guardado fuera del repositorio.
+
 Los informes antiguos del repositorio siguen citando `state.md`, `roadmap.md`, `plan.md`, etc. con sus rutas de entonces: **no se han reescrito**.
