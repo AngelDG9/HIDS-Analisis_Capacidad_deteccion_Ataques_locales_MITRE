@@ -14,9 +14,20 @@ Wazuh virgen (C1), recuento **v3** con la regla única (`_fases/recuento-wazuh/`
 | **Velociraptor Linux** (55 casos × 2) | ✅ como **visibilidad** | 110 de 110 ventanas. De 310 señales: EBPF **310**, auditd **302** (las 8 son por nombre). ATA034 no tiene señales por diseño | | | informe `.../Velociraptor/linux_v1/RESULTADO_V1.md` |
 | Velociraptor Windows | ⬜ | Sin hacer | | | |
 
+### ⚠️ Nunca dar «Linux 53 / Windows 19» solo
+Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/autoevaluacion.md`](../_fases/repetir-windows/autoevaluacion.md)):
+
+| Casos detectados | Linux (de 55) | Windows (de 44 ejecutados) |
+|---|---:|---:|
+| Alguna alerta causada por el ataque | 53 | 19 |
+| Con una regla que **no** salta en actividad normal (T5 *Generalized Conservative*) | **3** | **11** |
+| Nivel 7 o más | 1 (dudoso) | 6 |
+
+- La primera fila sigue casi exactamente a **cómo están escritos los ataques**: abren otro programa 54 de 55 en Linux y 5 de 44 en Windows. **No permite decir que Wazuh detecte mejor en Linux.**
+- Velociraptor (visibilidad) y Wazuh (alertas) **no se comparan entre sí** todavía.
+
 - **⚠️ Windows: 10 casos no se ejecutaron** (ATA058, 078, 080, 091, 098, 099, 100, 101, 102 y 106): su guion se paró porque faltaban programas o ficheros. Las tablas v3 de Windows los cuentan en N=54 como no detectados, **lo que no es válido**. Hasta repetirlos, citar **19 de 44** y decir que es provisional.
 - **Linux sin detectar:** ATA013 y ATA034. En ATA049 el ataque se ejecutó pero el envío fue rechazado (igual en Velociraptor).
-- **No leer el «cualquier nivel» como comparación directa:** en Linux se apoya casi todo en «se ha ejecutado un programa» (47 de 53) y en Windows en gran parte en avisos sobre el texto del guion. La comparación más limpia es **nivel 7+**.
 - **Windows:** ATA073 y ATA097 se detectan solo por un efecto secundario de compilar; sin él serían 17, 4, 3 y 2.
 - **Cifras antiguas** (v2): Linux 53 y 2; Windows 54 de 54 y 0. **No usar** (sirven para explicar el cambio): [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (con [dos correcciones](../_fases/limpieza-documentacion/correcciones.md)).
 - **Velociraptor Linux:** el 29-nov se comprobó además que 54 de 54 casos se ven mirando **solo** los procesos del propio ataque (solo con EBPF). Velociraptor virgen **no avisa**: esto mide si queda rastro.
@@ -83,6 +94,8 @@ Lista de partida para la memoria. La fuente tiene el detalle.
 | Límite | Fuente |
 |---|---|
 | A nivel bajo, la detección se apoya en avisos genéricos: en Linux 47 de 53 casos solo en «se ha ejecutado un programa». Mirar nivel 7+ y «doble uso» | `_fases/recuento-wazuh/RESULTADO.md` §3 |
+| En las 72 h normales se comprobó que las acciones se **lanzaron**, no que **funcionaran** (el simulador no guardó el resultado) | `_fases/repetir-windows/autoevaluacion.md` §3 |
+| Los dos evaluadores son la misma IA: falta que una persona revise una muestra de juicios | ídem |
 | Qué es detección lo decide la regla única (no queda ningún aviso dudoso en ataques). Se fijó después de ver datos, con evaluadores automáticos a ciegas (ceguera no total) y sin revisión de una persona | `_fases/recuento-wazuh/RESULTADO.md` §4 y anexo de la métrica |
 | El número de avisos (precisión, usabilidad) es menos sólido que el de casos: consecuencias indirectas de reinicios, intentos fallidos de arrancar programas y comprobaciones con programas de la técnica | `_fases/recuento-wazuh/RESULTADO.md` §3 |
 | Windows: Defender parado, sesión automática, tarea programada; agente por defecto (descarta 13 tipos de evento de Security); registros ampliados en las 72 h | `_fases/windows-legit/plan.md` (M-1 a M-23). **Ojo:** es un plan previo a la ventana; M-7, M-9, M-20 y M-23 están superados o en revisión |

@@ -12,6 +12,8 @@ Las normas básicas para agentes están en [`../CLAUDE.md`](../CLAUDE.md). Aquí
 7. Comprobar que no se ha modificado el crudo, lo sellado ni ficheros previos.
 8. Actualizar `ESTADO.md`, `_fases/INDICE.md` y, si toca, `docs/datos.md`. Commit y push.
 
+**Commits sin firmas de herramientas:** nada de líneas `Co-Authored-By` ni enlaces de sesión (decisión del usuario, 1-dic).
+
 **Criterios de calidad:** el resultado manda sobre el plan; lo sencillo antes; **un fallo es un fallo**; nunca se cambia un programa para que pase una prueba; las capturas de pantalla como prueba de un ataque las valida una persona; no se firman conclusiones sin revisar los datos; ninguna cita sin fuente consultada. La decisión de repetir una ventana se toma **antes** de mirar sus resultados.
 
 ## Pruebas automáticas
@@ -58,6 +60,7 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 ### Al medir
 | Trampa | Qué hacer |
 |---|---|
+| **Un total de detecciones no compara sistemas** si los ataques están hechos de forma distinta o la regla salta también sin ataque | Dar las tres lecturas (cualquier alerta · regla que no salta en lo normal · nivel 7+) y comparar por técnica |
 | **Una ventana «OK» no significa que el ataque ocurriera:** 10 guiones de Windows se pararon y se dieron por buenos porque había datos | La campaña debe **leer la salida de cada guion y fallar** si se paró o no logró su efecto. Comprobador: `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` |
 | Al repetir una campaña se perdió el **paso de copiar programas y ficheros** de cada ataque | Comparar los pasos de preparación con la campaña anterior |
 | Al agrupar avisos para juzgarlos se juntaron **causas distintas** | Un grupo = mismo aviso, objeto, causante, momento y ejecución |

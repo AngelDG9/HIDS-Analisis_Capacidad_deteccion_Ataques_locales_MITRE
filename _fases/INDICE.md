@@ -58,6 +58,8 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 |---|---|---|
 | `recuento-wazuh` | **Regla única** para Linux y Windows (1-dic). Linux 53 de 55. Descubrió **10 ataques de Windows no ejecutados** | ✅ Linux · ⚠️ Windows provisional |
 
+| `repetir-windows` | Autoevaluación (comparabilidad y rigor) y plan para validar y repetir ataques | ⏳ plan sin ejecutar |
+
 ## Velociraptor
 | Bloque | Qué fue / en qué quedó | Sigue |
 |---|---|---|
