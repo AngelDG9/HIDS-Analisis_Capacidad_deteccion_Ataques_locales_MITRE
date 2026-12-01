@@ -1,11 +1,11 @@
 ---
-
-> **Nota (1-dic, noche):** este documento describe el estado **antes** de repetir. Lo que se hizo y su resultado: [`RESULTADO.md`](RESULTADO.md). Las cifras de aquí («19 de 44», «11 de 44») son las del recuento v3; las vigentes son las del v4.
 nombre: ¿Estamos haciendo las cosas bien? (parada y autoevaluacion antes de repetir ataques)
 fecha: 2026-12-01
 estado: HECHA. Solo lectura de datos; no se ha cambiado ningun resultado.
 depende_de: _fases/recuento-wazuh/RESULTADO.md
 ---
+
+> **Nota (1-dic, noche):** este documento describe el estado **antes** de repetir. Lo que se hizo y su resultado: [`RESULTADO.md`](RESULTADO.md). Las cifras de aquí («19 de 44», «11 de 44») son las del recuento v3; las vigentes son las del v4.
 
 # Autoevaluación
 
