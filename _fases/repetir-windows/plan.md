@@ -1,7 +1,7 @@
 ---
 nombre: Control de validez de todos los ataques y repeticion de los que no se ejecutaron (Windows)
 fecha: 2026-12-01
-estado: PASOS 0-4 HECHOS (validez.md). CAMPANA PARADA el 2026-12-01 18:50 UTC en la primera ventana (ATA061_iter1): el sistema cerro el proceso por falta de memoria (PC de 16 GB con las dos VMs encendidas: quedaban ~2 GB libres). Ninguna ventana completada. Pendiente de relanzar solo cuando el usuario lo pida y haya memoria.
+estado: EJECUTADO Y VERIFICADO el 2026-12-01. Resultado en RESULTADO.md. (La campana se paro dos veces por falta de memoria del PC y se reanudo por ventana; ver normas-y-trampas.)
 depende_de: _fases/recuento-wazuh/RESULTADO.md · _fases/repetir-windows/autoevaluacion.md
 ---
 

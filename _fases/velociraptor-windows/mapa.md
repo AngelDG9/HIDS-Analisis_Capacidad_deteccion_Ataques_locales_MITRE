@@ -7,6 +7,8 @@ depende_de: _fases/velociraptor-v1l-comprobacion/plan.md
 
 # Mapa antes de Velociraptor en Windows
 
+> **Actualizado el 1-dic (tarde):** la medida de **Wazuh Windows ya está completa** (54 casos ejecutados, bloque `repetir-windows`; [resultado](../repetir-windows/RESULTADO.md)). Donde este mapa dice que «hay que repetir 10 casos», **ya está hecho**. Para la campaña de Velociraptor Windows hay un molde probado: `orquestar_repeticion_windows.py` (copia el material de cada caso antes de t0, control de validez con `validez_ataques.py`, registros de los receptores y comprobaciones de «misma máquina»). Material de los ataques: `D:\TFG-VMs\material-windows\`.
+
 ## 0. Resumen
 
 | Parte | Cómo está |

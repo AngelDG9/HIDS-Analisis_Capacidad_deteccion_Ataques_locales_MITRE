@@ -5,38 +5,38 @@ Cifras comprobadas el **2026-12-01**. Cada una dice de dónde sale.
 **Marcas:** ✅ vale · ⚠️ **en revisión** (no usar) · 🕰️ versión antigua, solo como referencia · 🧪 prueba, no es resultado.
 
 ## Ataques
-Wazuh virgen (C1), recuento **v3** con la regla única (`_fases/recuento-wazuh/`). «Principal» = lo aprueban los dos evaluadores. Entre paréntesis, la variante «alta» (basta uno) cuando difiere.
+Wazuh virgen (C1), recuento **v4** con la regla única: el v3 (`_fases/recuento-wazuh/`) más los 10 casos de Windows y ATA049 repetidos el 1-dic (`_fases/repetir-windows/`). «Principal» = lo aprueban los dos evaluadores. Entre paréntesis, la variante «alta» (basta uno) cuando difiere.
 
 | Qué | Estado | Cualquier nivel | Nivel 7+ | Nivel 10+ / 12+ | Tabla |
 |---|---|---:|---:|---:|---|
-| **Wazuh Linux** (55 casos) | ✅ | **53** | **1** (2), y ese 1 es dudoso | 0 / 0 | `Hojas/T2_ataques_v3.csv` |
-| **Wazuh Windows** (44 casos ejecutados) | ⚠️ **provisional** | **19 de 44** | **6** (7) | 5 / 4 | `Hojas/T2_ataques_windows_v3.csv` (calcula sobre 54) |
+| **Wazuh Linux** (55 casos) | ✅ | **53** | **1** (2), y ese 1 es dudoso | 0 / 0 | `Hojas/T2_ataques_v4.csv` |
+| **Wazuh Windows** (54 casos; parciales declarados: ATA063, 091, 106) | ✅ | **24 de 54** | **7** (8) | 6 / 4 | `Hojas/T2_ataques_windows_v4.csv` |
 | **Velociraptor Linux** (55 casos × 2) | ✅ como **visibilidad** | 110 de 110 ventanas. De 310 señales: EBPF **310**, auditd **302** (las 8 son por nombre). ATA034 no tiene señales por diseño | | | informe `.../Velociraptor/linux_v1/RESULTADO_V1.md` |
 | Velociraptor Windows | ⬜ | Sin hacer | | | |
 
-### ⚠️ Nunca dar «Linux 53 / Windows 19» solo
-Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/autoevaluacion.md`](../_fases/repetir-windows/autoevaluacion.md)):
+### ⚠️ Nunca dar «Linux 53 / Windows 24» solo
+Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/RESULTADO.md`](../_fases/repetir-windows/RESULTADO.md) y [`autoevaluacion.md`](../_fases/repetir-windows/autoevaluacion.md)):
 
-| Casos detectados | Linux (de 55) | Windows (de 44 ejecutados) |
+| Casos detectados | Linux (de 55) | Windows (de 54) |
 |---|---:|---:|
-| Alguna alerta causada por el ataque | 53 | 19 |
-| Con una regla que **no** salta en actividad normal (T5 *Generalized Conservative*) | **3** | **11** |
-| Nivel 7 o más | 1 (dudoso) | 6 |
+| Alguna alerta causada por el ataque | 53 | 24 |
+| Con una regla que **no** salta en actividad normal (T5 *Generalized Conservative*) | **3** | **12** |
+| Nivel 7 o más | 1 (dudoso) | 7 |
 
-- La primera fila sigue casi exactamente a **cómo están escritos los ataques**: abren otro programa 54 de 55 en Linux y 5 de 44 en Windows. **No permite decir que Wazuh detecte mejor en Linux.**
+- La primera fila sigue casi exactamente a **cómo están escritos los ataques**: abren otro programa 54 de 55 en Linux y 9 de 54 en Windows. **No permite decir que Wazuh detecte mejor en Linux.**
 - Velociraptor (visibilidad) y Wazuh (alertas) **no se comparan entre sí** todavía.
-
-- **⚠️ Windows: 10 casos no se ejecutaron** (ATA058, 078, 080, 091, 098, 099, 100, 101, 102 y 106): su guion se paró porque faltaban programas o ficheros. Las tablas v3 de Windows los cuentan en N=54 como no detectados, **lo que no es válido**. Hasta repetirlos, citar **19 de 44** y decir que es provisional.
-- **Linux sin detectar:** ATA013 y ATA034. En ATA049 el ataque se ejecutó pero el envío fue rechazado (igual en Velociraptor).
-- **Windows:** ATA073 y ATA097 se detectan solo por un efecto secundario de compilar; sin él serían 17, 4, 3 y 2.
-- **Cifras antiguas** (v2): Linux 53 y 2; Windows 54 de 54 y 0. **No usar** (sirven para explicar el cambio): [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (con [dos correcciones](../_fases/limpieza-documentacion/correcciones.md)).
+- **Los 10 casos de Windows que el 20-nov no se ejecutaron** (ATA058, 078, 080, 091, 098–102 y 106) se **repitieron el 1-dic** con el material copiado y control de validez; los otros 98 casos salen idénticos. Son de otra sesión: 3 casos testigo la reproducen (12 de 12 comparaciones iguales).
+- ATA098–102 (borrar disco) **no se detectan**: su único rastro es un fichero VHD dentro de la carpeta del laboratorio, que la regla excluye. ATA091 se detecta por el texto del código de Inveigh, no por lo que hace.
+- **Linux sin detectar:** ATA013 y ATA034. **ATA049** se repitió el 1-dic con el receptor correcto (Wazuh y Velociraptor): ahora el envío funciona.
+- **Windows:** ATA073 y ATA097 se detectan solo por un efecto secundario de compilar; sin él serían 22, 5, 4 y 2.
+- **Cifras antiguas** (v3 de Windows: «19 de 44», con 10 casos sin ejecutar; y v2): Linux 53 y 2; Windows 54 de 54 y 0. **No usar** (sirven para explicar el cambio): [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (con [dos correcciones](../_fases/limpieza-documentacion/correcciones.md)).
 - **Velociraptor Linux:** el 29-nov se comprobó además que 54 de 54 casos se ven mirando **solo** los procesos del propio ataque (solo con EBPF). Velociraptor virgen **no avisa**: esto mide si queda rastro.
 - La regla está declarada en [`../Soporte/Metrica/anexo_pertenencia_causal.md`](../Soporte/Metrica/anexo_pertenencia_causal.md). Se fijó **después** de ver datos.
 
 ## Actividad normal (72 h)
 | Qué | Estado | Cifra | De dónde |
 |---|---|---|---|
-| **Wazuh Linux** (2–5 nov) | ✅ | 342 966 eventos. Nivel 3+: 294 252 con alarma (**85,80 %**, 4 087/h). Nivel 7+: **2** (0,03/h) | `Hojas/T3_legitimo.csv` (su columna `doble_uso` sale de una tabla v1; el doble uso vigente está en `T5_doble_uso_v3.csv`) |
+| **Wazuh Linux** (2–5 nov) | ✅ | 342 966 eventos. Nivel 3+: 294 252 con alarma (**85,80 %**, 4 087/h). Nivel 7+: **2** (0,03/h) | `Hojas/T3_legitimo.csv` (su columna `doble_uso` sale de una tabla v1; el doble uso vigente está en `T5_doble_uso_v4.csv`) |
 | **Wazuh Windows** (17–20 nov) | ✅ | 21 589 eventos. Nivel 3+: 6 344 (**29,39 %**, 88/h). Nivel 7+: **143** (1,99/h) | `Hojas/T3_legitimo_windows.csv` · informe `Dataset/Legitimo/windows/legitimo_72h/` |
 | **Velociraptor Linux** (25–28 nov) | ✅ grabada y válida (V1–V9) · ⬜ sin falsas alarmas | 504 acciones; EBPF 10 657 709 filas; auditd 247 309 eventos | `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/` |
 | Prueba de reglas Sigma | 🧪 | **Prohibido** usar sus cifras | `.../Velociraptor/linux_prueba_reglas_PROVISIONAL/` |
@@ -54,7 +54,9 @@ Desde la v3 lo decide la regla única: listas de **programas de la técnica** y 
 ## Datos crudos (fuera del repo, en `D:\TFG-VMs\`)
 | Carpeta | Contenido |
 |---|---|
-| `ataques-linux-v2-2026-11-20\` · `ataques-windows-v2-2026-11-20\` | **Ataques Wazuh vigentes** (todos los eventos) |
+| `ataques-linux-v2-2026-11-20\` · `ataques-windows-v2-2026-11-20\` | **Ataques Wazuh vigentes** (20-nov; todos los eventos) |
+| `repetir-windows-2026-12\` | **Repetición del 1-dic**: 10 casos de Windows + 3 testigos, ATA049 en Wazuh Linux y en Velociraptor Linux (todos los eventos, con huellas `MANIFEST_*`; segunda copia comprobada) |
+| `recuento-v4\` | Base de recuento (enlaces al crudo), rastro v4 y comprobaciones |
 | `crudo-ataques\` · `crudo-linux\` | Ataques antiguos (de los de entonces no hay todos los eventos) |
 | `legitimo-2026-11-02\` · `legitimo-windows-2026-11-17\` | **72 h de Wazuh** |
 | `ataques-velociraptor-linux-{v1,ojos,piloto}\` | **Ataques de Velociraptor** |
@@ -78,8 +80,9 @@ Cómo se montó y se accede: `Soporte/Laboratorio/README.md`, `Soporte/Laborator
 
 ## Copias
 - **Segunda copia** de los datos en `C:\TFG-copia\` (otro disco del mismo PC). Detalle y huellas: `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/INVENTARIO_COPIAS.md` y `C:\TFG-copia\SHA256_*.txt`. Revisada fichero a fichero el 29-nov.
+- `C:\TFG-copia\repetir-windows-2026-12\` (1-dic): copia de todo el crudo de la repetición, comprobada con huellas.
 - **Cuidado al restaurar:** la tabla inicial del inventario nombra copias que estaban **incompletas** (lo corrige su último apartado). `crudo_v1_completo.zip` **no** está completo: la buena es `ataques-velociraptor-linux-v1_COMPLETO.zip`. Igual con el ensayo (`E0_COMPLETO.zip`), el servidor (`VR_servidor_ENTERO.zip`) y GHOSTS (`..._VERIF.zip`).
-- **Sin copia comprobada** (fuera de esa revisión o posteriores): `analisis-v1l-comprobacion\` (ficheros intermedios regenerables), `material-sigma\` (reglas descargadas), `mapa-velociraptor-windows\`, `limpieza-documentacion-2026-12-01\`, `recuento-wazuh\`.
+- **Sin copia comprobada** (fuera de esa revisión o posteriores): `analisis-v1l-comprobacion\` (ficheros intermedios regenerables), `material-sigma\` (reglas descargadas), `mapa-velociraptor-windows\`, `limpieza-documentacion-2026-12-01\`, `recuento-wazuh\`, `recuento-v4\`.
 - El código y los documentos están además en GitHub (rama `main`).
 - **Falta la copia fuera del PC (disco externo).** Sin ninguna copia: las tres máquinas virtuales (unos 107 GB), `ISO\` y casi todo `material-*\`.
 
@@ -96,6 +99,8 @@ Lista de partida para la memoria. La fuente tiene el detalle.
 | A nivel bajo, la detección se apoya en avisos genéricos: en Linux 47 de 53 casos solo en «se ha ejecutado un programa». Mirar nivel 7+ y «doble uso» | `_fases/recuento-wazuh/RESULTADO.md` §3 |
 | En las 72 h normales se comprobó que las acciones se **lanzaron**, no que **funcionaran** (el simulador no guardó el resultado) | `_fases/repetir-windows/autoevaluacion.md` §3 |
 | Los dos evaluadores son la misma IA: falta que una persona revise una muestra de juicios | ídem |
+| Los 10 casos de Windows y ATA049 repetidos son de **otra sesión** (1-dic); los testigos la dan por equivalente a la del 20-nov | `_fases/repetir-windows/RESULTADO.md` |
+| «Válido» = el guion dice que consiguió su efecto o lo prueba un receptor; no hay prueba independiente en la máquina atacada. Parciales: ATA063, 091, 106 | `_fases/repetir-windows/validez.md` |
 | Qué es detección lo decide la regla única (no queda ningún aviso dudoso en ataques). Se fijó después de ver datos, con evaluadores automáticos a ciegas (ceguera no total) y sin revisión de una persona | `_fases/recuento-wazuh/RESULTADO.md` §4 y anexo de la métrica |
 | El número de avisos (precisión, usabilidad) es menos sólido que el de casos: consecuencias indirectas de reinicios, intentos fallidos de arrancar programas y comprobaciones con programas de la técnica | `_fases/recuento-wazuh/RESULTADO.md` §3 |
 | Windows: Defender parado, sesión automática, tarea programada; agente por defecto (descarta 13 tipos de evento de Security); registros ampliados en las 72 h | `_fases/windows-legit/plan.md` (M-1 a M-23). **Ojo:** es un plan previo a la ventana; M-7, M-9, M-20 y M-23 están superados o en revisión |

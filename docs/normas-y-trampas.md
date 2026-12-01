@@ -48,6 +48,7 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 - **Comprobar las copias comparando cada fichero original** (tamaño y CRC). Que un zip pase su autotest no demuestra que esté completo: ya pasó.
 
 ## Máquinas y PC
+- Con servidor + víctima encendidos el PC queda con ~2 GB libres y **Claude Code puede cerrar un trabajo en segundo plano por falta de memoria** (pasó dos veces el 1-dic; se reanuda por ventana sin perder datos). Cerrar todo lo demás antes de una campaña.
 - No tener encendidas dos VMs de víctima a la vez (PC de 16 GB). Con servidor y víctima Windows quedan pocos cientos de MB libres: cerrar navegadores y demás.
 - Para mirar una VM sin arriesgarla: **copiar la carpeta entera y encender solo la copia**.
 - Durante una ventana de medida **no se toca la VM** (ni SSH, ni `vmrun`, ni volver a una foto).
@@ -62,6 +63,9 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 |---|---|
 | **Un total de detecciones no compara sistemas** si los ataques están hechos de forma distinta o la regla salta también sin ataque | Dar las tres lecturas (cualquier alerta · regla que no salta en lo normal · nivel 7+) y comparar por técnica |
 | **Una ventana «OK» no significa que el ataque ocurriera:** 10 guiones de Windows se pararon y se dieron por buenos porque había datos | La campaña debe **leer la salida de cada guion y fallar** si se paró o no logró su efecto. Comprobador: `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` |
+| **El «OK» del orquestador no es el veredicto de validez** (en la repetición, 3 casos salieron «NO_VALIDO» por fallos de mi control, no del ataque) | Mirar `_fases/repetir-windows/datos/validez_automatica_*` y `validez.md`; si el control y la salida discrepan, leer la salida |
+| **PowerShell 5.1 guarda en UTF-16** lo que redirige con `*>>` (p. ej. `rclone.out`): un lector UTF-8 no encuentra nada | Leer con detección de BOM (`validez_ataques.leer_texto`) |
+| **Un receptor de pruebas equivocado hace fallar un ataque sin que el guion lo note** (ATA049: `sink_http` en vez de WebDAV) | Comprobar que el receptor admite lo que el guion usa (rclone/WebDAV necesita `MKCOL`) y mirar su registro |
 | Al repetir una campaña se perdió el **paso de copiar programas y ficheros** de cada ataque | Comparar los pasos de preparación con la campaña anterior |
 | Al agrupar avisos para juzgarlos se juntaron **causas distintas** | Un grupo = mismo aviso, objeto, causante, momento y ejecución |
 | Comparar las **dos repeticiones** destapa fallos del programa que puntúa | Mirar siempre los casos que difieren |
