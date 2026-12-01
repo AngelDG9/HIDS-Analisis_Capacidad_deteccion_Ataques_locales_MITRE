@@ -63,3 +63,18 @@ def test_sin_comprobacion_se_declara(tmp_path):
 def test_nombre_de_guion_con_extension(tmp_path):
     c = _crit(tmp_path, ["ATA005_ataque.sh,exito,^OK$,x"])
     assert "ATA005" in c
+
+
+def test_salida_utf16_de_powershell(tmp_path):
+    c = _crit(tmp_path, ["ATA058,exito,Copied \(new\),x"])
+    d = tmp_path / "Logs" / "ATA058_iter1" / "evidencias"
+    d.mkdir(parents=True)
+    (d / "rclone.out").write_bytes("INFO : a.csv: Copied (new)\n".encode("utf-16"))
+    assert V.evaluar_ventana(str(d.parent), "windows", [c])["estado"] == "valido"
+
+
+def test_parcial_declarado_sin_exito(tmp_path):
+    c = _crit(tmp_path, ["ATA091,exito,^capturado=True$,x", "ATA091,parcial,^capturado=False$,x",
+                         "ATA091,parada,^GUARDARRAIL,x"])
+    d = _ventana(tmp_path, "ATA091_iter1", "windows", "capturado=False\n")
+    assert V.evaluar_ventana(d, "windows", [c])["estado"] == "parcial"

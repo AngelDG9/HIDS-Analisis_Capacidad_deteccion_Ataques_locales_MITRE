@@ -1,0 +1,3 @@
+tag,ata,variante,iter,estado,t0,t1,lanzamiento_rc,filas_detalle,lineas_alerts,lineas_archives,segundos,inicio_utc,error
+ATA049_iter1,ATA049,base,1,OK,2026-12-01T21:35:44Z,2026-12-01T21:36:16Z,0,973,1397,1661,246,2026-12-01T21:33:14Z,
+ATA049_iter2,ATA049,base,2,OK,2026-12-01T21:39:48Z,2026-12-01T21:40:20Z,0,946,1397,1656,244,2026-12-01T21:37:20Z,

@@ -1,0 +1,3 @@
+alertas leidas=324 en_ventana=156 otros_agentes=0 sin_agente=0 fuera_ventana=168 no_json=0
+campos_win={'win_image': 71, 'win_command_line': 68, 'win_cwd': 16, 'win_user': 120, 'event_id': 122, 'win_target': 3, 'logon_type': 33, 'win_parent_image': 16, 'win_target_user': 50}
+detalle: filas=156 -> Dataset/Ataques/Resultados/Wazuh/windows_v4\CSV\ATA061_iter2-Detalle.csv

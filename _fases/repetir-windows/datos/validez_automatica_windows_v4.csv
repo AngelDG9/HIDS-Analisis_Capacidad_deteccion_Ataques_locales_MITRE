@@ -1,0 +1,27 @@
+ventana,ata,estado,por_evaluador,bytes_salida
+ATA058_iter1,ATA058,valido,valido | valido,1348
+ATA058_iter2,ATA058,valido,valido | valido,1348
+ATA061_iter1,ATA061,valido,valido | valido,1504
+ATA061_iter2,ATA061,valido,valido | valido,1504
+ATA069_iter1,ATA069,valido,valido | valido,209
+ATA069_iter2,ATA069,valido,valido | valido,209
+ATA070_iter1,ATA070,valido,valido | valido,205
+ATA070_iter2,ATA070,valido,valido | valido,205
+ATA078_iter1,ATA078,valido,valido | valido,2470
+ATA078_iter2,ATA078,valido,valido | valido,2470
+ATA080_iter1,ATA080,valido,valido | valido,241
+ATA080_iter2,ATA080,valido,valido | valido,241
+ATA091_iter1,ATA091,parcial,parcial(linea parcial sin exito) | parcial(linea parcial sin exito),187
+ATA091_iter2,ATA091,parcial,parcial(linea parcial sin exito) | parcial(linea parcial sin exito),187
+ATA098_iter1,ATA098,valido,valido | valido,358
+ATA098_iter2,ATA098,valido,valido | valido,358
+ATA099_iter1,ATA099,valido,valido | valido,385
+ATA099_iter2,ATA099,valido,valido | valido,385
+ATA100_iter1,ATA100,valido,valido | valido,360
+ATA100_iter2,ATA100,valido,valido | valido,360
+ATA101_iter1,ATA101,valido,valido | valido,209
+ATA101_iter2,ATA101,valido,valido | valido,209
+ATA102_iter1,ATA102,valido,valido | valido,197
+ATA102_iter2,ATA102,valido,valido | valido,197
+ATA106_iter1,ATA106,parcial,parcial(exito 1/3) | parcial(exito 1/2),230
+ATA106_iter2,ATA106,parcial,parcial(exito 1/3) | parcial(exito 1/2),230

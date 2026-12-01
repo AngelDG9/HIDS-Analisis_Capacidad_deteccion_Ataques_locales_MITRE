@@ -49,18 +49,28 @@ def leer_criterios(ruta):
     return res
 
 
+def leer_texto(ruta):
+    """UTF-8, o UTF-16 (PowerShell 5.1 escribe asi lo que redirige con `*>>`): se detecta por BOM o por NUL."""
+    b = open(ruta, "rb").read()
+    if b[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return b.decode("utf-16", errors="replace")
+    if b"\x00" in b[:200]:
+        return b.decode("utf-16-le", errors="replace")
+    return b.decode("utf-8", errors="replace")
+
+
 def texto_ventana(d, plataforma):
     partes = []
     if plataforma == "linux":
         p = os.path.join(d, "ejecucion.out")
         if os.path.isfile(p):
-            partes.append(open(p, encoding="utf-8", errors="replace").read())
+            partes.append(leer_texto(p))
     else:
         ev = os.path.join(d, "evidencias")
         for raiz, _ds, fs in os.walk(ev):
             for f in sorted(fs):
                 if f.lower().endswith(EXT_TEXTO):
-                    partes.append(open(os.path.join(raiz, f), encoding="utf-8", errors="replace").read())
+                    partes.append(leer_texto(os.path.join(raiz, f)))
     return "\n".join(partes).replace("\r", "")
 
 
@@ -73,6 +83,8 @@ def evaluar_texto(texto, crit):
         return "sin_comprobacion", "el guion no escribe prueba del efecto"
     hits = [bool(r.search(texto)) for r in crit["exito"]]
     if not any(hits):
+        if any(r.search(texto) for r in crit["parcial"]):      # el guion declara que se ejecuto sin lograr el efecto
+            return "parcial", "linea parcial sin exito"
         return "no_ejecutado", "ningun exito"
     if not all(hits):
         return "parcial", "exito %d/%d" % (sum(hits), len(hits))
