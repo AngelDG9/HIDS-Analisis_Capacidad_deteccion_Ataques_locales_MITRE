@@ -174,3 +174,30 @@ def test_juicios_incompletos_o_invalidos_fallan(tmp_path):
     p.write_text("id,veredicto,linea,motivo\nC1,QUIZA,1,x\n", encoding="utf-8")
     with pytest.raises(ValueError):
         C.leer_juicios(str(p), {"C1"})
+
+
+# ---- regresiones de los tres fallos corregidos tras el primer recuento ----
+def test_la_carpeta_de_trabajo_se_lee_de_la_linea_original_si_falta():
+    linea = 'type=SYSCALL msg=audit(1.5:2): x type=CWD msg=audit(1.5:2): cwd="/home/angel/lab-attack/ATA024" type=PATH'
+    assert P._audit_cwd({}, linea) == "/home/angel/lab-attack/ATA024"
+    assert P._audit_cwd({"cwd": "/otra"}, linea) == "/otra"
+    assert P._audit_cwd({}, "sin carpeta") == ""
+
+
+def test_temporales_de_compilacion_con_y_sin_cifras_son_el_mismo_objeto():
+    base = r"C:\Users\angel\AppData\Local\Temp\{0}\{0}.dll"
+    assert P.normalizar_objeto(base.format("grwuklfr")) == P.normalizar_objeto(base.format("4gsq4w1r"))
+
+
+def test_un_grupo_no_junta_causas_distintas_ni_momentos_separados():
+    import recuento_extraer as E
+    comun = dict(grupo="R5_candidato", origen="ARBOL", objeto="/etc/passwd", seg=1.0)
+    a = alerta(**dict(comun, orden="useradd"))
+    b = alerta(**dict(comun, orden="userdel"))
+    c = alerta(**dict(comun, orden="useradd", seg=60.0))
+    d = alerta(**dict(comun, orden="useradd", seg=2.0))
+    E.marcar_momentos([a, b, c, d])
+    ids = [E.id_candidato("linux", "g", x) for x in (a, b, c, d)]
+    assert ids[0] != ids[1], "causas distintas"
+    assert ids[0] != ids[2], "momentos separados"
+    assert ids[0] == ids[3], "misma causa y mismo momento"

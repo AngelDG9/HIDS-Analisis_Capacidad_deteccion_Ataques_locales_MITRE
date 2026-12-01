@@ -1,0 +1,154 @@
+id,veredicto,linea,motivo
+Ca750784d15,NO,,Demonio upowerd del sistema; el guion solo lee y copia el buzón
+C929f6759be,NO,,systemd-logind gestiona sesiones; ajeno a las órdenes de la técnica
+Cf43d8c969c,NO,,systemd-logind gestiona sesiones; ajeno a las órdenes de la técnica
+C015fc3831d,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C01d9343433,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C036044ef37,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación
+C067191e1f2,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C07b765d5f0,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C0c464e2ea3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C0e1fa19d91,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C1102073331,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C113b40c9ba,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C119388a4c2,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C13219b5f46,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C159763eb07,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C15a33172f1,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C168e66a2e3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C1b7f164fc1,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C1b8c88aae6,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C2300a2835b,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C254545139b,SI,112,sudo passwd -l bloquea la cuenta: orden de la técnica
+C2614983c83,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C262a2e843b,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación
+C26eaf6599c,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C2e0132aca3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C2e7a17d158,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C310313ee8b,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C3331d6fa92,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C348bd0490e,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C3785839761,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C3797d523fd,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C3aafe4f165,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C3b27c46c78,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C3d903fb8ef,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C3e03625dd2,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación
+C41c04a14fe,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C4274f8609b,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C43d3c2ac3f,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C455532729c,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C45bf767905,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C4d8d252ebc,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C5105656b75,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación
+C54272cddec,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C5568e954e9,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C58c6daa318,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C5e5b729342,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C6054eb9e60,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C610ee74736,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C62986247f5,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C644b8af583,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C66544da4ed,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C67b4044ec7,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C6fc3a296c6,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C72538f9119,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C7380e871ba,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C76f402bad7,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C7c0111c64b,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C7d20ba2f56,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C80fef9dced,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C84f3df86bd,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C859a23d354,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe
+C859d805d07,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C8b80ed29bd,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C8bb3c5feff,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C8d2bdbac15,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+C8fa33c94fe,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C913ccd07bf,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C917b6d8546,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C917ec3db25,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe
+C930f94149f,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C9b11e79cf7,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C9b526cdb93,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+C9cc8219de8,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación
+C9ff8dd2768,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Ca64fdfb88a,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Ca7b9bfc2cd,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Ca7e969c2ab,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Caa8daa6a41,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cab6b2342c0,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cac84ceabf6,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Caf480e51bf,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cb477ef469c,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+Cba3a7e1d7f,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cba84752608,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+Cbd85e7b63d,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cbe554dec20,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cc0b261c528,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cc0c649c4aa,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación
+Cc2ab084774,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cc44bb03a68,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cc5bf8ad340,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cc8cd5911fb,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Ccd4a4671a5,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cd1de7272c2,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cd302264f00,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cd88c68b3f7,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cdd33388edd,SI,112,Cambio de passwd -l al bloquear la cuenta; passwd -S no escribe; también en preparación
+Cdd963d9b2c,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cde9634ade3,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cdf1485fc32,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Ce2617e7db9,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Ce31adfddff,SI,117,Cambio hecho por userdel -r al eliminar la cuenta
+Cea1141f2d9,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cebe4b4bab9,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cefaca0c2eb,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cf03c7c3661,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cf695e6d3c4,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cf7cf9a7057,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cfbc6bc8c9f,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+Cfda317e530,NO,105,"Cambio hecho por useradd al crear la víctima: preparación, no la técnica"
+Cfe90957609,SI,117,Cambio hecho por userdel -r al eliminar la cuenta; también en preparación
+C9371987041,NO,,Escritura interna del agente Wazuh; actividad de monitorización ajena al guion
+C2ad0928ac6,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+C3ac4af16c5,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+C421aa6a847,SI,98,Parada de servicios y limpieza propias del apagado ordenado
+C60182c224a,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C62496d7ad7,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C89ddbaa686,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C8bde16312d,SI,98,Parada de servicios y limpieza propias del apagado ordenado
+C91b9375f9e,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Ca0692b3693,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+Caf34e894c7,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Cbbf7e81b1c,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Cd1ff330462,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Cdaf36ed32a,DUDA,98,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Cf1667a3d77,SI,98,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+C03a1858a06,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C0c30887683,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+C3861791653,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C40a1540362,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C60e452bf70,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+C641bb5e11f,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C8d3ef8042f,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C950571d661,SI,95,"Proceso de arranque posterior, consecuencia directa del reinicio ordenado"
+Cc4a4a8bc24,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+Ce5a9b8b086,DUDA,95,"Actividad tardía tras arrancar (timedated, udev); quizá habitual sin reinicio"
+C41bc5caaf0,NO,,Escritura interna del agente Wazuh; actividad de monitorización ajena al guion
+C1a2310ca19,NO,,systemd-logind gestiona sesiones; ajeno a las órdenes de la técnica
+C408bda6d2c,NO,,Aviso de Winlogon ligado al inicio de sesión posterior
+C44a381b95d,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque
+C546b71056f,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque
+C5fd2d615fd,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque
+Cb3b046d4ae,SI,18,Servicio no disponible durante la secuencia de reinicio ordenada
+Cb8169b41c1,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque
+Cc706f2c986,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque
+Cc755679fd1,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque
+Ccad82d0403,NO,,PowerShell lanzado con secedit (comprobación SCA); además es su arranque
+C01fb9cd6d9,NO,23-25,"Add-Type del job que simula pulsaciones: estímulo de prueba, no keylogger"
+C5cf55435c8,SI,7,DLL compilada por Add-Type que declara GetAsyncKeyState del keylogger
+C792d02492d,SI,7,DLL compilada por Add-Type que declara GetAsyncKeyState del keylogger
+C091b11c905,SI,24,Add-Type compila OpenProcess/WriteProcessMemory usados para manipular memoria
+Cab4b88fb1b,NO,14,DLL compilada por el proceso víctima de juguete (toy.ps1): preparación
+Ce2c1261036,NO,14,DLL compilada por el proceso víctima de juguete (toy.ps1): preparación

@@ -1,0 +1,453 @@
+id,veredicto,linea,motivo
+C90c58e37ad,SI,76,"Acceso de escritura de shred, orden de borrado destructivo de la tecnica."
+C2ceaa025ac,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C50b76fb215,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C5661dd37cc,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C56de5dcf54,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C5cfb5f7765,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C6649f404a9,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C85b98dd503,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C8b8755cc92,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C9602ebcfb7,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cb208b241b6,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cdfb243b255,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C0b23978875,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C12a09f357a,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C485ea9da09,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C6a67efb45e,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C8fe9b6b371,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C9cda41696d,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+Ca0639dd593,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+Ca2ef66533d,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+Cbb66ee90d6,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+Cdaa17954e3,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+Ceb82a923bb,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+Cfd44752aee,NO,,"Actividad de servicios del sistema, ajena a la recoleccion con grep y cp."
+C3b00ce34ad,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.
+C6c04b43eae,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.
+C046e6c3009,SI,88,"Instalacion de la entrada con crontab -, que escribe temporal y reemplaza crontab."
+C423c17bf76,NO,,Temporal /tmp borrado por rm ajeno; ni guion ni cron_job.sh crean temporales.
+C54bfcb00b1,SI,88,"Instalacion de la entrada con crontab -, que escribe temporal y reemplaza crontab."
+C7fcd382e27,NO,,Temporal /tmp borrado por rm ajeno; ni guion ni cron_job.sh crean temporales.
+Cb63ce18b71,SI,88,"Instalacion de la entrada con crontab -, que escribe temporal y reemplaza crontab."
+Cdc30b19a6b,NO,100,"Borrado por crontab -r: retirada de la entrada, limpieza posterior a la tecnica."
+Ce5d6244641,NO,,Temporal /tmp borrado por rm ajeno; ni guion ni cron_job.sh crean temporales.
+C21a440b5ea,SI,98,"Escrituras de git en work/.git al preparar, confirmar y empujar (lineas 76-98)."
+C0164920361,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C04393e581a,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C061093111f,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+C0dd741f823,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C0f718d843c,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C0fbff17110,SI,112,passwd -l bloquea la cuenta (unica llamada a passwd que escribe).
+C11140873e1,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C11338e2070,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C1994e5f807,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C1b9d44697a,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+C21860f70ef,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C276a5e2c35,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C28af5ce80f,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C2b59c6da7b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C2f5fc2e147,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C32fe3b3fdb,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C3391e211ea,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+C3433983d65,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C34b4be5e3d,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C3711a84eec,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+C3c22508427,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C3de91da86e,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C3e320062ce,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C490ead2a4b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C4983b94dc4,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C4b039ad31d,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C4c13c4243f,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+C4cb3fec599,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C4e83477595,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C4fb3dd153f,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C519a4f7d8b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C531817bcba,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C560dbe2bfb,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C5891ad820a,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C671f56d87b,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+C69567604c5,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C6a49f3c84f,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C74eccf992f,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C798c7d5f1e,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C7adb6dc47b,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+C811293e6d6,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C81bcaed63b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C82e9486e77,SI,117,"Efecto directo de userdel -r, la eliminacion de la cuenta que realiza la tecnica."
+C86f577bc5f,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C890d1ea9ce,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C928cadbc93,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C93cf0e9707,SI,117,"Efecto directo de userdel -r, la eliminacion de la cuenta que realiza la tecnica."
+C96b680d4a4,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C9821630c0b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C9cd56348c8,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+Ca04d12b81f,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Ca2000328a9,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cb5b0a0860b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cb9b451dee6,SI,117,"Efecto directo de userdel -r, la eliminacion de la cuenta que realiza la tecnica."
+Cbb93f20bf5,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+Cbc3501f24e,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cc1d97ef36b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Ccc47ae1ca0,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cccf57d015c,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cd4e592710a,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cd990df1adb,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Ce0154a0471,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Ce274340d36,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+Ce3cf4ec693,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+Ce457732b96,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cea523a67dc,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Ced7a8c2099,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cef437c353b,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cf3e96a0847,SI,117,userdel -r modifica este fichero de cuentas en ese segundo; tambien en preparacion (useradd).
+Cf7a958782e,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cfc38be98f3,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+Cfc3d45e3f6,NO,105,"Lo produce useradd, que crea la cuenta desechable: preparacion, no retirada de acceso."
+C17e259f3d7,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.
+C2a2993a2a5,SI,68,El cambio de contrasena reescribe /etc/shadow; tambien en preparacion (useradd).
+C30a35566c8,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.
+C3a94e15050,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C4426b2eb22,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.
+C59841372d0,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C5bbd30e7c5,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.
+C5dae52defa,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.
+C9972349c3a,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.
+C9bceeb45b3,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.
+Ca25f015562,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.
+Cc7478e54da,SI,68,Efecto directo de passwd al cambiar la contrasena de la cuenta desechable.
+Ce5abbe6173,NO,,passwd no modifica este fichero; el cambio es del useradd de la preparacion.
+Ce6658672d7,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C304db1a318,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C30a0f591f0,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C4785829a94,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C52ed86a2eb,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C53209e9ab4,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C552f79c28d,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C600708b35d,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C6e1a5dc8c7,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C7206d4a53b,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C7e31b85e76,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C9d6e49899d,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+Cc88cf5c7ed,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+Cc95b884923,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+Cd023064c4f,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+Cd37e03a75a,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+Cdacc973e56,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+Cde9fff5da5,NO,"105,131",udev reacciona a losetup/mount de preparacion y comprobacion; wipefs y dd actuan sobre fichero.
+C9c1f7b2803,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.
+C69eeb87e4c,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.
+Cf77579b5df,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.
+C03a5892d24,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C09a9b145d8,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C1780306916,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C4773a27dd7,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C5cc42d67ff,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C67ab216116,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C6e674fb0b6,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C73549c931e,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C74c57c0d3a,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C881d087bf2,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C89d3c43495,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C9f86be0f8c,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+Cc364d520aa,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+Cedf158d4a1,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C0f9efee01c,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C1733009e7c,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C50222ddd20,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C5e5af46145,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C63cf3f1be2,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C6db80d39f7,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C8392fa9961,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C9437a8a721,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C9b8770f281,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+Ca21d5bdcf6,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+Cb54eb863d0,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+Cc623573b67,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+Ccbf5f122ef,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+Cddb0e131dd,NO,,udev reacciona a losetup/mount de montaje y comprobacion; el borrado dd no lo provoca.
+C017c087f36,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C02928f419c,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C07be8ad7a5,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C08fc504fb2,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C09a4b7a6c6,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C0eea968116,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C0efb46a89c,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C17ae3428a5,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C18399748a6,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C21734bce95,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C2e0137426a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C2fcec9479d,SI,98,Parada o arranque del agente provocados por el reinicio que ordena shutdown.
+C37341688b2,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C37e014d775,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C37fc44f712,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C3dfe4fdcb2,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C4064b681d0,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C43d04997fd,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C46954b1532,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C4a6a88f3f3,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C4b9819a59b,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C520da59409,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C538704abb0,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C55683c113b,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C55db48237a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C5cfd466766,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C69d89e73f3,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C6c80d2754b,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C75c7ffb22d,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C7a37d2dfc0,SI,98,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.
+C7c4d5e492e,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C7e285b8b43,SI,98,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.
+C831eb92212,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C84b4b99314,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C89133c33c8,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C94016a30c4,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C941b2e20e3,NO,,Resumen de puntuacion de la configuracion preexistente; el reinicio no la modifica.
+C9daa986f2a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Ca00d934db0,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Ca46d3636cd,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Caa7e2e71ef,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cb0c8e7a3f0,SI,98,Parada o arranque del agente provocados por el reinicio que ordena shutdown.
+Cbad44380f0,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+Cbb16d51f05,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cbc6d868b42,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cbe374ede2b,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cbea9be64fb,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cbf197d5729,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc0eac79067,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc18d43a74a,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc33177a38c,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc4d4487aea,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc60608ef90,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cd061b8600c,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cd7a3f9b9c4,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cdb8728013c,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cdcffc571bc,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Ce2fbbd692e,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Ce99ba9c245,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Ceb42b351b1,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cf15035559c,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cf45060a78b,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+Cf7aac2bccf,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cf950b8bc46,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+Cfb2c9b0dc4,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cfc9c047146,SI,98,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C061a0f9ef0,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C06d12fdee6,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C072b5fcfb1,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C08af1bc101,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C0acc31af9a,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C0f3171a0dd,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C1262a48b0e,NO,,Resumen de puntuacion de la configuracion preexistente; el reinicio no la modifica.
+C24f28b3564,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C273aca5202,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C2e91a8e193,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C335c0c2f50,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C3b7907b2f0,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C3cce5f7486,SI,95,Parada o arranque del agente provocados por el reinicio que ordena shutdown.
+C403b34d430,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C422cd9db10,SI,95,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.
+C45c753ce9c,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C4813888e5f,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C502d2b8da6,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C5401666780,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C5459366f48,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C5cf109761e,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C5e3e421ffa,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C5e9343e03b,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C67ab9e68df,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C6a7addc90e,SI,95,shutdown -r +1 hace que logind registre el apagado programado y cree nologin.
+C6cc8f2d6e9,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+C6f9e58fa8c,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C84f366dd6a,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C897ff645e2,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C8aa4de9191,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C8c09bec41e,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C8d7c312e4e,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+C8ee5bc0eb3,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+Ca03cb1ecff,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cab7ec606e3,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cac0e624d9c,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cb25a841101,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cb54da59e26,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+Cc5d52b8692,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc74c0b879d,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+Cc8952192ed,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc9097ee5c4,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cc9705f8be2,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Ccb967f0c36,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cd2788cb67b,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cdcc3568e3e,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Ce35088e69d,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca sshd y no se sabe por que cambia.
+Ce85532b687,SI,95,Parada o arranque del agente provocados por el reinicio que ordena shutdown.
+Cf884b62981,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cfb73a0ba40,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cfdf5060012,SI,95,Parte de la secuencia de apagado y arranque causada por el reinicio ordenado.
+Cb14a578846,NO,,El agente Wazuh rota su fichero de estado; actividad normal ajena al ataque.
+C3410f6e677,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C55f9713454,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cb9b5490541,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cbabe27c0e6,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cc41c80d9eb,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cc4b8d070dc,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cc8650fe9c7,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+Cd0688929a6,NO,,"Actividad propia de servicios del sistema (upower, fwupd, udev), ajena al envio HTTP."
+C04311b07d6,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C2f9dd985f1,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+C5448d5aa25,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+C596e8e9b44,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+C5d535170db,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C65ad8457cb,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+C7eb53f3b75,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+C80c8dc96b8,NO,,Registro de sudo usado para lanzar la orden; usar permisos para lanzar cuenta NO.
+C90767995c1,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+C944b26fce5,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+Ced5b3e983e,NO,104,"udev reacciona al enganchar el medio simulado (losetup), preparacion; no a la copia."
+C18a6f69103,NO,92,"rm libera el relleno al terminar: limpieza, no el agotamiento de memoria."
+Cc8dd013235,NO,,systemd gestionando sesion o unidades; ocurriria igual con cualquier guion.
+C46ae43ce4b,SI,69,"Temporal creado y borrado por rclone copy, la orden de exfiltracion."
+C4ec42a4343,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion."
+C65293cd3f3,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion."
+C90a7a47a08,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion."
+Ca3af47e9fb,NO,,systemd-logind gestionando sesiones; actividad del sistema ajena al ataque.
+Cb02790d54d,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion."
+Cb4519736e1,NO,102,"ip netns add monta el segmento de laboratorio: preparacion, no la reflexion."
+Cbcd276cf75,NO,"102-110,138","udev reacciona al montaje o retirada del veth de laboratorio, no a la reflexion."
+Cc4b8dd6884,NO,138,ip netns del en la limpieza del segmento de laboratorio.
+C38286e88a2,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.
+C38c4095fc1,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.
+C49658f0c1c,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.
+Caf9d15f592,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.
+Cc4cb788b53,NO,"81,109",udev reacciona a crear o retirar el veth de laboratorio: preparacion y limpieza.
+C79a21d2271,NO,36,Get-ChildItem para calcular hashes tras la copia: recogida de evidencias.
+C2eb2b34304,SI,22,Enumera los ficheros y abre el bucle que los cifra con AES.
+C3dffc92dae,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.
+C875ac0c5d5,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.
+C3b5f4c7196,NO,7,Copia las herramientas a la carpeta de laboratorio antes de t0: preparacion.
+Cd957b92b08,DUDA,12-13,VSS activo por list shadows (comprobacion) o delete shadows (tecnica); mismo segundo.
+Cfb83b9dc81,DUDA,12-13,VSS activo por list shadows (comprobacion) o delete shadows (tecnica); mismo segundo.
+C3b101a48cd,NO,40,Alta o baja del servicio de juguete (hora de limpieza); detenerlo no cambia claves.
+C52d0ea3294,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada."
+C6ad57639a2,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada."
+C857af0633b,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada."
+C934ebc9117,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada."
+Caeea9f522f,NO,29,"Crea el servicio de juguete que luego se detendra: preparacion, no Service Stop."
+Ce8f310b17d,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada."
+Ceceed33c8c,NO,"29,32","Deriva de crear y arrancar el servicio de juguete: preparacion, no su parada."
+C0ae9578549,SI,13,Remove-LocalUser modifica esta parte de SAM; tambien en preparacion (New-LocalUser).
+C6494a38ad9,SI,13,Remove-LocalUser modifica esta parte de SAM; tambien en preparacion (New-LocalUser).
+C6f1e77be1b,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.
+C784efe8b55,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.
+C79714bd707,SI,13,Remove-LocalUser actualiza el dominio Builtin al retirar la cuenta borrada.
+C7c4ef1b5c5,NO,11,Evento de New-LocalUser al crear la cuenta desechable: preparacion.
+C9c8ce14536,SI,13,Remove-LocalUser modifica esta parte de SAM; tambien en preparacion (New-LocalUser).
+Cd479dd6e3b,SI,13,Evento 4726 del Remove-LocalUser que realiza la retirada de acceso.
+Cfa920bf6f2,SI,13,Remove-LocalUser actualiza el dominio Builtin al retirar la cuenta borrada.
+C0ade02a229,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+C0b810e0d50,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.
+C0e4846f304,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.
+C1471e09bf1,NO,,Resultado SCA sobre politica preexistente que el reinicio no modifica.
+C1bdac869de,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C2294d99b8f,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C30a052eaeb,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+C431fc4d261,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C4514de52b7,NO,,Resumen de puntuacion de la configuracion preexistente; el reinicio no la modifica.
+C45cf4b2dfe,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+C4701453ff0,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C4ba86a41cc,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C4c2085eced,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+C4fc5ad2640,DUDA,,Reevaluacion SCA tras reinicio; el guion no toca la politica y se ignora la causa.
+C55c271ced9,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.
+C65268742fd,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.
+C6877b66aea,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+C722e98f18e,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C7ac8c3b10b,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C7b805924f6,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.
+C8350304141,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C841d63d87a,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C8da125bf2a,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C8e80104f34,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+C8fa6efe5ac,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C92b2a49220,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C92d7f85174,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+C9b1d490ce7,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+Ca0f420cdc5,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.
+Ca3d07c1a81,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+Ca45708adaa,SI,18,"Inicio de sesion del arranque posterior al reinicio ordenado, no del lanzamiento."
+Cab0f3d9ad3,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+Cbe2554a974,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+Cc7f8f126ac,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+Cca660a7a54,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+Cd22e964bac,SI,18,Evento propio del apagado o arranque provocado por el reinicio ordenado.
+Ce54765b7f1,SI,18,Servicios por usuario creados al iniciar sesion tras el reinicio ordenado.
+Ce6439ddb4c,NO,7,Copia shutdown.exe a la carpeta de laboratorio antes de t0: preparacion.
+Cea0ce3168a,SI,18,Evento 1074 generado por shutdown.exe /r de la tecnica.
+Cfc24a31557,SI,18,El agente arranca de nuevo a causa del reinicio ordenado por shutdown.
+Cff685c5044,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.
+C5a009e7510,SI,10,Inventario recursivo de ficheros: es la recoleccion de la tecnica.
+C0598eb5bdc,NO,12,Cuenta los ficheros ya copiados por robocopy: comprobacion.
+Cf553bc013f,SI,12,CopyFromScreen es la captura de pantalla de la tecnica.
+C3a51c47e5a,SI,10,"Get-Clipboard lee el portapapeles, orden central de la tecnica."
+Cdee66fb9c2,SI,7,DLL compilada por Add-Type que importa GetAsyncKeyState para el keylogger.
+C1e097cf761,NO,18,Fragmento que genera datos y arma el payload antes de t0: preparacion.
+C11ed62a813,NO,17,Enumera datos sinteticos para armar el payload antes de t0: preparacion.
+C1c8427d1bc,SI,29,"Enumera los correos que se recolectan al copiarlos (linea 32), aunque preceda t0."
+C96f96de01d,SI,28-29,"Copy-Item de Cookies y Login Data, la sustraccion de la tecnica."
+Ca9dfda97db,NO,24,"Cuenta los correos ya generados, despues de t1: evidencias."
+C10d8184f69,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+C464e139efa,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+C53a3a4345e,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+Ca176933f81,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+Cc3042f2773,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+Cc4aa9c2045,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+Ce9e29d0a32,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+Cf9247f3e92,NO,,Cambios de reglas de cortafuegos de Windows; las peticiones HTTP locales no los hacen.
+C5afa21b061,NO,33,Busca los ficheros de salida de Inveigh para comprobar y limpiar.
+C99bdf22e2e,SI,18,"CreateFromDirectory comprime los datos, orden central de la tecnica."
+Ca375ada831,NO,38,Remove-Item recursivo previo a la extraccion de verificacion: limpieza y comprobacion.
+C56558d29cb,SI,24,Compilacion del Add-Type que importa OpenProcess y WriteProcessMemory para manipular.
+C612045386b,SI,24,Compilacion del Add-Type que importa OpenProcess y WriteProcessMemory para manipular.
+C8cd4315503,NO,,Lo compila el proceso victima de juguete (ATA097_toy.ps1): preparacion.
+Ccf069b2bfa,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.
+C2ac5521e56,NO,114,Remove-Item del destino antes de copiar: limpieza previa.
+C39670f3d8f,NO,109,ReadyBoost reacciona al montar el VHD que simula el medio: preparacion.
+C6257a16075,NO,109,ReadyBoost reacciona al montar el VHD que simula el medio: preparacion.
+C0a021ac662,NO,111,ReadyBoost reacciona al montar el VHD que simula el USB: preparacion.
+C35713eb320,NO,,"Fragmento secedit de otro PowerShell (comprobacion de politicas), no pertenece al guion."
+C8503c33cfc,NO,"115,124",Recuentos de ficheros para comprobar la copia y su persistencia.
+C95d46f1efd,NO,111,ReadyBoost reacciona al montar el VHD que simula el USB: preparacion.
+Ca2d730692b,NO,,Cambio de resultado SCA; el guion no toca politicas de contrasena.
+Ccffab022fc,NO,,Fichero de arranque del PowerShell que ejecuta secedit; no son ordenes del ataque.
+C039b9780ab,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C03f9a1139a,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C05e47eca3c,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C06c760e08c,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C0a427eff6b,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C1bc2133d8a,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C4a89b95ae1,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C6a2c70747b,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C6be4bc464a,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C70bc919519,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C72bc97ccdc,NO,"16,33",Alta y retirada del recurso compartido: preparacion y limpieza.
+C72c4a8acba,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C799acb0eb3,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C7b303b3664,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C7b3cb6a8c9,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C7c4655caa5,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C8181fb1722,NO,16,New-SmbShare crea el recurso de laboratorio antes de t0: preparacion.
+C9e4e73c31a,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C9ea85e9a78,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+Ca2a5dbcf9f,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+Cb47e820a11,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+Cc4e2495261,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+Cc9c0f4f530,NO,"16,33",Alta y retirada del recurso compartido: preparacion y limpieza.
+Cd55e3998fb,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+Cdf042fbdc6,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+Ce611a93b7e,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+Cfc746df9ca,NO,16,Cortafuegos: efecto de publicar el recurso o del sistema; copiar no lo cambia.
+C5116dc1d56,SI,37,CopyFromScreen captura el formulario dentro de la secuencia de la tecnica.
+Cbd990ca6e0,NO,,Registro BAM de aplicaciones ejecutadas; actividad normal o arranque de PowerShell.
+C7a3248e3c4,SI,19,Bucle que enumera los ficheros y los sube por PUT al destino remoto.
+C3f72e6bd48,SI,16,Busqueda recursiva que alimenta la recoleccion automatizada con Copy-Item.
+C620da8a05d,SI,27,"Copy-Item reenvia el mensaje al sumidero, accion de la tecnica."

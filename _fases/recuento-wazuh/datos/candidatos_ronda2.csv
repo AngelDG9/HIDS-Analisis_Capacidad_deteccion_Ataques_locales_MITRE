@@ -1,0 +1,154 @@
+id,sistema,guion,aviso,objeto,quien,cuando
+Ca750784d15,linux,ATA014_ataque_rev.sh,Audit: Deleted: /var/lib/upower/.,/var/lib/upower/history-time-full-generic_id.dat.G3TRY3 /var/lib/upower/history-time-full-generic_id.dat /var/lib/upower/history-time-full-generic_id.dat,un proceso del sistema [upowerd],+10 s desde el arranque del guion
+C929f6759be,linux,ATA022_ataque.sh,Audit: Watch - Write access.,systemd-logind /,un proceso del sistema [systemd-logind],-0 s desde el arranque del guion
+Cf43d8c969c,linux,ATA022_ataque.sh,Audit: Watch - Write access.,systemd-logind /,un proceso del sistema [systemd-logind],+11 s desde el arranque del guion
+C015fc3831d,linux,ATA024_ataque.sh,Audit: Created: /etc/subuid.3404.,/etc/subuid.3404 /etc/subuid.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C01d9343433,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow+.,/etc/shadow+,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C036044ef37,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/shadow+ /etc/shadow /etc/shadow,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+C067191e1f2,linux,ATA024_ataque.sh,Audit: Created: /etc/group.3404.,/etc/group.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C07b765d5f0,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/shadow+ /etc/shadow /etc/shadow,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C0c464e2ea3,linux,ATA024_ataque.sh,Audit: Created: /etc/group.3373.,/etc/group.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C0e1fa19d91,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subuid.lock.,/etc/subuid.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C1102073331,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/.pwd.lock.,/etc/.pwd.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C113b40c9ba,linux,ATA024_ataque.sh,Audit: Deleted: /etc/shadow.lock.,/etc/shadow.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C119388a4c2,linux,ATA024_ataque.sh,Audit: Created: /etc/subgid.3404.,/etc/subgid.3404 /etc/subgid.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C13219b5f46,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/shadow.,/etc/shadow,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C159763eb07,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subgid.3404.,/etc/subgid.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C15a33172f1,linux,ATA024_ataque.sh,Audit: Created: /etc/group+.,/etc/group+,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C168e66a2e3,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/shadow-.,/etc/shadow-,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C1b7f164fc1,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subuid-.,/etc/subuid-,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C1b8c88aae6,linux,ATA024_ataque.sh,Audit: Deleted: /etc/shadow.3404.,/etc/shadow.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C2300a2835b,linux,ATA024_ataque.sh,Audit: Deleted: /etc/passwd.lock.,/etc/passwd.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C254545139b,linux,ATA024_ataque.sh,Successful sudo to ROOT executed.,sudo: angel : PWD=/home/angel/lab-attack/ATA024 ; USER=root ; COMMAND=/usr/bin/passwd -l tfg-victim01,un programa lanzado por el guion [sudo],-0 s desde el arranque del guion
+C2614983c83,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/shadow+ /etc/shadow /etc/shadow,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C262a2e843b,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/shadow-.,/etc/shadow-,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+C26eaf6599c,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/passwd-.,/etc/passwd-,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C2e0132aca3,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow.3373.,/etc/shadow.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C2e7a17d158,linux,ATA024_ataque.sh,Audit: Created: /etc/group.3404.,/etc/group.3404 /etc/group.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C310313ee8b,linux,ATA024_ataque.sh,Audit: Created: /etc/subgid+.,/etc/subgid+,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C3331d6fa92,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subuid.,/etc/subuid,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C348bd0490e,linux,ATA024_ataque.sh,Audit: Deleted: /etc/passwd.3373.,/etc/passwd.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C3785839761,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/shadow.,/etc/shadow,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C3797d523fd,linux,ATA024_ataque.sh,Audit: Created: /etc/gshadow.3404.,/etc/gshadow.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C3aafe4f165,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow.3373.,/etc/shadow.3373 /etc/shadow.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C3b27c46c78,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/group.,/etc/group,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C3d903fb8ef,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subgid.lock.,/etc/subgid.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C3e03625dd2,linux,ATA024_ataque.sh,Audit: Deleted: /etc/shadow.lock.,/etc/shadow.lock,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+C41c04a14fe,linux,ATA024_ataque.sh,Audit: Created: /etc/subuid.3373.,/etc/subuid.3373 /etc/subuid.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C4274f8609b,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow.3404.,/etc/shadow.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C43d3c2ac3f,linux,ATA024_ataque.sh,Audit: Created: /etc/gshadow.3373.,/etc/gshadow.3373 /etc/gshadow.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C455532729c,linux,ATA024_ataque.sh,Audit: Created: /etc/subuid+.,/etc/subuid+,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C45bf767905,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subuid-.,/etc/subuid-,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C4d8d252ebc,linux,ATA024_ataque.sh,Audit: Created: /etc/subuid+.,/etc/subuid+,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C5105656b75,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow+.,/etc/shadow+,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+C54272cddec,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/gshadow+ /etc/gshadow /etc/gshadow,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C5568e954e9,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/passwd.,/etc/passwd,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C58c6daa318,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/group+ /etc/group /etc/group,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C5e5b729342,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subgid.lock.,/etc/subgid.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C6054eb9e60,linux,ATA024_ataque.sh,Audit: Created: /etc/gshadow+.,/etc/gshadow+,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C610ee74736,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/.pwd.lock.,/etc/.pwd.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C62986247f5,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/group+ /etc/group /etc/group,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C644b8af583,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subuid.3404.,/etc/subuid.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C66544da4ed,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/gshadow-.,/etc/gshadow-,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C67b4044ec7,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/passwd+ /etc/passwd /etc/passwd,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C6fc3a296c6,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/passwd-.,/etc/passwd-,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C72538f9119,linux,ATA024_ataque.sh,Audit: Created: /etc/subgid.3373.,/etc/subgid.3373 /etc/subgid.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C7380e871ba,linux,ATA024_ataque.sh,Audit: Deleted: /etc/passwd.lock.,/etc/passwd.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C76f402bad7,linux,ATA024_ataque.sh,Audit: Deleted: /etc/group.3404.,/etc/group.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C7c0111c64b,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/shadow-.,/etc/shadow-,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C7d20ba2f56,linux,ATA024_ataque.sh,Audit: Deleted: /etc/shadow.lock.,/etc/shadow.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C80fef9dced,linux,ATA024_ataque.sh,Audit: Created: /etc/passwd+.,/etc/passwd+,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C84f3df86bd,linux,ATA024_ataque.sh,Audit: Created: /etc/passwd.3404.,/etc/passwd.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C859a23d354,linux,ATA024_ataque.sh,Audit: Deleted: /etc/shadow.3390.,/etc/shadow.3390,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+C859d805d07,linux,ATA024_ataque.sh,Audit: Deleted: /etc/gshadow.lock.,/etc/gshadow.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C8b80ed29bd,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/group-.,/etc/group-,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C8bb3c5feff,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subgid-.,/etc/subgid-,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C8d2bdbac15,linux,ATA024_ataque.sh,Audit: Deleted: /etc/gshadow.3404.,/etc/gshadow.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C8fa33c94fe,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow.3404.,/etc/shadow.3404 /etc/shadow.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C913ccd07bf,linux,ATA024_ataque.sh,Audit: Created: /etc/group+.,/etc/group+,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C917b6d8546,linux,ATA024_ataque.sh,Audit: Created: /etc/passwd.3404.,/etc/passwd.3404 /etc/passwd.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C917ec3db25,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow.3390.,/etc/shadow.3390,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+C930f94149f,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/subuid+ /etc/subuid /etc/subuid,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C9b11e79cf7,linux,ATA024_ataque.sh,Audit: Created: /etc/gshadow+.,/etc/gshadow+,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C9b526cdb93,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/passwd.,/etc/passwd,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+C9cc8219de8,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/.pwd.lock.,/etc/.pwd.lock,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+C9ff8dd2768,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/gshadow+ /etc/gshadow /etc/gshadow,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Ca64fdfb88a,linux,ATA024_ataque.sh,Audit: Deleted: /etc/shadow.3373.,/etc/shadow.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Ca7b9bfc2cd,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subgid.,/etc/subgid,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Ca7e969c2ab,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subgid.3373.,/etc/subgid.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Caa8daa6a41,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/gshadow-.,/etc/gshadow-,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cab6b2342c0,linux,ATA024_ataque.sh,Audit: Created: /etc/passwd.3373.,/etc/passwd.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cac84ceabf6,linux,ATA024_ataque.sh,Audit: Created: /etc/subuid.3373.,/etc/subuid.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Caf480e51bf,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/subgid+ /etc/subgid /etc/subgid,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cb477ef469c,linux,ATA024_ataque.sh,Audit: Created: /etc/subuid.3404.,/etc/subuid.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cba3a7e1d7f,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/gshadow.,/etc/gshadow,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cba84752608,linux,ATA024_ataque.sh,Audit: Created: /etc/subgid.3404.,/etc/subgid.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cbd85e7b63d,linux,ATA024_ataque.sh,Audit: Deleted: /etc/gshadow.lock.,/etc/gshadow.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cbe554dec20,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/gshadow.,/etc/gshadow,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cc0b261c528,linux,ATA024_ataque.sh,Audit: Deleted: /etc/gshadow.3373.,/etc/gshadow.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cc0c649c4aa,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/shadow.,/etc/shadow,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+Cc2ab084774,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subgid-.,/etc/subgid-,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cc44bb03a68,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subuid.lock.,/etc/subuid.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cc5bf8ad340,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/passwd+ /etc/passwd /etc/passwd,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cc8cd5911fb,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow+.,/etc/shadow+,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Ccd4a4671a5,linux,ATA024_ataque.sh,Audit: Created: /etc/gshadow.3373.,/etc/gshadow.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cd1de7272c2,linux,ATA024_ataque.sh,Audit: Created: /etc/group.3373.,/etc/group.3373 /etc/group.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cd302264f00,linux,ATA024_ataque.sh,Audit: Created: /etc/subgid+.,/etc/subgid+,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cd88c68b3f7,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/group.,/etc/group,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cdd33388edd,linux,ATA024_ataque.sh,Audit: Created: /etc/shadow.3390.,/etc/shadow.3390 /etc/shadow.lock,un programa lanzado por el guion [passwd],+0 s desde el arranque del guion
+Cdd963d9b2c,linux,ATA024_ataque.sh,Audit: Created: /etc/gshadow.3404.,/etc/gshadow.3404 /etc/gshadow.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cde9634ade3,linux,ATA024_ataque.sh,Audit: Created: /etc/passwd.3373.,/etc/passwd.3373 /etc/passwd.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cdf1485fc32,linux,ATA024_ataque.sh,Audit: Created: /etc/subgid.3373.,/etc/subgid.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Ce2617e7db9,linux,ATA024_ataque.sh,Audit: Created: /etc/passwd+.,/etc/passwd+,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Ce31adfddff,linux,ATA024_ataque.sh,Audit: Deleted: /etc/passwd.3404.,/etc/passwd.3404,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cea1141f2d9,linux,ATA024_ataque.sh,Audit: Deleted: /etc/group.3373.,/etc/group.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cebe4b4bab9,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/subuid+ /etc/subuid /etc/subuid,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cefaca0c2eb,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subuid.,/etc/subuid,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cf03c7c3661,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/group-.,/etc/group-,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cf695e6d3c4,linux,ATA024_ataque.sh,Audit: Deleted: /etc/subuid.3373.,/etc/subuid.3373,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cf7cf9a7057,linux,ATA024_ataque.sh,Audit: Watch - Write access: /etc/subgid.,/etc/subgid,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cfbc6bc8c9f,linux,ATA024_ataque.sh,Audit: Deleted: /etc/.,/etc/subgid+ /etc/subgid /etc/subgid,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+Cfda317e530,linux,ATA024_ataque.sh,Audit: Deleted: /etc/group.lock.,/etc/group.lock,un programa lanzado por el guion [useradd],+0 s desde el arranque del guion
+Cfe90957609,linux,ATA024_ataque.sh,Audit: Deleted: /etc/group.lock.,/etc/group.lock,un programa lanzado por el guion [userdel],+0 s desde el arranque del guion
+C9371987041,linux,ATA031_ataque.sh,Audit: Watch - Write access.,wazuh-agentd /var/ossec,un proceso del sistema [wazuh-agentd],+12 s desde el arranque del guion
+C2ad0928ac6,linux,ATA038_ataque.sh,Audit: Deleted: /dev/block/.,/dev/block/.#8:0173c6ff630aa2ea1 /dev/block/8:0 /dev/block/8:0,un proceso del sistema [udevadm],+83 s desde el arranque del guion
+C3ac4af16c5,linux,ATA038_ataque.sh,Audit: Deleted: b8:0.,/b8:0,un proceso del sistema [udevadm],+83 s desde el arranque del guion
+C421aa6a847,linux,ATA038_ataque.sh,Audit: Watch - Write access: /run/.,rm /,un proceso del sistema [rm],+60 s desde el arranque del guion
+C60182c224a,linux,ATA038_ataque.sh,Audit: Deleted: /dev/block/.,/dev/block/.#8:0ce1035a428b9be83 /dev/block/8:0 /dev/block/8:0,un proceso del sistema [udevadm],+93 s desde el arranque del guion
+C62496d7ad7,linux,ATA038_ataque.sh,Audit: Deleted: /run/udev/data/.,/run/udev/data/.#b8:0bd73b8b951dce660 /run/udev/data/b8:0 /run/udev/data/b8:0,un proceso del sistema [udevadm],+93 s desde el arranque del guion
+C89ddbaa686,linux,ATA038_ataque.sh,Audit: Deleted: /var/tmp/systemd-private-3830165b988544408f962dafb7c5a615-systemd-timedated.service-mZPIDR.,/var/tmp/systemd-private-3830165b988544408f962dafb7c5a615-systemd-timedated.service-mZPIDR,un proceso del sistema [systemd],+105 s desde el arranque del guion
+C8bde16312d,linux,ATA038_ataque.sh,Audit: Deleted: tmp.,/tmp,un proceso del sistema [systemd],+60 s desde el arranque del guion
+C91b9375f9e,linux,ATA038_ataque.sh,Audit: Deleted: /run/udev/data/.,/run/udev/data/.#b8:01c81ab5876adea81 /run/udev/data/b8:0 /run/udev/data/b8:0,un proceso del sistema [udevadm],+103 s desde el arranque del guion
+Ca0692b3693,linux,ATA038_ataque.sh,Audit: Watch - Write access: /var/log//.,rm /,un proceso del sistema [rm],+80 s desde el arranque del guion
+Caf34e894c7,linux,ATA038_ataque.sh,Audit: Deleted: b8:0.,/b8:0,un proceso del sistema [udevadm],+93 s desde el arranque del guion
+Cbbf7e81b1c,linux,ATA038_ataque.sh,Audit: Deleted: /dev/block/.,/dev/block/.#8:0e6e2949b237fa493 /dev/block/8:0 /dev/block/8:0,un proceso del sistema [udevadm],+103 s desde el arranque del guion
+Cd1ff330462,linux,ATA038_ataque.sh,Audit: Deleted: b8:0.,/b8:0,un proceso del sistema [udevadm],+103 s desde el arranque del guion
+Cdaf36ed32a,linux,ATA038_ataque.sh,Audit: Deleted: tmp.,/tmp,un proceso del sistema [systemd],+105 s desde el arranque del guion
+Cf1667a3d77,linux,ATA038_ataque.sh,Audit: Deleted: /run/udev/data/.,/run/udev/data/.#b8:030149fb75c7331ad /run/udev/data/b8:0 /run/udev/data/b8:0,un proceso del sistema [udevadm],+83 s desde el arranque del guion
+C03a1858a06,linux,ATA038_ataque_rev.sh,Audit: Deleted: /tmp/systemd-private-0254507b55694007bdbfd7632de2338e-systemd-timedated.service-iiWEqT.,/tmp/systemd-private-0254507b55694007bdbfd7632de2338e-systemd-timedated.service-iiWEqT,un proceso del sistema [systemd],+105 s desde el arranque del guion
+C0c30887683,linux,ATA038_ataque_rev.sh,Audit: Deleted: /dev/block/.,/dev/block/.#8:0aea2090ad479001f /dev/block/8:0 /dev/block/8:0,un proceso del sistema [udevadm],+83 s desde el arranque del guion
+C3861791653,linux,ATA038_ataque_rev.sh,Audit: Deleted: /run/udev/data/.,/run/udev/data/.#b8:0559838ea7b1891f1 /run/udev/data/b8:0 /run/udev/data/b8:0,un proceso del sistema [udevadm],+103 s desde el arranque del guion
+C40a1540362,linux,ATA038_ataque_rev.sh,Audit: Deleted: /dev/block/.,/dev/block/.#8:0735a1b89dbec0ddd /dev/block/8:0 /dev/block/8:0,un proceso del sistema [udevadm],+103 s desde el arranque del guion
+C60e452bf70,linux,ATA038_ataque_rev.sh,Audit: Deleted: b8:0.,/b8:0,un proceso del sistema [udevadm],+83 s desde el arranque del guion
+C641bb5e11f,linux,ATA038_ataque_rev.sh,Audit: Deleted: b8:0.,/b8:0,un proceso del sistema [udevadm],+103 s desde el arranque del guion
+C8d3ef8042f,linux,ATA038_ataque_rev.sh,Audit: Deleted: /run/udev/data/.,/run/udev/data/.#b8:00944e7125bd4d867 /run/udev/data/b8:0 /run/udev/data/b8:0,un proceso del sistema [udevadm],+93 s desde el arranque del guion
+C950571d661,linux,ATA038_ataque_rev.sh,Audit: Deleted: /run/udev/data/.,/run/udev/data/.#b8:0d65329eff0fab497 /run/udev/data/b8:0 /run/udev/data/b8:0,un proceso del sistema [udevadm],+83 s desde el arranque del guion
+Cc4a4a8bc24,linux,ATA038_ataque_rev.sh,Audit: Deleted: /dev/block/.,/dev/block/.#8:07eafcc1901675c33 /dev/block/8:0 /dev/block/8:0,un proceso del sistema [udevadm],+93 s desde el arranque del guion
+Ce5a9b8b086,linux,ATA038_ataque_rev.sh,Audit: Deleted: b8:0.,/b8:0,un proceso del sistema [udevadm],+93 s desde el arranque del guion
+C41bc5caaf0,linux,ATA048_ataque.sh,Audit: Watch - Write access.,wazuh-agentd /var/ossec,un proceso del sistema [wazuh-agentd],+22 s desde el arranque del guion
+C1a2310ca19,linux,ATA050_ataque.sh,Audit: Watch - Write access.,systemd-logind /,un proceso del sistema [systemd-logind],+11 s desde el arranque del guion
+C408bda6d2c,windows,ATA067_ataque.ps1,SessionEnv was unavailable to handle a notification event.,Application/6000 SessionEnv was unavailable to handle a notification event.,sin proceso conocido,+71 s desde el arranque del guion
+C44a381b95d,windows,ATA067_ataque.ps1,C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe created a new scripting file under Windows Temp or User data folder,C:\\Windows\\Temp\\__PSScriptPolicyTest_l443ffu4.0ia.ps1,"un proceso del sistema [powershell secedit /export /cfg $env:temp\secpol.cfg; get-content $env:temp\secpol.cfg | select-string \""passwordhistorysize\""; remove-item $env:temp\secpol.cfg]",+77 s desde el arranque del guion
+C546b71056f,windows,ATA067_ataque.ps1,C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe created a new scripting file under Windows Temp or User data folder,C:\\Windows\\Temp\\__PSScriptPolicyTest_h3kqxfmo.hpc.ps1,"un proceso del sistema [powershell secedit /export /cfg $env:temp\secpol.cfg; get-content $env:temp\secpol.cfg | select-string \""lockoutduration\""; remove-item $env:temp\secpol.cfg]",+101 s desde el arranque del guion
+C5fd2d615fd,windows,ATA067_ataque.ps1,C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe created a new scripting file under Windows Temp or User data folder,C:\\Windows\\Temp\\__PSScriptPolicyTest_r0zdna5w.dth.ps1,"un proceso del sistema [powershell secedit /export /cfg $env:temp\secpol.cfg; get-content $env:temp\secpol.cfg | select-string \""lockoutbadcount\""; remove-item $env:temp\secpol.cfg]",+103 s desde el arranque del guion
+Cb3b046d4ae,windows,ATA067_ataque.ps1,SessionEnv was unavailable to handle a notification event.,Application/6000 SessionEnv was unavailable to handle a notification event.,sin proceso conocido,+12 s desde el arranque del guion
+Cb8169b41c1,windows,ATA067_ataque.ps1,C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe created a new scripting file under Windows Temp or User data folder,C:\\Windows\\Temp\\__PSScriptPolicyTest_bxlgys0x.teb.ps1,"un proceso del sistema [powershell secedit /export /cfg $env:temp\secpol.cfg; get-content $env:temp\secpol.cfg | select-string \""maximumpasswordage\""; remove-item $env:temp\secpol.cfg]",+91 s desde el arranque del guion
+Cc706f2c986,windows,ATA067_ataque.ps1,C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe created a new scripting file under Windows Temp or User data folder,C:\\Windows\\Temp\\__PSScriptPolicyTest_yv4ajnzr.f0r.ps1,"un proceso del sistema [powershell secedit /export /cfg $env:temp\secpol.cfg; get-content $env:temp\secpol.cfg | select-string \""minimumpasswordage\""; remove-item $env:temp\secpol.cfg]",+97 s desde el arranque del guion
+Cc755679fd1,windows,ATA067_ataque.ps1,C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe created a new scripting file under Windows Temp or User data folder,C:\\Windows\\Temp\\__PSScriptPolicyTest_rnbvzawb.eip.ps1,"un proceso del sistema [powershell secedit /export /cfg $env:temp\secpol.cfg; get-content $env:temp\secpol.cfg | select-string \""resetlockoutcount\""; remove-item $env:temp\secpol.cfg]",+104 s desde el arranque del guion
+Ccad82d0403,windows,ATA067_ataque.ps1,C:\\Windows\\SysWOW64\\WindowsPowerShell\\v1.0\\powershell.exe created a new scripting file under Windows Temp or User data folder,C:\\Windows\\Temp\\__PSScriptPolicyTest_5zerump4.xja.ps1,"un proceso del sistema [powershell secedit /export /cfg $env:temp\secpol.cfg; get-content $env:temp\secpol.cfg | select-string \""minimumpasswordlength\""; remove-item $env:temp\secpol.cfg]",+99 s desde el arranque del guion
+C01fb9cd6d9,windows,ATA073_ataque.ps1,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\0lfbmfpl\\0lfbmfpl.dll,"un programa lanzado por el guion [\""c:\windows\system32\windowspowershell\v1.0\powershell.exe\"" -version 5.1 -s -nologo -noprofile]",+9 s desde el arranque del guion
+C5cf55435c8,windows,ATA073_ataque.ps1,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\25uqwm0l\\25uqwm0l.dll,"un programa lanzado por el guion [\""c:\windows\microsoft.net\framework64\v4.0.30319\csc.exe\"" /noconfig /fullpaths @\""c:\users\angel\appdata\local\temp\25uqwm0l\25uqwm0l.cmdline\""]",+2 s desde el arranque del guion
+C792d02492d,windows,ATA073_ataque.ps1,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\25uqwm0l\\25uqwm0l.dll,"el propio proceso del guion [powershell -noprofile -executionpolicy bypass -file \""c:\lab-attack\ata073\ata073_ataque.ps1\""]",+1 s desde el arranque del guion
+C091b11c905,windows,ATA097_ataque.ps1,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\o4cmgqth\\o4cmgqth.dll,"el propio proceso del guion [powershell -noprofile -executionpolicy bypass -file \""c:\lab-attack\ata097\ata097_ataque.ps1\""]",+4 s desde el arranque del guion
+Cab4b88fb1b,windows,ATA097_ataque.ps1,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\4gsq4w1r\\4gsq4w1r.dll,"un programa lanzado por el guion [\""c:\windows\microsoft.net\framework64\v4.0.30319\csc.exe\"" /noconfig /fullpaths @\""c:\users\angel\appdata\local\temp\4gsq4w1r\4gsq4w1r.cmdline\""]",+4 s desde el arranque del guion
+Ce2c1261036,windows,ATA097_ataque.ps1,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\4gsq4w1r\\4gsq4w1r.dll,"un programa lanzado por el guion [\""c:\windows\system32\windowspowershell\v1.0\powershell.exe\"" -noprofile -executionpolicy bypass -file c:\lab-attack\ata097\ata097_toy.ps1]",+2 s desde el arranque del guion

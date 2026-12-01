@@ -39,19 +39,20 @@ linux,80791,/systemd,50,122,Audit: Deleted: systemd.,/systemd
 linux,80791,/units,50,122,Audit: Deleted: units.,/units
 linux,80791,/xdg-desktop-autostart.target.wants,50,121,Audit: Deleted: xdg-desktop-autostart.target.wants.,/xdg-desktop-autostart.target.wants
 linux,5502,(sd-pam): pam_unix(systemd-user:session): session closed for user angel,40,61,PAM: Login session closed.,(sd-pam): pam_unix(systemd-user:session): session closed for user angel
-linux,80780,systemd-logind ,30,42,Audit: Watch - Write access.,systemd-logind 
+linux,80780,systemd-logind ,29,39,Audit: Watch - Write access.,systemd-logind 
 linux,80780,cron ,11,14,Audit: Watch - Write access.,cron 
 linux,5501,sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=N),8,84,PAM: Login session opened.,sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
 linux,5502,sudo: pam_unix(sudo:session): session closed for user root,8,84,PAM: Login session closed.,sudo: pam_unix(sudo:session): session closed for user root
-linux,80780,udevadm ,8,1100,Audit: Watch - Write access.,udevadm 
+linux,80780,udevadm ,8,1073,Audit: Watch - Write access.,udevadm 
 linux,80782,rm /home/angel/lab-attack/ataN,8,20,Audit: Watch - Write access: /home/angel/lab-attack/ATA055/.,rm /home/angel/lab-attack/ATA055
 linux,80782,udevadm /,7,3092,Audit: Watch - Write access: /run/udev/data/.,udevadm /
-linux,80780,wazuh-agentd ,5,5,Audit: Watch - Write access.,wazuh-agentd 
 linux,80780,systemd ,4,12,Audit: Watch - Write access.,systemd 
 linux,5402,sudo:    angel : pwd=/home/angel/lab-attack/ataN ; user=root ; command=/usr/bin/bash ataN_ataque.sh,3,6,Successful sudo to ROOT executed.,sudo: angel : PWD=/home/angel/lab-attack/ATA055 ; USER=root ; COMMAND=/usr/bin/bash ATA055_ataque.sh
 linux,5402,sudo:    angel : pwd=/home/angel/lab-attack/ataN ; user=root ; command=/usr/sbin/losetup -d /dev/loop0,3,14,Successful sudo to ROOT executed.,sudo: angel : PWD=/home/angel/lab-attack/ATA044 ; USER=root ; COMMAND=/usr/sbin/losetup -d /dev/loop0
 linux,591,log file rotated.,3,5,Log file rotated.,Log file rotated.
 linux,80780,/run/lock/power_override/fwupd.lock,3,3,Audit: Watch - Write access.,/run/lock/power_override/fwupd.lock
+linux,80780,udevadm /,3,27,Audit: Watch - Write access.,udevadm /
+linux,80780,wazuh-agentd ,3,3,Audit: Watch - Write access.,wazuh-agentd 
 linux,80781,sed /home/angel/lab-attack/ataN,3,24,Audit: Watch - Write access: null.,sed /home/angel/lab-attack/ATA032
 linux,80782,systemd-executor /,3,3,Audit: Watch - Write access: /etc/.,systemd-executor /
 linux,80791,/37,3,5,Audit: Deleted: 37.,/37
@@ -446,4 +447,4 @@ windows,752,hkey_local_machine\system\currentcontrolset\services\devicesflowuser
 windows,752,hkey_local_machine\system\currentcontrolset\services\devicesflowusersvc_* type,6,6,Registry Value Entry Added to the System,HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\DevicesFlowUserSvc_7e1be Type
 windows,752,hkey_local_machine\system\currentcontrolset\services\devicesflowusersvc_*\security security,6,6,Registry Value Entry Added to the System,HKEY_LOCAL_MACHINE\System\CurrentControlSet\Services\DevicesFlowUserSvc_7e1be\Security Security
 windows,60702,application/N the vss service is shutting down due to idle timeout.,3,5,The VSS service is shutting down due to idle timeout.,Application/8224 The VSS service is shutting down due to idle timeout.
-windows,92213,c:\users\angel\appdata\local\temp\*\*.cmdline,3,9,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\1yepatlb\\1yepatlb.cmdline
+windows,92213,c:\users\angel\appdata\local\temp\*\*.cmdline,3,10,Executable file dropped in folder commonly used by malware,C:\\Users\\angel\\AppData\\Local\\Temp\\grwuklfr\\grwuklfr.cmdline

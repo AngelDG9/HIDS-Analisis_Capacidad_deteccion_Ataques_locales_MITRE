@@ -154,8 +154,31 @@ def lineas_que_disparan(patron, bloque, original="", maximo=6):
     return trozos[:3]
 
 
+SEPARACION_MOMENTOS = 10.0  # segundos
+
+
+def clave_grupo(a):
+    """Lo que debe coincidir para que dos alertas compartan juicio: aviso, objeto y QUIEN lo causo."""
+    return R.clave_fondo(a) + (a["origen"], P.normalizar_objeto(a["orden"])[:300])
+
+
+def marcar_momentos(alertas):
+    """Dentro de una ventana, alertas con la misma clave separadas mas de 10 s son sucesos distintos."""
+    por_clave = collections.defaultdict(list)
+    for a in alertas:
+        if a["grupo"] == "R5_candidato":
+            por_clave[clave_grupo(a)].append(a)
+    for lista in por_clave.values():
+        momento, anterior = 0, None
+        for a in sorted(lista, key=lambda x: float("-inf") if x["seg"] is None else x["seg"]):
+            if anterior is not None and a["seg"] is not None and a["seg"] - anterior > SEPARACION_MOMENTOS:
+                momento += 1
+            anterior = a["seg"] if a["seg"] is not None else anterior
+            a["momento"] = momento
+
+
 def id_candidato(plataforma, guion, a):
-    k = "%s|%s|%s|%s" % (plataforma, guion, R.clave_fondo(a)[0], R.clave_fondo(a)[1])
+    k = "|".join((plataforma, guion) + clave_grupo(a) + (str(a["momento"]),))
     return "C" + hashlib.sha1(k.encode("utf-8")).hexdigest()[:10]
 
 
@@ -175,6 +198,8 @@ def main(argv=None) -> int:
             ventanas.append(extraer_ventana(plataforma, tag))
         print(plataforma, "ventanas:", sum(1 for v in ventanas if v["plataforma"] == plataforma), flush=True)
     R.aplicar_fondo(ventanas)
+    for v in ventanas:
+        marcar_momentos(v["alertas"])
 
     with gzip.GzipFile(os.path.join(a.out, "rastro.jsonl.gz"), "wb", mtime=0) as gz:
         for v in ventanas:

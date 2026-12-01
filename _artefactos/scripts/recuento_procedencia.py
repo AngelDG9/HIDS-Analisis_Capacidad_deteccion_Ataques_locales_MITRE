@@ -89,8 +89,8 @@ def normalizar_objeto(texto):
     # partes aleatorias que el sistema pone en nombres de objetos (si no, el ruido repetido no se reconoce)
     s = re.sub(r"\.#[\w.-]*?[0-9a-f]{8,}", ".#*", s)                                # temporales de systemd
     s = re.sub(r"(?<=[a-z])_[0-9a-f]{5,6}(?=$|[\\ /\]\"'])", "_*", s)               # servicios por usuario de Windows
-    s = re.sub(r"(\\temp\\)(?=[a-z0-9]{8}[\\.])(?=[a-z0-9]*\d|[a-z]{8}\.)[a-z0-9]{8}", r"\1*", s)  # temporales de compilacion
-    s = re.sub(r"(\\\*\\)[a-z0-9]{8}(?=\.)", r"\1*", s)
+    # temporales de compilacion de .NET: carpeta y fichero de 8 caracteres al azar bajo Temp (con o sin cifras)
+    s = re.sub(r"(\\temp\\)[a-z0-9]{8}\\[a-z0-9]{8}(?=\.)", r"\1*\\*", s)
     s = re.sub(r"(?<=/run/systemd/sessions/)\d+|(?<=/run/systemd/users/)\d+|(?<=session-)\d+|(?<=session )\d+", "N", s)
     s = re.sub(r"[0-9a-f]{16,}", "*", s)
     s = re.sub(r"\d{3,}", "N", s)
@@ -124,6 +124,16 @@ def _audit_arg(full_log, n):
         return bytes.fromhex(m.group(2)).decode("utf-8", "replace")
     except ValueError:
         return m.group(2)
+
+
+def _audit_cwd(a, full_log):
+    """Carpeta de trabajo del suceso: la del decodificador o, si falta, la de la linea original (type=CWD)."""
+    if a.get("cwd"):
+        return a["cwd"]
+    m = re.search(r'type=CWD msg=audit\([^)]*\):\s+cwd=(?:"([^"]*)"|([0-9A-F]{4,}))', full_log or "")
+    if not m:
+        return ""
+    return m.group(1) if m.group(1) is not None else bytes.fromhex(m.group(2)).decode("utf-8", "replace")
 
 
 def _audit_orden(full_log):
@@ -169,6 +179,7 @@ class Linux:
             if a:
                 t, serie = _audit_msg(d.get("full_log", ""))
                 if t is not None:
+                    a = dict(a, cwd=_audit_cwd(a, d.get("full_log", "")))
                     eventos.append((t, serie, a, d.get("full_log", "")))
         eventos.sort(key=lambda e: (e[0], e[1]))
         self.sesiones_ssh = {a.get("session") for _t, _s, a, _f in eventos
@@ -227,6 +238,7 @@ class Linux:
             fl = d.get("full_log", "")
             s = d.get("syscheck")
             if a.get("pid"):
+                a = dict(a, cwd=_audit_cwd(a, fl))
                 t, _ = _audit_msg(fl)
                 es_exec = a.get("syscall") in ("59", "322") or "type=EXECVE" in fl
                 clase = self._origen_pid(a.get("pid")) or self._origen_pid(a.get("ppid"))
