@@ -1,11 +1,17 @@
 ---
 nombre: Control de validez de todos los ataques y repeticion de los que no se ejecutaron (Windows)
 fecha: 2026-12-01
-estado: PLAN ESCRITO, SIN EJECUTAR. El usuario autorizo el plan; encender maquinas y atacar espera su visto bueno.
+estado: PASOS 0-4 HECHOS (validez.md); CAMPANA EN CURSO desde 2026-12-01. El usuario delego la decision de la lista y autorizo encender maquinas.
 depende_de: _fases/recuento-wazuh/RESULTADO.md · _fases/repetir-windows/autoevaluacion.md
 ---
 
 # Plan: `repetir-windows`
+
+## Decisiones del 1-dic (el usuario delega: «hazlo tú todo»)
+- **Lista a repetir** (validez.md): los 10 de Windows y **ATA049** (Linux, en Wazuh; en Velociraptor Linux solo si el servidor se puede levantar sin tocar su configuracion). ATA063 queda parcial y declarado.
+- **Por que ATA049 se repite y otros parciales no:** su fallo es del laboratorio (receptor equivocado), no de la tecnica. Se repite con el MISMO guion; solo cambia el receptor a `sink_webdav.py` en el puerto 9090.
+- **Orden:** primero los 3 testigos (ATA070, 061, 069) en Windows; si reproducen el 20-nov, los 10. Despues ATA049 en Linux.
+- **Programas:** `orquestar_repeticion_windows.py` y `orquestar_repeticion_linux.py` (envuelven los originales sin tocarlos; copia de material por caso, control de validez, registros de los receptores, comprobaciones de misma maquina).
 
 ## Para qué
 Tener la medida de Windows **completa y válida**, y que **ningún ataque, de ningún sistema, cuente sin prueba de que funcionó**.
