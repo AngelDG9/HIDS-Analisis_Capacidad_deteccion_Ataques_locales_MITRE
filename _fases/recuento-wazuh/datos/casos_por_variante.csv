@@ -1,4 +1,4 @@
-# recuento-wazuh | rastro_sha256=6c141a10e152ecc52952e3dd4b369831951ea0120ef3e0f8b124e45ebc50167c | juicios_evaluador1_sha256=8f31fd83b3a83b58a07b1bba9a1bd1c6a43e9fe43a4b51efbc08e32b671881b5 | juicios_evaluador2_sha256=cad571157c104480527be7bdbe9f43c71d289d80d7804f87f3f1313516fe688d | listas_evaluador1_sha256=27fdf1e629a8eb915c0946118e7962269a4729bd31432e7fbe6e6c9e9ad25ec5 | listas_evaluador2_sha256=1d7ce75913e62d93f5cbc96b5066a00bcd918c32355e603640e199ae4924914e
+# recuento-wazuh | rastro_sha256=8f5bb4d12329ec2c867240e66464ea60289957f2c769cbd3724bc1a046888850 | juicios_evaluador1_sha256=cc15e05f3d5d2ee909d5e307595c4a20f7990acb9f2762f63879e9f59e481477 | juicios_evaluador2_sha256=5f67605f6d10c20293c8cdbb75d01c3485a5268563bcaa5995d9ecc2ddd90540 | listas_evaluador1_sha256=27fdf1e629a8eb915c0946118e7962269a4729bd31432e7fbe6e6c9e9ad25ec5 | listas_evaluador2_sha256=1d7ce75913e62d93f5cbc96b5066a00bcd918c32355e603640e199ae4924914e
 plataforma,ata_id,variante,ventana,tag,N0,N3,N7,N10,N12,n_alertas,rule_ids
 linux,ATA001,principal,canonica,ATA001_iter1,1,1,0,0,0,2,80792
 linux,ATA001,principal,segunda,ATA001_iter2,1,1,0,0,0,2,80792
@@ -750,16 +750,16 @@ windows,ATA064,con-ficheros-lab,canonica,ATA064_iter1,1,1,1,0,0,9,550 553 554
 windows,ATA064,con-ficheros-lab,segunda,ATA064_iter2,1,1,1,0,0,9,550 553 554
 windows,ATA064,sin-texto-de-guiones,canonica,ATA064_iter1,0,0,0,0,0,0,
 windows,ATA064,sin-texto-de-guiones,segunda,ATA064_iter2,0,0,0,0,0,0,
-windows,ATA065,principal,canonica,ATA065_iter1,1,1,1,0,0,1,60111
-windows,ATA065,principal,segunda,ATA065_iter2,1,1,1,0,0,1,60111
-windows,ATA065,alta,canonica,ATA065_iter1,1,1,1,0,0,6,594 60111 750
-windows,ATA065,alta,segunda,ATA065_iter2,1,1,1,0,0,6,594 60111 750
-windows,ATA065,con-interpretes,canonica,ATA065_iter1,1,1,1,0,0,1,60111
-windows,ATA065,con-interpretes,segunda,ATA065_iter2,1,1,1,0,0,1,60111
-windows,ATA065,con-ficheros-lab,canonica,ATA065_iter1,1,1,1,0,0,6,550 554 60111
-windows,ATA065,con-ficheros-lab,segunda,ATA065_iter2,1,1,1,0,0,6,550 554 60111
-windows,ATA065,sin-texto-de-guiones,canonica,ATA065_iter1,1,1,1,0,0,1,60111
-windows,ATA065,sin-texto-de-guiones,segunda,ATA065_iter2,1,1,1,0,0,1,60111
+windows,ATA065,principal,canonica,ATA065_iter1,1,1,1,0,0,2,60111 60160
+windows,ATA065,principal,segunda,ATA065_iter2,1,1,1,0,0,2,60111 60160
+windows,ATA065,alta,canonica,ATA065_iter1,1,1,1,0,0,7,594 60111 60160 750
+windows,ATA065,alta,segunda,ATA065_iter2,1,1,1,0,0,7,594 60111 60160 750
+windows,ATA065,con-interpretes,canonica,ATA065_iter1,1,1,1,0,0,2,60111 60160
+windows,ATA065,con-interpretes,segunda,ATA065_iter2,1,1,1,0,0,2,60111 60160
+windows,ATA065,con-ficheros-lab,canonica,ATA065_iter1,1,1,1,0,0,7,550 554 60111 60160
+windows,ATA065,con-ficheros-lab,segunda,ATA065_iter2,1,1,1,0,0,7,550 554 60111 60160
+windows,ATA065,sin-texto-de-guiones,canonica,ATA065_iter1,1,1,1,0,0,2,60111 60160
+windows,ATA065,sin-texto-de-guiones,segunda,ATA065_iter2,1,1,1,0,0,2,60111 60160
 windows,ATA066,principal,canonica,ATA066_iter1,0,0,0,0,0,0,
 windows,ATA066,principal,segunda,ATA066_iter2,0,0,0,0,0,0,
 windows,ATA066,alta,canonica,ATA066_iter1,0,0,0,0,0,0,
@@ -830,16 +830,16 @@ windows,ATA072,con-ficheros-lab,canonica,ATA072_iter1,1,1,1,0,0,5,550 554 91824
 windows,ATA072,con-ficheros-lab,segunda,ATA072_iter2,1,1,1,0,0,5,550 554 91824
 windows,ATA072,sin-texto-de-guiones,canonica,ATA072_iter1,0,0,0,0,0,0,
 windows,ATA072,sin-texto-de-guiones,segunda,ATA072_iter2,0,0,0,0,0,0,
-windows,ATA073,principal,canonica,ATA073_iter1,1,1,1,1,1,3,92213
-windows,ATA073,principal,segunda,ATA073_iter2,1,1,1,1,1,3,92213
-windows,ATA073,alta,canonica,ATA073_iter1,1,1,1,1,1,6,67027 92006 92213
-windows,ATA073,alta,segunda,ATA073_iter2,1,1,1,1,1,6,67027 92006 92213
-windows,ATA073,con-interpretes,canonica,ATA073_iter1,1,1,1,1,1,5,67027 92027 92213
-windows,ATA073,con-interpretes,segunda,ATA073_iter2,1,1,1,1,1,5,67027 92027 92213
-windows,ATA073,con-ficheros-lab,canonica,ATA073_iter1,1,1,1,1,1,5,554 92213
-windows,ATA073,con-ficheros-lab,segunda,ATA073_iter2,1,1,1,1,1,5,554 92213
-windows,ATA073,sin-texto-de-guiones,canonica,ATA073_iter1,1,1,1,1,1,3,92213
-windows,ATA073,sin-texto-de-guiones,segunda,ATA073_iter2,1,1,1,1,1,3,92213
+windows,ATA073,principal,canonica,ATA073_iter1,1,1,1,1,1,2,92213
+windows,ATA073,principal,segunda,ATA073_iter2,1,1,1,1,1,2,92213
+windows,ATA073,alta,canonica,ATA073_iter1,1,1,1,1,1,5,67027 92006 92213
+windows,ATA073,alta,segunda,ATA073_iter2,1,1,1,1,1,5,67027 92006 92213
+windows,ATA073,con-interpretes,canonica,ATA073_iter1,1,1,1,1,1,4,67027 92027 92213
+windows,ATA073,con-interpretes,segunda,ATA073_iter2,1,1,1,1,1,4,67027 92027 92213
+windows,ATA073,con-ficheros-lab,canonica,ATA073_iter1,1,1,1,1,1,4,554 92213
+windows,ATA073,con-ficheros-lab,segunda,ATA073_iter2,1,1,1,1,1,4,554 92213
+windows,ATA073,sin-texto-de-guiones,canonica,ATA073_iter1,1,1,1,1,1,2,92213
+windows,ATA073,sin-texto-de-guiones,segunda,ATA073_iter2,1,1,1,1,1,2,92213
 windows,ATA074,principal,canonica,ATA074_iter1,1,1,0,0,0,1,67027
 windows,ATA074,principal,segunda,ATA074_iter2,1,1,0,0,0,1,67027
 windows,ATA074,alta,canonica,ATA074_iter1,1,1,0,0,0,1,67027
@@ -1070,16 +1070,16 @@ windows,ATA096,con-ficheros-lab,canonica,ATA096_iter1,1,1,1,0,0,3,550 554
 windows,ATA096,con-ficheros-lab,segunda,ATA096_iter2,1,1,1,0,0,3,550 554
 windows,ATA096,sin-texto-de-guiones,canonica,ATA096_iter1,0,0,0,0,0,0,
 windows,ATA096,sin-texto-de-guiones,segunda,ATA096_iter2,0,0,0,0,0,0,
-windows,ATA097,principal,canonica,ATA097_iter1,1,1,1,1,1,1,92213
-windows,ATA097,principal,segunda,ATA097_iter2,1,1,1,1,1,1,92213
-windows,ATA097,alta,canonica,ATA097_iter1,1,1,1,1,1,5,67027 92006 92213
-windows,ATA097,alta,segunda,ATA097_iter2,1,1,1,1,1,5,67027 92006 92213
-windows,ATA097,con-interpretes,canonica,ATA097_iter1,1,1,1,1,1,2,67027 92213
-windows,ATA097,con-interpretes,segunda,ATA097_iter2,1,1,1,1,1,2,67027 92213
-windows,ATA097,con-ficheros-lab,canonica,ATA097_iter1,1,1,1,1,1,9,550 554 92213
-windows,ATA097,con-ficheros-lab,segunda,ATA097_iter2,1,1,1,1,1,10,550 554 92213
-windows,ATA097,sin-texto-de-guiones,canonica,ATA097_iter1,1,1,1,1,1,1,92213
-windows,ATA097,sin-texto-de-guiones,segunda,ATA097_iter2,1,1,1,1,1,1,92213
+windows,ATA097,principal,canonica,ATA097_iter1,1,1,1,1,1,2,92213
+windows,ATA097,principal,segunda,ATA097_iter2,1,1,1,1,1,2,92213
+windows,ATA097,alta,canonica,ATA097_iter1,1,1,1,1,1,6,67027 92006 92213
+windows,ATA097,alta,segunda,ATA097_iter2,1,1,1,1,1,6,67027 92006 92213
+windows,ATA097,con-interpretes,canonica,ATA097_iter1,1,1,1,1,1,3,67027 92213
+windows,ATA097,con-interpretes,segunda,ATA097_iter2,1,1,1,1,1,3,67027 92213
+windows,ATA097,con-ficheros-lab,canonica,ATA097_iter1,1,1,1,1,1,10,550 554 92213
+windows,ATA097,con-ficheros-lab,segunda,ATA097_iter2,1,1,1,1,1,11,550 554 92213
+windows,ATA097,sin-texto-de-guiones,canonica,ATA097_iter1,1,1,1,1,1,2,92213
+windows,ATA097,sin-texto-de-guiones,segunda,ATA097_iter2,1,1,1,1,1,2,92213
 windows,ATA098,principal,canonica,ATA098_iter1,0,0,0,0,0,0,
 windows,ATA098,principal,segunda,ATA098_iter2,0,0,0,0,0,0,
 windows,ATA098,alta,canonica,ATA098_iter1,0,0,0,0,0,0,

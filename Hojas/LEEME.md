@@ -2,23 +2,24 @@
 
 Estado y cifras: [`../docs/datos.md`](../docs/datos.md). No renombrar ni editar: hay huellas y programas que las usan.
 
-## Resultados de Wazuh
-| Tabla | Linux | Windows |
+## Resultados de Wazuh (vigentes)
+| Tabla | Linux | Windows (⚠️ **provisional**: 10 casos sin ejecutar, contados en N=54) |
 |---|---|---|
-| T2 ataques | ✅ `T2_ataques_v2.csv` (⚠️ nivel 7+) | ⚠️ `T2_ataques_windows_v2.csv` |
-| T3 actividad normal | ✅ `T3_legitimo.csv` | ✅ `T3_legitimo_windows.csv` (⚠️ solo la columna `doble_uso`) |
-| T4 rendimiento | ✅ `T4_rendimiento_v2.csv` (⚠️ nivel 7+) | ⚠️ `T4_rendimiento_windows_v2.csv` |
-| T5 poda y doble uso | ✅ `T5_pruning_v2.csv`, `T5_steps_v2.csv`, `T5_doble_uso_v2.csv` (⚠️ nivel 7+) | ⚠️ `T5_pruning_windows_v2.csv`, `T5_steps_windows_v2.csv`, `T5_doble_uso_windows_v2.csv` |
-| Linux ↔ Windows | ⚠️ `comparacion_linux_windows_v2.csv` | |
+| T2 ataques | ✅ `T2_ataques_v3.csv` | `T2_ataques_windows_v3.csv` |
+| T3 actividad normal | ✅ `T3_legitimo.csv` | ✅ `T3_legitimo_windows.csv` (no depende de los ataques, salvo la columna `doble_uso`: ignorarla) |
+| T4 rendimiento | ✅ `T4_rendimiento_v3.csv` | `T4_rendimiento_windows_v3.csv` |
+| T5 poda y doble uso | ✅ `T5_pruning_v3.csv`, `T5_steps_v3.csv`, `T5_doble_uso_v3.csv` | `T5_pruning_windows_v3.csv`, `T5_steps_windows_v3.csv`, `T5_doble_uso_windows_v3.csv` |
+| Linux ↔ Windows | ⚠️ `comparacion_linux_windows_v3.csv` (provisional por Windows) | |
 
-En `T4_rendimiento_windows_v2.csv` la fila del número de casos arrastra un «N = 55» delante de los 54: revisarlo al recontar.
-
-`T3_legitimo.csv` toma su columna `doble_uso` de la tabla antigua `T5_doble_uso.csv` (lo dice su cabecera): revisarlo al recontar.
+- Las `*_v3_alta` son la variante «alta» (basta un evaluador).
+- La columna `doble_uso` de las dos T3 viene de tablas antiguas: para el doble uso vigente usar `T5_doble_uso*_v3.csv`.
+- En `T4_rendimiento_windows_*` la fila del número de casos arrastra un «N = 55» delante de los 54.
 
 Velociraptor no tiene tablas aquí todavía: sus resultados están en `Dataset/Ataques/Resultados/Velociraptor/`.
 
 ## 🕰️ Versiones antiguas (no usar como resultado)
-Los ataques «v1» se lanzaban por conexión remota; los «v2» (vigentes) desde dentro de la máquina.
+Los ataques «v1» se lanzaban por conexión remota; los de la repetición («v2», que son los datos vigentes) desde dentro de la máquina. El sufijo «v3» es el **recuento** nuevo sobre esos mismos datos.
+- **todas las `*_v2.csv`** (recuento anterior; se conservan para explicar el cambio)
 - `T2_ataques.csv`, `T4_rendimiento.csv`, `T5_pruning.csv`, `T5_steps.csv`, `T5_doble_uso.csv` (Linux v1)
 - todo lo `*_windows.csv` de T2, T4 y T5 sin `_v2` (primera tanda de 32 casos) y todo lo `*_windows_b2*` (v1 de 54 casos, con sus pilotos y variantes). **Excepción: `T3_legitimo_windows.csv` es vigente**
 - `T2_ataques_windows_sens_*` (32 casos; aunque uno se llame `catalogo_v2`, es antiguo)

@@ -20,8 +20,8 @@ TFG: **capacidad de detección de ataques locales (MITRE ATT&CK) con dos HIDS, W
 ## Normas que no se saltan
 1. **No te fíes de la documentación** (tampoco de esta): comprueba contra datos, programas o la máquina real. Si algo sale solo de un documento, dilo.
 2. **No empieces un bloque nuevo sin que lo pida.** Cada bloque: nombre → plan en `_fases/<nombre>/plan.md` → commit y push → explicarlo en fácil → aprobación → ejecutar → verificar → resultado.
-3. **Máxima comparabilidad** (Linux ↔ Windows, Wazuh ↔ Velociraptor): antes de diseñar, revisa cómo se hizo lo anterior. Si cambia cómo se puntúa una herramienta, se aplica a las dos o se dan las dos cifras.
-4. **Se guardan todos los datos crudos.** Nada se borra ni se descarta en silencio.
+3. **Máxima comparabilidad** (Linux ↔ Windows, Wazuh ↔ Velociraptor): antes de diseñar, revisa cómo se hizo lo anterior. Qué cuenta como detección lo fija la **regla de pertenencia causal** (`docs/normas-y-trampas.md`). Si cambia cómo se puntúa una herramienta, se aplica a las dos o se dan las dos cifras.
+4. **Se guardan todos los datos crudos.** Nada se borra ni se descarta en silencio. **Un ataque no está hecho hasta comprobar en su salida que se ejecutó.**
 5. **El repositorio es público a propósito** (para que sirva a otros alumnos de esta línea de investigación): nada de secretos ni datos privados en git. **La contraseña de las VMs no se escribe en ningún sitio** (ficheros, git, registro, argumentos, tareas programadas, memoria). Solo como variable de entorno `TFG_MANAGER_PW` del proceso. Los zips del servidor de Velociraptor llevan claves: **nunca a git**.
 6. **No edites ni muevas** lo que ya existe en `Dataset/`, `Soporte/`, `Bitacora/`, `Hojas/` y `_fases/` antiguos: muchos ficheros están sellados. Los resultados nuevos van en ficheros nuevos; si un plan aprobado necesita cambiar algo existente, antes se aplican los cuidados de huellas. En este repositorio, **ni `git checkout`, `stash`, `reset` ni clonarlo para trabajar**.
 7. **Commit y push por hito.** No apagues el PC si no lo pide. Sin que lo pida, **nunca** `git clean` ni borrar máquinas virtuales o sus fotos.

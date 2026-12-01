@@ -30,6 +30,9 @@ Muchos ficheros llevan su **huella `sha256`** anotada en otro; se calcula sobre 
 - **Sellados:** `Soporte/Metrica/` (métrica congelada) · `Soporte/Laboratorio/legitimo_72h/sha256sums.txt` · `.../legitimo_72h_vr/sha256sums_vr.txt` · `.../windows/ataques/*sha256sums.txt` · los `MANIFEST*` de las evidencias. Antes de editar un fichero, buscar su ruta en ellos.
 - Más de 170 documentos `.md` tienen su huella citada (fichas de ataque y de laboratorio): **no se retocan**.
 
+## Qué cuenta como detección
+**Regla de pertenencia causal v1** (Wazuh; usar la misma en Velociraptor): `_fases/recuento-wazuh/plan.md` y `Soporte/Metrica/anexo_pertenencia_causal.md`. Cambiarla obliga a aplicarla a todo o dar las dos cifras.
+
 ## Antes de añadir reglas (C2/C3)
 Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar cualquiera hay que pasar `_artefactos/scripts/preflight_enmascaramiento.py` (**solo si termina en 0** se despliega) y declarar los solapamientos. Norma: apartado 9 de `Soporte/Wazuh/Configuracion/rulesets_diseno.md`.
 
@@ -55,6 +58,10 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 ### Al medir
 | Trampa | Qué hacer |
 |---|---|
+| **Una ventana «OK» no significa que el ataque ocurriera:** 10 guiones de Windows se pararon y se dieron por buenos porque había datos | La campaña debe **leer la salida de cada guion y fallar** si se paró o no logró su efecto. Comprobador: `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` |
+| Al repetir una campaña se perdió el **paso de copiar programas y ficheros** de cada ataque | Comparar los pasos de preparación con la campaña anterior |
+| Al agrupar avisos para juzgarlos se juntaron **causas distintas** | Un grupo = mismo aviso, objeto, causante, momento y ejecución |
+| Comparar las **dos repeticiones** destapa fallos del programa que puntúa | Mirar siempre los casos que difieren |
 | El **lanzador y la preparación** provocan avisos dentro de la ventana (Wazuh Windows; también en una prueba de reglas sobre Velociraptor) | Contar **solo lo que provoca el árbol de procesos del ataque**, cortando por la hora del suceso |
 | Al arrancar, el agente de Wazuh repite su **revisión de seguridad** (reglas `19010/19011`) y puede parecer una detección | Tratarlas como ruido del laboratorio |
 | La **vigilancia de ficheros** compara con lo último que vio: puede avisar de cambios de la preparación o antiguos | Mirar la fecha de modificación de cada fichero avisado |

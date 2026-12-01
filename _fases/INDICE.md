@@ -51,7 +51,12 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | `windows-legit-prep` | Preparación del equivalente en Windows | 🔧 |
 | `windows-legit` | **72 h de Windows válidas** (17–20 nov); plan con la lista M-1…M-23 para la memoria | ✅ |
 | `analisis-windows-legit` | Programa de análisis de Windows y comparación de variantes (solo con v1) | 🔧 |
-| `cierre-wazuh` | **Ataques repetidos (v2)** guardando todo, y tablas | ✅ Linux (⚠️ nivel 7+) · ⚠️ ataques Windows |
+| `cierre-wazuh` | **Ataques repetidos (v2)** guardando todo, y tablas | ✅ datos · 🕰️ su recuento (ver `recuento-wazuh`) |
+
+## Recuento
+| Bloque | Qué fue / en qué quedó | Sigue |
+|---|---|---|
+| `recuento-wazuh` | **Regla única** para Linux y Windows (1-dic). Linux 53 de 55. Descubrió **10 ataques de Windows no ejecutados** | ✅ Linux · ⚠️ Windows provisional |
 
 ## Velociraptor
 | Bloque | Qué fue / en qué quedó | Sigue |

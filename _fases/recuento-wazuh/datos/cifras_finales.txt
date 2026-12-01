@@ -1,0 +1,16 @@
+== alerta a alerta (plataforma, ventana, regla, instante) frente al verificador independiente
+  linux   principal mias  4429  suyas  4433  en comun  4419  solo mias  10  solo suyas  14
+      reglas solo mias: {'80782': 10} | solo suyas: {'80792': 14}
+  linux   alta      mias  4671  suyas  4670  en comun  4656  solo mias  15  solo suyas  14
+  windows principal mias    91  suyas    91  en comun    91  solo mias   0  solo suyas   0
+  windows alta      mias   169  suyas   169  en comun   169  solo mias   0  solo suyas   0
+
+== Windows: casos cuyo guion se paro antes de atacar (en las dos repeticiones): 10 ['ATA058', 'ATA078', 'ATA080', 'ATA091', 'ATA098', 'ATA099', 'ATA100', 'ATA101', 'ATA102', 'ATA106']
+  principal              sobre 54: N0=19 N7=6 N10=5 N12=4  |  sobre los 44 ejecutados: N0=19 N7=6 N10=5 N12=4  |  detectados entre los NO ejecutados: 0
+  alta                   sobre 54: N0=19 N7=7 N10=5 N12=4  |  sobre los 44 ejecutados: N0=19 N7=7 N10=5 N12=4  |  detectados entre los NO ejecutados: 0
+  sin-texto-de-guiones   sobre 54: N0=8 N7=3 N10=2 N12=2  |  sobre los 44 ejecutados: N0=8 N7=3 N10=2 N12=2  |  detectados entre los NO ejecutados: 0
+  con-ficheros-lab       sobre 54: N0=54 N7=47 N10=5 N12=4  |  sobre los 44 ejecutados: N0=44 N7=37 N10=5 N12=4  |  detectados entre los NO ejecutados: 10
+  sin la regla 92213 (DLL temporal al compilar) N0 : 17 (en vez de 19); se pierden ['ATA073', 'ATA097']
+  sin la regla 92213 (DLL temporal al compilar) N7 :  4 (en vez de 6); se pierden ['ATA073', 'ATA097']
+  sin la regla 92213 (DLL temporal al compilar) N10:  3 (en vez de 5); se pierden ['ATA073', 'ATA097']
+  sin la regla 92213 (DLL temporal al compilar) N12:  2 (en vez de 4); se pierden ['ATA073', 'ATA097']

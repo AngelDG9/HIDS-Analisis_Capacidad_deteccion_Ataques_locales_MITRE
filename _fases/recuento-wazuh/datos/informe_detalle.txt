@@ -9,7 +9,7 @@
 
 == B. juicios: acuerdo entre los dos evaluadores
   linux   398 | acuerdo SI/NO/DUDA 82 % (kappa 0.69) | acuerdo «es SI o no» 87 % (kappa 0.73) | SI de los dos 147, de uno solo 53
-  windows 140 | acuerdo SI/NO/DUDA 79 % (kappa 0.54) | acuerdo «es SI o no» 80 % (kappa 0.50) | SI de los dos 22, de uno solo 28
+  windows 144 | acuerdo SI/NO/DUDA 80 % (kappa 0.56) | acuerdo «es SI o no» 81 % (kappa 0.52) | SI de los dos 24, de uno solo 28
 
 == linux principal | NO detectados (cualquier nivel): ATA013 ATA034
    N7  detectados: ATA024
@@ -26,19 +26,19 @@
    en que se apoya cada caso detectado (regla/nivel, motivo):
      ATA061  91819/N4 juicio x1
      ATA063  67027/N3 programa:bcdedit.exe x4 | 67027/N3 programa:reagentc.exe x3 | 67027/N3 programa:vssadmin.exe x2
-     ATA065  60111/N8 juicio x1
+     ATA065  60111/N8 juicio x1 | 60160/N5 juicio x1
      ATA067  503/N3 juicio x1 | 60668/N3 juicio x1 | 60775/N5 juicio x2 | 60798/N3 juicio x1 | 60805/N3 juicio x1 | 67018/N3 juicio x1 | 67027/N3 programa:shutdown.exe x1
      ATA068  91820/N4 juicio x1
      ATA070  67027/N3 programa:robocopy.exe x1
      ATA071  91803/N14 juicio x1
      ATA072  91824/N4 juicio x1
-     ATA073  92213/N15 juicio x3
+     ATA073  92213/N15 juicio x2
      ATA074  67027/N3 programa:curl.exe x1
      ATA079  67027/N3 programa:curl.exe x1 | 67027/N3 programa:schtasks.exe x7 | 92032/N3 programa:curl.exe x1
      ATA081  91819/N4 juicio x1
      ATA082  91826/N4 juicio x1
      ATA093  91846/N10 juicio x1
-     ATA097  92213/N15 juicio x1
+     ATA097  92213/N15 juicio x2
      ATA104  91803/N14 juicio x1
      ATA107  91819/N4 juicio x1
      ATA108  91820/N4 juicio x1
@@ -48,8 +48,8 @@
      ATA071_iter1 regla 91803 N14 juicio:SI/SI | guion:01ea9015f783 $ErrorActionPreference = 'Continue' $ProgressPreference = 'SilentlyContinue' $dir = Split-P
      ATA073_iter1 regla 92213 N15 juicio:SI/SI | C:\\Users\\angel\\AppData\\Local\\Temp\\25uqwm0l\\25uqwm0l.dll
      ATA073_iter1 regla 92213 N15 juicio:SI/SI | C:\\Users\\angel\\AppData\\Local\\Temp\\25uqwm0l\\25uqwm0l.dll
-     ATA073_iter1 regla 92213 N15 juicio:SI/SI | C:\\Users\\angel\\AppData\\Local\\Temp\\0lfbmfpl\\0lfbmfpl.dll
      ATA093_iter1 regla 91846 N10 juicio:SI/SI | guion:c8a714fcd03c # ATA093 - T1560.002 Archive via Library (Windows) # Manual: .zip por System.IO.Compression
+     ATA097_iter1 regla 92213 N15 juicio:SI/SI | C:\\Users\\angel\\AppData\\Local\\Temp\\o4cmgqth\\o4cmgqth.dll
      ATA097_iter1 regla 92213 N15 juicio:SI/SI | C:\\Users\\angel\\AppData\\Local\\Temp\\o4cmgqth\\o4cmgqth.dll
      ATA104_iter1 regla 91803 N14 juicio:SI/SI | guion:bc157a584713 # ATA104 - T1056.002 GUI Input Capture (Windows) # ART_adaptado: formulario GUI de juguete 
    casos que se apoyan solo en avisos de programa: 4 | solo en el aviso generico 67027: 3 de 19

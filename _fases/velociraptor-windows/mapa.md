@@ -20,6 +20,8 @@ depende_de: _fases/velociraptor-v1l-comprobacion/plan.md
 
 El fallo está en **cómo se contaron** los avisos, no en lo que se grabó. **Se puede recontar con lo guardado:** sin repetir ataques ni encender máquinas.
 
+**Corregido el 1-dic:** esto vale para el recuento, pero **no para tener la medida completa**: en 10 de los 54 casos de Windows el ataque **no llegó a ejecutarse** (no se había mirado la salida de los guiones). Hay que repetirlos. Ver [`../recuento-wazuh/RESULTADO.md`](../recuento-wazuh/RESULTADO.md) §1.
+
 ## 1. Cómo se ha revisado
 - Leyendo programas y datos originales, no solo documentos.
 - Las acciones de las 72 h se han buscado una a una, con el texto exacto de cada orden, en lo que grabó Wazuh.
