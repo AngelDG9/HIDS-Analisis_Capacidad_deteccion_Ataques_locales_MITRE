@@ -1,0 +1,129 @@
+ventana,ata,estado,por_evaluador,bytes_salida
+ATA001_iter1,ATA001,valido,valido | valido,724
+ATA001_iter2,ATA001,valido,valido | valido,724
+ATA002_iter1,ATA002,valido,valido | valido,468
+ATA002_iter2,ATA002,valido,valido | valido,469
+ATA003_iter1,ATA003,valido,valido | valido,556
+ATA003_iter2,ATA003,valido,valido | valido,556
+ATA004_iter1,ATA004,valido,valido | valido,266
+ATA004_iter2,ATA004,valido,valido | valido,266
+ATA005_iter1,ATA005,valido,valido | valido,486
+ATA005_iter2,ATA005,valido,valido | valido,486
+ATA006_iter1,ATA006,valido,valido | valido,455
+ATA006_iter2,ATA006,valido,valido | valido,455
+ATA007_iter1,ATA007,valido,valido | valido,227
+ATA007_iter2,ATA007,valido,valido | valido,227
+ATA008_iter1,ATA008,valido,valido | valido,547
+ATA008_iter2,ATA008,valido,valido | valido,547
+ATA009_iter1,ATA009,valido,valido | valido,314
+ATA009_iter2,ATA009,valido,valido | valido,314
+ATA010_iter1,ATA010,valido,valido | valido,291
+ATA010_iter2,ATA010,valido,valido | valido,291
+ATA011_iter1,ATA011,valido,valido | valido,418
+ATA011_iter2,ATA011,valido,valido | valido,418
+ATA012_iter1,ATA012,valido,valido | valido,252
+ATA012_iter2,ATA012,valido,valido | valido,252
+ATA013_iter1,ATA013,valido,valido | valido,272
+ATA013_iter2,ATA013,valido,valido | valido,272
+ATA014_iter1,ATA014,valido,valido | valido,658
+ATA014_iter2,ATA014,valido,valido | valido,658
+ATA014_rev1,ATA014_rev,valido,valido | valido,671
+ATA014_rev2,ATA014_rev,valido,valido | valido,671
+ATA015_iter1,ATA015,parcial,parcial(exito 1/2) | parcial(exito 1/2),845
+ATA015_iter2,ATA015,parcial,parcial(exito 1/2) | parcial(exito 1/2),845
+ATA016_iter1,ATA016,valido,valido | valido,773
+ATA016_iter2,ATA016,valido,valido | valido,773
+ATA016_rev1,ATA016_rev,valido,valido | valido,730
+ATA016_rev2,ATA016_rev,valido,valido | valido,730
+ATA017_iter1,ATA017,valido,valido | valido,796
+ATA017_iter2,ATA017,valido,valido | valido,796
+ATA018_iter1,ATA018,valido,valido | valido,741
+ATA018_iter2,ATA018,valido,valido | valido,741
+ATA019_iter1,ATA019,valido,valido | valido,977
+ATA019_iter2,ATA019,valido,valido | valido,977
+ATA020_iter1,ATA020,valido,valido | valido,946
+ATA020_iter2,ATA020,valido,valido | valido,946
+ATA021_iter1,ATA021,valido,valido | valido,754
+ATA021_iter2,ATA021,valido,valido | valido,754
+ATA022_iter1,ATA022,valido,valido | valido,1270
+ATA022_iter2,ATA022,valido,valido | valido,1270
+ATA023_iter1,ATA023,valido,valido | valido,295
+ATA023_iter2,ATA023,valido,valido | valido,295
+ATA024_iter1,ATA024,valido,valido | valido,970
+ATA024_iter2,ATA024,valido,valido | valido,970
+ATA024_rev1,ATA024_rev,valido,valido | valido,656
+ATA024_rev2,ATA024_rev,valido,valido | valido,656
+ATA025_iter1,ATA025,valido,valido | valido,485
+ATA025_iter2,ATA025,valido,valido | valido,485
+ATA026_iter1,ATA026,sin_comprobacion,sin_comprobacion(el guion no escribe prueba del efecto) | sin_comprobacion(el guion no escribe prueba del efecto),633
+ATA026_iter2,ATA026,sin_comprobacion,sin_comprobacion(el guion no escribe prueba del efecto) | sin_comprobacion(el guion no escribe prueba del efecto),633
+ATA027_iter1,ATA027,valido,valido | valido,1132
+ATA027_iter2,ATA027,valido,valido | valido,1132
+ATA028_iter1,ATA028,valido,valido | valido,409
+ATA028_iter2,ATA028,valido,valido | valido,409
+ATA029_iter1,ATA029,valido,valido | valido,571
+ATA029_iter2,ATA029,valido,valido | valido,571
+ATA029_rev1,ATA029_rev,valido,valido | valido,1028
+ATA029_rev2,ATA029_rev,valido,valido | valido,1028
+ATA030_iter1,ATA030,valido,valido | valido,481
+ATA030_iter2,ATA030,valido,valido | valido,481
+ATA030_rev1,ATA030_rev,valido,valido | valido,974
+ATA030_rev2,ATA030_rev,valido,valido | valido,974
+ATA031_iter1,ATA031,valido,valido | valido,319
+ATA031_iter2,ATA031,valido,valido | valido,319
+ATA032_iter1,ATA032,valido,valido | valido,391
+ATA032_iter2,ATA032,valido,valido | valido,391
+ATA033_iter1,ATA033,valido,valido | valido,473
+ATA033_iter2,ATA033,valido,valido | valido,473
+ATA034_iter1,ATA034,valido,valido | valido,961
+ATA034_iter2,ATA034,valido,valido | valido,961
+ATA035_iter1,ATA035,valido,valido | valido,850
+ATA035_iter2,ATA035,valido,valido | valido,850
+ATA035_rev1,ATA035_rev,valido,valido | valido,492
+ATA035_rev2,ATA035_rev,valido,valido | valido,492
+ATA036_iter1,ATA036,valido,valido | valido,992
+ATA036_iter2,ATA036,valido,valido | valido,992
+ATA036_rev1,ATA036_rev,valido,valido | valido,640
+ATA036_rev2,ATA036_rev,valido,valido | valido,640
+ATA037_iter1,ATA037,valido,valido | valido,1157
+ATA037_iter2,ATA037,valido,valido | valido,1157
+ATA037_rev1,ATA037_rev,valido,valido | valido,817
+ATA037_rev2,ATA037_rev,valido,valido | valido,817
+ATA038_iter1,ATA038,valido,valido | valido,559
+ATA038_iter2,ATA038,valido,valido | valido,559
+ATA038_rev1,ATA038_rev,valido,valido | valido,479
+ATA038_rev2,ATA038_rev,valido,valido | valido,479
+ATA039_iter1,ATA039,valido,valido | valido,1242
+ATA039_iter2,ATA039,valido,valido | valido,1242
+ATA040_iter1,ATA040,valido,valido | valido,1178
+ATA040_iter2,ATA040,valido,valido | valido,1178
+ATA041_iter1,ATA041,valido,valido | valido,1026
+ATA041_iter2,ATA041,valido,valido | valido,1026
+ATA042_iter1,ATA042,sin_comprobacion,sin_comprobacion(el guion no escribe prueba del efecto) | sin_comprobacion(el guion no escribe prueba del efecto),601
+ATA042_iter2,ATA042,sin_comprobacion,sin_comprobacion(el guion no escribe prueba del efecto) | sin_comprobacion(el guion no escribe prueba del efecto),601
+ATA043_iter1,ATA043,valido,valido | valido,589
+ATA043_iter2,ATA043,valido,valido | valido,589
+ATA044_iter1,ATA044,valido,valido | valido,1294
+ATA044_iter2,ATA044,valido,valido | valido,1294
+ATA045_iter1,ATA045,valido,valido | valido,482
+ATA045_iter2,ATA045,valido,valido | valido,482
+ATA046_iter1,ATA046,valido,valido | valido,414
+ATA046_iter2,ATA046,valido,valido | valido,414
+ATA047_iter1,ATA047,valido,valido | valido,348
+ATA047_iter2,ATA047,valido,valido | valido,348
+ATA048_iter1,ATA048,sin_comprobacion,sin_comprobacion(el guion no escribe prueba del efecto) | sin_comprobacion(el guion no escribe prueba del efecto),358
+ATA048_iter2,ATA048,sin_comprobacion,sin_comprobacion(el guion no escribe prueba del efecto) | sin_comprobacion(el guion no escribe prueba del efecto),358
+ATA049_iter1,ATA049,no_ejecutado,no_ejecutado(ningun exito) | no_ejecutado(ningun exito),8652
+ATA049_iter2,ATA049,no_ejecutado,no_ejecutado(ningun exito) | no_ejecutado(ningun exito),8652
+ATA050_iter1,ATA050,valido,valido | valido,407
+ATA050_iter2,ATA050,valido,valido | valido,407
+ATA051_iter1,ATA051,valido,valido | valido,452
+ATA051_iter2,ATA051,valido,valido | valido,452
+ATA052_iter1,ATA052,valido,valido | valido,558
+ATA052_iter2,ATA052,valido,valido | valido,558
+ATA053_iter1,ATA053,valido,valido | valido,460
+ATA053_iter2,ATA053,valido,valido | valido,460
+ATA054_iter1,ATA054,valido,valido | valido,652
+ATA054_iter2,ATA054,valido,valido | valido,652
+ATA055_iter1,ATA055,parcial,parcial(exito 1/2) | valido,873
+ATA055_iter2,ATA055,parcial,parcial(exito 1/2) | valido,873

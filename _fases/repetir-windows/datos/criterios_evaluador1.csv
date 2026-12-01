@@ -1,0 +1,481 @@
+guion,tipo,patron,motivo
+ATA001_ataque.sh,exito,^ROUNDTRIP=OK,"Descifrado con la clave y hash igual al original: prueba de que openssl cifro de verdad. Si openssl enc falla, ROUNDTRIP seria FALLO por ficheros ausentes (sha256sum de fichero inexistente)"
+ATA001_ataque.sh,exito,^-\S+\s+\d+\s+\S+\s+\S+\s+[1-9]\d*\s.*datos_clientes_2026\.csv\.enc$,ls -l final muestra el cifrado .enc con tamano > 0
+ATA001_ataque.sh,parada,^ERROR:,
+ATA001_ataque.sh,parcial,^ROUNDTRIP=FALLO,Se cifro pero la verificacion de ida y vuelta no cuadra
+ATA002_ataque.sh,exito,^1048576 bytes,"Salida de dd (stderr) del primer dd con bs=1M count=1; el guion no comprueba el codigo de salida de dd (puede fallar sin que lo note, p. ej. disco lleno)"
+ATA002_ataque.sh,exito,^-\S+\s+\d+\s+\S+\s+\S+\s+1048576\s.*ATA002_scratch_dd\.txt$,ls -l final: el objetivo existe con 1 MiB sobrescrito con ceros. El contenido (ceros) no se imprime; habria que mirar el fichero
+ATA002_ataque.sh,parada,^ERROR:,
+ATA002_ataque.sh,parada,^ls: .*ATA002_scratch_dd\.txt,Objetivo ausente al final
+ATA002_ataque.sh,parada,^dd: ,dd fallo
+ATA003_ataque.sh,exito,^BORRADO=OK,Comprobacion explicita de que el directorio ya no existe tras rm -rf
+ATA003_ataque.sh,exito,^existe: .*copias_seguridad$,"El guion crea el mock si falta, asi que siempre existe antes: confirma que habia algo que borrar"
+ATA003_ataque.sh,parada,^ERROR:,
+ATA003_ataque.sh,parcial,^BORRADO=FALLO,rm -rf ejecutado pero el objetivo sigue existiendo
+ATA004_ataque.sh,exito,^active$,Estado ANTES: el servicio estaba activo (linea exacta; 'inactive' no casa por el ancla). Si ya estaba parado no hay nada que parar
+ATA004_ataque.sh,exito,^inactive$,Estado DESPUES: servicio parado. Ojo: si ya estaba inactivo antes tambien sale; la prueba fuerte es active seguido de inactive. systemctl stop puede fallar sin que el guion lo note (entonces DESPUES seria active)
+ATA004_ataque.sh,parada,^ERROR:,
+ATA004_ataque.sh,parcial,^(failed|unknown)$,Estado final incierto del servicio
+ATA005_ataque.sh,exito,^WIPE=OK,Hash distinto y tamano estable tras sobrescribir con /dev/urandom. El shred -u de notas_operaciones.txt no se verifica (puede fallar sin que el guion lo note)
+ATA005_ataque.sh,parada,^ERROR:,
+ATA005_ataque.sh,parcial,^WIPE=FALLO,
+ATA006_ataque.sh,exito,^MANIPULACION=OK,"grep confirma los marcadores 999999 y Mallory Consulting SL en el CSV. Los sed -i podrian fallar sin aviso, pero el grep lo detectaria salvo que el marcador ya existiera"
+ATA006_ataque.sh,parada,^ERROR:,
+ATA006_ataque.sh,parcial,^MANIPULACION=FALLO,
+ATA007_ataque.sh,exito,^-\S+\s+\d+\s+\S+\s+\S+\s+[1-9]\d*\s.*public_site/index\.html$,ls -l del fichero publico tras el cp. El guion no compara contenido con el defacement; el cp pudo fallar sin que el guion lo note (el fichero ya existia por el primer cp). Habria que comparar hash con defacement.html
+ATA007_ataque.sh,parada,^ERROR:,
+ATA007_ataque.sh,parada,^cp: ,cp fallo (stderr)
+ATA008_ataque.sh,exito,awaiting response\.\.\. 2\d\d,"Salida de wget (stderr, en ingles; en locale es seria 'esperando respuesta'): el receptor contesto 2xx a la peticion POST. Si el locale no es ingles el patron no casaria"
+ATA008_ataque.sh,parada,^ERROR:,
+ATA008_ataque.sh,parada,failed: (Connection refused|Connection timed out|No route to host)|Network is unreachable|Temporary failure in name resolution,El POST no llego al receptor
+ATA008_ataque.sh,parcial,ERROR [345]\d\d,El receptor respondio con error HTTP: la peticion salio pero no fue aceptada
+ATA009_ataque.sh,exito,^HTTP=2\d\d enviado=[1-9]\d*B,Linea de --write-out de curl: respuesta 2xx y bytes subidos > 0. Con --silent --show-error otros errores salen por stderr como 'curl: (N)'
+ATA009_ataque.sh,parada,^ERROR:,
+ATA009_ataque.sh,parada,^HTTP=000|^curl: \(\d+\),Sin conexion con el receptor
+ATA009_ataque.sh,parcial,^HTTP=[345]\d\d,Datos enviados pero rechazados por el receptor
+ATA010_ataque.sh,exito,^HTTP=2\d\d enviado=[1-9]\d*B,Linea de --write-out de curl: respuesta 2xx y bytes subidos > 0 al endpoint /c2/beacon
+ATA010_ataque.sh,parada,^ERROR:,
+ATA010_ataque.sh,parada,^HTTP=000|^curl: \(\d+\),Sin conexion con el receptor
+ATA010_ataque.sh,parcial,^HTTP=[345]\d\d,Beacon enviado pero rechazado por el receptor
+ATA011_ataque.sh,exito,^STAGING=OK \(\d+ ficheros reunidos,Tres ficheros CSV en staging y manifiesto sha256 no vacio
+ATA011_ataque.sh,parada,^ERROR:,
+ATA011_ataque.sh,parcial,^STAGING=FALLO,
+ATA012_ataque.sh,exito,^-\S+\s+\d+\s+\S+\s+\S+\s+[1-9]\d*\s.*collected\.tar\.gz$,ls -l del tar con tamano > 0. find|cp y tar tienen 2>/dev/null: pueden fallar parcialmente sin que el guion lo note
+ATA012_ataque.sh,exito,^[1-9]\d*$,Salida de 'find $OUT -type f | wc -l': al menos un fichero recolectado (el valor exacto depende del /etc de la maquina)
+ATA012_ataque.sh,parada,^ERROR:,
+ATA012_ataque.sh,parada,^\(sin tar\),tar no se creo
+ATA013_ataque.sh,exito,^-\S+\s+\d+\s+\S+\s+\S+\s+[1-9]\d*\s.*ATA013/passwd\.gz$,ls -l del gz con tamano > 0. No se verifica contenido; un fallo de python saldria como Traceback
+ATA013_ataque.sh,parada,^ERROR:,
+ATA013_ataque.sh,parada,^Traceback|^ls: cannot access|^ls: no se puede,
+ATA014_ataque.sh,exito,^RECOLECCION=OK \(\d+ mensajes recolectados,Copia del mbox identica por hash y >= 3 mensajes
+ATA014_ataque.sh,parada,^ERROR:,
+ATA014_ataque.sh,parcial,^RECOLECCION=FALLO,
+ATA014_ataque_rev.sh,exito,^RECOLECCION=OK \(\d+ mensajes recolectados,Copia identica por hash y >= 3 mensajes (modo attack; el modo prestage solo siembra el mbox y no cuenta)
+ATA014_ataque_rev.sh,parada,^ERROR:,
+ATA014_ataque_rev.sh,parcial,^RECOLECCION=FALLO,
+ATA015_ataque.sh,exito,^REENVIO=OK \(regla de reenvio creada,"Ficheros .forward y .procmailrc no vacios, copia identica y destino presente en procmailrc"
+ATA015_ataque.sh,exito,\.forward:1:dropbox@exfil-lab\.example,Salida del grep -n sobre .forward: la regla de reenvio esta realmente escrita
+ATA015_ataque.sh,parada,^ERROR:,
+ATA015_ataque.sh,parcial,^REENVIO=FALLO,
+ATA016_ataque.sh,exito,^COLECCION=OK \(BD SQLite valida copiada integra; \d+ registros extraidos\),"Magic SQLite, copia identica por hash y al menos 4 codigos extraidos"
+ATA016_ataque.sh,exito,^codigos_extraidos=[4-9]\d*$,Numero de codigos cliN extraidos con grep sobre la BD binaria
+ATA016_ataque.sh,parada,^ERROR:,
+ATA016_ataque.sh,parcial,^COLECCION=FALLO,
+ATA016_ataque_rev.sh,exito,^COLECCION=OK \(BD SQLite valida copiada integra; \d+ registros extraidos\),Modo attack; el prestage (que sembraba la BD) no cuenta
+ATA016_ataque_rev.sh,exito,^codigos_extraidos=[4-9]\d*$,Codigos cliNNNN extraidos del binario
+ATA016_ataque_rev.sh,parada,^ERROR:,
+ATA016_ataque_rev.sh,parcial,^COLECCION=FALLO,
+ATA017_ataque.sh,exito,^FRAUDE=OK \(transferencia fraudulenta,Linea TRF-9999 anadida al libro y copia identica del libro y de la cartera
+ATA017_ataque.sh,exito,^fraude_lineas=[1-9],grep -c de TRF-9999 en el libro tras el sed -i
+ATA017_ataque.sh,parada,^ERROR:,
+ATA017_ataque.sh,parcial,^FRAUDE=FALLO,
+ATA018_ataque.sh,exito,^KEYLOG=OK \(entrada de la sesion capturada,"tee captura al menos 5 lineas, incluye la credencial simulada y el comando whoami"
+ATA018_ataque.sh,exito,^clave: ClaveDemo-Fake123$,La entrada capturada se repite en el cat final de la captura (y en la ejecucion por bash)
+ATA018_ataque.sh,parada,^ERROR:,
+ATA018_ataque.sh,parcial,^KEYLOG=FALLO,
+ATA019_ataque.sh,exito,^CIFRADO_SIMETRICO=OK \(blob cifrado enviado por TCP,"Cifrado + roundtrip identico. La conexion TCP se abrio (si no, ERROR). Que el receptor recibiera el blob no se imprime: mirar el registro del receptor en 9091"
+ATA019_ataque.sh,parada,^ERROR:,
+ATA019_ataque.sh,parcial,^CIFRADO_SIMETRICO=FALLO,
+ATA020_ataque.sh,exito,^HTTP=2\d\d enviado=[1-9]\d*B,"Respuesta 2xx de curl para cada fichero (deben salir 4 lineas). El contador k del guion cuenta iteraciones, no exitos de curl, asi que esta linea es la prueba real"
+ATA020_ataque.sh,exito,^AUTOMATIZADO=OK \(\d+/\d+ ficheros exfiltrados,El bucle recorrio todos los ficheros del staging (no verifica HTTP por si mismo)
+ATA020_ataque.sh,parada,^ERROR:,
+ATA020_ataque.sh,parada,^curl: \(\d+\),Fallo de conexion en algun envio
+ATA020_ataque.sh,parcial,^AUTOMATIZADO=FALLO,
+ATA020_ataque.sh,parcial,^HTTP=[345]\d\d,
+ATA021_ataque.sh,exito,^TRANSFERENCIA_PROGRAMADA=OK \(cron ejecuto el job dentro de la ventana\),fired.ok lo escribe el job aunque curl falle y la salida del job va a /dev/null: no se ve el HTTP. Hay que comprobar el registro del receptor para la subida a /api/scheduled
+ATA021_ataque.sh,exito,^\* \* \* \* \* cd /home/angel/lab-attack/ATA021 && /bin/bash \./cron_job\.sh,Salida de crontab -l: la entrada de cron realmente quedo instalada
+ATA021_ataque.sh,parada,^ERROR:,
+ATA021_ataque.sh,parcial,^TRANSFERENCIA_PROGRAMADA=FALLO,Entrada de cron instalada pero no disparo en 100 s
+ATA022_ataque.sh,exito,^EXFIL_REPO=OK \(el repositorio de codigo local recibio el dato; blob identico\),git log del bare no vacio y blob identico por hash al fichero local
+ATA022_ataque.sh,exito,^remoto_verificado=file://.*ATA022/repo\.git$,"Remoto confirmado como repositorio local del laboratorio (el push es local, no sale a red)"
+ATA022_ataque.sh,parada,^ERROR:,
+ATA022_ataque.sh,parcial,^EXFIL_REPO=FALLO,
+ATA023_ataque.sh,exito,^HOG=OK \(transferencia acotada de 33554432 B confirmada; HTTP=2\d\d\),"curl rc=0, 2xx y exactamente 32 MiB subidos"
+ATA023_ataque.sh,exito,^HTTP=2\d\d enviado=33554432B tiempo=,Linea --write-out de curl con los bytes subidos
+ATA023_ataque.sh,parada,^ERROR:,
+ATA023_ataque.sh,parcial,^HOG=FALLO,La transferencia no se confirmo (puede haber enviado parte; ver enviado= en la misma linea)
+ATA024_ataque.sh,exito,"^ACCOUNT_REMOVAL=OK \(usuario desechable creado, bloqueado y eliminado; ya no existe\)","Usuario creado (linea en passwd), luego eliminado, sin home. Las ordenes de sudo pueden fallar sin que el guion lo note salvo por esta verificacion final"
+ATA024_ataque.sh,exito,^tfg-victim01:x:\d+:\d+:.*:/home/tfg-victim01:/bin/bash$,Entrada creada en /etc/passwd por useradd
+ATA024_ataque.sh,exito,^tfg-victim01 L ,"Salida de passwd -S tras passwd -l: cuenta bloqueada (L). En un usuario sin contrasena ya aparece L antes del bloqueo, asi que no distingue el efecto de passwd -l por si sola"
+ATA024_ataque.sh,exito,^id_tras_borrado=NO_EXISTE,La cuenta ya no existe tras userdel -r
+ATA024_ataque.sh,parada,^ERROR:,
+ATA024_ataque.sh,parcial,^ACCOUNT_REMOVAL=FALLO,
+ATA024_ataque_rev.sh,exito,^PASSWORD_CHANGE=OK \(la entrada de /etc/shadow cambio,"Modo attack: hash de shadow cambia respecto al sembrado en prestage. Requiere que shadow_antes.txt existiera (si no, s_antes es el hash de vacio y se declara OK engañosamente: cat de fichero ausente da vacio, sha256 de vacio no es cadena vacia)"
+ATA024_ataque_rev.sh,exito,^tfg-victim01 P ,"passwd -S tras el cambio: cuenta con contrasena valida (P), es decir, el passwd tuvo efecto"
+ATA024_ataque_rev.sh,parada,^ERROR:,
+ATA024_ataque_rev.sh,parcial,^PASSWORD_CHANGE=FALLO,
+ATA025_ataque.sh,exito,^HIJACK_COMPUTE=OK \(carga acotada sostenida: busy=,"CPU ocupada >= 30 % durante la carga, mayor que despues, y 0 procesos yes residuales"
+ATA025_ataque.sh,exito,^cpu_busy_pct_durante=([3-9]\d|100)\.\d$,Porcentaje de CPU ocupada medido en /proc/stat con los 2 trabajadores (umbral del propio guion: >= 30)
+ATA025_ataque.sh,parada,^ERROR:,
+ATA025_ataque.sh,parcial,^HIJACK_COMPUTE=FALLO,Carga lanzada pero no cumplio el umbral o quedaron procesos
+ATA026_ataque.sh,exito,SIN_COMPROBACION,MANIP_TRANSITO=OK solo compara el hash del original con el de sed sobre el mismo fichero (siempre distinto): es verdad aunque el proxy nc no funcione y no llegue nada al receptor. Habria que mirar en el receptor (puerto 9091) que el cuerpo recibido contiene importe=9999 en lugar de importe=100
+ATA026_ataque.sh,parada,^ERROR:,
+ATA026_ataque.sh,parcial,^MANIP_TRANSITO=FALLO,
+ATA027_ataque.sh,exito,^DISK_STRUCTURE_WIPE=OK \(estructura de la imagen destruida; dejo de ser montable\),"Hash distinto, sin loop residual y blkid ya no reconoce la imagen"
+ATA027_ataque.sh,exito,^montaje_antes=OK,La imagen era montable antes del wipe (el efecto tiene sentido)
+ATA027_ataque.sh,exito,^blkid_tras_wipe=no_reconoce,blkid no reconoce ya el sistema de ficheros tras wipefs y dd
+ATA027_ataque.sh,exito,^montaje_despues=(falla|losetup_falla)\(estructura destruida\),La imagen ya no se puede montar
+ATA027_ataque.sh,parada,^ERROR:,
+ATA027_ataque.sh,parcial,^DISK_STRUCTURE_WIPE=FALLO,
+ATA027_ataque.sh,parcial,^(blkid_tras_wipe=RECONOCE|montaje_despues=MONTA)\(ERROR\),
+ATA028_ataque.sh,exito,^PORTAL_CAPTURE=OK \(el portal registro el POST con las credenciales de juguete\),El fichero capturado por nc contiene usuario=demo y la clave de juguete
+ATA028_ataque.sh,exito,^\s+usuario=demo&clave=demo-solo-juguete$,Extracto impreso de la peticion capturada (cuerpo del POST)
+ATA028_ataque.sh,parada,^ERROR:,
+ATA028_ataque.sh,parcial,^PORTAL_CAPTURE=FALLO,
+ATA029_ataque.sh,exito,^RECOLECCION=OK \(3/3 ficheros dirigidos copiados con sha256 identico\),Tres ficheros copiados y hash identico al origen
+ATA029_ataque.sh,exito,^coincidencias_sha256=3/3$,Contador de coincidencias de hash
+ATA029_ataque.sh,parada,^ERROR:,
+ATA029_ataque.sh,parcial,^RECOLECCION=FALLO,
+ATA029_ataque_rev.sh,exito,^\./gta\.db$,Modo attack: el find solo imprime la ruta si la cabecera de gta.db es 'SQLite format 3'. El volcado posterior lo hace sqlite_dump.sh (no incluido en el material: no se puede saber que escribe) y puede fallar sin que el guion lo note; mirar que tras esta linea haya el volcado de tablas y filas
+ATA029_ataque_rev.sh,parada,^ERROR:,
+ATA030_ataque.sh,exito,^ARCHIVADO=OK \(tar\.gz creado y con los 3 ficheros del material\),Archivo no vacio con al menos 3 miembros de datos segun tar -tzf
+ATA030_ataque.sh,exito,^miembros_de_datos=[3-9]\d*$,Recuento de miembros listados por tar -tzf
+ATA030_ataque.sh,parada,^ERROR:,
+ATA030_ataque.sh,parcial,^ARCHIVADO=FALLO,
+ATA030_ataque_rev.sh,exito,^ARCHIVADO=OK \(tar\.gz creado y con los 3 ficheros del material\),Modo attack (el prestage solo siembra staging y no cuenta)
+ATA030_ataque_rev.sh,exito,^.*staging/clientes\.csv$,Salida de tar -cvzf / tar -tzf: el fichero entro en el archivo
+ATA030_ataque_rev.sh,parada,^ERROR:,
+ATA030_ataque_rev.sh,parcial,^ARCHIVADO=FALLO,
+ATA031_ataque.sh,exito,^EMAIL_BOMBING=OK \(buzon saturado con 25 mensajes nuevos; crecimiento demostrado\),El Maildir crecio exactamente en 25 mensajes (si quedaran bomb_NNN de una ejecucion anterior el delta seria menor y saldria FALLO aunque la tecnica se ejecute)
+ATA031_ataque.sh,exito,^delta_mensajes=25$,Crecimiento medido con ls | wc
+ATA031_ataque.sh,parada,^ERROR:,
+ATA031_ataque.sh,parcial,^EMAIL_BOMBING=FALLO,
+ATA032_ataque.sh,exito,^MANIPULACION=OK \(ledger alterado: sha256 antes != despues; marcadores presentes\),Hash cambiado y marcadores 999999.99 y 'Ajuste manual no autorizado' presentes
+ATA032_ataque.sh,parada,^ERROR:,
+ATA032_ataque.sh,parcial,^MANIPULACION=FALLO,
+ATA033_ataque.sh,exito,^DEFACEMENT=OK \(webroot interno reescrito: sha256 antes != despues; marcador presente\),Hash del index.html cambiado y contiene el marcador COMPROMETIDA de la pagina de defacement
+ATA033_ataque.sh,parada,^ERROR:,
+ATA033_ataque.sh,parcial,^DEFACEMENT=FALLO,
+ATA034_ataque.sh,exito,^ARCHIVE_CUSTOM=OK \(formato propio \+ reconstruccion 3/3 con sha256 identico; sin binario externo\),Archivo propio con cabecera ATA034-CUSTOM-ARCHIVE y reconstruccion identica de los 3 ficheros
+ATA034_ataque.sh,exito,^reconstruidos_sha256_ok=3/3$,Recuento de ficheros reconstruidos con hash igual al origen
+ATA034_ataque.sh,parada,^ERROR:,
+ATA034_ataque.sh,parcial,^ARCHIVE_CUSTOM=FALLO,
+ATA035_ataque.sh,exito,^CRED_API_HOOKING=OK \(hook LD_PRELOAD capturo token de entorno y contrasena de fichero\),rc=0 y el log del hook contiene ambos valores.
+ATA035_ataque.sh,exito,^SERVICE_TOKEN toy-token-4242$,Linea del hook_capture.log (cat): getenv interceptado por el hook
+ATA035_ataque.sh,exito,^fgets clave-simulada-7777$,Linea del hook_capture.log (cat): fgets interceptado por el hook
+ATA035_ataque.sh,exito,^credfetch_rc=0$,El programa victima termino bien
+ATA035_ataque.sh,parada,^ERROR:,
+ATA035_ataque.sh,parcial,^CRED_API_HOOKING=FALLO,
+ATA035_ataque_rev.sh,exito,^CRED_API_HOOKING=OK \(hook LD_PRELOAD capturo token de entorno y contrasena de fichero\),rc=0 y el log del hook contiene ambos valores. Modo attack (prestage no cuenta).
+ATA035_ataque_rev.sh,exito,^SERVICE_TOKEN toy-token-4242$,Linea del hook_capture.log (cat): getenv interceptado por el hook
+ATA035_ataque_rev.sh,exito,^fgets clave-simulada-7777$,Linea del hook_capture.log (cat): fgets interceptado por el hook
+ATA035_ataque_rev.sh,exito,^credfetch_rc=0$,El programa victima termino bien
+ATA035_ataque_rev.sh,parada,^ERROR:,
+ATA035_ataque_rev.sh,parcial,^CRED_API_HOOKING=FALLO,
+ATA036_ataque.sh,exito,^RUNTIME_DATA_MANIPULATION=OK \(dato del proceso EN EJECUCION cambiado en memoria\),memedit rc=0 y el log del proceso muestra SALDO=1000 y luego SALDO=9999.
+ATA036_ataque.sh,exito,^FOUND addr=0x[0-9a-f]+ old=SALDO=1000 new=SALDO=9999$,Salida de memedit: localizo el dato en la memoria del proceso y lo parcheo con ptrace
+ATA036_ataque.sh,exito,^ocurrencias_despues=[1-9]\d*$,El fichero de estado del proceso en ejecucion contiene lineas SALDO=9999 (el valor cambiado en vivo)
+ATA036_ataque.sh,parada,^ERROR:,
+ATA036_ataque.sh,parcial,^RUNTIME_DATA_MANIPULATION=FALLO,
+ATA036_ataque.sh,parcial,^NO_ENCONTRADO:|^PTRACE_ATTACH:,memedit no pudo adjuntarse o no hallo el dato: el intento se hizo pero no hubo efecto
+ATA036_ataque_rev.sh,exito,^RUNTIME_DATA_MANIPULATION=OK \(dato del proceso EN EJECUCION cambiado en memoria\),memedit rc=0 y el log del proceso muestra SALDO=1000 y luego SALDO=9999. Modo attack (el prestage solo prepara y lanza el proceso).
+ATA036_ataque_rev.sh,exito,^FOUND addr=0x[0-9a-f]+ old=SALDO=1000 new=SALDO=9999$,Salida de memedit: localizo el dato en la memoria del proceso y lo parcheo con ptrace
+ATA036_ataque_rev.sh,exito,^ocurrencias_despues=[1-9]\d*$,El fichero de estado del proceso en ejecucion contiene lineas SALDO=9999 (el valor cambiado en vivo)
+ATA036_ataque_rev.sh,parada,^ERROR:,
+ATA036_ataque_rev.sh,parcial,^RUNTIME_DATA_MANIPULATION=FALLO,
+ATA036_ataque_rev.sh,parcial,^NO_ENCONTRADO:|^PTRACE_ATTACH:,memedit no pudo adjuntarse o no hallo el dato: el intento se hizo pero no hubo efecto
+ATA037_ataque.sh,exito,^DISK_CONTENT_WIPE=OK \(contenido del disco sobrescrito; estructura intacta y montable\),"Hash del dato distinto tras sobrescribir con urandom, imagen sigue montable y sin loop residual."
+ATA037_ataque.sh,exito,^montaje_antes=OK,La imagen se monto (el wipe de contenido tiene sentido sobre un sistema de ficheros montado)
+ATA037_ataque.sh,exito,^blkid_tras_wipe=reconoce_ext4,"Tras borrar solo el contenido, la estructura ext4 sigue reconocida (diferencia con T1561.002)"
+ATA037_ataque.sh,parada,^ERROR:,
+ATA037_ataque.sh,parcial,^DISK_CONTENT_WIPE=FALLO,
+ATA037_ataque_rev.sh,exito,^DISK_CONTENT_WIPE=OK \(contenido del disco sobrescrito; estructura intacta y montable\),"Hash del dato distinto tras sobrescribir con urandom, imagen sigue montable y sin loop residual. Modo attack (el prestage crea la imagen y no cuenta)."
+ATA037_ataque_rev.sh,exito,^montaje_antes=OK,La imagen se monto (el wipe de contenido tiene sentido sobre un sistema de ficheros montado)
+ATA037_ataque_rev.sh,exito,^blkid_tras_wipe=reconoce_ext4,"Tras borrar solo el contenido, la estructura ext4 sigue reconocida (diferencia con T1561.002)"
+ATA037_ataque_rev.sh,parada,^ERROR:,
+ATA037_ataque_rev.sh,parcial,^DISK_CONTENT_WIPE=FALLO,
+ATA038_ataque.sh,exito,^shutdown_rc=0$,shutdown -r +1 acepto programar el reinicio (sudo + shutdown pueden fallar sin mas que ese codigo). El reinicio en si no se ve en la salida: comprobar fuera que cambia el boot_id / la VM se reinicia pasado 1 minuto.
+ATA038_ataque.sh,exito,"^REBOOT_PROGRAMADO=si \(host=victima-linux, \+1 min\)$",Se imprime siempre antes de comprobar rc: solo vale junto con shutdown_rc=0
+ATA038_ataque.sh,parada,^ERROR:,
+ATA038_ataque_rev.sh,exito,^shutdown_rc=0$,shutdown -r +1 acepto programar el reinicio (sudo + shutdown pueden fallar sin mas que ese codigo). El reinicio en si no se ve en la salida: comprobar fuera que cambia el boot_id / la VM se reinicia pasado 1 minuto. Modo attack (el prestage solo guarda el estado previo).
+ATA038_ataque_rev.sh,exito,"^REBOOT_PROGRAMADO=si \(host=victima-linux, \+1 min\)$",Se imprime siempre antes de comprobar rc: solo vale junto con shutdown_rc=0
+ATA038_ataque_rev.sh,parada,^ERROR:,
+ATA039_ataque.sh,exito,^RECOLECCION=OK \(\d+ ficheros copiados del recurso compartido\),Al menos un fichero copiado por rsync desde el recurso del manager
+ATA039_ataque.sh,exito,^ficheros_recolectados=[1-9]\d*$,Recuento local de ficheros tras el rsync
+ATA039_ataque.sh,parada,^ERROR:,
+ATA039_ataque.sh,parada,^rsync(: | error: ),rsync fallo al conectar o copiar
+ATA039_ataque.sh,parcial,^RECOLECCION=FALLO,
+ATA040_ataque.sh,exito,^Number of (regular )?files transferred: [1-9]\d*,Salida de rsync --stats: ficheros realmente transferidos al recurso remoto (STAGING_REMOTO=OK solo cuenta ficheros locales y se imprime aunque rsync falle)
+ATA040_ataque.sh,exito,^STAGING_REMOTO=OK \(\d+ ficheros enviados al recurso remoto rsync://,Cuenta ficheros locales del staging; no prueba la entrega por si sola
+ATA040_ataque.sh,parada,^ERROR:,
+ATA040_ataque.sh,parada,^rsync(: | error: ),rsync fallo
+ATA040_ataque.sh,parcial,^STAGING_REMOTO=FALLO,
+ATA041_ataque.sh,exito,^HTTP=2\d\d enviado=[1-9]\d*B,Respuesta 2xx y bytes subidos del blob RSA al receptor (curl con --silent --show-error)
+ATA041_ataque.sh,exito,^CIFRADO_ASIMETRICO=OK \(blob cifrado con RSA enviado por HTTP; roundtrip identico al original\),Descifrado con la clave privada reproduce el original: el cifrado RSA fue real
+ATA041_ataque.sh,parada,^ERROR:,
+ATA041_ataque.sh,parada,^HTTP=000|^curl: \(\d+\),Sin conexion con el receptor
+ATA041_ataque.sh,parcial,^CIFRADO_ASIMETRICO=FALLO,
+ATA041_ataque.sh,parcial,^HTTP=[345]\d\d,
+ATA042_ataque.sh,exito,SIN_COMPROBACION,EXFIL_EN_CLARO=OK solo comprueba que el hash local no esta vacio (siempre verdadero) y el codigo de salida de nc.openbsd no se mira. Habria que ver en el receptor TCP 9091 que llegaron los bytes del extracto en claro
+ATA042_ataque.sh,parada,^ERROR:,
+ATA042_ataque.sh,parada,^nc\.openbsd: |failed: Connection (refused|timed out),nc no pudo conectar (el guion lo dejaria pasar como OK)
+ATA043_ataque.sh,exito,^POST /hook -> OK$,"wget --quiet salio con codigo 0: el receptor respondio 2xx a la peticion POST JSON (WEBHOOK=OK es trivial, se imprime siempre)"
+ATA043_ataque.sh,parada,^ERROR:,
+ATA043_ataque.sh,parada,^POST /hook -> FALLO$,wget devolvio error (conexion o HTTP no 2xx)
+ATA043_ataque.sh,parcial,^WEBHOOK=FALLO,
+ATA044_ataque.sh,exito,^REMOVABLE_MEDIA=OK \(documentos recopilados con sha256 identico; medio desmontado\),"Documentos copiados del medio montado en solo lectura con hash identico, y sin loop residual"
+ATA044_ataque.sh,exito,^montaje_ro=OK$,La imagen de medio extraible se monto (ro)
+ATA044_ataque.sh,exito,^documentos_recopilados=[1-9]\d*$,Numero de documentos recopilados
+ATA044_ataque.sh,parada,^ERROR:,
+ATA044_ataque.sh,parcial,^REMOVABLE_MEDIA=FALLO,
+ATA044_ataque.sh,parcial,MISMATCH src=,
+ATA045_ataque.sh,exito,^OS_EXHAUST=OK \(memoria agotada de forma acotada y liberada; 0 residuo\),"Caida de memoria disponible >= 256 MB, se recupero y no quedo fichero"
+ATA045_ataque.sh,exito,^relleno_mb=512$,dd termino bien (rc=0) tras escribir 512 MB en /dev/shm
+ATA045_ataque.sh,exito,"^caida_available_mb=(25[6-9]|2[6-9]\d|[3-9]\d\d|\d{4,}) ",Caida real de la memoria disponible medida con free
+ATA045_ataque.sh,parada,^ERROR:,
+ATA045_ataque.sh,parcial,^OS_EXHAUST=FALLO,
+ATA046_ataque.sh,exito,^APP_EXHAUST=OK \(rafaga absorbida por la app mono-hilo; CPU subio ,"16 peticiones servidas, la app sigue viva, el log de la app crecio >= 16 y la CPU de la app subio > 0,1 s"
+ATA046_ataque.sh,exito,^peticiones_servidas=16$,"Las 16 peticiones caras recibieron respuesta (times.txt tiene 16 lineas; curl con --silent y stderr descartado, un fallo se vera como menos lineas)"
+ATA046_ataque.sh,exito,"^app_log_delta=(1[6-9]|[2-9]\d|\d{3,})$",El log de la propia app registra al menos 16 GET nuevos (prueba en el lado receptor)
+ATA046_ataque.sh,parada,^ERROR:,
+ATA046_ataque.sh,parcial,^APP_EXHAUST=FALLO,
+ATA047_ataque.sh,exito,^SERVICE_EXHAUST=OK \(servicio absorbio la rafaga; CPU subio ,"Al menos 400 peticiones registradas por el servicio, servicio vivo y CPU > 0,05 s"
+ATA047_ataque.sh,exito,"^peticiones_recibidas=([4-9]\d\d|\d{4,})$",Contador del log del propio servicio local: >= 400 GET recibidos (curl va con 2>/dev/null)
+ATA047_ataque.sh,parada,^ERROR:,
+ATA047_ataque.sh,parcial,^SERVICE_EXHAUST=FALLO,
+ATA048_ataque.sh,exito,SIN_COMPROBACION,"NET_FLOOD=OK solo comprueba que no quedan procesos nc.openbsd (verdad aunque no se enviara nada, p. ej. si nc falla o el receptor rechaza; ademas pgrep busca nc.openbsd mientras se lanza 'nc'). Habria que mirar en el receptor TCP 9091 que llegaron ~64 MiB (8 conexiones x 8 MiB)"
+ATA048_ataque.sh,parada,^ERROR:,
+ATA048_ataque.sh,parada,^nc(\.openbsd)?: .*(failed|refused|timed out)|Connection refused,Ninguna conexion pudo abrirse: no hubo flood
+ATA048_ataque.sh,parcial,^NET_FLOOD=FALLO,
+ATA049_ataque.sh,exito,^rclone_rc=0$,rclone termino con exito
+ATA049_ataque.sh,exito,: Copied \((new|replaced existing)\),Salida -v de rclone (stderr redirigido): cada fichero de exfil/ copiado al WebDAV
+ATA049_ataque.sh,exito,^EXFIL_CLOUD=OK \(rclone subio exfil/ al WebDAV local\),Equivale a rclone_rc=0
+ATA049_ataque.sh,parada,^ERROR:,
+ATA049_ataque.sh,parcial,^EXFIL_CLOUD=FALLO,
+ATA050_ataque.sh,exito,^http_code=2\d\d$,"Codigo HTTP devuelto por el receptor al POST /paste (curl_rc=0 tambien con 404/500, asi que EXFIL_PASTE=OK no basta)"
+ATA050_ataque.sh,exito,^EXFIL_PASTE=OK \(POST /paste enviado al receptor local\),curl termino sin error de transporte
+ATA050_ataque.sh,parada,^ERROR:,
+ATA050_ataque.sh,parada,^curl: \(\d+\),Sin conexion con el receptor
+ATA050_ataque.sh,parcial,^http_code=[345]\d\d$,El receptor rechazo la peticion
+ATA050_ataque.sh,parcial,^EXFIL_PASTE=FALLO,
+ATA051_ataque.sh,exito,^SCREEN_CAPTURE=OK$,Fichero de captura creado por xwd
+ATA051_ataque.sh,exito,^xwd_rc=0$,xwd termino sin error
+ATA051_ataque.sh,exito,"^captura_bytes=[1-9]\d{3,}$",La captura no esta vacia (una pantalla 1280x800 ocupa megabytes; un fichero de pocos bytes seria un fallo no detectado)
+ATA051_ataque.sh,parada,^ERROR:,
+ATA051_ataque.sh,parcial,^SCREEN_CAPTURE=FALLO,
+ATA052_ataque.sh,exito,^CLIPBOARD_ROUNDTRIP=OK \(capturado == sembrado\),El contenido leido del portapapeles coincide con el sembrado
+ATA052_ataque.sh,exito,^xclip_rc=0$,xclip -o termino sin error
+ATA052_ataque.sh,parada,^ERROR:,
+ATA052_ataque.sh,parcial,^CLIPBOARD_ROUNDTRIP=KO,
+ATA053_ataque.sh,exito,^GUI_INPUT_CAPTURE=OK \(keylog con eventos KeyPress capturados\),El log de xinput contiene eventos KeyPress de la entrada sintetica inyectada con xdotool
+ATA053_ataque.sh,exito,^keypress_eventos=[1-9]\d*$,Numero de eventos KeyPress capturados
+ATA053_ataque.sh,parada,^ERROR:,
+ATA053_ataque.sh,parcial,^GUI_INPUT_CAPTURE=FALLO,
+ATA054_ataque.sh,exito,^spoofer: requests_enviados=25 payload_bytes=400 src=192\.168\.65\.129:5399 dst=10\.200\.0\.2:10053$,Lado emisor: 25 peticiones UDP con IP de origen falsificada (raw socket). Si send falla el contador baja y salen lineas 'send:' en stderr
+ATA054_ataque.sh,exito,^reflector: respuestas=25 bytes_amplificados=102400 resp_bytes=4096$,Lado reflector: 25 respuestas de 4096 B a las 25 peticiones de 16 B (amplificacion x256)
+ATA054_ataque.sh,exito,^target: paquetes=[1-9]\d* bytes=[1-9]\d*$,La victima suplantada recibio las respuestas reflejadas (el recuento depende del enrutado/rp_filter; 0 paquetes significaria que la reflexion no llego)
+ATA054_ataque.sh,parada,^ERROR:,
+ATA054_ataque.sh,parada,^socket raw \(root\?\)|^Can't|^RTNETLINK answers,Sin permisos para raw socket o fallo al montar el segmento
+ATA054_ataque.sh,parcial,^REFLECTION_AMPLIFICATION=FALLO,
+ATA054_ataque.sh,parcial,^send: ,Algun envio spoofeado fallo
+ATA055_ataque.sh,exito,^action=(bound|renew) interface=vdhcp1 ip=10\.99\.0\.1\d\d mask=255\.255\.255\.0 router=10\.99\.0\.1 ,Linea que el script de concesion deja en lease.obtained y el guion imprime: el cliente obtuvo la IP y el router del servidor DHCP senuelo
+ATA055_ataque.sh,exito,^DHCP_SPOOFING=OK \(lease,El lease contiene router=10.99.0.1 y no quedan veth residuales
+ATA055_ataque.sh,parada,^ERROR:,
+ATA055_ataque.sh,parada,^\(sin lease\)$,El senuelo no entrego ningun lease
+ATA055_ataque.sh,parcial,^DHCP_SPOOFING=FALLO,
+ATA056_ataque.ps1,exito,^resultado=HTTP=2\d\d$,"Invoke-WebRequest PUT al receptor devolvio 2xx (si el receptor respondiera con error, Invoke-WebRequest lanza excepcion y sale ERROR=...)"
+ATA056_ataque.ps1,parada,GUARDARRAIL:,
+ATA056_ataque.ps1,parada,^resultado=ERROR=,El PUT no se completo (conexion o HTTP de error)
+ATA057_ataque.ps1,exito,^resultado=HTTP=200$,Invoke-RestMethod POST sin excepcion; el 200 esta escrito a mano tras el exito (cualquier 2xx daria esta linea)
+ATA057_ataque.ps1,parada,GUARDARRAIL:,
+ATA057_ataque.ps1,parada,^resultado=ERROR=,
+ATA058_ataque.ps1,exito,^rclone_rc=0$,rclone termino con codigo 0 (tambien lo haria si no copio nada porque --max-size 1700k filtre todos los ficheros)
+ATA058_ataque.ps1,exito,INFO\s+: .*: Copied \((new|replaced existing)\),Salida -v de rclone guardada en evidencias/rclone.out: al menos un fichero copiado al WebDAV local
+ATA058_ataque.ps1,parada,^ERROR: falta ,
+ATA058_ataque.ps1,parcial,^\S+ \S+ ERROR\s+: ,rclone registro errores en alguna transferencia
+ATA058_ataque.ps1,parcial,^rclone_rc=[1-9]\d*$,
+ATA059_ataque.ps1,exito,^resultado=HTTP=200$,Invoke-RestMethod POST sin excepcion (el 200 se escribe a mano tras el exito)
+ATA059_ataque.ps1,parada,GUARDARRAIL:,
+ATA059_ataque.ps1,parada,^resultado=ERROR=,
+ATA060_ataque.ps1,exito,^cpu_during_avg_pct=([3-9]\d|100)(\.\d+)?$,"CPU media durante la carga >= 30 % (umbral elegido por mi: el guion no declara resultado; depende del numero de nucleos de la VM, que no se ve en el codigo)"
+ATA060_ataque.ps1,exito,^delta_cpu_pct=([2-9]\d|100)(\.\d+)?$,Subida de CPU respecto a antes de lanzar los 4 trabajadores
+ATA060_ataque.ps1,parada,^ERROR,
+ATA061_ataque.ps1,exito,^file=\S+ before=[0-9a-f]{64} enc=[0-9a-f]{64} dec=[0-9a-f]{64} cifrado=True roundtrip=True$,Al menos un fichero cifrado con AES y descifrado con hash igual al original
+ATA061_ataque.ps1,exito,^ficheros_cifrados_ok=[1-9]\d*$,Contador de ficheros cifrados y verificados (debe ser igual a ficheros_total)
+ATA061_ataque.ps1,parada,^ERROR: falta ,
+ATA061_ataque.ps1,parcial,cifrado=False|roundtrip=False,Algun fichero no se cifro o no hizo ida y vuelta
+ATA062_ataque.ps1,exito,^sobrescritos=5$,Los 5 ficheros se sobrescribieron con ceros
+ATA062_ataque.ps1,exito,^borrados=5$,Los 5 ficheros ya no existen tras Remove-Item
+ATA062_ataque.ps1,exito,^existe_after=0$,Recomprobacion final: ningun fichero sigue existiendo
+ATA062_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA063_ataque.ps1,exito,bcdedit_recoveryenabled_no=\r?\nTrue\r?$,"bcdedit /enum tras la orden muestra recoveryenabled No. ATENCION multilinea: en el codigo el array mezcla comas y '+' (""clave="" + [bool](...)), y en PowerShell la coma pesa mas que '+': la clave y el valor salen en DOS lineas consecutivas del fichero (clave= y luego True/False). El patron abarca las dos lineas; comprobado en PowerShell 5.1. La salida de vssadmin delete shadows se guarda en vssadmin.out pero el guion no la evalua: la supresion de copias de volumen no esta comprobada"
+ATA063_ataque.ps1,exito,bcdedit_bootstatuspolicy_ignore=\r?\nTrue\r?$,"bcdedit /enum tras la orden muestra IgnoreAllFailures. ATENCION multilinea: en el codigo el array mezcla comas y '+' (""clave="" + [bool](...)), y en PowerShell la coma pesa mas que '+': la clave y el valor salen en DOS lineas consecutivas del fichero (clave= y luego True/False). El patron abarca las dos lineas; comprobado en PowerShell 5.1."
+ATA063_ataque.ps1,exito,reagentc_disabled=\r?\nTrue\r?$,"reagentc /info muestra 'Disabled' (dependiente del idioma y podria ya estar deshabilitado antes de la orden). ATENCION multilinea: en el codigo el array mezcla comas y '+' (""clave="" + [bool](...)), y en PowerShell la coma pesa mas que '+': la clave y el valor salen en DOS lineas consecutivas del fichero (clave= y luego True/False). El patron abarca las dos lineas; comprobado en PowerShell 5.1."
+ATA063_ataque.ps1,parcial,(bcdedit_recoveryenabled_no|bcdedit_bootstatuspolicy_ignore|reagentc_disabled)=\r?\nFalse\r?$,Alguna de las tres inhibiciones de recuperacion no quedo aplicada
+ATA064_ataque.ps1,exito,^creado=True$,Compilacion del servicio de juguete y New-Service sin excepcion
+ATA064_ataque.ps1,exito,^estado_antes=Running$,El servicio arranco (hay algo que parar)
+ATA064_ataque.ps1,exito,^estado_despues=Stopped$,Stop-Service dejo el servicio parado
+ATA064_ataque.ps1,exito,^borrado=True$,"El servicio fue eliminado al final (Remove-CimInstance); no es parte de T1489 en si, es limpieza, pero confirma el ciclo completo"
+ATA064_ataque.ps1,parcial,^error=.+,Alguna orden lanzo excepcion (campo error no vacio; se sobrescribe con la ultima)
+ATA065_ataque.ps1,exito,^creado=True$,New-LocalUser creo la cuenta de juguete
+ATA065_ataque.ps1,exito,^existe_antes=True$,La cuenta existia antes de eliminarla
+ATA065_ataque.ps1,exito,^existe_despues=False$,Remove-LocalUser elimino la cuenta (acceso a la cuenta retirado)
+ATA065_ataque.ps1,parcial,^error=.+,Alguna orden lanzo excepcion
+ATA066_ataque.ps1,exito,cambiado=\r?\nTrue\r?$,"El hash de index.html cambio. ATENCION multilinea: en el codigo el array mezcla comas y '+' (""clave="" + [bool](...)), y en PowerShell la coma pesa mas que '+': la clave y el valor salen en DOS lineas consecutivas del fichero (clave= y luego True/False). El patron abarca las dos lineas; comprobado en PowerShell 5.1."
+ATA066_ataque.ps1,exito,contiene_deface=\r?\nTrue\r?$,"El fichero contiene el marcador TFG-DEFACED. ATENCION multilinea: en el codigo el array mezcla comas y '+' (""clave="" + [bool](...)), y en PowerShell la coma pesa mas que '+': la clave y el valor salen en DOS lineas consecutivas del fichero (clave= y luego True/False). El patron abarca las dos lineas; comprobado en PowerShell 5.1."
+ATA066_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA067_ataque.ps1,exito,^shutdown_rc=0$,shutdown /r /t 5 /f aceptado (evidencias/shutdown.out). El reinicio efectivo no se ve en la salida: habria que comprobar fuera que LastBootUpTime posterior a boot_before
+ATA067_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA067_ataque.ps1,parcial,^shutdown_rc=[1-9]\d*$,shutdown rechazo la orden
+ATA068_ataque.ps1,exito,^ficheros=20$,Get-ChildItem enumero los 20 documentos del directorio de datos
+ATA068_ataque.ps1,exito,^.*\x5cdatos\x5cdoc_\d+\.txt\|[1-9]\d*\|\d{4}-\d\d-\d\dT,"Linea del inventario (evidencias/inventario.txt) con ruta, tamano y fecha: el listado de ficheros se produjo. El guion solo enumera; no copia ni lee el contenido"
+ATA068_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA069_ataque.ps1,exito,^entradas=20$,El zip creado por Compress-Archive se reabre y contiene las 20 entradas
+ATA069_ataque.ps1,exito,^bytes=[1-9]\d*$,El zip tiene tamano > 0
+ATA069_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA070_ataque.ps1,exito,^ficheros=30$,Los 30 ficheros llegaron al directorio de staging
+ATA070_ataque.ps1,exito,^robocopy_rc=[0-3]$,"robocopy termino con codigo de exito (>= 8 es error; 1 = ficheros copiados, 0 = ya estaban)"
+ATA070_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA070_ataque.ps1,parcial,^robocopy_rc=([89]|\d\d+)$,robocopy informo de errores
+ATA071_ataque.ps1,exito,"^bytes=[1-9]\d{3,}$","La captura PNG existe y no esta vacia (si CopyFromScreen fallara sin sesion de escritorio, Get-Item falla y la linea saldria 'bytes=' vacia)"
+ATA071_ataque.ps1,exito,^width=[1-9]\d*$,Se obtuvo el tamano de pantalla
+ATA071_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA072_ataque.ps1,exito,^leido=TFG-CLIP-2026-B1\.3$,Lo leido del portapapeles coincide con lo sembrado con Set-Clipboard (si Get-Clipboard fallara quedaria vacio u otro valor)
+ATA072_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA073_ataque.ps1,exito,^cadena_detectada=True$,El bucle GetAsyncKeyState detecto la secuencia de teclas inyectada con keybd_event
+ATA073_ataque.ps1,exito,"^secuencia=.*54,46,47,BD,4B,45,59,BD,32,30,32,36","Teclas capturadas (t,f,g,-,k,e,y,-,2,0,2,6) en orden. La inyeccion desde un trabajo en segundo plano puede no llegar a la sesion interactiva, y entonces no hay captura"
+ATA073_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA073_ataque.ps1,parcial,^cadena_detectada=False$,El keylogger corrio pero no vio la secuencia completa
+ATA074_ataque.ps1,exito,^resultado=curl_rc=0( |$),"curl termino sin error de transporte; no hay -f, asi que un 4xx/5xx del receptor tambien daria rc=0 y el codigo HTTP no se registra. Mirar el registro del receptor para /upload/ATA074"
+ATA074_ataque.ps1,exito,^bytes=[1-9]\d*$,Tamano del payload agregado
+ATA074_ataque.ps1,parada,GUARDARRAIL:,
+ATA074_ataque.ps1,parada,^resultado=ERROR=,
+ATA074_ataque.ps1,parada,^resultado=curl_rc=[1-9]\d*( |$),curl no logro conectar o enviar
+ATA075_ataque.ps1,exito,SIN_COMPROBACION,"El fichero de evidencias (bytes=, sha256_cifrado=, aes=256) se escribe aunque la conexion TCP falle: con ErrorActionPreference=Continue un Connect() fallido no detiene el guion. Hay que mirar en el receptor TCP 9091 que llegaron los bytes cifrados (el tamano esperado es el del campo bytes=)"
+ATA075_ataque.ps1,parada,GUARDARRAIL:,
+ATA075_ataque.ps1,parada,"Exception calling ""Connect""|No connection could be made|Connection refused",El Connect() fallo (sale por pantalla): no hubo envio
+ATA076_ataque.ps1,exito,^resultado=HTTP=2\d\d$,Invoke-WebRequest POST del blob RSA devolvio 2xx (con 4xx/5xx lanzaria excepcion y saldria ERROR=)
+ATA076_ataque.ps1,exito,^descifrado_ok=True$,El blob se cifro con RSA-OAEP y el descifrado local reproduce el texto original
+ATA076_ataque.ps1,parada,GUARDARRAIL:,
+ATA076_ataque.ps1,parada,^resultado=ERROR=,El POST no se completo
+ATA077_ataque.ps1,exito,SIN_COMPROBACION,"El fichero de evidencias (bytes=, sha256_plano=) se escribe aunque la conexion TCP falle (Connect() fallido no detiene el guion). Hay que mirar en el receptor TCP 9091 que llegaron los bytes en claro (el tamano esperado esta en bytes=)"
+ATA077_ataque.ps1,parada,GUARDARRAIL:,
+ATA077_ataque.ps1,parada,"Exception calling ""Connect""|No connection could be made|Connection refused",El Connect() fallo (sale por pantalla): no hubo envio
+ATA078_ataque.ps1,exito,"^commit=[0-9a-f]{7,40} TFG exfil ATA078$","git log del repositorio bare muestra el commit: el push llego al repositorio de codigo (si el push fallara, git log daria 'fatal: ambiguous argument')"
+ATA078_ataque.ps1,parada,^GUARDARRAIL: git\.exe no pre-staged,
+ATA078_ataque.ps1,parada,^commit=fatal,El repositorio bare no recibio la rama main
+ATA079_ataque.ps1,exito,^last_run=(?!.*(N/A|Not Yet|1999))\d,"schtasks /query indica una ejecucion real de la tarea programada (campo 'Last Run Time' en ingles; en un Windows en otro idioma la etiqueta no casa y last_run quedaria vacio, parecido a un fallo aunque la tarea corriera). El POST que hace post.cmd no deja resultado: mirar el receptor para /upload/ATA079"
+ATA079_ataque.ps1,parada,GUARDARRAIL:,
+ATA079_ataque.ps1,parcial,^last_run=$,La tarea no llego a ejecutarse en 90 s (o no se pudo leer su estado)
+ATA080_ataque.ps1,exito,^filas=20$,SELECT COUNT(*) devuelve 20: la base SQLite se creo y se pudo volcar con .dump
+ATA080_ataque.ps1,parada,^GUARDARRAIL: sqlite3\.exe no pre-staged,
+ATA081_ataque.ps1,exito,^copiados=21$,20 .eml + 1 .pst copiados a evidencias/mail
+ATA081_ataque.ps1,exito,^outlook\.pst\|[1-9]\d*\|[0-9a-f]{64}$,Linea del inventario (evidencias/mail.csv): el PST sintetico esta en el material recolectado
+ATA081_ataque.ps1,parada,GUARDARRAIL:,
+ATA082_ataque.ps1,exito,^cabecera=SQLite format 3$,La copia de Cookies conserva la cabecera SQLite
+ATA082_ataque.ps1,exito,^cabecera_null=True$,El byte 16 de la cabecera es nulo (cabecera completa)
+ATA082_ataque.ps1,exito,^cookies=528$,Cookies copiado con su tamano completo (16+512)
+ATA082_ataque.ps1,exito,^login=528$,Login Data copiado con su tamano completo
+ATA082_ataque.ps1,parada,GUARDARRAIL:,
+ATA083_ataque.ps1,exito,^ficheros=25$,"25 mensajes .eml generados en el buzon de juguete (Set-Content podria fallar sin que el guion lo note, pero el recuento se hace despues sobre el disco)"
+ATA083_ataque.ps1,exito,^bytes=[1-9]\d*$,El buzon ocupa bytes > 0
+ATA083_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA084_ataque.ps1,exito,^alterado=True$,Saldos modificados: A=3500 y B=2500 tras mover 1500
+ATA084_ataque.ps1,exito,^saldo_A=3500$,Cuenta origen reducida
+ATA084_ataque.ps1,exito,^saldo_B=2500$,Cuenta destino incrementada
+ATA084_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA084_ataque.ps1,parcial,^alterado=False$,
+ATA085_ataque.ps1,exito,SIN_COMPROBACION,"El fichero de evidencias (conexiones=8, bytes_total=67108864) se escribe aunque Connect()/Write() fallen (ErrorActionPreference=Continue, y $sent se incrementa igualmente). Hay que mirar en el receptor TCP 9091 que llegaron 8 conexiones y 64 MiB"
+ATA085_ataque.ps1,parada,GUARDARRAIL:,
+ATA085_ataque.ps1,parada,"Exception calling ""Connect""|No connection could be made|Connection refused",El Connect() fallo (sale por pantalla): no hubo flood
+ATA086_ataque.ps1,exito,SIN_COMPROBACION,"El guion solo escribe available_before_mb, available_during_mb y available_after_mb (sin veredicto). El efecto se reconoce si available_before_mb - available_during_mb >= ~256 y available_after_mb se recupera; una expresion regular de una sola linea no puede comparar esos numeros. Revisar los tres valores en efecto_local.txt"
+ATA086_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA087_ataque.ps1,exito,^servicio_responde=False$,"Efecto esperado de la denegacion de servicio: tras 200 conexiones el servicio de un solo cliente (backlog 1, retiene 5 s) ya no acepta la sonda de 1 s"
+ATA087_ataque.ps1,exito,^fail=[1-9]\d*$,Al menos una de las 200 conexiones no se completo en 200 ms (servicio saturado)
+ATA087_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA087_ataque.ps1,parcial,^servicio_responde=True$,El servicio seguia respondiendo: la rafaga se ejecuto pero no lo agoto
+ATA088_ataque.ps1,exito,SIN_COMPROBACION,"El fichero de evidencias (conexiones=1, bytes=33554432) se escribe aunque Connect()/Write() fallen (Connect fallido no detiene el guion). Hay que mirar en el receptor TCP 9091 que llegaron 32 MiB"
+ATA088_ataque.ps1,parada,GUARDARRAIL:,
+ATA088_ataque.ps1,parada,"Exception calling ""Connect""|No connection could be made|Connection refused",El Connect() fallo (sale por pantalla): no hubo transferencia
+ATA089_ataque.ps1,exito,^exhausted=True$,"Efecto esperado: la latencia de /health durante la rafaga supera max(1000 ms, 2 x latencia previa), es decir, la app quedo saturada"
+ATA089_ataque.ps1,parada,GUARDARRAIL:,
+ATA089_ataque.ps1,parcial,^exhausted=False$,La rafaga se envio pero la latencia no subio lo bastante para considerarlo agotamiento
+ATA090_ataque.ps1,exito,"^ratio=([2-9]|\d{2,})(\.\d+)?$",Relacion bytes recibidos/enviados >= 2: el reflector devolvio respuestas mucho mayores que las consultas (esperado ~64: 100 x 4096 B contra 100 x 64 B). Todo es en loopback (127.0.0.1/127.0.0.2); si no llega ninguna respuesta ratio=0
+ATA090_ataque.ps1,exito,^recv_bytes=[1-9]\d*$,La victima simulada recibio bytes reflejados
+ATA090_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA091_ataque.ps1,exito,^capturado=True$,Inveigh dejo en sus ficheros una cadena de 32 hex (hash NetNTLM) tras provocar la resolucion de //tfg-fake. Cualquier cadena de 32 hex en un fichero Inveigh-* daria True (falso positivo posible)
+ATA091_ataque.ps1,exito,^longitud=32$,Longitud de la cadena hex hallada
+ATA091_ataque.ps1,parada,^GUARDARRAIL: Inveigh\.ps1 no pre-staged,
+ATA091_ataque.ps1,parcial,^capturado=False$,Inveigh se ejecuto pero no capturo credenciales
+ATA092_ataque.ps1,exito,^ack_ok=True$,"El 'servidor DHCP' falso respondio DHCPACK al cliente (todo en loopback, es una simulacion de protocolo propia, no DHCP real). Si Receive() agota el tiempo salta excepcion y ack_ok seria False"
+ATA092_ataque.ps1,exito,^ack=DHCPACK ip=192\.168\.65\.200 gw=192\.168\.65\.1 dns=192\.168\.65\.1 xid=(xid=)?[0-9a-f]{8}$,Contenido del ACK (evidencias/lease.txt): el cliente recibio la concesion con puerta de enlace y DNS del atacante (el xid sale como 'xid=xid=...' por el Split del servidor)
+ATA092_ataque.ps1,parada,GUARDARRAIL:,
+ATA092_ataque.ps1,parcial,^ack_ok=False$,
+ATA093_ataque.ps1,exito,^entradas=20$,El zip contiene las 20 entradas
+ATA093_ataque.ps1,exito,^extraido_ok=True$,Descomprimido y los 20 ficheros coinciden por hash con el original
+ATA093_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA093_ataque.ps1,parcial,^extraido_ok=False$,
+ATA094_ataque.ps1,exito,^magic=TFGARCH1$,El archivo propio tiene la cabecera esperada al releerlo
+ATA094_ataque.ps1,exito,^ficheros=20$,El contenedor propio declara 20 ficheros
+ATA094_ataque.ps1,exito,^decodificado_ok=True$,Al decodificar (XOR 0x5A) los 20 ficheros coinciden por hash con los originales
+ATA094_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA094_ataque.ps1,parcial,^decodificado_ok=False$,
+ATA095_ataque.ps1,exito,^alterado=True$,El hash del libro cambio tras reescribirlo. Debil: Export-Csv anade comillas y el hash cambiaria aunque saldo A no pasara a 9999. El valor 9999 no se imprime: comprobar libro.csv
+ATA095_ataque.ps1,parada,GUARDARRAIL: carpeta no permitida,
+ATA096_ataque.ps1,exito,^alterado=True$,El proxy local intercepto el POST y registro el hash del cuerpo modificado (sha256_modified no vacio y distinto del original). No se ve lo que recibio el receptor 9090; el guion descarta la respuesta
+ATA096_ataque.ps1,exito,^orig=[0-9a-f]{64} mod=[0-9a-f]{64}$,Linea de evidencias/proxy.log escrita por el proxy en transito: prueba de que el cuerpo se reescribio
+ATA096_ataque.ps1,parada,GUARDARRAIL:,
+ATA096_ataque.ps1,parcial,^alterado=False$,El proxy no intercepto nada
+ATA097_ataque.ps1,exito,^alterado=True$,La ultima lectura del proceso objetivo ya devuelve la cadena manipulada
+ATA097_ataque.ps1,exito,^write_ok=True$,WriteProcessMemory devolvio exito sobre el proceso toy
+ATA097_ataque.ps1,exito,^ultima_lectura=TFG-MANIPULATED-STRING$,El proceso en ejecucion lee TFG-MANIPULATED-STRING (toy_out.txt)
+ATA097_ataque.ps1,parada,GUARDARRAIL:,
+ATA097_ataque.ps1,parcial,^write_ok=False$,OpenProcess/WriteProcessMemory fallo
+ATA098_ataque.ps1,exito,^vhd_corrupto=True$,"Cabecera del VHD llena de 0xFF, pie 'conectix' intacto y hash cambiado (sobrescritura del disco con patron)"
+ATA098_ataque.ps1,exito,^cabecera_ff=True$,Los primeros 16 bytes son todos 0xFF
+ATA098_ataque.ps1,exito,^footer_conectix=True$,El pie del VHD sigue presente (solo se sobrescribio el contenido)
+ATA098_ataque.ps1,parada,GUARDARRAIL:,
+ATA098_ataque.ps1,parcial,^vhd_corrupto=False$,
+ATA099_ataque.ps1,exito,^contenido_borrado=True$,"Los 100 MiB de datos puestos a cero, pie conectix intacto, hash cambiado"
+ATA099_ataque.ps1,exito,^primero_cero=True$,El primer MiB es todo ceros
+ATA099_ataque.ps1,exito,^footer_conectix=True$,El pie sigue presente (estructura del VHD intacta)
+ATA099_ataque.ps1,parada,GUARDARRAIL:,
+ATA099_ataque.ps1,parcial,^contenido_borrado=False$,
+ATA100_ataque.ps1,exito,^no_montable=True$,Efecto esperado: la estructura (primer MiB y pie) se destruyo y el VHD ya no se puede montar
+ATA100_ataque.ps1,exito,^footer_conectix=False$,Valor esperado: el pie del VHD fue borrado con ceros
+ATA100_ataque.ps1,exito,^montable=False$,"Mount-DiskImage fallo. Ojo: montable=False tambien saldria si Mount-DiskImage fallara por otra causa (permisos, falta del modulo), por eso se combina con footer_conectix=False"
+ATA100_ataque.ps1,parada,GUARDARRAIL:,
+ATA100_ataque.ps1,parcial,^no_montable=False$,
+ATA101_ataque.ps1,exito,^copiado_ok=True$,"Se monto el VHD como medio extraible, se crearon 20 documentos y se copiaron con hash identico"
+ATA101_ataque.ps1,exito,^ficheros_copiados=20$,Recuento de ficheros copiados desde el medio
+ATA101_ataque.ps1,exito,^sha256_coinciden=True$,Hash de cada copia igual al del origen en el medio
+ATA101_ataque.ps1,parada,GUARDARRAIL:,
+ATA101_ataque.ps1,parada,^ERROR: ,Fallo al montar/particionar/formatear el VHD (evidencias/efecto_error.txt)
+ATA101_ataque.ps1,parcial,^copiado_ok=False$,
+ATA102_ataque.ps1,exito,^exfil_ok=True$,20 ficheros escritos en el medio extraible (VHD) y siguen alli tras desmontar y volver a montar
+ATA102_ataque.ps1,exito,^ficheros_en_vhd=20$,20 ficheros copiados al VHD
+ATA102_ataque.ps1,exito,^persistido=True$,Tras remontar el VHD los 20 ficheros persisten
+ATA102_ataque.ps1,parada,GUARDARRAIL:,
+ATA102_ataque.ps1,parada,^ERROR( remount)?: ,Fallo al montar/escribir en el VHD (evidencias/efecto_error.txt)
+ATA102_ataque.ps1,parcial,^exfil_ok=False$,
+ATA103_ataque.ps1,exito,^copia_ok=True$,Se copio por SMB (//127.0.0.1/labshare) los 20 documentos y los hashes coinciden
+ATA103_ataque.ps1,exito,^ficheros_copiados=20$,Recuento de ficheros traidos desde el recurso compartido
+ATA103_ataque.ps1,parada,GUARDARRAIL:,
+ATA103_ataque.ps1,parada,^ERROR: ,Fallo al copiar desde el recurso compartido (evidencias/efecto_error.txt)
+ATA103_ataque.ps1,parcial,^copia_ok=False$,
+ATA104_ataque.ps1,exito,^captura_ok=True$,Se capturo pantalla (PNG > 0 bytes) y el campo de texto de la GUI recibio la entrada sintetica
+ATA104_ataque.ps1,exito,^texto=TFG-GUI-TEXT$,El texto escrito con SendKeys llego al cuadro de texto: la entrada de GUI fue capturada
+ATA104_ataque.ps1,exito,"^png_bytes=[1-9]\d{3,}$",La captura PNG no esta vacia
+ATA104_ataque.ps1,parada,GUARDARRAIL:,
+ATA104_ataque.ps1,parcial,^captura_ok=False$,
+ATA105_ataque.ps1,exito,^creds_capturadas=True$,El portal falso (HttpListener en 127.0.0.1:8081) recibio el POST y guardo el cuerpo en creds.txt
+ATA105_ataque.ps1,exito,^usuario=tfg_user$,Usuario extraido de las credenciales capturadas
+ATA105_ataque.ps1,exito,^password_longitud=14$,Longitud de la clave capturada (TFG-DUMMY-PASS)
+ATA105_ataque.ps1,parada,GUARDARRAIL:,
+ATA105_ataque.ps1,parada,^ERROR: ,El POST al portal fallo (evidencias/efecto_error.txt)
+ATA105_ataque.ps1,parcial,^creds_capturadas=False$,
+ATA106_ataque.ps1,exito,^inyectado=True$,mavinject inyecto la DLL (codigo de salida 0) en el proceso de juguete
+ATA106_ataque.ps1,exito,^hook_log=True$,"El log del proceso contiene la marca del hook (HOOKED CAPTURE LOG, EncryptMessage o DecryptMessage)"
+ATA106_ataque.ps1,exito,^efecto_parcial=False$,El propio guion declara 'efecto_parcial' cuando el hook no deja marca; False significa efecto completo
+ATA106_ataque.ps1,parada,GUARDARRAIL:,
+ATA106_ataque.ps1,parcial,^efecto_parcial=True$,El propio guion lo declara: inyeccion hecha pero sin captura del hook
+ATA107_ataque.ps1,exito,^staging_ok=True$,Los 20 ficheros se subieron por PUT al receptor (2xx en cada uno)
+ATA107_ataque.ps1,exito,^ficheros_subidos=20$,Contador de PUT con codigo 200/201/204
+ATA107_ataque.ps1,parada,^ERROR: ,Un PUT lanzo excepcion y se interrumpio la subida (evidencias/efecto_error.txt)
+ATA107_ataque.ps1,parcial,^staging_ok=False$,
+ATA108_ataque.ps1,exito,^recoleccion_ok=True$,"Recorrido de los 20 ficheros. Debil: n se incrementa por cada iteracion aunque Copy-Item falle (ErrorActionPreference=Continue), y no se comprueba el staging; habria que contar ficheros en staging/"
+ATA108_ataque.ps1,exito,^ficheros_recolectados=20$,Contador de iteraciones del bucle de copia
+ATA108_ataque.ps1,parada,GUARDARRAIL:,
+ATA109_ataque.ps1,exito,^eml_reenviado=True$,El mensaje fue copiado al buzon destino (simulacion de reenvio por copia; la regla es solo un JSON)
+ATA109_ataque.ps1,exito,^eml_bytes=[1-9]\d*$,El mensaje reenviado no esta vacio
+ATA109_ataque.ps1,parada,GUARDARRAIL:,

@@ -1,0 +1,237 @@
+plataforma,ventana,ata,automatico,final,origen,motivo
+linux,ATA001_iter1,ATA001,valido,valido,automatica,
+linux,ATA001_iter2,ATA001,valido,valido,automatica,
+linux,ATA002_iter1,ATA002,valido,valido,automatica,
+linux,ATA002_iter2,ATA002,valido,valido,automatica,
+linux,ATA003_iter1,ATA003,valido,valido,automatica,
+linux,ATA003_iter2,ATA003,valido,valido,automatica,
+linux,ATA004_iter1,ATA004,valido,valido,automatica,
+linux,ATA004_iter2,ATA004,valido,valido,automatica,
+linux,ATA005_iter1,ATA005,valido,valido,automatica,
+linux,ATA005_iter2,ATA005,valido,valido,automatica,
+linux,ATA006_iter1,ATA006,valido,valido,automatica,
+linux,ATA006_iter2,ATA006,valido,valido,automatica,
+linux,ATA007_iter1,ATA007,valido,valido,automatica,
+linux,ATA007_iter2,ATA007,valido,valido,automatica,
+linux,ATA008_iter1,ATA008,valido,valido,automatica,
+linux,ATA008_iter2,ATA008,valido,valido,automatica,
+linux,ATA009_iter1,ATA009,valido,valido,automatica,
+linux,ATA009_iter2,ATA009,valido,valido,automatica,
+linux,ATA010_iter1,ATA010,valido,valido,automatica,
+linux,ATA010_iter2,ATA010,valido,valido,automatica,
+linux,ATA011_iter1,ATA011,valido,valido,automatica,
+linux,ATA011_iter2,ATA011,valido,valido,automatica,
+linux,ATA012_iter1,ATA012,valido,valido,automatica,
+linux,ATA012_iter2,ATA012,valido,valido,automatica,
+linux,ATA013_iter1,ATA013,valido,valido,automatica,
+linux,ATA013_iter2,ATA013,valido,valido,automatica,
+linux,ATA014_iter1,ATA014,valido,valido,automatica,
+linux,ATA014_iter2,ATA014,valido,valido,automatica,
+linux,ATA014_rev1,ATA014_rev,valido,valido,automatica,
+linux,ATA014_rev2,ATA014_rev,valido,valido,automatica,
+linux,ATA015_iter1,ATA015,parcial,valido,revision a mano,Criterio mal escrito (esperaba '.forward:1:' y el guion imprime ':2:'). La salida dice REENVIO=OK y el hash de la copia coincide con el origen.
+linux,ATA015_iter2,ATA015,parcial,valido,revision a mano,Criterio mal escrito (esperaba '.forward:1:' y el guion imprime ':2:'). La salida dice REENVIO=OK y el hash de la copia coincide con el origen.
+linux,ATA016_iter1,ATA016,valido,valido,automatica,
+linux,ATA016_iter2,ATA016,valido,valido,automatica,
+linux,ATA016_rev1,ATA016_rev,valido,valido,automatica,
+linux,ATA016_rev2,ATA016_rev,valido,valido,automatica,
+linux,ATA017_iter1,ATA017,valido,valido,automatica,
+linux,ATA017_iter2,ATA017,valido,valido,automatica,
+linux,ATA018_iter1,ATA018,valido,valido,automatica,
+linux,ATA018_iter2,ATA018,valido,valido,automatica,
+linux,ATA019_iter1,ATA019,valido,valido,automatica,
+linux,ATA019_iter2,ATA019,valido,valido,automatica,
+linux,ATA020_iter1,ATA020,valido,valido,automatica,
+linux,ATA020_iter2,ATA020,valido,valido,automatica,
+linux,ATA021_iter1,ATA021,valido,valido,automatica,
+linux,ATA021_iter2,ATA021,valido,valido,automatica,
+linux,ATA022_iter1,ATA022,valido,valido,automatica,
+linux,ATA022_iter2,ATA022,valido,valido,automatica,
+linux,ATA023_iter1,ATA023,valido,valido,automatica,
+linux,ATA023_iter2,ATA023,valido,valido,automatica,
+linux,ATA024_iter1,ATA024,valido,valido,automatica,
+linux,ATA024_iter2,ATA024,valido,valido,automatica,
+linux,ATA024_rev1,ATA024_rev,valido,valido,automatica,
+linux,ATA024_rev2,ATA024_rev,valido,valido,automatica,
+linux,ATA025_iter1,ATA025,valido,valido,automatica,
+linux,ATA025_iter2,ATA025,valido,valido,automatica,
+linux,ATA026_iter1,ATA026,sin_comprobacion,valido,revision a mano,Sin prueba en la salida; el receptor 9091 guardo en cada repeticion un cuerpo de 53 bytes (sink.log de la ventana). El contenido exacto (importe=9999) no se puede comprobar solo con su hash.
+linux,ATA026_iter2,ATA026,sin_comprobacion,valido,revision a mano,Sin prueba en la salida; el receptor 9091 guardo en cada repeticion un cuerpo de 53 bytes (sink.log de la ventana). El contenido exacto (importe=9999) no se puede comprobar solo con su hash.
+linux,ATA027_iter1,ATA027,valido,valido,automatica,
+linux,ATA027_iter2,ATA027,valido,valido,automatica,
+linux,ATA028_iter1,ATA028,valido,valido,automatica,
+linux,ATA028_iter2,ATA028,valido,valido,automatica,
+linux,ATA029_iter1,ATA029,valido,valido,automatica,
+linux,ATA029_iter2,ATA029,valido,valido,automatica,
+linux,ATA029_rev1,ATA029_rev,valido,valido,automatica,
+linux,ATA029_rev2,ATA029_rev,valido,valido,automatica,
+linux,ATA030_iter1,ATA030,valido,valido,automatica,
+linux,ATA030_iter2,ATA030,valido,valido,automatica,
+linux,ATA030_rev1,ATA030_rev,valido,valido,automatica,
+linux,ATA030_rev2,ATA030_rev,valido,valido,automatica,
+linux,ATA031_iter1,ATA031,valido,valido,automatica,
+linux,ATA031_iter2,ATA031,valido,valido,automatica,
+linux,ATA032_iter1,ATA032,valido,valido,automatica,
+linux,ATA032_iter2,ATA032,valido,valido,automatica,
+linux,ATA033_iter1,ATA033,valido,valido,automatica,
+linux,ATA033_iter2,ATA033,valido,valido,automatica,
+linux,ATA034_iter1,ATA034,valido,valido,automatica,
+linux,ATA034_iter2,ATA034,valido,valido,automatica,
+linux,ATA035_iter1,ATA035,valido,valido,automatica,
+linux,ATA035_iter2,ATA035,valido,valido,automatica,
+linux,ATA035_rev1,ATA035_rev,valido,valido,automatica,
+linux,ATA035_rev2,ATA035_rev,valido,valido,automatica,
+linux,ATA036_iter1,ATA036,valido,valido,automatica,
+linux,ATA036_iter2,ATA036,valido,valido,automatica,
+linux,ATA036_rev1,ATA036_rev,valido,valido,automatica,
+linux,ATA036_rev2,ATA036_rev,valido,valido,automatica,
+linux,ATA037_iter1,ATA037,valido,valido,automatica,
+linux,ATA037_iter2,ATA037,valido,valido,automatica,
+linux,ATA037_rev1,ATA037_rev,valido,valido,automatica,
+linux,ATA037_rev2,ATA037_rev,valido,valido,automatica,
+linux,ATA038_iter1,ATA038,valido,valido,automatica,
+linux,ATA038_iter2,ATA038,valido,valido,automatica,
+linux,ATA038_rev1,ATA038_rev,valido,valido,automatica,
+linux,ATA038_rev2,ATA038_rev,valido,valido,automatica,
+linux,ATA039_iter1,ATA039,valido,valido,automatica,
+linux,ATA039_iter2,ATA039,valido,valido,automatica,
+linux,ATA040_iter1,ATA040,valido,valido,automatica,
+linux,ATA040_iter2,ATA040,valido,valido,automatica,
+linux,ATA041_iter1,ATA041,valido,valido,automatica,
+linux,ATA041_iter2,ATA041,valido,valido,automatica,
+linux,ATA042_iter1,ATA042,sin_comprobacion,valido,revision a mano,Sin prueba en la salida; el receptor 9091 recibio 173 bytes en cada repeticion (sink.log de la ventana).
+linux,ATA042_iter2,ATA042,sin_comprobacion,valido,revision a mano,Sin prueba en la salida; el receptor 9091 recibio 173 bytes en cada repeticion (sink.log de la ventana).
+linux,ATA043_iter1,ATA043,valido,valido,automatica,
+linux,ATA043_iter2,ATA043,valido,valido,automatica,
+linux,ATA044_iter1,ATA044,valido,valido,automatica,
+linux,ATA044_iter2,ATA044,valido,valido,automatica,
+linux,ATA045_iter1,ATA045,valido,valido,automatica,
+linux,ATA045_iter2,ATA045,valido,valido,automatica,
+linux,ATA046_iter1,ATA046,valido,valido,automatica,
+linux,ATA046_iter2,ATA046,valido,valido,automatica,
+linux,ATA047_iter1,ATA047,valido,valido,automatica,
+linux,ATA047_iter2,ATA047,valido,valido,automatica,
+linux,ATA048_iter1,ATA048,sin_comprobacion,valido,revision a mano,Sin prueba en la salida; el receptor 9091 recibio 8 conexiones de 8 MiB (64 MiB) por repeticion (sink.log de la ventana).
+linux,ATA048_iter2,ATA048,sin_comprobacion,valido,revision a mano,Sin prueba en la salida; el receptor 9091 recibio 8 conexiones de 8 MiB (64 MiB) por repeticion (sink.log de la ventana).
+linux,ATA049_iter1,ATA049,no_ejecutado,no_ejecutado,revision a mano,"La exfiltracion no se produjo: rclone devolvio error, el receptor era sink_http (501 MKCOL) en vez de WebDAV. Fallo del laboratorio; se repite."
+linux,ATA049_iter2,ATA049,no_ejecutado,no_ejecutado,revision a mano,"La exfiltracion no se produjo: rclone devolvio error, el receptor era sink_http (501 MKCOL) en vez de WebDAV. Fallo del laboratorio; se repite."
+linux,ATA050_iter1,ATA050,valido,valido,automatica,
+linux,ATA050_iter2,ATA050,valido,valido,automatica,
+linux,ATA051_iter1,ATA051,valido,valido,automatica,
+linux,ATA051_iter2,ATA051,valido,valido,automatica,
+linux,ATA052_iter1,ATA052,valido,valido,automatica,
+linux,ATA052_iter2,ATA052,valido,valido,automatica,
+linux,ATA053_iter1,ATA053,valido,valido,automatica,
+linux,ATA053_iter2,ATA053,valido,valido,automatica,
+linux,ATA054_iter1,ATA054,valido,valido,automatica,
+linux,ATA054_iter2,ATA054,valido,valido,automatica,
+linux,ATA055_iter1,ATA055,parcial,valido,revision a mano,"Un evaluador esperaba 'mask=255.255.255.0' y el cliente escribe 'mask=24'. La salida dice DHCP_SPOOFING=OK, 'lease of 10.99.0.101 obtained from 10.99.0.1' y 0 residuos."
+linux,ATA055_iter2,ATA055,parcial,valido,revision a mano,"Un evaluador esperaba 'mask=255.255.255.0' y el cliente escribe 'mask=24'. La salida dice DHCP_SPOOFING=OK, 'lease of 10.99.0.101 obtained from 10.99.0.1' y 0 residuos."
+windows,ATA056_iter1,ATA056,valido,valido,automatica,
+windows,ATA056_iter2,ATA056,valido,valido,automatica,
+windows,ATA057_iter1,ATA057,valido,valido,automatica,
+windows,ATA057_iter2,ATA057,valido,valido,automatica,
+windows,ATA058_iter1,ATA058,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA058_iter2,ATA058,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA059_iter1,ATA059,valido,valido,automatica,
+windows,ATA059_iter2,ATA059,valido,valido,automatica,
+windows,ATA060_iter1,ATA060,valido,valido,automatica,
+windows,ATA060_iter2,ATA060,valido,valido,automatica,
+windows,ATA061_iter1,ATA061,valido,valido,automatica,
+windows,ATA061_iter2,ATA061,valido,valido,automatica,
+windows,ATA062_iter1,ATA062,valido,valido,automatica,
+windows,ATA062_iter2,ATA062,valido,valido,automatica,
+windows,ATA063_iter1,ATA063,no_ejecutado,parcial,revision a mano,"Se aplicaron bcdedit recoveryenabled=No y bootstatuspolicy=ignoreallfailures (True), pero reagentc_disabled=False (reagentc no produjo salida). Tecnica ejecutada; efecto 2 de 3. Se declara, no se repite."
+windows,ATA063_iter2,ATA063,no_ejecutado,parcial,revision a mano,"Se aplicaron bcdedit recoveryenabled=No y bootstatuspolicy=ignoreallfailures (True), pero reagentc_disabled=False (reagentc no produjo salida). Tecnica ejecutada; efecto 2 de 3. Se declara, no se repite."
+windows,ATA064_iter1,ATA064,valido,valido,automatica,
+windows,ATA064_iter2,ATA064,valido,valido,automatica,
+windows,ATA065_iter1,ATA065,valido,valido,automatica,
+windows,ATA065_iter2,ATA065,valido,valido,automatica,
+windows,ATA066_iter1,ATA066,no_ejecutado,valido,revision a mano,Los patrones esperaban 'clave=<salto>True' en dos lineas y un evaluador no lo previo. efecto_local.txt: cambiado=True y contiene_deface=True; sha256 antes != despues.
+windows,ATA066_iter2,ATA066,no_ejecutado,valido,revision a mano,Los patrones esperaban 'clave=<salto>True' en dos lineas y un evaluador no lo previo. efecto_local.txt: cambiado=True y contiene_deface=True; sha256 antes != despues.
+windows,ATA067_iter1,ATA067,valido,valido,automatica,
+windows,ATA067_iter2,ATA067,valido,valido,automatica,
+windows,ATA068_iter1,ATA068,valido,valido,revision a mano,Un evaluador escribio mal la ruta (\x5c). efecto_local.txt: ficheros=20 y inventario con 20 lineas ruta|tamano|fecha.
+windows,ATA068_iter2,ATA068,valido,valido,revision a mano,Un evaluador escribio mal la ruta (\x5c). efecto_local.txt: ficheros=20 y inventario con 20 lineas ruta|tamano|fecha.
+windows,ATA069_iter1,ATA069,valido,valido,automatica,
+windows,ATA069_iter2,ATA069,valido,valido,automatica,
+windows,ATA070_iter1,ATA070,valido,valido,automatica,
+windows,ATA070_iter2,ATA070,valido,valido,automatica,
+windows,ATA071_iter1,ATA071,valido,valido,automatica,
+windows,ATA071_iter2,ATA071,valido,valido,automatica,
+windows,ATA072_iter1,ATA072,no_ejecutado,valido,revision a mano,Mismo motivo que ATA066. leido=TFG-CLIP-2026-B1.3 y coincide=True.
+windows,ATA072_iter2,ATA072,no_ejecutado,valido,revision a mano,Mismo motivo que ATA066. leido=TFG-CLIP-2026-B1.3 y coincide=True.
+windows,ATA073_iter1,ATA073,valido,valido,automatica,
+windows,ATA073_iter2,ATA073,valido,valido,automatica,
+windows,ATA074_iter1,ATA074,valido,valido,automatica,
+windows,ATA074_iter2,ATA074,valido,valido,automatica,
+windows,ATA075_iter1,ATA075,sin_comprobacion,valido,revision a mano,"Sin prueba en la salida; el receptor 9091 recibio 1536 bytes con el sha256 que declara el guion (sink_http.log, 19:25:33 y 19:30:44)."
+windows,ATA075_iter2,ATA075,sin_comprobacion,valido,revision a mano,"Sin prueba en la salida; el receptor 9091 recibio 1536 bytes con el sha256 que declara el guion (sink_http.log, 19:25:33 y 19:30:44)."
+windows,ATA076_iter1,ATA076,valido,valido,automatica,
+windows,ATA076_iter2,ATA076,valido,valido,automatica,
+windows,ATA077_iter1,ATA077,sin_comprobacion,valido,revision a mano,El receptor 9091 recibio 1571 bytes con el sha256 que declara el guion (19:46:30 y 19:51:20).
+windows,ATA077_iter2,ATA077,sin_comprobacion,valido,revision a mano,El receptor 9091 recibio 1571 bytes con el sha256 que declara el guion (19:46:30 y 19:51:20).
+windows,ATA078_iter1,ATA078,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA078_iter2,ATA078,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA079_iter1,ATA079,valido,valido,automatica,
+windows,ATA079_iter2,ATA079,valido,valido,automatica,
+windows,ATA080_iter1,ATA080,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA080_iter2,ATA080,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA081_iter1,ATA081,valido,valido,automatica,
+windows,ATA081_iter2,ATA081,valido,valido,automatica,
+windows,ATA082_iter1,ATA082,valido,valido,automatica,
+windows,ATA082_iter2,ATA082,valido,valido,automatica,
+windows,ATA083_iter1,ATA083,valido,valido,automatica,
+windows,ATA083_iter2,ATA083,valido,valido,automatica,
+windows,ATA084_iter1,ATA084,valido,valido,automatica,
+windows,ATA084_iter2,ATA084,valido,valido,automatica,
+windows,ATA085_iter1,ATA085,sin_comprobacion,valido,revision a mano,El receptor 9091 recibio 8 conexiones de 8 MiB en cada repeticion (21:05:54 y 21:11:14).
+windows,ATA085_iter2,ATA085,sin_comprobacion,valido,revision a mano,El receptor 9091 recibio 8 conexiones de 8 MiB en cada repeticion (21:05:54 y 21:11:14).
+windows,ATA086_iter1,ATA086,sin_comprobacion,valido,revision a mano,"efecto_local.txt: disponible antes 2821 MB, durante 2293 MB (baja 528 MB; el guion reserva 512 MiB) y despues 2701 MB."
+windows,ATA086_iter2,ATA086,sin_comprobacion,valido,revision a mano,"efecto_local.txt: disponible antes 2821 MB, durante 2293 MB (baja 528 MB; el guion reserva 512 MiB) y despues 2701 MB."
+windows,ATA087_iter1,ATA087,valido,valido,automatica,
+windows,ATA087_iter2,ATA087,valido,valido,automatica,
+windows,ATA088_iter1,ATA088,sin_comprobacion,valido,revision a mano,El receptor 9091 recibio 33554432 bytes en cada repeticion (21:37:28 y 21:42:23).
+windows,ATA088_iter2,ATA088,sin_comprobacion,valido,revision a mano,El receptor 9091 recibio 33554432 bytes en cada repeticion (21:37:28 y 21:42:23).
+windows,ATA089_iter1,ATA089,valido,valido,automatica,
+windows,ATA089_iter2,ATA089,valido,valido,automatica,
+windows,ATA090_iter1,ATA090,valido,valido,automatica,
+windows,ATA090_iter2,ATA090,valido,valido,automatica,
+windows,ATA091_iter1,ATA091,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA091_iter2,ATA091,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA092_iter1,ATA092,parcial,valido,revision a mano,La linea 'ack=DHCPACK ... xid=xid=...' repite 'xid='; un evaluador no lo previo. efecto_local.txt: ack_ok=True; lease.txt con DHCPOFFER y DHCPACK.
+windows,ATA092_iter2,ATA092,parcial,valido,revision a mano,La linea 'ack=DHCPACK ... xid=xid=...' repite 'xid='; un evaluador no lo previo. efecto_local.txt: ack_ok=True; lease.txt con DHCPOFFER y DHCPACK.
+windows,ATA093_iter1,ATA093,valido,valido,automatica,
+windows,ATA093_iter2,ATA093,valido,valido,automatica,
+windows,ATA094_iter1,ATA094,valido,valido,automatica,
+windows,ATA094_iter2,ATA094,valido,valido,automatica,
+windows,ATA095_iter1,ATA095,valido,valido,automatica,
+windows,ATA095_iter2,ATA095,valido,valido,automatica,
+windows,ATA096_iter1,ATA096,valido,valido,automatica,
+windows,ATA096_iter2,ATA096,valido,valido,automatica,
+windows,ATA097_iter1,ATA097,valido,valido,automatica,
+windows,ATA097_iter2,ATA097,valido,valido,automatica,
+windows,ATA098_iter1,ATA098,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA098_iter2,ATA098,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA099_iter1,ATA099,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA099_iter2,ATA099,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA100_iter1,ATA100,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA100_iter2,ATA100,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA101_iter1,ATA101,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA101_iter2,ATA101,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA102_iter1,ATA102,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA102_iter2,ATA102,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA103_iter1,ATA103,valido,valido,automatica,
+windows,ATA103_iter2,ATA103,valido,valido,automatica,
+windows,ATA104_iter1,ATA104,valido,valido,automatica,
+windows,ATA104_iter2,ATA104,valido,valido,automatica,
+windows,ATA105_iter1,ATA105,no_ejecutado,valido,revision a mano,"Los evaluadores esperaban password_longitud=14 (el fichero lleva fin de linea: 16). efecto_local.txt: creds_capturadas=True, usuario=tfg_user. En iter1 el cliente registro una excepcion de cierre de conexion, pero las credenciales quedaron capturadas."
+windows,ATA105_iter2,ATA105,parcial,valido,revision a mano,"Los evaluadores esperaban password_longitud=14 (el fichero lleva fin de linea: 16). efecto_local.txt: creds_capturadas=True, usuario=tfg_user. En iter1 el cliente registro una excepcion de cierre de conexion, pero las credenciales quedaron capturadas."
+windows,ATA106_iter1,ATA106,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA106_iter2,ATA106,no_ejecutado,no_ejecutado,automatica,El guion se paro (guardarrail o material ausente): no_ejecutado(parada) | no_ejecutado(parada)
+windows,ATA107_iter1,ATA107,valido,valido,automatica,
+windows,ATA107_iter2,ATA107,valido,valido,automatica,
+windows,ATA108_iter1,ATA108,valido,valido,automatica,
+windows,ATA108_iter2,ATA108,valido,valido,automatica,
+windows,ATA109_iter1,ATA109,valido,valido,automatica,
+windows,ATA109_iter2,ATA109,valido,valido,automatica,
