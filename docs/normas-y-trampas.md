@@ -50,7 +50,7 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 - Servidor de Velociraptor: no arranca solo; usar `Soporte/Laboratorio/velociraptor/arrancar_servidor.ps1`.
 
 ## Trampas ya sufridas
-**Antes de Velociraptor en Windows**, leer además los apartados 6 y 7 de [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (cómo es la máquina y qué debe ser igual), **junto con sus [correcciones](../_fases/limpieza-documentacion/correcciones.md)**: el mapa dice que Wazuh descartaba 5 tipos de evento del registro Security y **son 13** (y su cifra de Linux a nivel alto también está mal). **Nada de Velociraptor Windows se ha probado en marcha**; parte de lo de abajo viene de Linux o de Wazuh.
+**Antes de Velociraptor en Windows**, leer además los apartados 6 y 7 de [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (cómo es la máquina y qué debe ser igual), Ojo: Wazuh descartaba **13** tipos de evento del registro Security (el mapa se [corrigió](../_fases/limpieza-documentacion/correcciones.md) el 1-dic). **Nada de Velociraptor Windows se ha probado en marcha**; parte de lo de abajo viene de Linux o de Wazuh.
 
 ### Al medir
 | Trampa | Qué hacer |

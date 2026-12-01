@@ -12,7 +12,7 @@
 
 Cifras y qué vale: [`docs/datos.md`](docs/datos.md).
 
-**El problema de Wazuh Windows:** se contaron como detección avisos provocados por nuestra preparación y por el lanzador, y quedaron fuera avisos buenos. Los datos están guardados: se puede recontar **sin repetir ataques**. Explicado en [`_fases/velociraptor-windows/mapa.md`](_fases/velociraptor-windows/mapa.md), que tiene [dos correcciones](_fases/limpieza-documentacion/correcciones.md).
+**El problema de Wazuh Windows:** se contaron como detección avisos provocados por nuestra preparación y por el lanzador, y quedaron fuera avisos buenos. Los datos están guardados: se puede recontar **sin repetir ataques**. Explicado en [`_fases/velociraptor-windows/mapa.md`](_fases/velociraptor-windows/mapa.md), (corregido el 1-dic en [dos puntos](_fases/limpieza-documentacion/correcciones.md)).
 
 **Wazuh Linux, nivel alto:** el «2 de 55» tampoco se sostiene (1 como mucho, y dudoso). El «53 de 55» sigue en pie. [Prueba](_fases/limpieza-documentacion/correcciones.md).
 

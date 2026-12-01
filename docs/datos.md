@@ -13,7 +13,7 @@ Cifras comprobadas el **2026-12-01**. Cada una dice de dónde sale.
 | **Velociraptor Linux** (55 casos × 2) | ✅ como **visibilidad** | 110 de 110 ventanas. De 310 señales: EBPF **310**, auditd **302** (las 8 son por nombre del programa). ATA034 no tiene señales por diseño | informe `Dataset/Ataques/Resultados/Velociraptor/linux_v1/RESULTADO_V1.md` |
 | Velociraptor Windows | ⬜ | Sin hacer | |
 
-**Wazuh Windows, por qué está en revisión:** de los 849 avisos contados, la mitad los provocaron nuestras órdenes de preparación y casi todo el resto salta al arrancar el ataque. Solo en **12** casos queda algo posterior al arranque (7 si se exige el comportamiento propio del ataque), y a la vez hay avisos buenos sin contar. **Ni 12 ni 7 son el resultado.** Detalle: [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (con [dos correcciones](../_fases/limpieza-documentacion/correcciones.md)).
+**Wazuh Windows, por qué está en revisión:** de los 849 avisos contados, la mitad los provocaron nuestras órdenes de preparación y casi todo el resto salta al arrancar el ataque. Solo en **12** casos queda algo posterior al arranque (7 si se exige el comportamiento propio del ataque), y a la vez hay avisos buenos sin contar. **Ni 12 ni 7 son el resultado.** Detalle: [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (corregido el 1-dic en [dos puntos](../_fases/limpieza-documentacion/correcciones.md)).
 
 **Wazuh Linux a nivel 7+:** el único aviso contado de ATA038 es de una revisión de seguridad que Wazuh repite al arrancar, no del reinicio; de los 14 de ATA024, 13 son de la preparación o de cambios antiguos. Arrastra las cifras de nivel 7+ de `T4_rendimiento_v2.csv` y `T5_*_v2.csv`.
 

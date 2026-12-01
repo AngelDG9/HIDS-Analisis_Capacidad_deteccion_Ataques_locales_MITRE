@@ -12,7 +12,7 @@ depende_de: _fases/velociraptor-v1l-comprobacion/plan.md
 | Parte | Cómo está |
 |---|---|
 | Datos originales guardados | Han servido para comprobarlo todo. No se ha tocado ninguno |
-| Wazuh Linux, ataques | **Se sostiene** |
+| Wazuh Linux, ataques | El **53 de 55 se sostiene**. El **2 de 55 en nivel alto, no** *(corregido el 1-dic)* |
 | Wazuh, 72 h de actividad normal | **Las acciones están**: Linux 504 de 504; Windows 501 de 504 |
 | **Wazuh Windows, ataques** | **El recuento está mal.** El «54 de 54» no se puede defender tal como está |
 | Velociraptor Linux, ataques | **Se sostiene** en la comprobación hecha |
@@ -75,10 +75,11 @@ Casi todos quedaron en «dudoso». Así que el **0 de 54 en nivel alto tampoco e
 
 ### 2.5 A qué afecta
 - **Sí:** tablas de ataques de Windows (detección, precisión, F1, GM y las que salen de ellas), la comparación Linux-Windows, y las columnas de «primer aviso» y «tiempo hasta detectar» (en 52 de 54 el primer aviso es de nuestra preparación).
-- **No:** ataques de Linux, avisos en las 72 h normales (su recuento no usa estas hojas; **no** se ha vuelto a auditar desde cero), datos originales y máquinas.
+- **No:** ataques de Linux (este fallo concreto; su nivel alto tiene otro, apartado 3), avisos en las 72 h normales (su recuento no usa estas hojas; **no** se ha vuelto a auditar desde cero), datos originales y máquinas.
 
-## 3. Wazuh Linux: se sostiene
-- **53 de 55** aunque se cuente **solo** lo que lanzan los programas del propio ataque. En nivel alto siguen los 2 de 55 (avisos de cambios reales: cuentas, ficheros, servicios).
+## 3. Wazuh Linux: el 53 de 55 se sostiene; el nivel alto, no
+- **53 de 55** aunque se cuente **solo** lo que lanzan los programas del propio ataque.
+- **Corregido el 1-dic:** aquí ponía que en nivel alto seguían los 2 de 55 como cambios reales. **Era erróneo**; se escribió sin mirar los avisos originales. Mirados: queda **1 como mucho, y dudoso**. Detalle: [`../limpieza-documentacion/correcciones.md`](../limpieza-documentacion/correcciones.md) §1.
 - Se cuelan 37 avisos con la marca de nuestra sesión (parte es preparación y parte efecto del propio ataque, como una tarea programada). Quitarlos **no cambia** el resultado.
 - Ya sabido y escrito (M-22): 49 de los 53 se apoyan solo en el aviso genérico «se ha ejecutado un programa». Es limitación a declarar, no un fallo.
 
@@ -103,7 +104,7 @@ Las dos fotos que importan: `lab-listo-windows-ataques-gui` (ataques) y `lab-lis
 | Sistema | Windows 10 Pro 22H2 (19045) |
 | Sysmon (grabador detallado de Microsoft) | 15.22, misma configuración (huella `055FEBC6...C87162`) |
 | Agente Wazuh | 4.14.7, mismo fichero de configuración |
-| Qué leía Wazuh | Registros Security (quitando 5 tipos), System, Application, Sysmon y PowerShell; y vigilancia de ficheros y registro |
+| Qué leía Wazuh | Registros Security (quitando **13** tipos: 5145, 5156, 5447, 4656, 4658, 4663, 4660, 4670, 4690, 4703, 4907, 5152 y 5157; *corregido el 1-dic, ponía 5*), System, Application, Sysmon y PowerShell; y vigilancia de ficheros y registro |
 | Registro de Windows | Anota cada programa con su orden completa y el contenido de los guiones PowerShell |
 | Antivirus / actualizaciones / internet | Antivirus parado, actualizaciones bloqueadas por política, tarjeta de internet desconectada |
 | Entrada | Sesión de `angel` automática |
