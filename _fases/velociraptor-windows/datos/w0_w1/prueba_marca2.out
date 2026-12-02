@@ -1,0 +1,3 @@
+ssh: True
+TFGMARKPRUEBA01796207726 visto en todos en 177 s {'Windows.ETW.KernelNetwork': 119, 'Windows.ETW.DNS': 123, 'Windows.ETW.KernelFile': 142, 'Windows.ETW.Registry': 142, 'Windows.ETW.KernelProcess': 177}
+TFGMARKPRUEBA11796207903 visto en todos en 276 s {'Windows.ETW.KernelNetwork': 65, 'Windows.ETW.DNS': 77, 'Windows.ETW.KernelFile': 169, 'Windows.ETW.Registry': 169, 'Windows.ETW.KernelProcess': 276}

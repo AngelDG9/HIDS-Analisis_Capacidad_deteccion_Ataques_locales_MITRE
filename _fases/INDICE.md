@@ -70,7 +70,7 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | `velociraptor-v1` | **Ataques Linux** (110 de 110 ventanas) | ✅ |
 | `velociraptor-v1l` | **72 h Linux válidas** (25–28 nov) | ✅ |
 | `velociraptor-v1l-comprobacion` | Comprobación de las 72 h y prueba **provisional** de reglas | ✅ comprobación |
-| `velociraptor-windows` | Solo el **mapa previo** (29-nov): destapó el error del recuento de Windows | ⏳ |
+| `velociraptor-windows` | Mapa previo (29-nov) y **plan** (2-dic). W0 (montaje) hecho; W1 (ojos) a medias: `RESULTADO_W0_W1.md` | 🔧 en curso |
 
 ## Organización
 | Bloque | Qué fue / en qué quedó | Sigue |

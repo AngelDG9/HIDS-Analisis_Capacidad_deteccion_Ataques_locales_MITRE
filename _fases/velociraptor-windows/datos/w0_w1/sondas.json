@@ -1,0 +1,229 @@
+{
+ "inicio_utc": "2026-12-02T09:42:35Z",
+ "tabla": [
+  "Generic.Client.Stats",
+  "Windows.ETW.DNS",
+  "Windows.ETW.KernelFile",
+  "Windows.ETW.KernelNetwork",
+  "Windows.ETW.KernelProcess",
+  "Windows.ETW.Registry",
+  "Windows.Events.ProcessCreation",
+  "Windows.Events.TrackProcesses"
+ ],
+ "segundos_hasta_ver_sensores": 40,
+ "acciones": {
+  "proceso_con_marca": {
+   "rc": 0,
+   "t_epoch": 1796204635.538,
+   "salida": "TFGMARKSONDA1\""
+  },
+  "fichero_crear_borrar": {
+   "rc": 0,
+   "t_epoch": 1796204638.759,
+   "salida": ""
+  },
+  "red_al_sumidero": {
+   "rc": 0,
+   "t_epoch": 1796204642.246,
+   "salida": ""
+  },
+  "registro": {
+   "rc": 0,
+   "t_epoch": 1796204645.682,
+   "salida": "The operation completed successfully."
+  },
+  "dns": {
+   "rc": 1,
+   "t_epoch": 1796204648.938,
+   "salida": ""
+  },
+  "texto_powershell": {
+   "rc": 0,
+   "t_epoch": 1796204652.593,
+   "salida": "TFGTEXTOUNICO12345"
+  }
+ },
+ "sensores": {
+  "Windows.ETW.KernelProcess": {
+   "filas": 2000,
+   "tokens": {
+    "proceso_con_marca": 26,
+    "fichero": 304,
+    "fichero_b": 304,
+    "red": 0,
+    "registro": 0,
+    "dns": 0,
+    "texto": 0
+   },
+   "campos": [
+    "ClientId",
+    "EID",
+    "EventData",
+    "EventType",
+    "ParentCallChain",
+    "ParentProcInfo",
+    "_Source",
+    "_Writer",
+    "_ts"
+   ],
+   "ejemplo": "{\"EID\":5,\"EventType\":\"ImageLoad\",\"ParentProcInfo\":{\"StartTime\":\"2026-12-02T09:40:32.2677879Z\",\"EndTime\":\"0001-01-01T00:00:00Z\",\"Pid\":\"2840\",\"Ppid\":\"612\",\"Name\":\"Velociraptor.exe\",\"Threads\":16,\"Username\":\"NT AUTHORITY\\\\SYSTEM\",\"OwnerSid\":\"S-1-5-18\",\"CommandLine\":\"\\\"C:\\\\Program Files\\\\Velociraptor\\\\Velociraptor.exe\\\" service run\",\"Exe\":\"C:\\\\Program Files\\\\Velociraptor\\\\Velociraptor.exe\",\"TokenIsElev"
+  },
+  "Windows.ETW.KernelFile": {
+   "filas": 16000,
+   "tokens": {
+    "proceso_con_marca": 23,
+    "fichero": 3001,
+    "fichero_b": 2997,
+    "red": 1442,
+    "registro": 25,
+    "dns": 2424,
+    "texto": 1438
+   },
+   "campos": [
+    "CallChain",
+    "ClientId",
+    "EID",
+    "EventData",
+    "EventType",
+    "ProcInfo",
+    "_Source",
+    "_System",
+    "_Writer",
+    "_ts"
+   ],
+   "ejemplo": "{\"EID\":12,\"_System\":{\"ID\":12,\"ProcessID\":2840,\"TimeStamp\":\"2026-12-02T09:43:21.6881121Z\",\"Provider\":\"{EDD08927-9CC4-4E65-B970-C2560FB5C289}\",\"OpCode\":0},\"EventType\":\"FileOpen\",\"ProcInfo\":{\"StartTime\":\"2026-12-02T09:40:32.2677879Z\",\"EndTime\":\"0001-01-01T00:00:00Z\",\"Pid\":\"2840\",\"Ppid\":\"612\",\"Name\":\"Velociraptor.exe\",\"Threads\":16,\"Username\":\"NT AUTHORITY\\\\SYSTEM\",\"OwnerSid\":\"S-1-5-18\",\"CommandLine\":\""
+  },
+  "Windows.ETW.KernelNetwork": {
+   "filas": 8,
+   "tokens": {
+    "proceso_con_marca": 0,
+    "fichero": 0,
+    "fichero_b": 0,
+    "red": 3,
+    "registro": 0,
+    "dns": 0,
+    "texto": 0
+   },
+   "campos": [
+    "CallChain",
+    "ClientId",
+    "EID",
+    "EventData",
+    "EventType",
+    "ProcInfo",
+    "_Source",
+    "_System",
+    "_Writer",
+    "_ts"
+   ],
+   "ejemplo": "{\"EID\":12,\"_System\":{\"ID\":12,\"ProcessID\":0,\"TimeStamp\":\"2026-12-02T09:43:24.9065752Z\",\"Provider\":\"{7DD42A49-5329-4832-8DFD-43D979153A88}\",\"OpCode\":12},\"EventType\":\"ConnectionAttempted\",\"ProcInfo\":{\"Name\":\"Velociraptor.exe\",\"Username\":\"NT AUTHORITY\\\\SYSTEM\",\"Exe\":\"C:\\\\Program Files\\\\Velociraptor\\\\Velociraptor.exe\",\"CommandLine\":\"\\\"C:\\\\Program Files\\\\Velociraptor\\\\Velociraptor.exe\\\" service run\",\"Pi"
+  },
+  "Windows.ETW.Registry": {
+   "filas": 192000,
+   "tokens": {
+    "proceso_con_marca": 241,
+    "fichero": 5684,
+    "fichero_b": 5684,
+    "red": 3311,
+    "registro": 227,
+    "dns": 5549,
+    "texto": 3038
+   },
+   "campos": [
+    "ClientId",
+    "CommandLine",
+    "EventType",
+    "KeyName",
+    "Owner",
+    "ProcessName",
+    "Timestamp",
+    "ValueName",
+    "_EventData",
+    "_Source",
+    "_System",
+    "_Writer",
+    "_ts"
+   ],
+   "ejemplo": "{\"Timestamp\":\"2026-12-02T09:43:21.7002445Z\",\"EventType\":\"QueryValue\",\"_System\":null,\"_EventData\":{\"KeyObject\":\"0xFFFFDB80645C6920\",\"Status\":\"0xC0000034\",\"InfoClass\":\"2\",\"DataSize\":\"0\",\"KeyName\":\"\",\"ValueName\":\"2a576b87-09a7-520e-c21a-4942f0271d67\",\"CapturedDataSize\":\"0\",\"CapturedData\":null},\"ProcessName\":\"svchost.exe\",\"Owner\":\"NT AUTHORITY\\\\SYSTEM\",\"CommandLine\":\"C:\\\\Windows\\\\system32\\\\svchost.exe"
+  },
+  "Windows.ETW.DNS": {
+   "filas": 143,
+   "tokens": {
+    "proceso_con_marca": 0,
+    "fichero": 0,
+    "fichero_b": 0,
+    "red": 0,
+    "registro": 0,
+    "dns": 3,
+    "texto": 0
+   },
+   "campos": [
+    "Answer",
+    "ClientId",
+    "EventTime",
+    "Process",
+    "Query",
+    "Type",
+    "_Source",
+    "_Writer",
+    "_ts"
+   ],
+   "ejemplo": "{\"EventTime\":\"2026-12-02T09:43:32.163588Z\",\"Query\":\"settings-win.data.microsoft.com\",\"Type\":\"A\",\"Answer\":\"\",\"Process\":{\"Pid\":\"3992-1796204611\",\"Ppid\":\"1212-1796204430\",\"Name\":\"taskhostw.exe\",\"StartTime\":\"2026-12-02T09:43:31.441Z\",\"EndTime\":\"0001-01-01T00:00:00Z\",\"Username\":\"NT AUTHORITY\\\\SYSTEM\",\"Exe\":\"C:\\\\Windows\\\\System32\\\\taskhostw.exe\",\"CommandLine\":\"taskhostw.exe None\",\"CurrentDirectory\":\"C:\\"
+  },
+  "Windows.Events.ProcessCreation": {
+   "filas": 68,
+   "tokens": {
+    "proceso_con_marca": 0,
+    "fichero": 0,
+    "fichero_b": 0,
+    "red": 0,
+    "registro": 0,
+    "dns": 0,
+    "texto": 0
+   },
+   "campos": [
+    "CallChain",
+    "ClientId",
+    "CommandLine",
+    "Name",
+    "PID",
+    "PPID",
+    "ParentCommandLine",
+    "Timestamp",
+    "_Source",
+    "_Writer",
+    "_ts"
+   ],
+   "ejemplo": "{\"Timestamp\":\"2026-12-02T09:43:22Z\",\"PPID\":612,\"PID\":4040,\"Name\":\"svchost.exe\",\"CommandLine\":null,\"ParentCommandLine\":\"C:\\\\Windows\\\\system32\\\\services.exe\",\"CallChain\":\"Null\",\"ClientId\":\"C.e606222c2d842462\",\"_Writer\":\"C.e606222c2d842462\",\"_Source\":\"C.e606222c2d842462\",\"_ts\":1796204731}"
+  },
+  "Windows.Events.TrackProcesses": {
+   "filas": 0,
+   "tokens": {
+    "proceso_con_marca": 0,
+    "fichero": 0,
+    "fichero_b": 0,
+    "red": 0,
+    "registro": 0,
+    "dns": 0,
+    "texto": 0
+   }
+  }
+ },
+ "filas_por_s_en_reposo": {
+  "Windows.ETW.KernelProcess": 16.4,
+  "Windows.ETW.KernelFile": 16.67,
+  "Windows.ETW.KernelNetwork": 0.0,
+  "Windows.ETW.Registry": 333.33,
+  "Windows.ETW.DNS": 0.0,
+  "Windows.Events.ProcessCreation": 0.0,
+  "Windows.Events.TrackProcesses": 0.0
+ },
+ "evtx": {
+  "flow_id": "F.DC7UI5MFII27M",
+  "collect_rc": 0,
+  "estado": "FINISHED",
+  "segundos": 6,
+  "ficheros": {}
+ },
+ "fin_utc": "2026-12-02T09:47:07Z"
+}

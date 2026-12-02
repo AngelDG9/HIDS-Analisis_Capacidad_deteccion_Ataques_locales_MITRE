@@ -1,0 +1,78 @@
+{
+ "flujo": "F.DC7UIDG8NGUK0",
+ "estado": "[  {   \"state\": \"FINISHED\",   \"n\": 5,   \"b\": 39291392  } ]",
+ "ficheros": {
+  "Application.evtx": {
+   "disco": 291437,
+   "bytes": 2164224,
+   "cabecera": "ElfFile\u0000",
+   "tokens_utf16": {}
+  },
+  "Application.evtx.chunk": {
+   "error": "Error -3 while decompressing data: unknown compression method",
+   "disco": 120
+  },
+  "Microsoft-Windows-PowerShell%254Operational.evtx": {
+   "disco": 1344082,
+   "bytes": 15732736,
+   "cabecera": "ElfFile\u0000",
+   "tokens_utf16": {
+    "fichero": 2,
+    "fichero_b": 2,
+    "red": 1,
+    "dns": 3,
+    "texto": 1
+   }
+  },
+  "Microsoft-Windows-PowerShell%254Operational.evtx.chunk": {
+   "error": "Error -3 while decompressing data: unknown compression method",
+   "disco": 640
+  },
+  "Microsoft-Windows-Sysmon%254Operational.evtx": {
+   "disco": 848257,
+   "bytes": 6885376,
+   "cabecera": "ElfFile\u0000",
+   "tokens_utf16": {
+    "proceso_con_marca": 3,
+    "fichero": 6,
+    "fichero_b": 6,
+    "red": 3,
+    "registro": 3,
+    "dns": 4,
+    "texto": 3
+   }
+  },
+  "Microsoft-Windows-Sysmon%254Operational.evtx.chunk": {
+   "error": "Error -3 while decompressing data: unknown compression method",
+   "disco": 320
+  },
+  "Security.evtx": {
+   "disco": 1456847,
+   "bytes": 13778944,
+   "cabecera": "ElfFile\u0000",
+   "tokens_utf16": {
+    "proceso_con_marca": 2,
+    "fichero": 4,
+    "fichero_b": 4,
+    "red": 3,
+    "registro": 2,
+    "dns": 2,
+    "texto": 2
+   }
+  },
+  "Security.evtx.chunk": {
+   "error": "Error -3 while decompressing data: unknown compression method",
+   "disco": 600
+  },
+  "System.evtx": {
+   "disco": 137152,
+   "bytes": 730112,
+   "cabecera": "ElfFile\u0000",
+   "tokens_utf16": {}
+  },
+  "System.evtx.chunk": {
+   "error": "Error -3 while decompressing data: unknown compression method",
+   "disco": 40
+  }
+ }
+}

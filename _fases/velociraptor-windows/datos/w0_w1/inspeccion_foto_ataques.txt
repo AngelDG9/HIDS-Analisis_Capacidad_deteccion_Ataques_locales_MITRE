@@ -1,0 +1,50 @@
+## servicios wazuh/sysmon/velociraptor (rc=0)
+Name      Status StartType
+----      ------ ---------
+Sysmon64 Running Automatic
+WazuhSvc Running Automatic
+## wazuh paquete (rc=0)
+Name              : Wazuh Agent
+Version           : 4.14.7
+IdentifyingNumber : {D9770AF7-8335-4FEB-927C-C575B11A1F7B}
+## wazuh carpeta (rc=0)
+Name           
+----           
+active-response
+bookmarks      
+incoming       
+logs           
+queue
+## procesos (rc=0)
+Name          Id
+----          --
+Sysmon64     272
+wazuh-agent 2936
+## sysmon config hash (rc=0)
+- Config file:                   C:\Users\angel\material\sysmonconfig-export.xml
+ - Config hash:                   SHA256=055FEBC600E6D7448CDF3812307275912927A62B1F94D0D933B64B294BC87162
+ - HashingAlgorithms:             MD5,SHA256,IMPHASH
+	TargetObject                   filter: end with     value: '\UserChoice\Hash'
+	TargetObject                   filter: contains     value: '\safer\codeidentifiers\0\HASHES\{'
+ - FileCreateStreamHash               onmatch: include   combine rules using 'And'
+ - FileCreateStreamHash               onmatch: exclude   combine rules using 'Or'
+## os (rc=0)
+Caption     : Microsoft Windows 10 Pro
+Version     : 10.0.19045
+BuildNumber : 19045
+## tamanos evtx (rc=0)
+Name                                             Length
+----                                             ------
+Application.evtx                                2166784
+Microsoft-Windows-PowerShell%4Operational.evtx 15732736
+Microsoft-Windows-Sysmon%4Operational.evtx      6361088
+Security.evtx                                  13701120
+System.evtx                                     1118208
+## sesion (rc=0)
+USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+ angel                 console             1  Active      none   12/2/2026 10:33 AM
+## zona horaria (rc=0)
+Romance Standard Time 2026-12-02T09:35:07.6560399Z
+## espacio C (rc=0)
+Used : 19869929472
+Free : 22450806784

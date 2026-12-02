@@ -1,0 +1,33 @@
+1. parar y desinstalar Wazuh
+(0, 'Stopped')
+   msiexec rc: 0 0
+(0, 'True')
+2. copiar cliente de Velociraptor
+   scp velociraptor.exe 0 
+   scp client.config.yaml 0 
+(0, '3d20a5a2d272e3eb2bccae4a80ebe469fc1a6f63eb4a8f8a586dbae356437d32')
+   sha256 en el host: 3d20a5a2d272e3eb2bccae4a80ebe469fc1a6f63eb4a8f8a586dbae356437d32
+3. instalar el servicio
+(0, '')
+(0, 'Name          Status StartType\r\n----          ------ ---------\r\nVelociraptor Running Automatic')
+4. inscripcion en el servidor
+[
+ {
+  "client_id": "C.0421bea0cf56b59b",
+  "host": "victima-linux",
+  "so": "linux",
+  "visto": "2026-11-28T00:17:20.809587001Z"
+ },
+ {
+  "client_id": "C.dbc4d0ba705d6d27",
+  "host": "victima-linux",
+  "so": "linux",
+  "visto": "2026-12-01T22:00:04.654915094Z"
+ },
+ {
+  "client_id": "C.e606222c2d842462",
+  "host": "DESKTOP-BTMCFA5",
+  "so": "windows",
+  "visto": "2026-12-02T09:36:10.510324954Z"
+ }
+]

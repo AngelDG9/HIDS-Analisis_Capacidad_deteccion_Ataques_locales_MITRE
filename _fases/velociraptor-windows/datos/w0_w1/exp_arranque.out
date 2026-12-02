@@ -1,0 +1,19 @@
+ssh: True | 47 s tras iniciar el arranque
+marcas emitidas; espero 6 min a que se entreguen
+001796208845 t+   1s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': False, 'Registry': False}
+011796208875 t+  31s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+021796208905 t+  61s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+031796208935 t+  91s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+041796208965 t+ 121s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+051796208995 t+ 151s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+061796209025 t+ 181s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+071796209055 t+ 211s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+081796209085 t+ 241s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+091796209115 t+ 271s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+101796209145 t+ 301s {'KernelProcess': True, 'KernelFile': True, 'KernelNetwork': True, 'DNS': True, 'Registry': True}
+111796209175 t+ 331s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+121796209205 t+ 361s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+131796209235 t+ 391s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+141796209265 t+ 421s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+151796209295 t+ 451s {'KernelProcess': False, 'KernelFile': False, 'KernelNetwork': True, 'DNS': True, 'Registry': False}
+fin rc=0

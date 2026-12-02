@@ -1,0 +1,162 @@
+{
+ "TFGMARKARR001796208845": {
+  "seg_desde_ssh": 1,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": false,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR011796208875": {
+  "seg_desde_ssh": 31,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR021796208905": {
+  "seg_desde_ssh": 61,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR031796208935": {
+  "seg_desde_ssh": 91,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR041796208965": {
+  "seg_desde_ssh": 121,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR051796208995": {
+  "seg_desde_ssh": 151,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR061796209025": {
+  "seg_desde_ssh": 181,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR071796209055": {
+  "seg_desde_ssh": 211,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR081796209085": {
+  "seg_desde_ssh": 241,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR091796209115": {
+  "seg_desde_ssh": 271,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR101796209145": {
+  "seg_desde_ssh": 301,
+  "vista": {
+   "Windows.ETW.KernelProcess": true,
+   "Windows.ETW.KernelFile": true,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": true
+  }
+ },
+ "TFGMARKARR111796209175": {
+  "seg_desde_ssh": 331,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR121796209205": {
+  "seg_desde_ssh": 361,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR131796209235": {
+  "seg_desde_ssh": 391,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR141796209265": {
+  "seg_desde_ssh": 421,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ },
+ "TFGMARKARR151796209295": {
+  "seg_desde_ssh": 451,
+  "vista": {
+   "Windows.ETW.KernelProcess": false,
+   "Windows.ETW.KernelFile": false,
+   "Windows.ETW.KernelNetwork": true,
+   "Windows.ETW.DNS": true,
+   "Windows.ETW.Registry": false
+  }
+ }
+}
