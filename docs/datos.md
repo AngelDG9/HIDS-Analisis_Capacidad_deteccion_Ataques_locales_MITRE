@@ -84,7 +84,8 @@ Cómo se montó y se accede: `Soporte/Laboratorio/README.md`, `Soporte/Laborator
 - **Cuidado al restaurar:** la tabla inicial del inventario nombra copias que estaban **incompletas** (lo corrige su último apartado). `crudo_v1_completo.zip` **no** está completo: la buena es `ataques-velociraptor-linux-v1_COMPLETO.zip`. Igual con el ensayo (`E0_COMPLETO.zip`), el servidor (`VR_servidor_ENTERO.zip`) y GHOSTS (`..._VERIF.zip`).
 - **Sin copia comprobada** (fuera de esa revisión o posteriores): `analisis-v1l-comprobacion\` (ficheros intermedios regenerables), `material-sigma\` (reglas descargadas), `mapa-velociraptor-windows\`, `limpieza-documentacion-2026-12-01\`, `recuento-wazuh\`, `recuento-v4\`.
 - El código y los documentos están además en GitHub (rama `main`).
-- **Falta la copia fuera del PC (disco externo).** Sin ninguna copia: las tres máquinas virtuales (unos 107 GB), `ISO\` y casi todo `material-*\`.
+- **Copia fuera del PC (pendrive de 58 GB, FAT32), hecha el 2-dic:** `E:\TFG-copia-externa\` con todo el crudo que no está en GitHub (ataques de Wazuh y Velociraptor, 72 h, rastro del recuento, material de ataques): **21 212 ficheros, 32,1 GB, verificados uno a uno (0 distintos)**; inventario en su `LEEME.md` (copia en `D:\TFG-VMs\LEEME_copia_externa.md`). Los ficheros previos del pendrive están en `E:\Mis archivos\`. **No incluye:** las máquinas virtuales (unos 107 GB), `ISO\`, `velociraptor-server\` (claves), `material-ghosts` (7,8 GB) ni 2 ficheros que el antivirus bloquea (Inveigh y un módulo de PortableGit; se pueden descargar de nuevo). **La campaña de Velociraptor en Windows se añadirá al terminar.**
+- **Sin ninguna copia:** las tres máquinas virtuales, `ISO\` y `material-ghosts`.
 
 ## Hallazgos que conviene contar en la memoria
 Vienen de cuando se construyeron los casos; las fichas de cada ataque tienen el detalle.

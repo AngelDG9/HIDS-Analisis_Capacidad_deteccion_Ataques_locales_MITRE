@@ -24,7 +24,7 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 - [ ] Comprobar que las acciones de las 72 h normales **funcionaron** (hoy solo consta que se lanzaron).
 - [ ] Comparar Wazuh y Velociraptor en **lo mismo** (visibilidad contra visibilidad, desde el crudo guardado).
 - [ ] **Revisar tú una muestra de juicios** de los evaluadores automáticos: [`_fases/repetir-windows/revision_humana.md`](_fases/repetir-windows/revision_humana.md) (30 casos, con casillas).
-- [ ] **Copia en disco externo** (aplazada). Las máquinas virtuales no tienen copia: [`docs/datos.md`](docs/datos.md#copias).
+- [ ] **Copia externa:** hecha para el crudo (pendrive, 32 GB, verificada) pero **sin las máquinas virtuales** (107 GB, no caben); añadir la campaña de Velociraptor Windows al acabar: [`docs/datos.md`](docs/datos.md#copias).
 - [ ] **Contar al tutor** (borrador: [`nota_para_el_tutor.md`](_fases/repetir-windows/nota_para_el_tutor.md)): el cambio de regla para decidir qué es detección ([anexo](Soporte/Metrica/anexo_pertenencia_causal.md)) y que 10 ataques de Windows y ATA049 se repitieron el 1-dic (otra sesión; los testigos coinciden).
 - [ ] Confirmar con el tutor: la unidad de actividad legítima, los hitos (no consta si se presentaron los primeros), los umbrales de la poda (T5) y el tamaño y los tiempos.
 - [ ] Las tablas de ataques vigentes tienen **vacío** el número de acciones por caso: rellenarlo o declararlo.
