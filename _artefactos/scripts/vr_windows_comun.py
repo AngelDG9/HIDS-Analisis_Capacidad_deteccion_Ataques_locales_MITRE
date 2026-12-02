@@ -128,7 +128,11 @@ def recortar_windows(filas, t0, t1):
             sin_hora += 1
             continue
         if origen == "recepcion":
+            # sin hora de evento (p. ej. las cargas de librerias de KernelProcess, que llevan la informacion enriquecida de los
+            # procesos): el trozo ya esta acotado entre la marca de INICIO y la de FIN, asi que se CONSERVAN todas y se cuentan
             recepcion += 1
+            dentro.append(linea)
+            continue
         if t0 <= h <= t1:
             dentro.append(linea)
     return dentro, sin_hora, recepcion

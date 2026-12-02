@@ -33,7 +33,7 @@ def test_recorte_cuenta_lo_que_no_tiene_hora():
     f = lambda d: (b"{}", d)
     filas = [f({"Timestamp": "2026-12-02T09:00:00Z"}), f({"Timestamp": "2026-12-02T09:10:00Z"}), f({}), f({"_ts": 1796204637})]
     dentro, sin, recep = V.recortar_windows(filas, dt.datetime(2026, 12, 2, 8, 59, tzinfo=U), dt.datetime(2026, 12, 2, 9, 5, tzinfo=U))
-    assert len(dentro) == 1 and sin == 1 and recep == 1
+    assert len(dentro) == 2 and sin == 1 and recep == 1      # la de hora de evento dentro + la que solo tiene hora de recepcion (se conserva)
 
 
 def test_marcas_en_evtx_utf16():
