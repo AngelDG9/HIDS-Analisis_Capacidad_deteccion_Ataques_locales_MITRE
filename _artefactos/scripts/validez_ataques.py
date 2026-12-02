@@ -74,21 +74,29 @@ def texto_ventana(d, plataforma):
     return "\n".join(partes).replace("\r", "")
 
 
+def une_valores_partidos(texto):
+    """PowerShell 5.1 escribe `clave=` y el valor en la linea siguiente cuando el guion mezcla comas y `+` en un array
+    (ATA063, 066, 072...). Los evaluadores lo previeron de dos maneras distintas; se mira el texto en las DOS formas."""
+    return re.sub(r"(?m)^([\w.]+)=[ \t]*\r?\n(True|False|-?\d+)([ \t\r]*)$", r"\1=\2\3", texto)
+
+
 def evaluar_texto(texto, crit):
     if not crit or not crit["exito"]:
         return "no_ejecutado", "sin criterio"
-    if any(r.search(texto) for r in crit["parada"]):
+    texto2 = une_valores_partidos(texto)
+    busca = lambda r: bool(r.search(texto) or (texto2 != texto and r.search(texto2)))
+    if any(busca(r) for r in crit["parada"]):
         return "no_ejecutado", "parada"
     if any(p.pattern == "SIN_COMPROBACION" for p in crit["exito"]):
         return "sin_comprobacion", "el guion no escribe prueba del efecto"
-    hits = [bool(r.search(texto)) for r in crit["exito"]]
+    hits = [busca(r) for r in crit["exito"]]
     if not any(hits):
-        if any(r.search(texto) for r in crit["parcial"]):      # el guion declara que se ejecuto sin lograr el efecto
+        if any(busca(r) for r in crit["parcial"]):      # el guion declara que se ejecuto sin lograr el efecto
             return "parcial", "linea parcial sin exito"
         return "no_ejecutado", "ningun exito"
     if not all(hits):
         return "parcial", "exito %d/%d" % (sum(hits), len(hits))
-    if any(r.search(texto) for r in crit["parcial"]):
+    if any(busca(r) for r in crit["parcial"]):
         return "parcial", "linea parcial"
     return "valido", ""
 

@@ -78,3 +78,13 @@ def test_parcial_declarado_sin_exito(tmp_path):
                          "ATA091,parada,^GUARDARRAIL,x"])
     d = _ventana(tmp_path, "ATA091_iter1", "windows", "capturado=False\n")
     assert V.evaluar_ventana(d, "windows", [c])["estado"] == "parcial"
+
+
+def test_valores_partidos_de_powershell(tmp_path):
+    texto = "cambiado=\r\nTrue\r\ncontiene_deface=\r\nTrue\r\nok=1\r\n"
+    assert V.une_valores_partidos(texto) == "cambiado=True\r\ncontiene_deface=True\r\nok=1\r\n"
+    # un evaluador escribio el patron en una linea y otro en dos: valen los dos
+    c1 = _crit(tmp_path, ["ATA066,exito,^cambiado=True$,x"], "u.csv")
+    c2 = _crit(tmp_path, [r'ATA066,exito,"cambiado=\r?\nTrue\r?$",x'], "d.csv")
+    d = _ventana(tmp_path, "ATA066_iter1", "windows", texto)
+    assert V.evaluar_ventana(d, "windows", [c1, c2])["estado"] == "valido"
