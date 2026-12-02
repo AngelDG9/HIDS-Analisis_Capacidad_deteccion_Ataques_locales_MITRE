@@ -271,7 +271,16 @@ def ventana(spec, it, args):
         if not all(ini_vista.values()):
             raise RuntimeError("la marca de INICIO no llego a todos los sensores: %s" % ini_vista)
         # --- ojo principal: .evtx completos, con las dos marcas dentro
-        meta["evtx"] = subir_evtx(ldir, os.path.join(rdir, "evtx"), [marca_ini, marca_fin])
+        for intento_evtx in (1, 2, 3):            # Windows escribe los .evtx con un pequeno retraso: si falta una marca, se espera y se repite
+            try:
+                meta["evtx"] = subir_evtx(ldir, os.path.join(rdir, "evtx"), [marca_ini, marca_fin])
+                meta["evtx_intentos"] = intento_evtx
+                break
+            except RuntimeError as ex:
+                if intento_evtx == 3 or "no esta dentro de" not in str(ex):
+                    raise
+                log("%s .evtx sin la marca (intento %d): %s; espero 30 s" % (tag, intento_evtx, ex))
+                time.sleep(30)
         # --- segundo ojo: recortes ETW [t0-60, t1+120]
         a0 = EX._iso(t0) - dt.timedelta(seconds=60)
         a1 = EX._iso(t1s) + dt.timedelta(seconds=120)
