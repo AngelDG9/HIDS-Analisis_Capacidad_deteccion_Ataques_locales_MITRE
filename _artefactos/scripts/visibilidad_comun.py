@@ -234,6 +234,34 @@ def sucesos_vr_etw(carpeta_raw):
             img = re.sub(r"^\\device\\harddiskvolume\d+", "", (r.get("EventData", {}).get("ImageName") or "").lower())
             if t and img:
                 res.append(dict(t=t, k="proc", name=nombre_exe(img), cmd="", parent=nombre_exe(pi.get("Exe") or ""), solo_imagen=True))
+    for r in leer("Windows.ETW.KernelFile"):
+        t, o = _hora_etw(r)
+        pi = r.get("ProcInfo") or {}                     # el proceso que abre el fichero: tambien trae su linea de comandos
+        if pi.get("Pid") and pi.get("StartTime"):
+            procs[(pi["Pid"], pi["StartTime"])] = pi
+        n = (r.get("EventData") or {}).get("FileName")
+        if t and n:
+            res.append(dict(t=t, k="file", path=norm_path(n)))
+    for r in leer("Windows.ETW.KernelNetwork"):
+        t, o = _hora_etw(r)
+        pi = r.get("ProcInfo") or {}
+        if pi.get("Pid") and pi.get("StartTime"):
+            procs[(pi["Pid"], pi["StartTime"])] = pi
+        ed = r.get("EventData") or {}
+        if t and ed.get("dport"):
+            res.append(dict(t=t, k="net", ip=ed.get("daddr") or "", port=str(ed.get("dport"))))
+    for r in leer("Windows.ETW.DNS"):
+        t, o = _hora_etw(r)
+        pi = r.get("Process") or {}
+        if pi.get("Pid") and pi.get("StartTime"):
+            procs[(pi["Pid"], pi["StartTime"])] = pi
+        if t and r.get("Query"):
+            res.append(dict(t=t, k="dns", q=r["Query"].lower()))
+    for r in leer("Windows.ETW.Registry"):
+        t, o = _hora_etw(r)
+        if t and r.get("KeyName"):
+            res.append(dict(t=t, k="reg", key=norm_key(r["KeyName"])))
+    # tabla de procesos (nombre, linea de comandos) construida con la informacion enriquecida que trae CUALQUIER sensor
     for (pid, ini), pi in procs.items():
         try:
             t = epoch(ini)
@@ -241,24 +269,6 @@ def sucesos_vr_etw(carpeta_raw):
             continue
         if pi.get("Exe"):
             res.append(dict(t=t, k="proc", name=nombre_exe(pi["Exe"]), cmd=pi.get("CommandLine") or "", parent=nombre_exe(pi.get("ParentImage") or "")))
-    for r in leer("Windows.ETW.KernelFile"):
-        t, o = _hora_etw(r)
-        n = (r.get("EventData") or {}).get("FileName")
-        if t and n:
-            res.append(dict(t=t, k="file", path=norm_path(n)))
-    for r in leer("Windows.ETW.KernelNetwork"):
-        t, o = _hora_etw(r)
-        ed = r.get("EventData") or {}
-        if t and ed.get("dport"):
-            res.append(dict(t=t, k="net", ip=ed.get("daddr") or "", port=str(ed.get("dport"))))
-    for r in leer("Windows.ETW.DNS"):
-        t, o = _hora_etw(r)
-        if t and r.get("Query"):
-            res.append(dict(t=t, k="dns", q=r["Query"].lower()))
-    for r in leer("Windows.ETW.Registry"):
-        t, o = _hora_etw(r)
-        if t and r.get("KeyName"):
-            res.append(dict(t=t, k="reg", key=norm_key(r["KeyName"])))
     return res
 
 

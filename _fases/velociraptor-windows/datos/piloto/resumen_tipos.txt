@@ -1,0 +1,7 @@
+tipo               wazuh      vr_evtx    vr_etw    
+fichero            19/19      0/19       19/19     
+linea_de_comandos  12/14      12/14      0/14      
+proceso            10/10      10/10      10/10     
+red                2/6        2/6        6/6       
+registro           0/2        0/2        0/2       
+texto_de_guion     18/18      18/18      0/18      

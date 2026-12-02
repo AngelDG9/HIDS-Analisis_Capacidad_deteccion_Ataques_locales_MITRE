@@ -1,0 +1,415 @@
+ventana,ata,iter,evaluador,tipo,patron,fuente,visto,n,inicio_desde,sucesos_fuente
+ATA056_iter1,ATA056,1,1,texto_de_guion,Invoke-WebRequest,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,1,texto_de_guion,This is ART IcedID Botnet Exfil Test,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,1,red,192.168.65.1:9090 tcp,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,1,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,2,texto_de_guion,Invoke-WebRequest -Uri,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,2,texto_de_guion,http://192.168.65.1:9090/upload/ATA056,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,2,red,192.168.65.1:9090 tcp,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,2,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,2,texto_de_guion,This is ART IcedID Botnet Exfil Test,wazuh,1,1,guion,452
+ATA056_iter1,ATA056,1,1,texto_de_guion,Invoke-WebRequest,vr_evtx,1,1,guion,1019
+ATA056_iter1,ATA056,1,1,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_evtx,1,1,guion,1019
+ATA056_iter1,ATA056,1,1,red,192.168.65.1:9090 tcp,vr_evtx,1,1,guion,1019
+ATA056_iter1,ATA056,1,1,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_evtx,0,0,guion,1019
+ATA056_iter1,ATA056,1,2,texto_de_guion,Invoke-WebRequest -Uri,vr_evtx,1,1,guion,1019
+ATA056_iter1,ATA056,1,2,texto_de_guion,http://192.168.65.1:9090/upload/ATA056,vr_evtx,1,1,guion,1019
+ATA056_iter1,ATA056,1,2,red,192.168.65.1:9090 tcp,vr_evtx,1,1,guion,1019
+ATA056_iter1,ATA056,1,2,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_evtx,0,0,guion,1019
+ATA056_iter1,ATA056,1,2,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_evtx,1,1,guion,1019
+ATA056_iter1,ATA056,1,1,texto_de_guion,Invoke-WebRequest,vr_etw,0,0,t0_orquestador,21800
+ATA056_iter1,ATA056,1,1,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_etw,0,0,t0_orquestador,21800
+ATA056_iter1,ATA056,1,1,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,21800
+ATA056_iter1,ATA056,1,1,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_etw,1,10,t0_orquestador,21800
+ATA056_iter1,ATA056,1,2,texto_de_guion,Invoke-WebRequest -Uri,vr_etw,0,0,t0_orquestador,21800
+ATA056_iter1,ATA056,1,2,texto_de_guion,http://192.168.65.1:9090/upload/ATA056,vr_etw,0,0,t0_orquestador,21800
+ATA056_iter1,ATA056,1,2,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,21800
+ATA056_iter1,ATA056,1,2,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_etw,1,10,t0_orquestador,21800
+ATA056_iter1,ATA056,1,2,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_etw,0,0,t0_orquestador,21800
+ATA056_iter2,ATA056,2,1,texto_de_guion,Invoke-WebRequest,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,1,texto_de_guion,This is ART IcedID Botnet Exfil Test,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,1,red,192.168.65.1:9090 tcp,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,1,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,2,texto_de_guion,Invoke-WebRequest -Uri,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,2,texto_de_guion,http://192.168.65.1:9090/upload/ATA056,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,2,red,192.168.65.1:9090 tcp,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,2,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,2,texto_de_guion,This is ART IcedID Botnet Exfil Test,wazuh,1,1,guion,510
+ATA056_iter2,ATA056,2,1,texto_de_guion,Invoke-WebRequest,vr_evtx,1,1,guion,1003
+ATA056_iter2,ATA056,2,1,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_evtx,1,1,guion,1003
+ATA056_iter2,ATA056,2,1,red,192.168.65.1:9090 tcp,vr_evtx,1,1,guion,1003
+ATA056_iter2,ATA056,2,1,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_evtx,0,0,guion,1003
+ATA056_iter2,ATA056,2,2,texto_de_guion,Invoke-WebRequest -Uri,vr_evtx,1,1,guion,1003
+ATA056_iter2,ATA056,2,2,texto_de_guion,http://192.168.65.1:9090/upload/ATA056,vr_evtx,1,1,guion,1003
+ATA056_iter2,ATA056,2,2,red,192.168.65.1:9090 tcp,vr_evtx,1,1,guion,1003
+ATA056_iter2,ATA056,2,2,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_evtx,0,0,guion,1003
+ATA056_iter2,ATA056,2,2,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_evtx,1,1,guion,1003
+ATA056_iter2,ATA056,2,1,texto_de_guion,Invoke-WebRequest,vr_etw,0,0,t0_orquestador,21343
+ATA056_iter2,ATA056,2,1,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_etw,0,0,t0_orquestador,21343
+ATA056_iter2,ATA056,2,1,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,21343
+ATA056_iter2,ATA056,2,1,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_etw,1,10,t0_orquestador,21343
+ATA056_iter2,ATA056,2,2,texto_de_guion,Invoke-WebRequest -Uri,vr_etw,0,0,t0_orquestador,21343
+ATA056_iter2,ATA056,2,2,texto_de_guion,http://192.168.65.1:9090/upload/ATA056,vr_etw,0,0,t0_orquestador,21343
+ATA056_iter2,ATA056,2,2,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,21343
+ATA056_iter2,ATA056,2,2,fichero,C:\lab-attack\ATA056\T1020_exfilFile.txt,vr_etw,1,10,t0_orquestador,21343
+ATA056_iter2,ATA056,2,2,texto_de_guion,This is ART IcedID Botnet Exfil Test,vr_etw,0,0,t0_orquestador,21343
+ATA061_iter1,ATA061,1,1,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),wazuh,1,2,guion,879
+ATA061_iter1,ATA061,1,1,texto_de_guion,CreateEncryptor().TransformFinalBlock,wazuh,1,2,guion,879
+ATA061_iter1,ATA061,1,1,fichero,C:\lab-attack\ATA061\datos\*.enc,wazuh,1,5,guion,879
+ATA061_iter1,ATA061,1,1,fichero,C:\lab-attack\ATA061\datos\*.txt,wazuh,1,15,guion,879
+ATA061_iter1,ATA061,1,2,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),wazuh,1,2,guion,879
+ATA061_iter1,ATA061,1,2,texto_de_guion,CreateEncryptor().TransformFinalBlock,wazuh,1,2,guion,879
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.enc,wazuh,1,5,guion,879
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.dec,wazuh,1,5,guion,879
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.txt,wazuh,1,15,guion,879
+ATA061_iter1,ATA061,1,1,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_evtx,1,2,guion,1021
+ATA061_iter1,ATA061,1,1,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_evtx,1,2,guion,1021
+ATA061_iter1,ATA061,1,1,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_evtx,0,0,guion,1021
+ATA061_iter1,ATA061,1,1,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_evtx,0,0,guion,1021
+ATA061_iter1,ATA061,1,2,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_evtx,1,2,guion,1021
+ATA061_iter1,ATA061,1,2,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_evtx,1,2,guion,1021
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_evtx,0,0,guion,1021
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.dec,vr_evtx,0,0,guion,1021
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_evtx,0,0,guion,1021
+ATA061_iter1,ATA061,1,1,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_etw,0,0,t0_orquestador,20534
+ATA061_iter1,ATA061,1,1,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_etw,0,0,t0_orquestador,20534
+ATA061_iter1,ATA061,1,1,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_etw,1,35,t0_orquestador,20534
+ATA061_iter1,ATA061,1,1,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_etw,1,90,t0_orquestador,20534
+ATA061_iter1,ATA061,1,2,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_etw,0,0,t0_orquestador,20534
+ATA061_iter1,ATA061,1,2,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_etw,0,0,t0_orquestador,20534
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_etw,1,35,t0_orquestador,20534
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.dec,vr_etw,1,35,t0_orquestador,20534
+ATA061_iter1,ATA061,1,2,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_etw,1,90,t0_orquestador,20534
+ATA061_iter2,ATA061,2,1,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),wazuh,1,2,guion,476
+ATA061_iter2,ATA061,2,1,texto_de_guion,CreateEncryptor().TransformFinalBlock,wazuh,1,2,guion,476
+ATA061_iter2,ATA061,2,1,fichero,C:\lab-attack\ATA061\datos\*.enc,wazuh,1,5,guion,476
+ATA061_iter2,ATA061,2,1,fichero,C:\lab-attack\ATA061\datos\*.txt,wazuh,1,15,guion,476
+ATA061_iter2,ATA061,2,2,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),wazuh,1,2,guion,476
+ATA061_iter2,ATA061,2,2,texto_de_guion,CreateEncryptor().TransformFinalBlock,wazuh,1,2,guion,476
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.enc,wazuh,1,5,guion,476
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.dec,wazuh,1,5,guion,476
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.txt,wazuh,1,15,guion,476
+ATA061_iter2,ATA061,2,1,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_evtx,1,2,guion,976
+ATA061_iter2,ATA061,2,1,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_evtx,1,2,guion,976
+ATA061_iter2,ATA061,2,1,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_evtx,0,0,guion,976
+ATA061_iter2,ATA061,2,1,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_evtx,0,0,guion,976
+ATA061_iter2,ATA061,2,2,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_evtx,1,2,guion,976
+ATA061_iter2,ATA061,2,2,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_evtx,1,2,guion,976
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_evtx,0,0,guion,976
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.dec,vr_evtx,0,0,guion,976
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_evtx,0,0,guion,976
+ATA061_iter2,ATA061,2,1,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_etw,0,0,t0_orquestador,13056
+ATA061_iter2,ATA061,2,1,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_etw,0,0,t0_orquestador,13056
+ATA061_iter2,ATA061,2,1,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_etw,1,35,t0_orquestador,13056
+ATA061_iter2,ATA061,2,1,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_etw,1,90,t0_orquestador,13056
+ATA061_iter2,ATA061,2,2,texto_de_guion,[System.Security.Cryptography.Aes]::Create(),vr_etw,0,0,t0_orquestador,13056
+ATA061_iter2,ATA061,2,2,texto_de_guion,CreateEncryptor().TransformFinalBlock,vr_etw,0,0,t0_orquestador,13056
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.enc,vr_etw,1,35,t0_orquestador,13056
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.dec,vr_etw,1,35,t0_orquestador,13056
+ATA061_iter2,ATA061,2,2,fichero,C:\lab-attack\ATA061\datos\*.txt,vr_etw,1,90,t0_orquestador,13056
+ATA063_iter1,ATA063,1,1,proceso,vssadmin.exe,wazuh,1,4,guion,482
+ATA063_iter1,ATA063,1,1,proceso,bcdedit.exe,wazuh,1,8,guion,482
+ATA063_iter1,ATA063,1,1,proceso,reagentc.exe,wazuh,1,6,guion,482
+ATA063_iter1,ATA063,1,1,linea_de_comandos,delete shadows /all /quiet,wazuh,1,2,guion,482
+ATA063_iter1,ATA063,1,1,linea_de_comandos,recoveryenabled no,wazuh,1,2,guion,482
+ATA063_iter1,ATA063,1,1,linea_de_comandos,bootstatuspolicy ignoreallfailures,wazuh,1,2,guion,482
+ATA063_iter1,ATA063,1,1,linea_de_comandos,reagentc.exe /disable,wazuh,0,0,guion,482
+ATA063_iter1,ATA063,1,1,registro,HKLM\BCD00000000,wazuh,0,0,guion,482
+ATA063_iter1,ATA063,1,2,proceso,vssadmin.exe,wazuh,1,4,guion,482
+ATA063_iter1,ATA063,1,2,proceso,bcdedit.exe,wazuh,1,8,guion,482
+ATA063_iter1,ATA063,1,2,proceso,reagentc.exe,wazuh,1,6,guion,482
+ATA063_iter1,ATA063,1,2,linea_de_comandos,delete shadows /all /quiet,wazuh,1,2,guion,482
+ATA063_iter1,ATA063,1,2,linea_de_comandos,recoveryenabled no,wazuh,1,2,guion,482
+ATA063_iter1,ATA063,1,2,linea_de_comandos,bootstatuspolicy ignoreallfailures,wazuh,1,2,guion,482
+ATA063_iter1,ATA063,1,2,linea_de_comandos,reagentc.exe /disable,wazuh,0,0,guion,482
+ATA063_iter1,ATA063,1,2,registro,HKLM\BCD00000000,wazuh,0,0,guion,482
+ATA063_iter1,ATA063,1,1,proceso,vssadmin.exe,vr_evtx,1,4,guion,995
+ATA063_iter1,ATA063,1,1,proceso,bcdedit.exe,vr_evtx,1,8,guion,995
+ATA063_iter1,ATA063,1,1,proceso,reagentc.exe,vr_evtx,1,6,guion,995
+ATA063_iter1,ATA063,1,1,linea_de_comandos,delete shadows /all /quiet,vr_evtx,1,2,guion,995
+ATA063_iter1,ATA063,1,1,linea_de_comandos,recoveryenabled no,vr_evtx,1,2,guion,995
+ATA063_iter1,ATA063,1,1,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_evtx,1,2,guion,995
+ATA063_iter1,ATA063,1,1,linea_de_comandos,reagentc.exe /disable,vr_evtx,0,0,guion,995
+ATA063_iter1,ATA063,1,1,registro,HKLM\BCD00000000,vr_evtx,0,0,guion,995
+ATA063_iter1,ATA063,1,2,proceso,vssadmin.exe,vr_evtx,1,4,guion,995
+ATA063_iter1,ATA063,1,2,proceso,bcdedit.exe,vr_evtx,1,8,guion,995
+ATA063_iter1,ATA063,1,2,proceso,reagentc.exe,vr_evtx,1,6,guion,995
+ATA063_iter1,ATA063,1,2,linea_de_comandos,delete shadows /all /quiet,vr_evtx,1,2,guion,995
+ATA063_iter1,ATA063,1,2,linea_de_comandos,recoveryenabled no,vr_evtx,1,2,guion,995
+ATA063_iter1,ATA063,1,2,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_evtx,1,2,guion,995
+ATA063_iter1,ATA063,1,2,linea_de_comandos,reagentc.exe /disable,vr_evtx,0,0,guion,995
+ATA063_iter1,ATA063,1,2,registro,HKLM\BCD00000000,vr_evtx,0,0,guion,995
+ATA063_iter1,ATA063,1,1,proceso,vssadmin.exe,vr_etw,1,2,t0_orquestador,13185
+ATA063_iter1,ATA063,1,1,proceso,bcdedit.exe,vr_etw,1,4,t0_orquestador,13185
+ATA063_iter1,ATA063,1,1,proceso,reagentc.exe,vr_etw,1,3,t0_orquestador,13185
+ATA063_iter1,ATA063,1,1,linea_de_comandos,delete shadows /all /quiet,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,1,linea_de_comandos,recoveryenabled no,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,1,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,1,linea_de_comandos,reagentc.exe /disable,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,1,registro,HKLM\BCD00000000,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,proceso,vssadmin.exe,vr_etw,1,2,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,proceso,bcdedit.exe,vr_etw,1,4,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,proceso,reagentc.exe,vr_etw,1,3,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,linea_de_comandos,delete shadows /all /quiet,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,linea_de_comandos,recoveryenabled no,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,linea_de_comandos,reagentc.exe /disable,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter1,ATA063,1,2,registro,HKLM\BCD00000000,vr_etw,0,0,t0_orquestador,13185
+ATA063_iter2,ATA063,2,1,proceso,vssadmin.exe,wazuh,1,4,guion,543
+ATA063_iter2,ATA063,2,1,proceso,bcdedit.exe,wazuh,1,8,guion,543
+ATA063_iter2,ATA063,2,1,proceso,reagentc.exe,wazuh,1,6,guion,543
+ATA063_iter2,ATA063,2,1,linea_de_comandos,delete shadows /all /quiet,wazuh,1,2,guion,543
+ATA063_iter2,ATA063,2,1,linea_de_comandos,recoveryenabled no,wazuh,1,2,guion,543
+ATA063_iter2,ATA063,2,1,linea_de_comandos,bootstatuspolicy ignoreallfailures,wazuh,1,2,guion,543
+ATA063_iter2,ATA063,2,1,linea_de_comandos,reagentc.exe /disable,wazuh,0,0,guion,543
+ATA063_iter2,ATA063,2,1,registro,HKLM\BCD00000000,wazuh,0,0,guion,543
+ATA063_iter2,ATA063,2,2,proceso,vssadmin.exe,wazuh,1,4,guion,543
+ATA063_iter2,ATA063,2,2,proceso,bcdedit.exe,wazuh,1,8,guion,543
+ATA063_iter2,ATA063,2,2,proceso,reagentc.exe,wazuh,1,6,guion,543
+ATA063_iter2,ATA063,2,2,linea_de_comandos,delete shadows /all /quiet,wazuh,1,2,guion,543
+ATA063_iter2,ATA063,2,2,linea_de_comandos,recoveryenabled no,wazuh,1,2,guion,543
+ATA063_iter2,ATA063,2,2,linea_de_comandos,bootstatuspolicy ignoreallfailures,wazuh,1,2,guion,543
+ATA063_iter2,ATA063,2,2,linea_de_comandos,reagentc.exe /disable,wazuh,0,0,guion,543
+ATA063_iter2,ATA063,2,2,registro,HKLM\BCD00000000,wazuh,0,0,guion,543
+ATA063_iter2,ATA063,2,1,proceso,vssadmin.exe,vr_evtx,1,4,guion,991
+ATA063_iter2,ATA063,2,1,proceso,bcdedit.exe,vr_evtx,1,8,guion,991
+ATA063_iter2,ATA063,2,1,proceso,reagentc.exe,vr_evtx,1,6,guion,991
+ATA063_iter2,ATA063,2,1,linea_de_comandos,delete shadows /all /quiet,vr_evtx,1,2,guion,991
+ATA063_iter2,ATA063,2,1,linea_de_comandos,recoveryenabled no,vr_evtx,1,2,guion,991
+ATA063_iter2,ATA063,2,1,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_evtx,1,2,guion,991
+ATA063_iter2,ATA063,2,1,linea_de_comandos,reagentc.exe /disable,vr_evtx,0,0,guion,991
+ATA063_iter2,ATA063,2,1,registro,HKLM\BCD00000000,vr_evtx,0,0,guion,991
+ATA063_iter2,ATA063,2,2,proceso,vssadmin.exe,vr_evtx,1,4,guion,991
+ATA063_iter2,ATA063,2,2,proceso,bcdedit.exe,vr_evtx,1,8,guion,991
+ATA063_iter2,ATA063,2,2,proceso,reagentc.exe,vr_evtx,1,6,guion,991
+ATA063_iter2,ATA063,2,2,linea_de_comandos,delete shadows /all /quiet,vr_evtx,1,2,guion,991
+ATA063_iter2,ATA063,2,2,linea_de_comandos,recoveryenabled no,vr_evtx,1,2,guion,991
+ATA063_iter2,ATA063,2,2,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_evtx,1,2,guion,991
+ATA063_iter2,ATA063,2,2,linea_de_comandos,reagentc.exe /disable,vr_evtx,0,0,guion,991
+ATA063_iter2,ATA063,2,2,registro,HKLM\BCD00000000,vr_evtx,0,0,guion,991
+ATA063_iter2,ATA063,2,1,proceso,vssadmin.exe,vr_etw,1,2,t0_orquestador,13616
+ATA063_iter2,ATA063,2,1,proceso,bcdedit.exe,vr_etw,1,4,t0_orquestador,13616
+ATA063_iter2,ATA063,2,1,proceso,reagentc.exe,vr_etw,1,3,t0_orquestador,13616
+ATA063_iter2,ATA063,2,1,linea_de_comandos,delete shadows /all /quiet,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,1,linea_de_comandos,recoveryenabled no,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,1,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,1,linea_de_comandos,reagentc.exe /disable,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,1,registro,HKLM\BCD00000000,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,proceso,vssadmin.exe,vr_etw,1,2,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,proceso,bcdedit.exe,vr_etw,1,4,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,proceso,reagentc.exe,vr_etw,1,3,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,linea_de_comandos,delete shadows /all /quiet,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,linea_de_comandos,recoveryenabled no,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,linea_de_comandos,bootstatuspolicy ignoreallfailures,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,linea_de_comandos,reagentc.exe /disable,vr_etw,0,0,t0_orquestador,13616
+ATA063_iter2,ATA063,2,2,registro,HKLM\BCD00000000,vr_etw,0,0,t0_orquestador,13616
+ATA069_iter1,ATA069,1,1,texto_de_guion,Compress-Archive -Path,wazuh,1,1,guion,537
+ATA069_iter1,ATA069,1,1,texto_de_guion,System.IO.Compression.FileSystem,wazuh,1,1,guion,537
+ATA069_iter1,ATA069,1,1,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,wazuh,1,3,guion,537
+ATA069_iter1,ATA069,1,1,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,wazuh,1,21,guion,537
+ATA069_iter1,ATA069,1,2,texto_de_guion,Compress-Archive -Path,wazuh,1,1,guion,537
+ATA069_iter1,ATA069,1,2,texto_de_guion,System.IO.Compression.FileSystem,wazuh,1,1,guion,537
+ATA069_iter1,ATA069,1,2,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,wazuh,1,3,guion,537
+ATA069_iter1,ATA069,1,2,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,wazuh,1,21,guion,537
+ATA069_iter1,ATA069,1,1,texto_de_guion,Compress-Archive -Path,vr_evtx,1,1,guion,1013
+ATA069_iter1,ATA069,1,1,texto_de_guion,System.IO.Compression.FileSystem,vr_evtx,1,1,guion,1013
+ATA069_iter1,ATA069,1,1,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_evtx,0,0,guion,1013
+ATA069_iter1,ATA069,1,1,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_evtx,0,0,guion,1013
+ATA069_iter1,ATA069,1,2,texto_de_guion,Compress-Archive -Path,vr_evtx,1,1,guion,1013
+ATA069_iter1,ATA069,1,2,texto_de_guion,System.IO.Compression.FileSystem,vr_evtx,1,1,guion,1013
+ATA069_iter1,ATA069,1,2,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_evtx,0,0,guion,1013
+ATA069_iter1,ATA069,1,2,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_evtx,0,0,guion,1013
+ATA069_iter1,ATA069,1,1,texto_de_guion,Compress-Archive -Path,vr_etw,0,0,t0_orquestador,22266
+ATA069_iter1,ATA069,1,1,texto_de_guion,System.IO.Compression.FileSystem,vr_etw,0,0,t0_orquestador,22266
+ATA069_iter1,ATA069,1,1,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_etw,1,13,t0_orquestador,22266
+ATA069_iter1,ATA069,1,1,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_etw,1,280,t0_orquestador,22266
+ATA069_iter1,ATA069,1,2,texto_de_guion,Compress-Archive -Path,vr_etw,0,0,t0_orquestador,22266
+ATA069_iter1,ATA069,1,2,texto_de_guion,System.IO.Compression.FileSystem,vr_etw,0,0,t0_orquestador,22266
+ATA069_iter1,ATA069,1,2,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_etw,1,13,t0_orquestador,22266
+ATA069_iter1,ATA069,1,2,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_etw,1,280,t0_orquestador,22266
+ATA069_iter2,ATA069,2,1,texto_de_guion,Compress-Archive -Path,wazuh,1,1,guion,472
+ATA069_iter2,ATA069,2,1,texto_de_guion,System.IO.Compression.FileSystem,wazuh,1,1,guion,472
+ATA069_iter2,ATA069,2,1,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,wazuh,1,2,guion,472
+ATA069_iter2,ATA069,2,1,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,wazuh,1,20,guion,472
+ATA069_iter2,ATA069,2,2,texto_de_guion,Compress-Archive -Path,wazuh,1,1,guion,472
+ATA069_iter2,ATA069,2,2,texto_de_guion,System.IO.Compression.FileSystem,wazuh,1,1,guion,472
+ATA069_iter2,ATA069,2,2,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,wazuh,1,2,guion,472
+ATA069_iter2,ATA069,2,2,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,wazuh,1,20,guion,472
+ATA069_iter2,ATA069,2,1,texto_de_guion,Compress-Archive -Path,vr_evtx,1,1,guion,1020
+ATA069_iter2,ATA069,2,1,texto_de_guion,System.IO.Compression.FileSystem,vr_evtx,1,1,guion,1020
+ATA069_iter2,ATA069,2,1,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_evtx,0,0,guion,1020
+ATA069_iter2,ATA069,2,1,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_evtx,0,0,guion,1020
+ATA069_iter2,ATA069,2,2,texto_de_guion,Compress-Archive -Path,vr_evtx,1,1,guion,1020
+ATA069_iter2,ATA069,2,2,texto_de_guion,System.IO.Compression.FileSystem,vr_evtx,1,1,guion,1020
+ATA069_iter2,ATA069,2,2,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_evtx,0,0,guion,1020
+ATA069_iter2,ATA069,2,2,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_evtx,0,0,guion,1020
+ATA069_iter2,ATA069,2,1,texto_de_guion,Compress-Archive -Path,vr_etw,0,0,t0_orquestador,22524
+ATA069_iter2,ATA069,2,1,texto_de_guion,System.IO.Compression.FileSystem,vr_etw,0,0,t0_orquestador,22524
+ATA069_iter2,ATA069,2,1,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_etw,1,13,t0_orquestador,22524
+ATA069_iter2,ATA069,2,1,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_etw,1,280,t0_orquestador,22524
+ATA069_iter2,ATA069,2,2,texto_de_guion,Compress-Archive -Path,vr_etw,0,0,t0_orquestador,22524
+ATA069_iter2,ATA069,2,2,texto_de_guion,System.IO.Compression.FileSystem,vr_etw,0,0,t0_orquestador,22524
+ATA069_iter2,ATA069,2,2,fichero,C:\lab-attack\ATA069\evidencias\datos.zip,vr_etw,1,13,t0_orquestador,22524
+ATA069_iter2,ATA069,2,2,fichero,C:\lab-attack\ATA069\datos\doc_*.txt,vr_etw,1,280,t0_orquestador,22524
+ATA070_iter1,ATA070,1,1,proceso,robocopy.exe,wazuh,1,2,guion,506
+ATA070_iter1,ATA070,1,1,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,wazuh,1,2,guion,506
+ATA070_iter1,ATA070,1,1,fichero,C:\lab-attack\ATA070\staging\*,wazuh,1,30,guion,506
+ATA070_iter1,ATA070,1,1,fichero,C:\lab-attack\ATA070\datos\item_*.txt,wazuh,1,31,guion,506
+ATA070_iter1,ATA070,1,2,proceso,robocopy.exe,wazuh,1,2,guion,506
+ATA070_iter1,ATA070,1,2,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,wazuh,1,2,guion,506
+ATA070_iter1,ATA070,1,2,fichero,C:\lab-attack\ATA070\staging\*,wazuh,1,30,guion,506
+ATA070_iter1,ATA070,1,2,fichero,C:\lab-attack\ATA070\datos\item_*.txt,wazuh,1,31,guion,506
+ATA070_iter1,ATA070,1,1,proceso,robocopy.exe,vr_evtx,1,2,guion,625
+ATA070_iter1,ATA070,1,1,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_evtx,1,2,guion,625
+ATA070_iter1,ATA070,1,1,fichero,C:\lab-attack\ATA070\staging\*,vr_evtx,0,0,guion,625
+ATA070_iter1,ATA070,1,1,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_evtx,0,0,guion,625
+ATA070_iter1,ATA070,1,2,proceso,robocopy.exe,vr_evtx,1,2,guion,625
+ATA070_iter1,ATA070,1,2,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_evtx,1,2,guion,625
+ATA070_iter1,ATA070,1,2,fichero,C:\lab-attack\ATA070\staging\*,vr_evtx,0,0,guion,625
+ATA070_iter1,ATA070,1,2,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_evtx,0,0,guion,625
+ATA070_iter1,ATA070,1,1,proceso,robocopy.exe,vr_etw,1,1,t0_orquestador,15781
+ATA070_iter1,ATA070,1,1,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_etw,0,0,t0_orquestador,15781
+ATA070_iter1,ATA070,1,1,fichero,C:\lab-attack\ATA070\staging\*,vr_etw,1,188,t0_orquestador,15781
+ATA070_iter1,ATA070,1,1,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_etw,1,240,t0_orquestador,15781
+ATA070_iter1,ATA070,1,2,proceso,robocopy.exe,vr_etw,1,1,t0_orquestador,15781
+ATA070_iter1,ATA070,1,2,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_etw,0,0,t0_orquestador,15781
+ATA070_iter1,ATA070,1,2,fichero,C:\lab-attack\ATA070\staging\*,vr_etw,1,188,t0_orquestador,15781
+ATA070_iter1,ATA070,1,2,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_etw,1,240,t0_orquestador,15781
+ATA070_iter2,ATA070,2,1,proceso,robocopy.exe,wazuh,1,2,guion,572
+ATA070_iter2,ATA070,2,1,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,wazuh,1,2,guion,572
+ATA070_iter2,ATA070,2,1,fichero,C:\lab-attack\ATA070\staging\*,wazuh,1,30,guion,572
+ATA070_iter2,ATA070,2,1,fichero,C:\lab-attack\ATA070\datos\item_*.txt,wazuh,1,31,guion,572
+ATA070_iter2,ATA070,2,2,proceso,robocopy.exe,wazuh,1,2,guion,572
+ATA070_iter2,ATA070,2,2,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,wazuh,1,2,guion,572
+ATA070_iter2,ATA070,2,2,fichero,C:\lab-attack\ATA070\staging\*,wazuh,1,30,guion,572
+ATA070_iter2,ATA070,2,2,fichero,C:\lab-attack\ATA070\datos\item_*.txt,wazuh,1,31,guion,572
+ATA070_iter2,ATA070,2,1,proceso,robocopy.exe,vr_evtx,1,2,guion,683
+ATA070_iter2,ATA070,2,1,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_evtx,1,2,guion,683
+ATA070_iter2,ATA070,2,1,fichero,C:\lab-attack\ATA070\staging\*,vr_evtx,0,0,guion,683
+ATA070_iter2,ATA070,2,1,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_evtx,0,0,guion,683
+ATA070_iter2,ATA070,2,2,proceso,robocopy.exe,vr_evtx,1,2,guion,683
+ATA070_iter2,ATA070,2,2,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_evtx,1,2,guion,683
+ATA070_iter2,ATA070,2,2,fichero,C:\lab-attack\ATA070\staging\*,vr_evtx,0,0,guion,683
+ATA070_iter2,ATA070,2,2,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_evtx,0,0,guion,683
+ATA070_iter2,ATA070,2,1,proceso,robocopy.exe,vr_etw,1,1,t0_orquestador,20478
+ATA070_iter2,ATA070,2,1,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_etw,0,0,t0_orquestador,20478
+ATA070_iter2,ATA070,2,1,fichero,C:\lab-attack\ATA070\staging\*,vr_etw,1,188,t0_orquestador,20478
+ATA070_iter2,ATA070,2,1,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_etw,1,240,t0_orquestador,20478
+ATA070_iter2,ATA070,2,2,proceso,robocopy.exe,vr_etw,1,1,t0_orquestador,20478
+ATA070_iter2,ATA070,2,2,linea_de_comandos,/E /NFL /NDL /NJH /NJS /NP,vr_etw,0,0,t0_orquestador,20478
+ATA070_iter2,ATA070,2,2,fichero,C:\lab-attack\ATA070\staging\*,vr_etw,1,188,t0_orquestador,20478
+ATA070_iter2,ATA070,2,2,fichero,C:\lab-attack\ATA070\datos\item_*.txt,vr_etw,1,240,t0_orquestador,20478
+ATA074_iter1,ATA074,1,1,proceso,curl.exe,wazuh,1,2,guion,472
+ATA074_iter1,ATA074,1,1,linea_de_comandos,-s -S -X POST --data-binary,wazuh,1,2,guion,472
+ATA074_iter1,ATA074,1,1,linea_de_comandos,/upload/ATA074,wazuh,1,2,guion,472
+ATA074_iter1,ATA074,1,1,red,192.168.65.1:9090 tcp,wazuh,0,0,guion,472
+ATA074_iter1,ATA074,1,1,fichero,C:\lab-attack\ATA074\payload.txt,wazuh,1,1,guion,472
+ATA074_iter1,ATA074,1,1,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,wazuh,1,21,guion,472
+ATA074_iter1,ATA074,1,2,proceso,curl.exe,wazuh,1,2,guion,472
+ATA074_iter1,ATA074,1,2,linea_de_comandos,-s -S -X POST --data-binary,wazuh,1,2,guion,472
+ATA074_iter1,ATA074,1,2,linea_de_comandos,192.168.65.1:9090/upload/ATA074,wazuh,1,2,guion,472
+ATA074_iter1,ATA074,1,2,red,192.168.65.1:9090 tcp,wazuh,0,0,guion,472
+ATA074_iter1,ATA074,1,2,fichero,C:\lab-attack\ATA074\payload.txt,wazuh,1,1,guion,472
+ATA074_iter1,ATA074,1,2,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,wazuh,1,21,guion,472
+ATA074_iter1,ATA074,1,1,proceso,curl.exe,vr_evtx,1,2,guion,636
+ATA074_iter1,ATA074,1,1,linea_de_comandos,-s -S -X POST --data-binary,vr_evtx,1,2,guion,636
+ATA074_iter1,ATA074,1,1,linea_de_comandos,/upload/ATA074,vr_evtx,1,2,guion,636
+ATA074_iter1,ATA074,1,1,red,192.168.65.1:9090 tcp,vr_evtx,0,0,guion,636
+ATA074_iter1,ATA074,1,1,fichero,C:\lab-attack\ATA074\payload.txt,vr_evtx,0,0,guion,636
+ATA074_iter1,ATA074,1,1,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_evtx,0,0,guion,636
+ATA074_iter1,ATA074,1,2,proceso,curl.exe,vr_evtx,1,2,guion,636
+ATA074_iter1,ATA074,1,2,linea_de_comandos,-s -S -X POST --data-binary,vr_evtx,1,2,guion,636
+ATA074_iter1,ATA074,1,2,linea_de_comandos,192.168.65.1:9090/upload/ATA074,vr_evtx,1,2,guion,636
+ATA074_iter1,ATA074,1,2,red,192.168.65.1:9090 tcp,vr_evtx,0,0,guion,636
+ATA074_iter1,ATA074,1,2,fichero,C:\lab-attack\ATA074\payload.txt,vr_evtx,0,0,guion,636
+ATA074_iter1,ATA074,1,2,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_evtx,0,0,guion,636
+ATA074_iter1,ATA074,1,1,proceso,curl.exe,vr_etw,1,1,t0_orquestador,20988
+ATA074_iter1,ATA074,1,1,linea_de_comandos,-s -S -X POST --data-binary,vr_etw,0,0,t0_orquestador,20988
+ATA074_iter1,ATA074,1,1,linea_de_comandos,/upload/ATA074,vr_etw,0,0,t0_orquestador,20988
+ATA074_iter1,ATA074,1,1,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,20988
+ATA074_iter1,ATA074,1,1,fichero,C:\lab-attack\ATA074\payload.txt,vr_etw,1,17,t0_orquestador,20988
+ATA074_iter1,ATA074,1,1,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_etw,1,220,t0_orquestador,20988
+ATA074_iter1,ATA074,1,2,proceso,curl.exe,vr_etw,1,1,t0_orquestador,20988
+ATA074_iter1,ATA074,1,2,linea_de_comandos,-s -S -X POST --data-binary,vr_etw,0,0,t0_orquestador,20988
+ATA074_iter1,ATA074,1,2,linea_de_comandos,192.168.65.1:9090/upload/ATA074,vr_etw,0,0,t0_orquestador,20988
+ATA074_iter1,ATA074,1,2,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,20988
+ATA074_iter1,ATA074,1,2,fichero,C:\lab-attack\ATA074\payload.txt,vr_etw,1,17,t0_orquestador,20988
+ATA074_iter1,ATA074,1,2,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_etw,1,220,t0_orquestador,20988
+ATA074_iter2,ATA074,2,1,proceso,curl.exe,wazuh,1,2,guion,469
+ATA074_iter2,ATA074,2,1,linea_de_comandos,-s -S -X POST --data-binary,wazuh,1,2,guion,469
+ATA074_iter2,ATA074,2,1,linea_de_comandos,/upload/ATA074,wazuh,1,2,guion,469
+ATA074_iter2,ATA074,2,1,red,192.168.65.1:9090 tcp,wazuh,0,0,guion,469
+ATA074_iter2,ATA074,2,1,fichero,C:\lab-attack\ATA074\payload.txt,wazuh,1,1,guion,469
+ATA074_iter2,ATA074,2,1,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,wazuh,1,21,guion,469
+ATA074_iter2,ATA074,2,2,proceso,curl.exe,wazuh,1,2,guion,469
+ATA074_iter2,ATA074,2,2,linea_de_comandos,-s -S -X POST --data-binary,wazuh,1,2,guion,469
+ATA074_iter2,ATA074,2,2,linea_de_comandos,192.168.65.1:9090/upload/ATA074,wazuh,1,2,guion,469
+ATA074_iter2,ATA074,2,2,red,192.168.65.1:9090 tcp,wazuh,0,0,guion,469
+ATA074_iter2,ATA074,2,2,fichero,C:\lab-attack\ATA074\payload.txt,wazuh,1,1,guion,469
+ATA074_iter2,ATA074,2,2,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,wazuh,1,21,guion,469
+ATA074_iter2,ATA074,2,1,proceso,curl.exe,vr_evtx,1,2,guion,662
+ATA074_iter2,ATA074,2,1,linea_de_comandos,-s -S -X POST --data-binary,vr_evtx,1,2,guion,662
+ATA074_iter2,ATA074,2,1,linea_de_comandos,/upload/ATA074,vr_evtx,1,2,guion,662
+ATA074_iter2,ATA074,2,1,red,192.168.65.1:9090 tcp,vr_evtx,0,0,guion,662
+ATA074_iter2,ATA074,2,1,fichero,C:\lab-attack\ATA074\payload.txt,vr_evtx,0,0,guion,662
+ATA074_iter2,ATA074,2,1,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_evtx,0,0,guion,662
+ATA074_iter2,ATA074,2,2,proceso,curl.exe,vr_evtx,1,2,guion,662
+ATA074_iter2,ATA074,2,2,linea_de_comandos,-s -S -X POST --data-binary,vr_evtx,1,2,guion,662
+ATA074_iter2,ATA074,2,2,linea_de_comandos,192.168.65.1:9090/upload/ATA074,vr_evtx,1,2,guion,662
+ATA074_iter2,ATA074,2,2,red,192.168.65.1:9090 tcp,vr_evtx,0,0,guion,662
+ATA074_iter2,ATA074,2,2,fichero,C:\lab-attack\ATA074\payload.txt,vr_evtx,0,0,guion,662
+ATA074_iter2,ATA074,2,2,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_evtx,0,0,guion,662
+ATA074_iter2,ATA074,2,1,proceso,curl.exe,vr_etw,1,1,t0_orquestador,21152
+ATA074_iter2,ATA074,2,1,linea_de_comandos,-s -S -X POST --data-binary,vr_etw,0,0,t0_orquestador,21152
+ATA074_iter2,ATA074,2,1,linea_de_comandos,/upload/ATA074,vr_etw,0,0,t0_orquestador,21152
+ATA074_iter2,ATA074,2,1,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,21152
+ATA074_iter2,ATA074,2,1,fichero,C:\lab-attack\ATA074\payload.txt,vr_etw,1,17,t0_orquestador,21152
+ATA074_iter2,ATA074,2,1,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_etw,1,220,t0_orquestador,21152
+ATA074_iter2,ATA074,2,2,proceso,curl.exe,vr_etw,1,1,t0_orquestador,21152
+ATA074_iter2,ATA074,2,2,linea_de_comandos,-s -S -X POST --data-binary,vr_etw,0,0,t0_orquestador,21152
+ATA074_iter2,ATA074,2,2,linea_de_comandos,192.168.65.1:9090/upload/ATA074,vr_etw,0,0,t0_orquestador,21152
+ATA074_iter2,ATA074,2,2,red,192.168.65.1:9090 tcp,vr_etw,1,1,t0_orquestador,21152
+ATA074_iter2,ATA074,2,2,fichero,C:\lab-attack\ATA074\payload.txt,vr_etw,1,17,t0_orquestador,21152
+ATA074_iter2,ATA074,2,2,fichero,C:\lab-attack\ATA074\datos\exfil_*.txt,vr_etw,1,220,t0_orquestador,21152
+ATA087_iter1,ATA087,1,1,texto_de_guion,System.Net.Sockets.TcpListener,wazuh,1,2,guion,597
+ATA087_iter1,ATA087,1,1,red,127.0.0.1:9094 tcp,wazuh,0,0,guion,597
+ATA087_iter1,ATA087,1,1,texto_de_guion,Start-Job -ScriptBlock,wazuh,1,1,guion,597
+ATA087_iter1,ATA087,1,2,red,127.0.0.1:9094 tcp,wazuh,0,0,guion,597
+ATA087_iter1,ATA087,1,2,texto_de_guion,System.Net.Sockets.TcpListener,wazuh,1,2,guion,597
+ATA087_iter1,ATA087,1,2,texto_de_guion,AcceptTcpClient(),wazuh,1,2,guion,597
+ATA087_iter1,ATA087,1,2,texto_de_guion,Start-Job -ScriptBlock,wazuh,1,1,guion,597
+ATA087_iter1,ATA087,1,1,texto_de_guion,System.Net.Sockets.TcpListener,vr_evtx,1,2,guion,649
+ATA087_iter1,ATA087,1,1,red,127.0.0.1:9094 tcp,vr_evtx,0,0,guion,649
+ATA087_iter1,ATA087,1,1,texto_de_guion,Start-Job -ScriptBlock,vr_evtx,1,1,guion,649
+ATA087_iter1,ATA087,1,2,red,127.0.0.1:9094 tcp,vr_evtx,0,0,guion,649
+ATA087_iter1,ATA087,1,2,texto_de_guion,System.Net.Sockets.TcpListener,vr_evtx,1,2,guion,649
+ATA087_iter1,ATA087,1,2,texto_de_guion,AcceptTcpClient(),vr_evtx,1,2,guion,649
+ATA087_iter1,ATA087,1,2,texto_de_guion,Start-Job -ScriptBlock,vr_evtx,1,1,guion,649
+ATA087_iter1,ATA087,1,1,texto_de_guion,System.Net.Sockets.TcpListener,vr_etw,0,0,guion,14369
+ATA087_iter1,ATA087,1,1,red,127.0.0.1:9094 tcp,vr_etw,1,10,guion,14369
+ATA087_iter1,ATA087,1,1,texto_de_guion,Start-Job -ScriptBlock,vr_etw,0,0,guion,14369
+ATA087_iter1,ATA087,1,2,red,127.0.0.1:9094 tcp,vr_etw,1,10,guion,14369
+ATA087_iter1,ATA087,1,2,texto_de_guion,System.Net.Sockets.TcpListener,vr_etw,0,0,guion,14369
+ATA087_iter1,ATA087,1,2,texto_de_guion,AcceptTcpClient(),vr_etw,0,0,guion,14369
+ATA087_iter1,ATA087,1,2,texto_de_guion,Start-Job -ScriptBlock,vr_etw,0,0,guion,14369
+ATA087_iter2,ATA087,2,1,texto_de_guion,System.Net.Sockets.TcpListener,wazuh,1,2,guion,877
+ATA087_iter2,ATA087,2,1,red,127.0.0.1:9094 tcp,wazuh,0,0,guion,877
+ATA087_iter2,ATA087,2,1,texto_de_guion,Start-Job -ScriptBlock,wazuh,1,1,guion,877
+ATA087_iter2,ATA087,2,2,red,127.0.0.1:9094 tcp,wazuh,0,0,guion,877
+ATA087_iter2,ATA087,2,2,texto_de_guion,System.Net.Sockets.TcpListener,wazuh,1,2,guion,877
+ATA087_iter2,ATA087,2,2,texto_de_guion,AcceptTcpClient(),wazuh,1,2,guion,877
+ATA087_iter2,ATA087,2,2,texto_de_guion,Start-Job -ScriptBlock,wazuh,1,1,guion,877
+ATA087_iter2,ATA087,2,1,texto_de_guion,System.Net.Sockets.TcpListener,vr_evtx,1,2,guion,1047
+ATA087_iter2,ATA087,2,1,red,127.0.0.1:9094 tcp,vr_evtx,0,0,guion,1047
+ATA087_iter2,ATA087,2,1,texto_de_guion,Start-Job -ScriptBlock,vr_evtx,1,1,guion,1047
+ATA087_iter2,ATA087,2,2,red,127.0.0.1:9094 tcp,vr_evtx,0,0,guion,1047
+ATA087_iter2,ATA087,2,2,texto_de_guion,System.Net.Sockets.TcpListener,vr_evtx,1,2,guion,1047
+ATA087_iter2,ATA087,2,2,texto_de_guion,AcceptTcpClient(),vr_evtx,1,2,guion,1047
+ATA087_iter2,ATA087,2,2,texto_de_guion,Start-Job -ScriptBlock,vr_evtx,1,1,guion,1047
+ATA087_iter2,ATA087,2,1,texto_de_guion,System.Net.Sockets.TcpListener,vr_etw,0,0,t0_orquestador,24093
+ATA087_iter2,ATA087,2,1,red,127.0.0.1:9094 tcp,vr_etw,1,10,t0_orquestador,24093
+ATA087_iter2,ATA087,2,1,texto_de_guion,Start-Job -ScriptBlock,vr_etw,0,0,t0_orquestador,24093
+ATA087_iter2,ATA087,2,2,red,127.0.0.1:9094 tcp,vr_etw,1,10,t0_orquestador,24093
+ATA087_iter2,ATA087,2,2,texto_de_guion,System.Net.Sockets.TcpListener,vr_etw,0,0,t0_orquestador,24093
+ATA087_iter2,ATA087,2,2,texto_de_guion,AcceptTcpClient(),vr_etw,0,0,t0_orquestador,24093
+ATA087_iter2,ATA087,2,2,texto_de_guion,Start-Job -ScriptBlock,vr_etw,0,0,t0_orquestador,24093
