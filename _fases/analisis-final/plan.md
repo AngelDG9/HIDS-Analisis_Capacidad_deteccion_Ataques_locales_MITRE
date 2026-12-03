@@ -38,4 +38,4 @@ A1 (lo único que necesita código nuevo de lectura) → A5 → A6 → A7 → al
 | A4 | falta Velociraptor Windows (7–10 dic); el cálculo con ETW ya está probado en el mini-ensayo | — |
 | A5 | **hecho**: por táctica y por caso | `datos/por_tactica.csv`, `datos/por_caso.csv` |
 | A6 | **volumen hecho** (MB y eventos por hora de las 72 h normales; Velociraptor Windows pendiente); ruido propio del HIDS en `falsas_alarmas_c3.csv` (columna `hids`); CPU/RAM no se midió de forma comparable (declarado) | `datos/coste.csv` (`--coste`) |
-| A7 | tabla maestra **hecha** (CSV); hoja de cálculo y gráficas, cuando esté la última ventana | `datos/tabla_maestra.csv` |
+| A7 | tabla maestra **hecha** (CSV); **4 gráficas** para la memoria (detección C3, visibilidad por tipo de huella, falsas alarmas por hora, volumen), con «pendiente» donde falta Velociraptor Windows: se regeneran con una orden; paleta validada (daltonismo) y valor escrito en cada barra. Hoja de cálculo: al final | `datos/tabla_maestra.csv`, [`graficas/`](graficas/) (`graficas_analisis.py`, necesita matplotlib) |
