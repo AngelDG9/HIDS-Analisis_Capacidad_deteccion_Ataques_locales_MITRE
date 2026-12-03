@@ -1,6 +1,6 @@
 # Datos y resultados: qué vale y dónde está
 
-Cifras comprobadas el **2026-12-01**. Cada una dice de dónde sale.
+Cifras comprobadas el **2026-12-01** (Velociraptor y reglas externas, el 3-dic). Cada una dice de dónde sale.
 
 **Marcas:** ✅ vale · ⚠️ **en revisión** (no usar) · 🕰️ versión antigua, solo como referencia · 🧪 prueba, no es resultado.
 
@@ -12,7 +12,7 @@ Wazuh virgen (C1), recuento **v4** con la regla única: el v3 (`_fases/recuento-
 | **Wazuh Linux** (55 casos) | ✅ | **53** | **1** (2), y ese 1 es dudoso | 0 / 0 | `Hojas/T2_ataques_v4.csv` |
 | **Wazuh Windows** (54 casos; parciales declarados: ATA063, 091, 106) | ✅ | **24 de 54** | **7** (8) | 6 / 4 | `Hojas/T2_ataques_windows_v4.csv` |
 | **Velociraptor Linux** (55 casos × 2) | ✅ como **visibilidad** | 110 de 110 ventanas. De 310 señales: EBPF **310**, auditd **302** (las 8 son por nombre). ATA034 no tiene señales por diseño | | | informe `.../Velociraptor/linux_v1/RESULTADO_V1.md` |
-| Velociraptor Windows | ⬜ | Sin hacer | | | |
+| **Velociraptor Windows** (54 casos × 2) | ✅ como **visibilidad** | 108 de 108 ventanas (90 válidas, 10 sin prueba posible, 8 parciales). Huellas vistas: Wazuh 404, Velociraptor 439 de 467 | | | [`_fases/velociraptor-windows/RESULTADO.md`](../_fases/velociraptor-windows/RESULTADO.md) |
 
 ### ⚠️ Nunca dar «Linux 53 / Windows 24» solo
 Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/RESULTADO.md`](../_fases/repetir-windows/RESULTADO.md) y [`autoevaluacion.md`](../_fases/repetir-windows/autoevaluacion.md)):
@@ -38,7 +38,7 @@ Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/RESULT
 |---|---|---|---|
 | **Wazuh Linux** (2–5 nov) | ✅ | 342 966 eventos. Nivel 3+: 294 252 con alarma (**85,80 %**, 4 087/h). Nivel 7+: **2** (0,03/h) | `Hojas/T3_legitimo.csv` (su columna `doble_uso` sale de una tabla v1; el doble uso vigente está en `T5_doble_uso_v4.csv`) |
 | **Wazuh Windows** (17–20 nov) | ✅ | 21 589 eventos. Nivel 3+: 6 344 (**29,39 %**, 88/h). Nivel 7+: **143** (1,99/h) | `Hojas/T3_legitimo_windows.csv` · informe `Dataset/Legitimo/windows/legitimo_72h/` |
-| **Velociraptor Linux** (25–28 nov) | ✅ grabada y válida (V1–V9) · ⬜ sin falsas alarmas | 504 acciones; EBPF 10 657 709 filas; auditd 247 309 eventos | `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/` |
+| **Velociraptor Linux** (25–28 nov) | ✅ grabada y válida (V1–V9); falsas alarmas solo con reglas externas (C3, abajo) | 504 acciones; EBPF 10 657 709 filas; auditd 247 309 eventos | `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/` |
 | Prueba de reglas Sigma | 🧪 | **Prohibido** usar sus cifras | `.../Velociraptor/linux_prueba_reglas_PROVISIONAL/` |
 
 - Las 504 acciones se han buscado una a una en lo grabado: Wazuh Linux **504**, Velociraptor Linux **504**, Wazuh Windows **502**: las 2 que faltan **no se lanzaron** (última acción del tramo 10:20–13:00 de los días 1 y 3: sus esperas suman 159 de los 160 min y, con lo que tardan las órdenes en Windows, cae después de las 13:00; GHOSTS cierra el tramo). Las 502 lanzadas están en los `archives` y en Sysmon, y se ejecutaron: [registro](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución). La «tercera que faltaba» (mapa del 29-nov) era un fallo de aquella búsqueda.
@@ -89,7 +89,7 @@ Cómo se montó y se accede: `Soporte/Laboratorio/README.md`, `Soporte/Laborator
 - **Sin copia comprobada** (fuera de esa revisión o posteriores): `analisis-v1l-comprobacion\` (ficheros intermedios regenerables), `material-sigma\` (reglas descargadas), `mapa-velociraptor-windows\`, `limpieza-documentacion-2026-12-01\`, `recuento-wazuh\`, `recuento-v4\`.
 - El código y los documentos están además en GitHub (rama `main`).
 - **Copia fuera del PC (pendrive de 58 GB, FAT32), hecha el 2-dic:** `E:\TFG-copia-externa\` con todo el crudo que no está en GitHub (ataques de Wazuh y Velociraptor, 72 h, rastro del recuento, material de ataques): **21 212 ficheros, 32,1 GB, verificados uno a uno (0 distintos)**; inventario en su `LEEME.md` (copia en `D:\TFG-VMs\LEEME_copia_externa.md`). Los ficheros previos del pendrive están en `E:\Mis archivos\`. **No incluye:** las máquinas virtuales (unos 107 GB), `ISO\`, `velociraptor-server\` (claves), `material-ghosts` (7,8 GB) ni 2 ficheros que el antivirus bloquea (Inveigh y un módulo de PortableGit; se pueden descargar de nuevo). **La campaña de Velociraptor en Windows se añadirá al terminar.**
-- **Campaña de Velociraptor Windows (3-dic):** copiada también al pendrive en `E:\TFG-copia-externar-windows-campana\` (el fichero de más de 4 GB, que FAT32 no admite, va partido en trozos de 3 GB: `FICHEROS_PARTIDOS.txt` da su huella para volver a unirlo). Verificación: `E:\TFG-copia-externa\VERIFICACION_vr-windows-campana.txt`.
+- **Campaña de Velociraptor Windows (3-dic):** copiada también al pendrive en `E:\TFG-copia-externa\vr-windows-campana\` (el fichero de más de 4 GB, que FAT32 no admite, va partido en trozos de 3 GB: `FICHEROS_PARTIDOS.txt` da su huella para volver a unirlo). Verificación: `E:\TFG-copia-externa\VERIFICACION_vr-windows-campana.txt`.
 - **Sin ninguna copia:** las tres máquinas virtuales, `ISO\` y `material-ghosts`.
 
 ## Hallazgos que conviene contar en la memoria
