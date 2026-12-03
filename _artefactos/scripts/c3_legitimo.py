@@ -49,7 +49,28 @@ FICHEROS = {
                    sorted(glob.glob(r"D:\TFG-VMs\legitimo-2026-11-02\denominador\ossec-archive-0[2345].json*")),
     "vr_linux": [r"D:\TFG-VMs\legitimo-vr-2026-11-25\evidencia\root_audit.tar.gz"],
 }
+SYSMON_PREVIO = {"wazuh_windows": r"D:\TFG-VMs\legitimo-windows-2026-11-17\cosecha\invitado\evtx\Sysmon.evtx"}
 NIVEL = CW.NIVEL
+
+
+def inicios_sysmon_evtx(ruta, t_ini, t_fin, tmp):
+    """Inicios de proceso (Sysmon 1) de un .evtx (o .evtx.gz) entre t_ini y t_fin, en formato de evento comun."""
+    if ruta.endswith(".gz"):
+        carpeta = os.path.dirname(ruta)
+        for e in E.vr_evtx(carpeta, t_ini, t_fin, tmp, "previo"):
+            if e["System"]["EventID"]["Value"] == 1 and "Sysmon" in e["System"]["Channel"]:
+                yield e
+        return
+    import subprocess
+    q = ("SELECT System, EventData FROM parse_evtx(filename='%s') WHERE System.EventID.Value = 1 AND "
+         "System.TimeCreated.SystemTime >= %f AND System.TimeCreated.SystemTime < %f" % (ruta.replace("\\", "/"), t_ini, t_fin))
+    r = subprocess.run([E.VR_EXE, "query", q, "--format", "jsonl"], capture_output=True, env=dict(os.environ, __COMPAT_LAYER="RunAsInvoker"))
+    for l in r.stdout.decode("utf-8", "replace").splitlines():
+        if l.startswith("{"):
+            d = json.loads(l)
+            s = d["System"]
+            yield E.evento_comun(1, s.get("Channel", ""), s.get("Computer", ""), (s.get("Provider") or {}).get("Name", ""),
+                                 s["TimeCreated"]["SystemTime"], d.get("EventData") or {}, "previo", "previo")
 UMBRALES = CW.UMBRALES
 
 
@@ -139,22 +160,28 @@ def eventos_linux(fuente, fe):
 
 
 # ------------------------------------------------------------------ origen de cada aviso
-def clase_de_texto(x):
-    x = (x or "").lower()
-    if "tfg_keepalive" in x:                       # antes que «ghosts»: el vigilante vive en la carpeta del cliente
+SIMULADOR = ("ghosts.exe", "ghosts.client.linux")          # ejecutable del cliente GHOSTS (Windows, Linux)
+
+
+def clase_de_proceso(imagen, orden):
+    """Clase de UN proceso por su ejecutable y su orden. OJO (medido el 3-dic): el vigilante y sus ayudantes viven en la carpeta
+    `ghosts-client`, asi que «contiene ghosts» NO sirve: el simulador se reconoce por su EJECUTABLE."""
+    img = re.split(r"[\\/]", (imagen or "").lower())[-1]
+    o = (orden or "").lower()
+    if "tfg_keepalive" in o or "client_ctl.sh" in o:
         return "instrumentacion"
-    if "ghosts" in x:
+    if img in SIMULADOR:
         return "receta"
-    if "ossec-agent" in x or "wazuh" in x or "velociraptor" in x:
+    if "ossec-agent" in o or "wazuh" in img or "velociraptor" in img or "ossec-agent" in (imagen or "").lower():
         return "hids"
     return None
 
 
-def clase_de_cadena(textos):
-    """Textos del proceso y de sus antecesores, del mas cercano al mas lejano: manda el PRIMERO que se reconoce (el simulador
-    lo relanza el vigilante, y lo que lanza el simulador es receta, no instrumentacion)."""
-    for x in textos:
-        c = clase_de_texto(x)
+def clase_de_cadena(procesos):
+    """[(imagen, orden)] del proceso y sus antecesores, del mas cercano al mas lejano: manda el PRIMERO que se reconoce (el
+    vigilante relanza el simulador; lo que lanza el simulador es receta)."""
+    for img, orden in procesos:
+        c = clase_de_proceso(img, orden)
         if c:
             return c
     return "sistema"
@@ -180,7 +207,7 @@ class ArbolWindows:
         while g in self.p and g not in visto:
             visto.add(g)
             pg, img, cmd, pimg, pcmd = self.p[g]
-            out += [img, cmd, pimg, pcmd]
+            out += [(img, cmd), (pimg, pcmd)]
             g = pg
         return out
 
@@ -206,8 +233,8 @@ class ArbolWindows:
         g = self.guid_de(e)
         if not g:
             d = e["EventData"]
-            txt = [d.get("Image", ""), d.get("CommandLine", ""), d.get("NewProcessName", ""), d.get("ParentProcessName", "")]
-            return clase_de_cadena(txt) if any(txt) else "sin_proceso"
+            txt = [(d.get("Image", "") or d.get("NewProcessName", ""), d.get("CommandLine", "")), (d.get("ParentProcessName", ""), "")]
+            return clase_de_cadena(txt) if any(a or b for a, b in txt) else "sin_proceso"
         cad = self.cadena(g)
         return clase_de_cadena(cad) if cad else "sistema"
 
@@ -223,11 +250,11 @@ class ArbolLinux:
         pid = e.get("ProcessId") or e.get("_pid")
         if not pid:
             return "sin_proceso"
-        out, visto, x = [e.get("_exe", ""), e.get("Image", ""), e.get("CommandLine", "")], set(), pid
+        out, visto, x = [(e.get("Image") or e.get("_exe", ""), e.get("CommandLine", ""))], set(), pid
         while x in self.p and x not in visto:
             visto.add(x)
             pp, img, cmd = self.p[x]
-            out += [img, cmd]
+            out += [(img, cmd)]
             x = pp
         return clase_de_cadena(out)
 
@@ -261,14 +288,30 @@ def f_sigma(d, fuentes):
 
 
 def f_resumen(d, fuentes, vr_win):
-    inv_w = CW.inventario()
+    inv_w = CW.anadir_origen(CW.inventario())        # mismo id de regla que en los ataques
     _, inv_l = CL.reglas_linux()
     filas, reglas_normal = [], []
     for f in fuentes:
         pl = plataforma(f)
-        eventos = [json.loads(l) for l in open(os.path.join(d, "eventos_%s.jsonl" % f), encoding="utf-8")]
-        arbol = ArbolWindows(eventos) if pl == "windows" else ArbolLinux(eventos)
+        # se lee el fichero de eventos linea a linea y solo se guardan los inicios de proceso (memoria: 2 millones de eventos
+        # en Linux no caben en un PC de 16 GB junto a la maquina virtual; medido el 3-dic)
+        def inicios(ruta=os.path.join(d, "eventos_%s.jsonl" % f)):
+            with open(ruta, encoding="utf-8") as fh:
+                for l in fh:
+                    if ('"process_creation"' in l) if pl == "linux" else ('"Value": 1}' in l and "Sysmon" in l):
+                        yield json.loads(l)
         t0, t1 = (ep(x) for x in (VENTANAS.get(f) or (vr_win["t0"], vr_win["t1"])))
+        if pl == "windows":
+            # procesos que arrancaron ANTES de t0 (el vigilante, el cliente): sus inicios estan en el Sysmon.evtx completo de la
+            # victima (cosecha de Wazuh; en Velociraptor, los propios .evtx). Solo sirven para el arbol, no para contar avisos.
+            previos = []
+            evtx_previo = SYSMON_PREVIO.get(f) or (vr_win.get("evtx") and os.path.join(vr_win["evtx"], "Microsoft-Windows-Sysmon%4Operational.evtx.gz"))
+            if evtx_previo and os.path.isfile(evtx_previo):
+                previos = list(inicios_sysmon_evtx(evtx_previo, t0 - 48 * 3600, t0, os.path.join(d, "tmp")))
+            print("ARBOL", f, "inicios previos a t0:", len(previos), flush=True)
+            arbol = ArbolWindows(list(previos) + list(inicios()))
+        else:
+            arbol = ArbolLinux(inicios())
         horas = (t1 - t0) / 3600.0
         cuenta = collections.defaultdict(collections.Counter)
         reglas = collections.defaultdict(set)

@@ -50,3 +50,17 @@ def test_linux_registros_y_proceso():
     au = [e for e in evs if e["_categoria"] == "auditd" and e["type"] == "EXECVE"][0]
     assert au["a2"] == orden and au["key"] == "k1"
     assert padres["20"] == ("/usr/bin/bash", "bash -c " + orden)
+
+
+def test_origen_de_avisos_en_lo_normal():
+    import c3_legitimo as LG
+    keep = ("/usr/bin/bash", "/bin/bash /home/angel/ghosts-client/tfg_keepalive.sh 74 2026")
+    cli = ("/home/angel/ghosts-client/ghosts.client.linux", "ghosts.client.linux")
+    # lo que lanza el vigilante es instrumentacion aunque nombre la carpeta del cliente
+    assert LG.clase_de_cadena([("/usr/bin/pgrep", "pgrep -f (^|/)ghosts[.]client[.]linux"), keep]) == "instrumentacion"
+    assert LG.clase_de_cadena([("/usr/bin/stat", "stat -c %s /home/angel/ghosts-client/client.out"), keep]) == "instrumentacion"
+    # lo que lanza el simulador es receta, aunque al simulador lo arrancara el vigilante
+    assert LG.clase_de_cadena([("/usr/bin/mkdir", "mkdir -p x"), ("/usr/bin/bash", "bash -c cd /home/angel && mkdir"), cli, keep]) == "receta"
+    assert LG.clase_de_cadena([(r"C:\Windows\System32\cmd.exe", "cmd /c dir"), (r"C:\Users\angel\ghosts-client\ghosts.exe", "")]) == "receta"
+    assert LG.clase_de_cadena([(r"C:\Program Files (x86)\ossec-agent\wazuh-agent.exe", "")]) == "hids"
+    assert LG.clase_de_cadena([(r"C:\Windows\System32\svchost.exe", "svchost -k netsvcs")]) == "sistema"

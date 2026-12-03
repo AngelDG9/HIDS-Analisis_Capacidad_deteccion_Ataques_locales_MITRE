@@ -67,6 +67,18 @@ def inventario():
     return {r["id"]: r for r in json.load(open(INVENTARIO, encoding="utf-8"))}
 
 
+def anadir_origen(inv):
+    """`origen` = id de la regla ORIGINAL de SigmaHQ (campo `related: derived` de Hayabusa): las variantes Sysmon/Security
+    son la misma regla. En las propias de Hayabusa, su id."""
+    import yaml
+    for r in inv.values():
+        if r["conjunto"] in ("S1_sigma_core", "S2_sigma_threat_hunting"):
+            doc = next(yaml.safe_load_all(open(os.path.join(HAYABUSA, r["fichero"]), encoding="utf-8")))
+            rel = [x.get("id") for x in (doc.get("related") or []) if x.get("type") == "derived"]
+            r["origen"] = rel[0] if rel else r["id"]
+    return inv
+
+
 def reglas_de_conjuntos(inv):
     return [os.path.join(HAYABUSA, r["fichero"]) for r in inv.values() if r["conjunto"] in CONJUNTOS]
 
@@ -169,11 +181,7 @@ def f_rastro(d):
     import yaml
     inv = inventario()
     # id original de SigmaHQ (campo `related: derived`) para juntar variantes
-    for r in inv.values():
-        if r["conjunto"] in ("S1_sigma_core", "S2_sigma_threat_hunting"):
-            doc = next(yaml.safe_load_all(open(os.path.join(HAYABUSA, r["fichero"]), encoding="utf-8")))
-            rel = [x.get("id") for x in (doc.get("related") or []) if x.get("type") == "derived"]
-            r["origen"] = rel[0] if rel else r["id"]
+    anadir_origen(inv)
     ventanas_todas = []
     for fuente in FUENTES:
         raw = os.path.join(d, "raw_" + fuente)

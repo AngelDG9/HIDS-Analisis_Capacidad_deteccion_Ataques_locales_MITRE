@@ -191,10 +191,17 @@ def main(argv=None):
     ap.add_argument("--reglas", required=True)
     ap.add_argument("--salida", required=True)
     ap.add_argument("--muestra", type=int, default=150)
+    ap.add_argument("--ventanas", type=int, default=0, help="si >0, solo una muestra fija (semilla) de N ventanas")
     a = ap.parse_args(argv)
     docs = [d for d in yaml.safe_load_all(open(a.reglas, encoding="utf-8")) if isinstance(d, dict) and d.get("id")]
     reglas = {d["id"]: d for d in docs}
     eventos = [json.loads(l) for l in open(a.eventos, encoding="utf-8")]
+    elegidas = None
+    if a.ventanas:
+        todas = sorted({e["_ventana"] for e in eventos})
+        random.seed(7)
+        elegidas = set(random.sample(todas, min(a.ventanas, len(todas))))
+        eventos = [e for e in eventos if e["_ventana"] in elegidas]
     # un evento = ventana + suceso (+ en Linux: clase, tipo de registro, numero de PATH y fichero creado)
     clave = (lambda e: (e["_ventana"], e["_ref"], e.get("_categoria", ""), e.get("type", ""), str(e.get("item", "")),
                         e.get("TargetFilename", ""))) if a.plataforma == "linux" else (lambda e: (e["_ventana"], e["_ref"]))
@@ -202,8 +209,9 @@ def main(argv=None):
     for l in open(a.avisos, encoding="utf-8"):
         h = json.loads(l)
         ev = {k: v for k, v in h.items() if k not in ("regla_id", "regla", "nivel", "_Rule", "_Match", "Details")}
-        motor[h["regla_id"]].add(clave(ev))
-    res = {"reglas": len(reglas), "eventos": len(eventos), "reglas_que_avisaron": len(motor), "no_verificables": {},
+        if elegidas is None or ev.get("_ventana") in elegidas:
+            motor[h["regla_id"]].add(clave(ev))
+    res = {"ventanas": sorted(elegidas) if elegidas else "todas", "reglas": len(reglas), "eventos": len(eventos), "reglas_que_avisaron": len(motor), "no_verificables": {},
            "avisos_de_mas": 0, "avisos_que_faltan": 0, "reglas_mudas_muestra": 0, "faltan_en_reglas_mudas": 0, "detalle": []}
     random.seed(20261203)
     mudas = sorted(set(reglas) - set(motor))
