@@ -16,7 +16,7 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 
 ## Qué toca (orden recomendado; **no empezar sin que se pida**)
 1. **Velociraptor Windows, 72 h de actividad normal** (`velociraptor-windows-legit`, [plan](_fases/velociraptor-windows-legit/plan.md), [runbook](Soporte/Laboratorio/velociraptor/windows/legit/RUNBOOK.md)): foto y programas hechos; mini-ensayo de 2 h **válido**; ensayo nocturno 3→4 dic en marcha. **Siguiente:** avisar al usuario y, con su acuerdo (PC 3 días encendido), ventana lun 7-dic 00:00Z → jue 10-dic 00:00Z.
-2. **Reglas añadidas** (C2 propias, C3 externas), **si se decide**, sobre lo ya grabado; sin ellas no hay falsas alarmas de Velociraptor. No se han elegido (hay una prueba provisional que **no es resultado**). Antes: fijar la unidad y los perfiles P1–P4 de Velociraptor (la métrica los dejó pendientes) y pasar el [control de enmascaramiento](docs/normas-y-trampas.md#antes-de-añadir-reglas-c2c3).
+2. **Reglas externas (C3)** — hecho para ataques de los cuatro casos y para las 72 h normales ya grabadas ([resultado](_fases/reglas-externas/RESULTADO.md)): sin reglas propias (no hay C2, decisión del usuario). Falta añadir las 72 h normales de Velociraptor Windows cuando se graben (una orden, en el resultado). El control de enmascaramiento no aplica (no se despliega nada en Wazuh: se aplican fuera de línea).
 3. **Análisis final:** tablas y comparativa Wazuh ↔ Velociraptor.
 4. **Memoria** (en el repositorio no hay todavía ningún texto). Con ella: gráficas, Excel de resultados (faltan Windows y Velociraptor, y el programa que exporta usa tablas antiguas) y completar la hoja de requisitos.
 

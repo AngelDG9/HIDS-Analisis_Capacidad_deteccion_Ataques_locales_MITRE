@@ -1,0 +1,1506 @@
+{
+"c52a914f-3d8b-4b2a-bb75-b3991e75f8ba": {
+"id": "c52a914f-3d8b-4b2a-bb75-b3991e75f8ba",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Binary Padding - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_binary_padding.yml",
+"categoria": "auditd"
+},
+"70b4156e-50fc-4523-aa50-c9dddf1993fc": {
+"id": "70b4156e-50fc-4523-aa50-c9dddf1993fc",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Bpfdoor TCP Ports Redirect",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_bpfdoor_port_redirect.yml",
+"categoria": "auditd"
+},
+"fe10751f-1995-40a5-aaa2-c97ccb4123fe": {
+"id": "fe10751f-1995-40a5-aaa2-c97ccb4123fe",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Capabilities Discovery",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_capabilities_discovery.yml",
+"categoria": "auditd"
+},
+"b3cec4e7-6901-4b0d-a02d-8ab2d8eb818b": {
+"id": "b3cec4e7-6901-4b0d-a02d-8ab2d8eb818b",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "File Time Attribute Change - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_change_file_time_attr.yml",
+"categoria": "auditd"
+},
+"a5b977d6-8a81-4475-91b9-49dbfcd941f7": {
+"id": "a5b977d6-8a81-4475-91b9-49dbfcd941f7",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Remove Immutable File Attribute - Auditd",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_chattr_immutable_removal.yml",
+"categoria": "auditd"
+},
+"214e7e6c-f21b-47ff-bb6f-551b2d143fcf": {
+"id": "214e7e6c-f21b-47ff-bb6f-551b2d143fcf",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Clipboard Collection with Xclip Tool - Auditd",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_clipboard_collection.yml",
+"categoria": "auditd"
+},
+"f200dc3f-b219-425d-a17e-c38467364816": {
+"id": "f200dc3f-b219-425d-a17e-c38467364816",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Clipboard Collection of Image Data with Xclip Tool",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_clipboard_image_collection.yml",
+"categoria": "auditd"
+},
+"071d5e5a-9cef-47ec-bc4e-a42e34d8d0ed": {
+"id": "071d5e5a-9cef-47ec-bc4e-a42e34d8d0ed",
+"conjunto": "S1_sigma_core",
+"nivel": "critical",
+"titulo": "Possible Coin Miner CPU Priority Param",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_coinminer.yml",
+"categoria": "auditd"
+},
+"a3b5e3e9-1b49-4119-8b8e-0344a01f21ee": {
+"id": "a3b5e3e9-1b49-4119-8b8e-0344a01f21ee",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Data Compressed",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_data_compressed.yml",
+"categoria": "auditd"
+},
+"cb39d16b-b3b6-4a7a-8222-1cf24b686ffc": {
+"id": "cb39d16b-b3b6-4a7a-8222-1cf24b686ffc",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Data Exfiltration with Wget",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_data_exfil_wget.yml",
+"categoria": "auditd"
+},
+"37222991-11e9-4b6d-8bdf-60fbe48f753e": {
+"id": "37222991-11e9-4b6d-8bdf-60fbe48f753e",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Overwriting the File with Dev Zero or Null",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_dd_delete_file.yml",
+"categoria": "auditd"
+},
+"74c01ace-0152-4094-8ae2-6fd776dd43e5": {
+"id": "74c01ace-0152-4094-8ae2-6fd776dd43e5",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "File or Folder Permissions Change",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_file_or_folder_permissions.yml",
+"categoria": "auditd"
+},
+"df3fcaea-2715-4214-99c5-0056ea59eb35": {
+"id": "df3fcaea-2715-4214-99c5-0056ea59eb35",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Credentials In Files - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_find_cred_in_files.yml",
+"categoria": "auditd"
+},
+"d08722cd-3d09-449a-80b4-83ea2d9d4616": {
+"id": "d08722cd-3d09-449a-80b4-83ea2d9d4616",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Hidden Files and Directories",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_hidden_files_directories.yml",
+"categoria": "auditd"
+},
+"45810b50-7edc-42ca-813b-bdac02fb946b": {
+"id": "45810b50-7edc-42ca-813b-bdac02fb946b",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Steganography Hide Zip Information in Picture File",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_hidden_zip_files_steganography.yml",
+"categoria": "auditd"
+},
+"9d4548fa-bba0-4e88-bd66-5d5bf516cda0": {
+"id": "9d4548fa-bba0-4e88-bd66-5d5bf516cda0",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Masquerading as Linux Crond Process",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_masquerading_crond.yml",
+"categoria": "auditd"
+},
+"323ff3f5-0013-4847-bbd4-250b5edb62cc": {
+"id": "323ff3f5-0013-4847-bbd4-250b5edb62cc",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Modify System Firewall",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_modify_system_firewall.yml",
+"categoria": "auditd"
+},
+"f4d3748a-65d1-4806-bd23-e25728081d01": {
+"id": "f4d3748a-65d1-4806-bd23-e25728081d01",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Network Sniffing - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_network_sniffing.yml",
+"categoria": "auditd"
+},
+"dbe4b9c5-c254-4258-9688-d6af0b7967fd": {
+"id": "dbe4b9c5-c254-4258-9688-d6af0b7967fd",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Screen Capture with Import Tool",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_screencapture_import.yml",
+"categoria": "auditd"
+},
+"e2f17c5d-b02a-442b-9052-6eb89c9fec9c": {
+"id": "e2f17c5d-b02a-442b-9052-6eb89c9fec9c",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Screen Capture with Xwd",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_screencaputre_xwd.yml",
+"categoria": "auditd"
+},
+"ce446a9e-30b9-4483-8e38-d2c9ad0a2280": {
+"id": "ce446a9e-30b9-4483-8e38-d2c9ad0a2280",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Steganography Hide Files with Steghide",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_steghide_embed_steganography.yml",
+"categoria": "auditd"
+},
+"a5a827d9-1bbe-4952-9293-c59d897eb41b": {
+"id": "a5a827d9-1bbe-4952-9293-c59d897eb41b",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Steganography Extract Files with Steghide",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_steghide_extract_steganography.yml",
+"categoria": "auditd"
+},
+"1543ae20-cbdf-4ec1-8d12-7664d667a825": {
+"id": "1543ae20-cbdf-4ec1-8d12-7664d667a825",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Suspicious Commands Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_susp_cmds.yml",
+"categoria": "auditd"
+},
+"eae8ce9f-bde9-47a6-8e79-f20d18419910": {
+"id": "eae8ce9f-bde9-47a6-8e79-f20d18419910",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Suspicious History File Operations - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_susp_histfile_operations.yml",
+"categoria": "auditd"
+},
+"2625cc59-0634-40d0-821e-cb67382a3dd7": {
+"id": "2625cc59-0634-40d0-821e-cb67382a3dd7",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Service Reload or Start - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_susp_service_reload_or_restart.yml",
+"categoria": "auditd"
+},
+"4cb57c2f-1f29-41f8-893d-8bed8e1c1d2f": {
+"id": "4cb57c2f-1f29-41f8-893d-8bed8e1c1d2f",
+"conjunto": "S1_sigma_core",
+"nivel": "informational",
+"titulo": "System Shutdown/Reboot - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_system_shutdown_reboot.yml",
+"categoria": "auditd"
+},
+"edd595d7-7895-4fa7-acb3-85a18a8772ca": {
+"id": "edd595d7-7895-4fa7-acb3-85a18a8772ca",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Steganography Unzip Hidden Information From Picture File",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_unzip_hidden_zip_files_steganography.yml",
+"categoria": "auditd"
+},
+"9a0d8ca0-2385-4020-b6c6-cb6153ca56f3": {
+"id": "9a0d8ca0-2385-4020-b6c6-cb6153ca56f3",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "System Owner or User Discovery - Linux",
+"fichero": "rules/linux/auditd/execve/lnx_auditd_user_discovery.yml",
+"categoria": "auditd"
+},
+"a7af2487-9c2f-42e4-9bb9-ff961f0561d5": {
+"id": "a7af2487-9c2f-42e4-9bb9-ff961f0561d5",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Audio Capture",
+"fichero": "rules/linux/auditd/lnx_auditd_audio_capture.yml",
+"categoria": "auditd"
+},
+"e497a24e-9345-4a62-9803-b06d7d7cb132": {
+"id": "e497a24e-9345-4a62-9803-b06d7d7cb132",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "ASLR Disabled Via Sysctl or Direct Syscall - Linux",
+"fichero": "rules/linux/auditd/lnx_auditd_disable_aslr_protection.yml",
+"categoria": "auditd"
+},
+"49aae26c-450e-448b-911d-b3c13d178dfc": {
+"id": "49aae26c-450e-448b-911d-b3c13d178dfc",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Linux Keylogging with Pam.d",
+"fichero": "rules/linux/auditd/lnx_auditd_keylogging_with_pam_d.yml",
+"categoria": "auditd"
+},
+"ca94a6db-8106-4737-9ed2-3e3bb826af0a": {
+"id": "ca94a6db-8106-4737-9ed2-3e3bb826af0a",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Password Policy Discovery - Linux",
+"fichero": "rules/linux/auditd/lnx_auditd_password_policy_discovery.yml",
+"categoria": "auditd"
+},
+"f7158a64-6204-4d6d-868a-6e6378b467e0": {
+"id": "f7158a64-6204-4d6d-868a-6e6378b467e0",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Suspicious C2 Activities",
+"fichero": "rules/linux/auditd/lnx_auditd_susp_c2_commands.yml",
+"categoria": "auditd"
+},
+"f34047d9-20d3-4e8b-8672-0a35cc50dc71": {
+"id": "f34047d9-20d3-4e8b-8672-0a35cc50dc71",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "System Information Discovery - Auditd",
+"fichero": "rules/linux/auditd/lnx_auditd_system_info_discovery.yml",
+"categoria": "auditd"
+},
+"977ef627-4539-4875-adf4-ed8f780c4922": {
+"id": "977ef627-4539-4875-adf4-ed8f780c4922",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Auditing Configuration Changes on Linux Host",
+"fichero": "rules/linux/auditd/path/lnx_auditd_auditing_config_change.yml",
+"categoria": "auditd"
+},
+"808146b2-9332-4d78-9416-d7e47012d83d": {
+"id": "808146b2-9332-4d78-9416-d7e47012d83d",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "BPFDoor Abnormal Process ID or Lock File Accessed",
+"fichero": "rules/linux/auditd/path/lnx_auditd_bpfdoor_file_accessed.yml",
+"categoria": "auditd"
+},
+"9e1bef8d-0fff-46f6-8465-9aa54e128c1e": {
+"id": "9e1bef8d-0fff-46f6-8465-9aa54e128c1e",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Use Of Hidden Paths Or Files",
+"fichero": "rules/linux/auditd/path/lnx_auditd_hidden_binary_execution.yml",
+"categoria": "auditd"
+},
+"4b3cb710-5e83-4715-8c45-8b2b5b3e5751": {
+"id": "4b3cb710-5e83-4715-8c45-8b2b5b3e5751",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Modification of ld.so.preload",
+"fichero": "rules/linux/auditd/path/lnx_auditd_ld_so_preload_mod.yml",
+"categoria": "auditd"
+},
+"c830f15d-6f6e-430f-8074-6f73d6807841": {
+"id": "c830f15d-6f6e-430f-8074-6f73d6807841",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Logging Configuration Changes on Linux Host",
+"fichero": "rules/linux/auditd/path/lnx_auditd_logging_config_change.yml",
+"categoria": "auditd"
+},
+"ea61bb82-a5e0-42e6-8537-91d29500f1b9": {
+"id": "ea61bb82-a5e0-42e6-8537-91d29500f1b9",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potential Abuse of Linux Magic System Request Key",
+"fichero": "rules/linux/auditd/path/lnx_auditd_magic_system_request_key.yml",
+"categoria": "auditd"
+},
+"1f358e2e-cb63-43c3-b575-dfb072a6814f": {
+"id": "1f358e2e-cb63-43c3-b575-dfb072a6814f",
+"conjunto": "S1_sigma_core",
+"nivel": "informational",
+"titulo": "System and Hardware Information Discovery",
+"fichero": "rules/linux/auditd/path/lnx_auditd_system_info_discovery2.yml",
+"categoria": "auditd"
+},
+"1bac86ba-41aa-4f62-9d6b-405eac99b485": {
+"id": "1bac86ba-41aa-4f62-9d6b-405eac99b485",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Systemd Service Creation",
+"fichero": "rules/linux/auditd/path/lnx_auditd_systemd_service_creation.yml",
+"categoria": "auditd"
+},
+"a94cdd87-6c54-4678-a6cc-2814ffe5a13d": {
+"id": "a94cdd87-6c54-4678-a6cc-2814ffe5a13d",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Unix Shell Configuration Modification",
+"fichero": "rules/linux/auditd/path/lnx_auditd_unix_shell_configuration_modification.yml",
+"categoria": "auditd"
+},
+"53059bc0-1472-438b-956a-7508a94a91f0": {
+"id": "53059bc0-1472-438b-956a-7508a94a91f0",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Disable System Firewall",
+"fichero": "rules/linux/auditd/service_stop/lnx_auditd_disable_system_firewall.yml",
+"categoria": "auditd"
+},
+"eca5e022-d368-4043-98e5-9736fb01f72f": {
+"id": "eca5e022-d368-4043-98e5-9736fb01f72f",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Clear or Disable Kernel Ring Buffer Logs via Syslog Syscall",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_clean_disable_dmesg_logs_via_syslog.yml",
+"categoria": "auditd"
+},
+"759d0d51-bc99-4b5e-9add-8f5b2c8e7512": {
+"id": "759d0d51-bc99-4b5e-9add-8f5b2c8e7512",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Creation Of An User Account",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_create_account.yml",
+"categoria": "auditd"
+},
+"106d7cbd-80ff-4985-b682-a7043e5acb72": {
+"id": "106d7cbd-80ff-4985-b682-a7043e5acb72",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Loading of Kernel Module via Insmod",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_load_module_insmod.yml",
+"categoria": "auditd"
+},
+"3761e026-f259-44e6-8826-719ed8079408": {
+"id": "3761e026-f259-44e6-8826-719ed8079408",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Network Service Scanning - Auditd",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_network_service_scanning.yml",
+"categoria": "auditd"
+},
+"2dad0cba-c62a-4a4f-949f-5f6ecd619769": {
+"id": "2dad0cba-c62a-4a4f-949f-5f6ecd619769",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Split A File Into Pieces - Linux",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_split_file_into_pieces.yml",
+"categoria": "auditd"
+},
+"b207d563-a1d9-4275-b349-77d1eb55aa6d": {
+"id": "b207d563-a1d9-4275-b349-77d1eb55aa6d",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "System Info Discovery via Sysinfo Syscall",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_susp_discovery_sysinfo_syscall.yml",
+"categoria": "auditd"
+},
+"a39d7fa7-3fbd-4dc2-97e1-d87f546b1bbc": {
+"id": "a39d7fa7-3fbd-4dc2-97e1-d87f546b1bbc",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Program Executions in Suspicious Folders",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_susp_exe_folders.yml",
+"categoria": "auditd"
+},
+"710bdbce-495d-491d-9a8f-7d0d88d2b41e": {
+"id": "710bdbce-495d-491d-9a8f-7d0d88d2b41e",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Special File Creation via Mknod Syscall",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_susp_special_file_creation_via_mknod_syscall.yml",
+"categoria": "auditd"
+},
+"c0d3734d-330f-4a03-aae2-65dacc6a8222": {
+"id": "c0d3734d-330f-4a03-aae2-65dacc6a8222",
+"conjunto": "S1_sigma_core",
+"nivel": "critical",
+"titulo": "Webshell Remote Command Execution",
+"fichero": "rules/linux/auditd/syscall/lnx_auditd_web_rce.yml",
+"categoria": "auditd"
+},
+"00eee2a5-fdb0-4746-a21d-e43fbdea5681": {
+"id": "00eee2a5-fdb0-4746-a21d-e43fbdea5681",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Linux Doas Conf File Creation",
+"fichero": "rules/linux/file_event/file_event_lnx_doas_conf_creation.yml",
+"categoria": "file_event"
+},
+"ddb26b76-4447-4807-871f-1b035b2bfa5d": {
+"id": "ddb26b76-4447-4807-871f-1b035b2bfa5d",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Persistence Via Sudoers Files",
+"fichero": "rules/linux/file_event/file_event_lnx_persistence_sudoers_files.yml",
+"categoria": "file_event"
+},
+"6c4e2f43-d94d-4ead-b64d-97e53fa2bd05": {
+"id": "6c4e2f43-d94d-4ead-b64d-97e53fa2bd05",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "New Cron File Created",
+"fichero": "rules/linux/file_event/file_event_lnx_susp_cron_file_created.yml",
+"categoria": "file_event"
+},
+"179b3686-6271-4d87-807d-17d843a8af73": {
+"id": "179b3686-6271-4d87-807d-17d843a8af73",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Suspicious Filename with Embedded Base64 Commands",
+"fichero": "rules/linux/file_event/file_event_lnx_susp_filename_with_embedded_base64_command.yml",
+"categoria": "file_event"
+},
+"13f08f54-e705-4498-91fd-cce9d9cee9f1": {
+"id": "13f08f54-e705-4498-91fd-cce9d9cee9f1",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Potentially Suspicious Shell Script Creation in Profile Folder",
+"fichero": "rules/linux/file_event/file_event_lnx_susp_shell_script_under_profile_directory.yml",
+"categoria": "file_event"
+},
+"c0239255-822c-4630-b7f1-35362bcb8f44": {
+"id": "c0239255-822c-4630-b7f1-35362bcb8f44",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Triple Cross eBPF Rootkit Default LockFile",
+"fichero": "rules/linux/file_event/file_event_lnx_triple_cross_rootkit_lock_file.yml",
+"categoria": "file_event"
+},
+"1a2ea919-d11d-4d1e-8535-06cda13be20f": {
+"id": "1a2ea919-d11d-4d1e-8535-06cda13be20f",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Triple Cross eBPF Rootkit Default Persistence",
+"fichero": "rules/linux/file_event/file_event_lnx_triple_cross_rootkit_persistence.yml",
+"categoria": "file_event"
+},
+"35a05c60-9012-49b6-a11f-6bab741c9f74": {
+"id": "35a05c60-9012-49b6-a11f-6bab741c9f74",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Wget Creating Files in Tmp Directory",
+"fichero": "rules/linux/file_event/file_event_lnx_wget_download_file_in_tmp_dir.yml",
+"categoria": "file_event"
+},
+"bb382fd5-b454-47ea-a264-1828e4c766d6": {
+"id": "bb382fd5-b454-47ea-a264-1828e4c766d6",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Shell Invocation via Apt - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_apt_shell_execution.yml",
+"categoria": "process_creation"
+},
+"d2d642d7-b393-43fe-bae4-e81ed5915c4b": {
+"id": "d2d642d7-b393-43fe-bae4-e81ed5915c4b",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Scheduled Task/Job At",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_at_command.yml",
+"categoria": "process_creation"
+},
+"bed26dea-4525-47f4-b24a-76e30e44ffb0": {
+"id": "bed26dea-4525-47f4-b24a-76e30e44ffb0",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Audit Rules Deleted Via Auditctl",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_auditctl_clear_rules.yml",
+"categoria": "process_creation"
+},
+"36388120-b3f1-4ce9-b50b-280d9a7f4c04": {
+"id": "36388120-b3f1-4ce9-b50b-280d9a7f4c04",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Kaspersky Endpoint Security Stopped Via CommandLine - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_av_kaspersky_av_disabled.yml",
+"categoria": "process_creation"
+},
+"8c1a5675-cb85-452f-a298-b01b22a51856": {
+"id": "8c1a5675-cb85-452f-a298-b01b22a51856",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Suspicious Invocation of Shell via AWK - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_awk_shell_spawn.yml",
+"categoria": "process_creation"
+},
+"e2072cab-8c9a-459b-b63c-40ae79e27031": {
+"id": "e2072cab-8c9a-459b-b63c-40ae79e27031",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Decode Base64 Encoded Text",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_base64_decode.yml",
+"categoria": "process_creation"
+},
+"ba592c6d-6888-43c3-b8c6-689b8fe47337": {
+"id": "ba592c6d-6888-43c3-b8c6-689b8fe47337",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Linux Base64 Encoded Pipe to Shell",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_base64_execution.yml",
+"categoria": "process_creation"
+},
+"fe2f9663-41cb-47e2-b954-8a228f3b9dff": {
+"id": "fe2f9663-41cb-47e2-b954-8a228f3b9dff",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Linux Base64 Encoded Shebang In CLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_base64_shebang_cli.yml",
+"categoria": "process_creation"
+},
+"6104e693-a7d6-4891-86cb-49a258523559": {
+"id": "6104e693-a7d6-4891-86cb-49a258523559",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Bash Interactive Shell",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_bash_interactive_shell.yml",
+"categoria": "process_creation"
+},
+"7692f583-bd30-4008-8615-75dab3f08a99": {
+"id": "7692f583-bd30-4008-8615-75dab3f08a99",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Enable BPF Kprobes Tracing",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_bpf_kprob_tracing_enabled.yml",
+"categoria": "process_creation"
+},
+"f8341cb2-ee25-43fa-a975-d8a5a9714b39": {
+"id": "f8341cb2-ee25-43fa-a975-d8a5a9714b39",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "BPFtrace Unsafe Option Usage",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_bpftrace_unsafe_option_usage.yml",
+"categoria": "process_creation"
+},
+"3a716279-c18c-4488-83be-f9ececbfb9fc": {
+"id": "3a716279-c18c-4488-83be-f9ececbfb9fc",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Setgid Capability Set on a Binary via Setcap Utility",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_cap_setgid.yml",
+"categoria": "process_creation"
+},
+"ed447910-bc30-4575-a598-3a2e49516a7a": {
+"id": "ed447910-bc30-4575-a598-3a2e49516a7a",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Setuid Capability Set on a Binary via Setcap Utility",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_cap_setuid.yml",
+"categoria": "process_creation"
+},
+"d8d97d51-122d-4cdd-9e2f-01b4b4933530": {
+"id": "d8d97d51-122d-4cdd-9e2f-01b4b4933530",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Capabilities Discovery - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_capa_discovery.yml",
+"categoria": "process_creation"
+},
+"db1ac3be-f606-4e3a-89e0-9607cbe6b98a": {
+"id": "db1ac3be-f606-4e3a-89e0-9607cbe6b98a",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Capsh Shell Invocation - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_capsh_shell_invocation.yml",
+"categoria": "process_creation"
+},
+"904f6442-3b57-4b3f-987c-1559f58ce8d8": {
+"id": "904f6442-3b57-4b3f-987c-1559f58ce8d8",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Shell Spawned by Celery Worker Process",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_celery_worker_shell_spawn.yml",
+"categoria": "process_creation"
+},
+"34979410-e4b5-4e5d-8cfb-389fdff05c12": {
+"id": "34979410-e4b5-4e5d-8cfb-389fdff05c12",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Remove Immutable File Attribute",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_chattr_immutable_removal.yml",
+"categoria": "process_creation"
+},
+"6419afd1-3742-47a5-a7e6-b50386cd15f8": {
+"id": "6419afd1-3742-47a5-a7e6-b50386cd15f8",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Chmod Targeting Sensitive Directories",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_chmod_targeting_sensitive_directories.yml",
+"categoria": "process_creation"
+},
+"f2bed782-994e-4f40-9cd5-518198cb3fba": {
+"id": "f2bed782-994e-4f40-9cd5-518198cb3fba",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Sudo Chroot Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_chroot_execution.yml",
+"categoria": "process_creation"
+},
+"80915f59-9b56-4616-9de0-fd0dea6c12fe": {
+"id": "80915f59-9b56-4616-9de0-fd0dea6c12fe",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Linux Logs Clearing Attempts",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_clear_logs.yml",
+"categoria": "process_creation"
+},
+"3fcc9b35-39e4-44c0-a2ad-9e82b6902b31": {
+"id": "3fcc9b35-39e4-44c0-a2ad-9e82b6902b31",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Syslog Clearing or Removal Via System Utilities",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_clear_syslog.yml",
+"categoria": "process_creation"
+},
+"ec127035-a636-4b9a-8555-0efd4e59f316": {
+"id": "ec127035-a636-4b9a-8555-0efd4e59f316",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Clipboard Collection with Xclip Tool",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_clipboard_collection.yml",
+"categoria": "process_creation"
+},
+"fa4aaed5-4fe0-498d-bbc0-08e3346387ba": {
+"id": "fa4aaed5-4fe0-498d-bbc0-08e3346387ba",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Copy Passwd Or Shadow From TMP Path",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_cp_passwd_or_shadow_tmp.yml",
+"categoria": "process_creation"
+},
+"403ed92c-b7ec-4edd-9947-5b535ee12d46": {
+"id": "403ed92c-b7ec-4edd-9947-5b535ee12d46",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Crontab Enumeration",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_crontab_enumeration.yml",
+"categoria": "process_creation"
+},
+"c2e234de-03a3-41e1-b39a-1e56dc17ba67": {
+"id": "c2e234de-03a3-41e1-b39a-1e56dc17ba67",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Remove Scheduled Cron Task/Job",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_crontab_removal.yml",
+"categoria": "process_creation"
+},
+"9069ea3c-b213-4c52-be13-86506a227ab1": {
+"id": "9069ea3c-b213-4c52-be13-86506a227ab1",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Linux Crypto Mining Indicators",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_crypto_mining.yml",
+"categoria": "process_creation"
+},
+"ea34fb97-e2c4-4afb-810f-785e4459b194": {
+"id": "ea34fb97-e2c4-4afb-810f-785e4459b194",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Curl Usage on Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_curl_usage.yml",
+"categoria": "process_creation"
+},
+"a2d9e2f3-0f43-4c7a-bcd9-9acfc0d723aa": {
+"id": "a2d9e2f3-0f43-4c7a-bcd9-9acfc0d723aa",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Suspicious Download and Execute Pattern via Curl/Wget",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_curl_wget_exec_tmp.yml",
+"categoria": "process_creation"
+},
+"2953194b-e33c-4859-b9e8-05948c167447": {
+"id": "2953194b-e33c-4859-b9e8-05948c167447",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "DD File Overwrite",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_dd_file_overwrite.yml",
+"categoria": "process_creation"
+},
+"4cad6c64-d6df-42d6-8dae-eb78defdc415": {
+"id": "4cad6c64-d6df-42d6-8dae-eb78defdc415",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potential Linux Process Code Injection Via DD Utility",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_dd_process_injection.yml",
+"categoria": "process_creation"
+},
+"84c9e83c-599a-458a-a0cb-0ecce44e807a": {
+"id": "84c9e83c-599a-458a-a0cb-0ecce44e807a",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "UFW Disable Attempt",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_disable_ufw.yml",
+"categoria": "process_creation"
+},
+"067d8238-7127-451c-a9ec-fa78045b618b": {
+"id": "067d8238-7127-451c-a9ec-fa78045b618b",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Doas Tool Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_doas_execution.yml",
+"categoria": "process_creation"
+},
+"bed978f8-7f3a-432b-82c5-9286a9b3031a": {
+"id": "bed978f8-7f3a-432b-82c5-9286a9b3031a",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Invocation via Env Command - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_env_shell_invocation.yml",
+"categoria": "process_creation"
+},
+"33e814e0-1f00-4e43-9c34-31fb7ae2b174": {
+"id": "33e814e0-1f00-4e43-9c34-31fb7ae2b174",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi Network Configuration Discovery Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_network_discovery.yml",
+"categoria": "process_creation"
+},
+"9691f58d-92c1-4416-8bf3-2edd753ec9cf": {
+"id": "9691f58d-92c1-4416-8bf3-2edd753ec9cf",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "ESXi Admin Permission Assigned To Account Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_permission_change_admin.yml",
+"categoria": "process_creation"
+},
+"f41dada5-3f56-4232-8503-3fb7f9cf2d60": {
+"id": "f41dada5-3f56-4232-8503-3fb7f9cf2d60",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi Storage Information Discovery Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_storage_discovery.yml",
+"categoria": "process_creation"
+},
+"38eb1dbb-011f-40b1-a126-cf03a0210563": {
+"id": "38eb1dbb-011f-40b1-a126-cf03a0210563",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi Syslog Configuration Change Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_syslog_config_change.yml",
+"categoria": "process_creation"
+},
+"e80273e1-9faf-40bc-bd85-dbaff104c4e9": {
+"id": "e80273e1-9faf-40bc-bd85-dbaff104c4e9",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi System Information Discovery Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_system_discovery.yml",
+"categoria": "process_creation"
+},
+"b28e4eb3-8bbc-4f0c-819f-edfe8e2f25db": {
+"id": "b28e4eb3-8bbc-4f0c-819f-edfe8e2f25db",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi Account Creation Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_user_account_creation.yml",
+"categoria": "process_creation"
+},
+"5f1573a7-363b-4114-9208-ad7a61de46eb": {
+"id": "5f1573a7-363b-4114-9208-ad7a61de46eb",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi VM List Discovery Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_vm_discovery.yml",
+"categoria": "process_creation"
+},
+"2992ac4d-31e9-4325-99f2-b18a73221bb2": {
+"id": "2992ac4d-31e9-4325-99f2-b18a73221bb2",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi VM Kill Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_vm_kill.yml",
+"categoria": "process_creation"
+},
+"d54c2f06-aca9-4e2b-81c9-5317858f4b79": {
+"id": "d54c2f06-aca9-4e2b-81c9-5317858f4b79",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "ESXi VSAN Information Discovery Via ESXCLI",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_esxcli_vsan_discovery.yml",
+"categoria": "process_creation"
+},
+"d3feb4ee-ff1d-4d3d-bd10-5b28a238cc72": {
+"id": "d3feb4ee-ff1d-4d3d-bd10-5b28a238cc72",
+"conjunto": "S1_sigma_core",
+"nivel": "informational",
+"titulo": "File and Directory Discovery - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_file_and_directory_discovery.yml",
+"categoria": "process_creation"
+},
+"30aed7b6-d2c1-4eaf-9382-b6bc43e50c57": {
+"id": "30aed7b6-d2c1-4eaf-9382-b6bc43e50c57",
+"conjunto": "S1_sigma_core",
+"nivel": "informational",
+"titulo": "File Deletion",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_file_deletion.yml",
+"categoria": "process_creation"
+},
+"6adfbf8f-52be-4444-9bac-81b539624146": {
+"id": "6adfbf8f-52be-4444-9bac-81b539624146",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Execution via Find - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_find_shell_execution.yml",
+"categoria": "process_creation"
+},
+"4b09c71e-4269-4111-9cdd-107d8867f0cc": {
+"id": "4b09c71e-4269-4111-9cdd-107d8867f0cc",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Execution via Flock - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_flock_shell_execution.yml",
+"categoria": "process_creation"
+},
+"9b5de532-a757-4d70-946c-1f3e44f48b4d": {
+"id": "9b5de532-a757-4d70-946c-1f3e44f48b4d",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Execution GCC  - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_gcc_shell_execution.yml",
+"categoria": "process_creation"
+},
+"47b3bbd4-1bf7-48cc-84ab-995362aaa75a": {
+"id": "47b3bbd4-1bf7-48cc-84ab-995362aaa75a",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Execution via Git - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_git_shell_execution.yml",
+"categoria": "process_creation"
+},
+"d27ab432-2199-483f-a297-03633c05bae6": {
+"id": "d27ab432-2199-483f-a297-03633c05bae6",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "OS Architecture Discovery Via Grep",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_grep_os_arch_discovery.yml",
+"categoria": "process_creation"
+},
+"8a46f16c-8c4c-82d1-b121-0fdd3ba70a84": {
+"id": "8a46f16c-8c4c-82d1-b121-0fdd3ba70a84",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Group Has Been Deleted Via Groupdel",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_groupdel.yml",
+"categoria": "process_creation"
+},
+"78a80655-a51e-4669-bc6b-e9d206a462ee": {
+"id": "78a80655-a51e-4669-bc6b-e9d206a462ee",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Install Root Certificate",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_install_root_certificate.yml",
+"categoria": "process_creation"
+},
+"700fb7e8-2981-401c-8430-be58e189e741": {
+"id": "700fb7e8-2981-401c-8430-be58e189e741",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Suspicious Package Installed - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_install_suspicious_packages.yml",
+"categoria": "process_creation"
+},
+"3be619f4-d9ec-4ea8-a173-18fdd01996ab": {
+"id": "3be619f4-d9ec-4ea8-a173-18fdd01996ab",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Flush Iptables Ufw Chain",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_iptables_flush_ufw.yml",
+"categoria": "process_creation"
+},
+"b45e3d6f-42c6-47d8-a478-df6bd6cf534c": {
+"id": "b45e3d6f-42c6-47d8-a478-df6bd6cf534c",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Local System Accounts Discovery Attempt - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_local_account.yml",
+"categoria": "process_creation"
+},
+"676381a6-15ca-4d73-a9c8-6a22e970b90d": {
+"id": "676381a6-15ca-4d73-a9c8-6a22e970b90d",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Local Groups Discovery Attempt - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_local_groups.yml",
+"categoria": "process_creation"
+},
+"e34cfa0c-0a50-4210-9cb3-5632d08eb041": {
+"id": "e34cfa0c-0a50-4210-9cb3-5632d08eb041",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Potential GobRAT File Discovery Via Grep",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_malware_gobrat_grep_payload_discovery.yml",
+"categoria": "process_creation"
+},
+"9d779ce8-5256-4b13-8b6f-b91c602b43f4": {
+"id": "9d779ce8-5256-4b13-8b6f-b91c602b43f4",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Named Pipe Created Via Mkfifo",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_mkfifo_named_pipe_creation.yml",
+"categoria": "process_creation"
+},
+"999c3b12-0a8c-40b6-8e13-dd7d62b75c7a": {
+"id": "999c3b12-0a8c-40b6-8e13-dd7d62b75c7a",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potentially Suspicious Named Pipe Created Via Mkfifo",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_mkfifo_named_pipe_creation_susp_location.yml",
+"categoria": "process_creation"
+},
+"ec52985a-d024-41e3-8ff6-14169039a0b3": {
+"id": "ec52985a-d024-41e3-8ff6-14169039a0b3",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Mount Execution With Hidepid Parameter",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_mount_hidepid.yml",
+"categoria": "process_creation"
+},
+"7f734ed0-4f47-46c0-837f-6ee62505abd9": {
+"id": "7f734ed0-4f47-46c0-837f-6ee62505abd9",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Potential Netcat Reverse Shell Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_netcat_reverse_shell.yml",
+"categoria": "process_creation"
+},
+"093d68c7-762a-42f4-9f46-95e79142571a": {
+"id": "093d68c7-762a-42f4-9f46-95e79142571a",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Execution via Nice - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_nice_shell_execution.yml",
+"categoria": "process_creation"
+},
+"e4ffe466-6ff8-48d4-94bd-e32d1a6061e2": {
+"id": "e4ffe466-6ff8-48d4-94bd-e32d1a6061e2",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Nohup Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_nohup.yml",
+"categoria": "process_creation"
+},
+"457df417-8b9d-4912-85f3-9dbda39c3645": {
+"id": "457df417-8b9d-4912-85f3-9dbda39c3645",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Suspicious Nohup Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_nohup_susp_execution.yml",
+"categoria": "process_creation"
+},
+"6eea1bf6-f8d2-488a-a742-e6ef6c1b67db": {
+"id": "6eea1bf6-f8d2-488a-a742-e6ef6c1b67db",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "OMIGOD SCX RunAsProvider ExecuteScript",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_omigod_scx_runasprovider_executescript.yml",
+"categoria": "process_creation"
+},
+"21541900-27a9-4454-9c4c-3f0a4240344a": {
+"id": "21541900-27a9-4454-9c4c-3f0a4240344a",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "OMIGOD SCX RunAsProvider ExecuteShellCommand",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_omigod_scx_runasprovider_executeshellcommand.yml",
+"categoria": "process_creation"
+},
+"259df6bc-003f-4306-9f54-4ff1a08fa38e": {
+"id": "259df6bc-003f-4306-9f54-4ff1a08fa38e",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Potential Perl Reverse Shell Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_perl_reverse_shell.yml",
+"categoria": "process_creation"
+},
+"c6714a24-d7d5-4283-a36b-3ffd091d5f7e": {
+"id": "c6714a24-d7d5-4283-a36b-3ffd091d5f7e",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Potential PHP Reverse Shell",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_php_reverse_shell.yml",
+"categoria": "process_creation"
+},
+"97de11cd-4b67-4abf-9a8b-1020e670aa9e": {
+"id": "97de11cd-4b67-4abf-9a8b-1020e670aa9e",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Pnscan Binary Data Transmission Activity",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_pnscan_binary_cli_pattern.yml",
+"categoria": "process_creation"
+},
+"72f4ab3f-787d-495d-a55d-68c2ff46cf4c": {
+"id": "72f4ab3f-787d-495d-a55d-68c2ff46cf4c",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Connection Proxy",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_proxy_connection.yml",
+"categoria": "process_creation"
+},
+"d7a650c4-226c-451e-948f-cc490db506aa": {
+"id": "d7a650c4-226c-451e-948f-cc490db506aa",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "PUA - TruffleHog Execution - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_pua_trufflehog.yml",
+"categoria": "process_creation"
+},
+"55e862a8-dd9c-4651-807a-f21fcad56716": {
+"id": "55e862a8-dd9c-4651-807a-f21fcad56716",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Python One-Liners with Base64 Decoding - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_python_base64_encoded_execution.yml",
+"categoria": "process_creation"
+},
+"3f0f5957-04f8-4792-ad89-192b0303bde6": {
+"id": "3f0f5957-04f8-4792-ad89-192b0303bde6",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Python WebServer Execution - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_python_http_server_execution.yml",
+"categoria": "process_creation"
+},
+"c4042d54-110d-45dd-a0e1-05c47822c937": {
+"id": "c4042d54-110d-45dd-a0e1-05c47822c937",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Python Spawning Pretty TTY Via PTY Module",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_python_pty_spawn.yml",
+"categoria": "process_creation"
+},
+"32e62bc7-3de0-4bb1-90af-532978fe42c0": {
+"id": "32e62bc7-3de0-4bb1-90af-532978fe42c0",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Python Reverse Shell Execution Via PTY And Socket Modules",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_python_reverse_shell.yml",
+"categoria": "process_creation"
+},
+"2d2f44ff-4611-4778-a8fc-323a0e9850cc": {
+"id": "2d2f44ff-4611-4778-a8fc-323a0e9850cc",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Inline Python Execution - Spawn Shell Via OS System Library",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_python_shell_os_system.yml",
+"categoria": "process_creation"
+},
+"1f6b8cd4-3e60-47cc-b282-5aa1cbc9182d": {
+"id": "1f6b8cd4-3e60-47cc-b282-5aa1cbc9182d",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Remote Access Tool - Team Viewer Session Started On Linux Host",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_remote_access_tools_teamviewer_incoming_connection.yml",
+"categoria": "process_creation"
+},
+"11063ec2-de63-4153-935e-b1a8b9e616f1": {
+"id": "11063ec2-de63-4153-935e-b1a8b9e616f1",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Remote System Discovery",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_remote_system_discovery.yml",
+"categoria": "process_creation"
+},
+"95d61234-7f56-465c-6f2d-b562c6fedbc4": {
+"id": "95d61234-7f56-465c-6f2d-b562c6fedbc4",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Package Uninstall",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_remove_package.yml",
+"categoria": "process_creation"
+},
+"e2326866-609f-4015-aea9-7ec634e8aa04": {
+"id": "e2326866-609f-4015-aea9-7ec634e8aa04",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Execution via Rsync - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_rsync_shell_execution.yml",
+"categoria": "process_creation"
+},
+"297241f3-8108-4b3a-8c15-2dda9f844594": {
+"id": "297241f3-8108-4b3a-8c15-2dda9f844594",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Suspicious Invocation of Shell via Rsync",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_rsync_shell_spawn.yml",
+"categoria": "process_creation"
+},
+"b8bdac18-c06e-4016-ac30-221553e74f59": {
+"id": "b8bdac18-c06e-4016-ac30-221553e74f59",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potential Ruby Reverse Shell",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_ruby_reverse_shell.yml",
+"categoria": "process_creation"
+},
+"6b14bac8-3e3a-4324-8109-42f0546a347f": {
+"id": "6b14bac8-3e3a-4324-8109-42f0546a347f",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Scheduled Cron Task/Job - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_schedule_task_job_cron.yml",
+"categoria": "process_creation"
+},
+"c9d8b7fd-78e4-44fe-88f6-599135d46d60": {
+"id": "c9d8b7fd-78e4-44fe-88f6-599135d46d60",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Security Software Discovery - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_security_software_discovery.yml",
+"categoria": "process_creation"
+},
+"e3a8a052-111f-4606-9aee-f28ebeb76776": {
+"id": "e3a8a052-111f-4606-9aee-f28ebeb76776",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Disabling Security Tools",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_security_tools_disabling.yml",
+"categoria": "process_creation"
+},
+"de25eeb8-3655-4643-ac3a-b662d3f26b6b": {
+"id": "de25eeb8-3655-4643-ac3a-b662d3f26b6b",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Disable Or Stop Services",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_services_stop_and_disable.yml",
+"categoria": "process_creation"
+},
+"c21c4eaa-ba2e-419a-92b2-8371703cbe21": {
+"id": "c21c4eaa-ba2e-419a-92b2-8371703cbe21",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Setuid and Setgid",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_setgid_setuid.yml",
+"categoria": "process_creation"
+},
+"8737b7f6-8df3-4bb7-b1da-06019b99b687": {
+"id": "8737b7f6-8df3-4bb7-b1da-06019b99b687",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Invocation Via Ssh - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_ssh_shell_execution.yml",
+"categoria": "process_creation"
+},
+"f9b3edc5-3322-4fc7-8aa3-245d646cc4b7": {
+"id": "f9b3edc5-3322-4fc7-8aa3-245d646cc4b7",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potential Linux Amazon SSM Agent Hijacking",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_ssm_agent_abuse.yml",
+"categoria": "process_creation"
+},
+"746c86fb-ccda-4816-8997-01386263acc4": {
+"id": "746c86fb-ccda-4816-8997-01386263acc4",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Container Residence Discovery Via Proc Virtual FS",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_container_residence_discovery.yml",
+"categoria": "process_creation"
+},
+"00b90cc1-17ec-402c-96ad-3a8117d7a582": {
+"id": "00b90cc1-17ec-402c-96ad-3a8117d7a582",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Suspicious Curl File Upload - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_curl_fileupload.yml",
+"categoria": "process_creation"
+},
+"b86d356d-6093-443d-971c-9b07db583c68": {
+"id": "b86d356d-6093-443d-971c-9b07db583c68",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Suspicious Curl Change User Agents - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_curl_useragent.yml",
+"categoria": "process_creation"
+},
+"11701de9-d5a5-44aa-8238-84252f131895": {
+"id": "11701de9-d5a5-44aa-8238-84252f131895",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Docker Container Discovery Via Dockerenv Listing",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_dockerenv_recon.yml",
+"categoria": "process_creation"
+},
+"5cd16c8f-44a6-4654-81e7-a84d6db507d4": {
+"id": "5cd16c8f-44a6-4654-81e7-a84d6db507d4",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Process Execution From Shared Memory Directory",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_exec_from_dev_shm.yml",
+"categoria": "process_creation"
+},
+"312b42b1-bded-4441-8b58-163a3af58775": {
+"id": "312b42b1-bded-4441-8b58-163a3af58775",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potentially Suspicious Execution From Tmp Folder",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_execution_tmp_folder.yml",
+"categoria": "process_creation"
+},
+"8344c0e5-5783-47cc-9cf9-a0f7fd03e6cf": {
+"id": "8344c0e5-5783-47cc-9cf9-a0f7fd03e6cf",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potential Discovery Activity Using Find - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_find_execution.yml",
+"categoria": "process_creation"
+},
+"cfec9d29-64ec-4a0f-9ffe-0fdb856d5446": {
+"id": "cfec9d29-64ec-4a0f-9ffe-0fdb856d5446",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Suspicious Git Clone - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_git_clone.yml",
+"categoria": "process_creation"
+},
+"1182f3b3-e716-4efa-99ab-d2685d04360f": {
+"id": "1182f3b3-e716-4efa-99ab-d2685d04360f",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "History File Deletion",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_history_delete.yml",
+"categoria": "process_creation"
+},
+"d7821ff1-4527-4e33-9f84-d0d57fa2fb66": {
+"id": "d7821ff1-4527-4e33-9f84-d0d57fa2fb66",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Print History File Contents",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_history_recon.yml",
+"categoria": "process_creation"
+},
+"a015e032-146d-4717-8944-7a1884122111": {
+"id": "a015e032-146d-4717-8944-7a1884122111",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Linux HackTool Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_hktl_execution.yml",
+"categoria": "process_creation"
+},
+"43e26eb5-cd58-48d1-8ce9-a273f5d298d8": {
+"id": "43e26eb5-cd58-48d1-8ce9-a273f5d298d8",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Potential Container Discovery Via Inodes Listing",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_inod_listing.yml",
+"categoria": "process_creation"
+},
+"ea3ecad2-db86-4a89-ad0b-132a10d2db55": {
+"id": "ea3ecad2-db86-4a89-ad0b-132a10d2db55",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Interactive Bash Suspicious Children",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_interactive_bash.yml",
+"categoria": "process_creation"
+},
+"d292e0af-9a18-420c-9525-ec0ac3936892": {
+"id": "d292e0af-9a18-420c-9525-ec0ac3936892",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Suspicious Java Children Processes",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_java_children.yml",
+"categoria": "process_creation"
+},
+"3e102cd9-a70d-4a7a-9508-403963092f31": {
+"id": "3e102cd9-a70d-4a7a-9508-403963092f31",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "Linux Network Service Scanning Tools Execution",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_network_utilities_execution.yml",
+"categoria": "process_creation"
+},
+"880973f3-9708-491c-a77b-2a35a1921158": {
+"id": "880973f3-9708-491c-a77b-2a35a1921158",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Linux Shell Pipe to Shell",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_pipe_shell.yml",
+"categoria": "process_creation"
+},
+"0f79c4d2-4e1f-4683-9c36-b5469a665e06": {
+"id": "0f79c4d2-4e1f-4683-9c36-b5469a665e06",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Access of Sudoers File Content",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_process_reading_sudoers.yml",
+"categoria": "process_creation"
+},
+"0cf7a157-8879-41a2-8f55-388dd23746b7": {
+"id": "0cf7a157-8879-41a2-8f55-388dd23746b7",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Linux Recon Indicators",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_recon_indicators.yml",
+"categoria": "process_creation"
+},
+"f0025a69-e1b7-4dda-a53c-db21fa2d4071": {
+"id": "f0025a69-e1b7-4dda-a53c-db21fa2d4071",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Script Interpreter Spawning Credential Scanner - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_script_interpretor_spawn_credential_scanner.yml",
+"categoria": "process_creation"
+},
+"86157017-c2b1-4d4a-8c33-93b8e67e4af4": {
+"id": "86157017-c2b1-4d4a-8c33-93b8e67e4af4",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potential Suspicious Change To Sensitive/Critical Files",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_sensitive_file_access.yml",
+"categoria": "process_creation"
+},
+"2fade0b6-7423-4835-9d4f-335b39b83867": {
+"id": "2fade0b6-7423-4835-9d4f-335b39b83867",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Shell Execution Of Process Located In Tmp Directory",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_shell_child_process_from_parent_tmp_folder.yml",
+"categoria": "process_creation"
+},
+"30bcce26-51c5-49f2-99c8-7b59e3af36c7": {
+"id": "30bcce26-51c5-49f2-99c8-7b59e3af36c7",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Execution Of Script Located In Potentially Suspicious Directory",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_susp_shell_script_exec_from_susp_location.yml",
+"categoria": "process_creation"
+},
+"42df45e7-e6e9-43b5-8f26-bec5b39cc239": {
+"id": "42df45e7-e6e9-43b5-8f26-bec5b39cc239",
+"conjunto": "S1_sigma_core",
+"nivel": "informational",
+"titulo": "System Information Discovery",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_system_info_discovery.yml",
+"categoria": "process_creation"
+},
+"4c519226-f0cd-4471-bd2f-6fbb2bb68a79": {
+"id": "4c519226-f0cd-4471-bd2f-6fbb2bb68a79",
+"conjunto": "S1_sigma_core",
+"nivel": "low",
+"titulo": "System Network Connections Discovery - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_system_network_connections_discovery.yml",
+"categoria": "process_creation"
+},
+"e7bd1cfa-b446-4c88-8afb-403bcd79e3fa": {
+"id": "e7bd1cfa-b446-4c88-8afb-403bcd79e3fa",
+"conjunto": "S1_sigma_core",
+"nivel": "informational",
+"titulo": "System Network Discovery - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_system_network_discovery.yml",
+"categoria": "process_creation"
+},
+"c172b7b5-f3a1-4af2-90b7-822c63df86cb": {
+"id": "c172b7b5-f3a1-4af2-90b7-822c63df86cb",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Mask System Power Settings Via Systemctl",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_systemctl_mask_power_settings.yml",
+"categoria": "process_creation"
+},
+"31545105-3444-4584-bebf-c466353230d2": {
+"id": "31545105-3444-4584-bebf-c466353230d2",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Touch Suspicious Service File",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_touch_susp.yml",
+"categoria": "process_creation"
+},
+"0326c3c8-7803-4a0f-8c5c-368f747f7c3e": {
+"id": "0326c3c8-7803-4a0f-8c5c-368f747f7c3e",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Triple Cross eBPF Rootkit Execve Hijack",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_triple_cross_rootkit_execve_hijack.yml",
+"categoria": "process_creation"
+},
+"22236d75-d5a0-4287-bf06-c93b1770860f": {
+"id": "22236d75-d5a0-4287-bf06-c93b1770860f",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Triple Cross eBPF Rootkit Install Commands",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_triple_cross_rootkit_install.yml",
+"categoria": "process_creation"
+},
+"08f26069-6f80-474b-8d1f-d971c6fedea0": {
+"id": "08f26069-6f80-474b-8d1f-d971c6fedea0",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "User Has Been Deleted Via Userdel",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_userdel.yml",
+"categoria": "process_creation"
+},
+"6a50f16c-3b7b-42d1-b081-0fdd3ba70a73": {
+"id": "6a50f16c-3b7b-42d1-b081-0fdd3ba70a73",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "User Added To Root/Sudoers Group Using Usermod",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_usermod_susp_group.yml",
+"categoria": "process_creation"
+},
+"7ab8f73a-fcff-428b-84aa-6a5ff7877dea": {
+"id": "7ab8f73a-fcff-428b-84aa-6a5ff7877dea",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Vim GTFOBin Abuse - Linux",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_vim_shell_execution.yml",
+"categoria": "process_creation"
+},
+"818f7b24-0fba-4c49-a073-8b755573b9c7": {
+"id": "818f7b24-0fba-4c49-a073-8b755573b9c7",
+"conjunto": "S1_sigma_core",
+"nivel": "high",
+"titulo": "Linux Webshell Indicators",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_webshell_detection.yml",
+"categoria": "process_creation"
+},
+"cf610c15-ed71-46e1-bdf8-2bd1a99de6c4": {
+"id": "cf610c15-ed71-46e1-bdf8-2bd1a99de6c4",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Download File To Potentially Suspicious Directory Via Wget",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_wget_download_suspicious_directory.yml",
+"categoria": "process_creation"
+},
+"4e25af4b-246d-44ea-8563-e42aacab006b": {
+"id": "4e25af4b-246d-44ea-8563-e42aacab006b",
+"conjunto": "S1_sigma_core",
+"nivel": "medium",
+"titulo": "Potential Xterm Reverse Shell",
+"fichero": "rules/linux/process_creation/proc_creation_lnx_xterm_reverse_shell.yml",
+"categoria": "process_creation"
+},
+"fb96c26c-9f85-4ae7-af0d-ed1ed1f1f5ce": {
+"id": "fb96c26c-9f85-4ae7-af0d-ed1ed1f1f5ce",
+"conjunto": "S2_sigma_threat_hunting",
+"nivel": "medium",
+"titulo": "Python Path Configuration File Creation - Linux",
+"fichero": "rules-threat-hunting/linux/file/file_event/file_event_lnx_python_path_configuration_files.yml",
+"categoria": "file_event"
+},
+"11629c4d-0fe6-465b-be62-b39a1c442aad": {
+"id": "11629c4d-0fe6-465b-be62-b39a1c442aad",
+"conjunto": "S2_sigma_threat_hunting",
+"nivel": "low",
+"titulo": "Potentially Suspicious Long Filename Pattern - Linux",
+"fichero": "rules-threat-hunting/linux/file/file_event/file_event_lnx_susp_long_filename_pattern.yml",
+"categoria": "file_event"
+},
+"64c41342-6b27-523b-5d3f-c265f3efcdb3": {
+"id": "64c41342-6b27-523b-5d3f-c265f3efcdb3",
+"conjunto": "S2_sigma_threat_hunting",
+"nivel": "medium",
+"titulo": "Terminate Linux Process Via Kill",
+"fichero": "rules-threat-hunting/linux/process_creation/proc_creation_lnx_susp_process_termination_via_kill.yml",
+"categoria": "process_creation"
+},
+"4e2f5868-08d4-413d-899f-dc2f1508627b": {
+"id": "4e2f5868-08d4-413d-899f-dc2f1508627b",
+"conjunto": "S2_sigma_threat_hunting",
+"nivel": "low",
+"titulo": "Process Discovery",
+"fichero": "rules-threat-hunting/linux/process_creation/proc_creation_lnx_susp_running_process_discovery.yml",
+"categoria": "process_creation"
+}
+}

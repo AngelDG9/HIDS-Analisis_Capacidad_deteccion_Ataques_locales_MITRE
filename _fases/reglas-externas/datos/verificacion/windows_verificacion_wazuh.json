@@ -1,0 +1,31 @@
+{
+ "ventanas": [
+  "ATA059_iter1",
+  "ATA059_iter2",
+  "ATA060_iter2",
+  "ATA062_iter1",
+  "ATA065_iter2",
+  "ATA076_iter2",
+  "ATA079_iter1",
+  "ATA081_iter1",
+  "ATA090_iter1",
+  "ATA093_iter1",
+  "ATA097_iter2",
+  "ATA108_iter2"
+ ],
+ "reglas": 4204,
+ "eventos": 10262,
+ "reglas_que_avisaron": 70,
+ "no_verificables": {
+  "30030033-0a85-0cb9-bbc0-999b656bddcc": "modificador DestinationIp|cidr",
+  "c5b1ca58-9b69-2c4f-2b9f-f0ebdadb9b61": "modificador DestinationIp|cidr",
+  "0209387b-0c5b-9ed3-1d56-31bf5cbf684e": "modificador DestinationIp|cidr",
+  "97ba1a2d-776f-ce9c-7573-ca9ae9d0dcb5": "modificador DestinationIp|cidr"
+ },
+ "avisos_de_mas": 0,
+ "avisos_que_faltan": 0,
+ "reglas_mudas_muestra": 147,
+ "faltan_en_reglas_mudas": 0,
+ "detalle": [],
+ "n_no_verificables": 4
+}

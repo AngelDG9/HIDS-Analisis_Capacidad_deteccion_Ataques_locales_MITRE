@@ -1,0 +1,466 @@
+id,veredicto,linea,motivo
+C285aefd9d2,SI,25,Invoke-WebRequest PUT del fichero: la exfiltración de la técnica
+C6916208258,SI,25,Invoke-WebRequest PUT del fichero: la exfiltración de la técnica
+C918380b355,SI,25,Invoke-WebRequest PUT del fichero: la exfiltración de la técnica
+Ccca3f69eaf,SI,25,Invoke-WebRequest PUT del fichero: la exfiltración de la técnica
+C1f9e3fdda8,SI,28,Invoke-RestMethod POST al webhook: la exfiltración de la técnica
+C274e55a9f8,SI,28,Invoke-RestMethod POST al webhook: la exfiltración de la técnica
+Cb4c4e8b20c,SI,28,Invoke-RestMethod POST al webhook: la exfiltración de la técnica
+Cee50f906d1,SI,28,Invoke-RestMethod POST al webhook: la exfiltración de la técnica
+C3bcbf1a86f,SI,26,Invoke-RestMethod POST al servicio de pegado: la exfiltración de la técnica
+C9fbe457cd5,SI,26,Invoke-RestMethod POST al servicio de pegado: la exfiltración de la técnica
+Cc09f9bbcb0,SI,26,Invoke-RestMethod POST al servicio de pegado: la exfiltración de la técnica
+Cf143574e85,SI,26,Invoke-RestMethod POST al servicio de pegado: la exfiltración de la técnica
+C300347ca5c,NO,,New-Service escribe Start al crear el servicio juguete: preparación; la técnica es pararlo
+C83d1a6fb96,NO,,"New-Service escribe ImagePath al crear el servicio juguete: preparación, no la parada"
+Cebac2c63f7,NO,,"New-Service escribe Start al crear el servicio juguete: preparación, no la parada"
+C02e726c3f9,NO,,New-LocalUser (línea 11) crea la cuenta juguete: preparación; la técnica es borrarla
+C0812be2522,NO,,New-LocalUser (línea 11) crea la cuenta juguete: preparación; la técnica es borrarla
+C1309e81bf8,NO,,"Evento 4720 de creación de la cuenta juguete: preparación, no la retirada"
+C1f0121cfe2,SI,13,"El fragmento incluye Remove-LocalUser de la línea 13, orden de la técnica"
+C3ab6441b96,SI,13,"El fragmento incluye Remove-LocalUser de la línea 13, orden de la técnica"
+C5d3b128c42,SI,13,Al borrar la cuenta (Remove-LocalUser) sale del grupo global: 4729
+C6a3a1215e6,SI,13,Al borrar la cuenta (Remove-LocalUser) sale del grupo global: 4729
+C7e211b4c4d,NO,,"Evento 4720 de creación de la cuenta juguete: preparación, no la retirada"
+Ca5a7cca506,NO,,"Evento 4720 de creación de la cuenta juguete: preparación, no la retirada"
+Cc9b6f944e8,NO,,4728: alta en grupo al crear la cuenta juguete (línea 11): preparación
+Cd154f4d882,NO,,"Evento 4720 de creación de la cuenta juguete: preparación, no la retirada"
+Cea14977635,NO,,4728: alta en grupo al crear la cuenta juguete (línea 11): preparación
+C05fa162b51,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+C0648427c44,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+C0868c53660,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C0a6618b08d,NO,,Registro de dispositivo durante el arranque tras reinicio; actividad normal
+C0b7f9f10cf,NO,,LogonUI en la pantalla de inicio tras el reinicio; actividad normal
+C13777db30b,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C13f10adc97,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C15422fbb2e,NO,,LogonUI en la pantalla de inicio tras el reinicio; actividad normal
+C17a8257f68,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C17fbe7f05e,NO,,Programador de tareas escribe SA.DAT al arrancar; actividad normal
+C1a2d533ac6,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+C1c55b06083,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C1c5ae26748,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C1c747340ad,NO,,Fichero de prueba de PowerShell por un secedit ajeno (inventario); no el guion
+C2cb6476fa1,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C353aa94bf0,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+C3844b4464e,NO,,Fichero de prueba de PowerShell por un secedit ajeno (inventario); no el guion
+C461eea8489,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C4722a9577b,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C48c79a799a,NO,,Enumeración del Administrador de credenciales tras iniciar sesión; actividad normal
+C49add48e3d,NO,,Programador de tareas escribe SA.DAT al arrancar; actividad normal
+C4a7273723d,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C4cce255014,NO,,lsass escribe configuración LSA durante el arranque; actividad normal
+C5231b0da41,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C52f3ea96b8,NO,,Fichero de prueba de PowerShell por un secedit ajeno (inventario); no el guion
+C5599001b86,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+C565bea98d4,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C5a00252c19,NO,,Fichero de prueba de PowerShell por un secedit ajeno (inventario); no el guion
+C5dbb2e12a3,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C686a0a3dad,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C69a2670f3a,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C6dff91acd2,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C7070f7425c,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C781d959b9b,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C791733c45c,NO,,LogonUI en la pantalla de inicio tras el reinicio; actividad normal
+C7bb254bfc5,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+C806957d165,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+C830676374a,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C875c52cc76,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C8a1ba2297f,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C961fdc6801,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C97cd3651f3,NO,,Fichero de prueba de PowerShell por un secedit ajeno (inventario); no el guion
+C9a338f92af,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Ca353e3fed8,NO,,Fichero de prueba de PowerShell por un secedit ajeno (inventario); no el guion
+Ca6e4853ce9,NO,,LogonUI en la pantalla de inicio tras el reinicio; actividad normal
+Cb9e3947b28,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cc02865e7ed,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cc2a7584227,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cc2cb0ec072,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cc4ad650278,NO,,WMI comprueba su repositorio al arrancar; actividad normal
+Cc678267d5d,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cca71f02eb1,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Ccba8b7ea29,NO,,LogonUI en la pantalla de inicio tras el reinicio; actividad normal
+Ccd0c026104,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cd16ee53a7c,NO,,Fichero de prueba de PowerShell por un secedit ajeno (inventario); no el guion
+Cd2ec70058f,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cd74494e32a,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+Cd7d7a85189,NO,,LogonUI en la pantalla de inicio tras el reinicio; actividad normal
+Cdd95555c15,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cde981fa8d8,NO,,lsass escribe configuración LSA durante el arranque; actividad normal
+Ce12b7bbd83,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Ce38f6b9684,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Ce56d645a9c,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Ce752a144bf,SI,18,El reinicio forzado shutdown /r /f termina el servicio OpenSSH: 7034
+Cea908e2bd8,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cee9fe1cdd3,NO,,LogonUI en la pantalla de inicio tras el reinicio; actividad normal
+Cf0a23438ba,NO,,OneDrive al iniciar sesión tras el reinicio; actividad normal del usuario
+Cf45a097526,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cfdf9889819,DUDA,,Error de Sysmon en el reinicio; no se sabe si lo causa la parada o arranque
+Cfeb027fc92,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+Cffc687d05c,NO,,services.exe registra servicios por usuario al arrancar tras reinicio; actividad normal
+C0ac76050e8,SI,10,Compress-Archive comprime los datos: la orden de la técnica de archivado
+Cfc7e2e75a9,SI,10,Compress-Archive comprime los datos: la orden de la técnica de archivado
+Cdabcdf73e3,SI,12,CopyFromScreen realiza la captura de pantalla de la técnica
+Cf0e527f572,SI,12,CopyFromScreen realiza la captura de pantalla de la técnica
+C0da7949bb4,SI,11,El guion principal importa GetAsyncKeyState de user32 para el keylogger
+C0e43a42d5b,SI,11,El guion principal importa GetAsyncKeyState de user32 para el keylogger
+C2776a18872,SI,7,Add-Type compila la clase GetAsyncKeyState del keylogger (DLL temporal)
+C32a0107eea,NO,,"Proceso del job: su DllImport es keybd_event, que simula al usuario tecleando"
+C390d0fcb59,SI,7,Add-Type compila la clase GetAsyncKeyState del keylogger (DLL temporal)
+C3ade7d4c9f,NO,,DLL del job que compila keybd_event para simular pulsaciones; no es la captura
+C49894d3479,NO,,"Proceso del job: su DllImport es keybd_event, que simula al usuario tecleando"
+C8c69140003,SI,7,csc compila la clase GetAsyncKeyState del keylogger lanzada por Add-Type
+Ca274821e56,NO,,csc del job compila keybd_event para simular pulsaciones; no es la captura
+C0d582fc491,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C12021dbc49,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C2a2d66462b,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C2a38241eff,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C2fe80928c1,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C708368a3d3,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C7d82c619be,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C9d4ca48978,SI,28,Fragmento incluye curl.exe POST del payload: la exfiltración de la técnica
+Ca8514beac8,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+Ca987ff5f7b,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+Cabc30591b4,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+Cb3ff702d7a,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+Cddeb820697,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+Cedec62eb8b,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+Cf382ade12a,SI,28,Fragmento incluye curl.exe POST del payload: la exfiltración de la técnica
+Cf9942dd00e,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+Cfc4abfa5fb,NO,,wmiadap actualiza contadores de rendimiento a +44 s; actividad normal del sistema
+C1c7ffd95bf,SI,23,Invoke-WebRequest POST del dato cifrado: la exfiltración de la técnica
+C73678e3f8f,SI,23,Invoke-WebRequest POST del dato cifrado: la exfiltración de la técnica
+C8ee6d027bd,SI,23,Invoke-WebRequest POST del dato cifrado: la exfiltración de la técnica
+Cc088803eb7,SI,23,Invoke-WebRequest POST del dato cifrado: la exfiltración de la técnica
+C0635148ff5,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C1195e723e3,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C167abdad6d,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C2ceb1e7a93,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C31dcc21114,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C39e76e1ddb,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C3b701a0658,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C3f71fb591f,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C423e64b347,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C44ba137cf4,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C4614b0f160,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C4ce97fafa0,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C4fb831d2d6,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C5d5dd79bdb,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C6ab6447ae4,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C6b6f3b45d3,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C750bfef3d3,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C8300d61491,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C85094ecd39,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C8b778c8d87,NO,,"Enumeración del Administrador de credenciales; actividad normal, el guion no la pide"
+C8c1246efb4,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C97ba75635a,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Ca06008e7bb,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Ca99915f7c5,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Caa846020c9,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Cac4fc3d5cf,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Cb6efee3c7c,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Cc0c6a33147,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Ccd6d92d101,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Ce6cf5a46aa,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Ce9128f74eb,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Cec4c7ea2c8,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Cf23f15d914,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+Cf69e14b810,NO,,"wmiadap actualiza registro WMI/rendimiento; actividad normal del sistema, no el git push"
+C1d5062e04a,SI,26,schtasks /create crea la tarea TFG-ATA079 de la transferencia programada
+Cd31bd61bc7,SI,26,schtasks /create crea la tarea TFG-ATA079 de la transferencia programada
+C04c98faca5,SI,52,El texto incluye las peticiones /slow masivas de la línea 52 (inundación)
+C305061d8c1,SI,52,El texto incluye las peticiones /slow masivas de la línea 52 (inundación)
+C460d4afefe,SI,52,El texto incluye las peticiones /slow masivas de la línea 52 (inundación)
+C533f9a2f6d,SI,52,El texto incluye las peticiones /slow masivas de la línea 52 (inundación)
+C6158076bac,SI,52,El texto incluye las peticiones /slow masivas de la línea 52 (inundación)
+C660231609d,SI,52,Job trabajador lanzando peticiones /slow masivas: la inundación de la técnica
+C8955f30d63,SI,52,El texto incluye las peticiones /slow masivas de la línea 52 (inundación)
+C92a96ddbd7,SI,52,Job trabajador lanzando peticiones /slow masivas: la inundación de la técnica
+Cb156d8ceb8,SI,52,Job trabajador lanzando peticiones /slow masivas: la inundación de la técnica
+C130a3159ef,SI,30,"Respuesta amplificada del reflector a la víctima, provocada por las consultas (línea 47)"
+C081bd8b475,NO,,Set-ExecutionPolicy de la línea 19 solo habilita cargar el script; preparación
+C082cad79ad,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C08ed4d4f93,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C0dc75ea664,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C0f33aebfec,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C18abd8623b,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C1d83347175,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C21fb3eb226,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C2942fa7d4f,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C2b9c2fbfb6,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C2f06a91352,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C32f4fdd61d,NO,,Set-ExecutionPolicy de la línea 19 solo habilita cargar el script; preparación
+C398a48abf7,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C39b630622f,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C39b8a914b3,SI,21,Invoke-Inveigh arranca el envenenador LLMNR/NBNS de la técnica
+C3c704d7e3a,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C4b009ace2d,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C4c2cfef0d3,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C4e887b4a74,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C5010a2f16f,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C51169a49f3,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C51c7617c26,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C56f5fe8efb,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C594d71972a,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C596ad86904,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C5b269f2325,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C5da90f62e1,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C5f3b0d136b,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C60634629d7,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C612e7df01f,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C70c81786cf,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C72ea09c9a9,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C758cb86402,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C7a176ecd3b,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C7e52cca256,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C83500cd5ef,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C88e38c0996,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C956ee1024f,NO,,Set-ExecutionPolicy de la línea 19 solo habilita cargar el script; preparación
+C98ceddef60,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C9bcbd5fa22,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C9c93fef39b,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+C9cb139f14a,SI,21,Invoke-Inveigh arranca el envenenador LLMNR/NBNS de la técnica
+Ca23bb09467,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Ca4157773d2,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Ca7f7cfe768,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cb2c140b430,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cbd0b23f4ba,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cbf66c39f22,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cc09a7c1fe7,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cc13a43f1a5,SI,21,Invoke-Inveigh arranca el envenenador LLMNR/NBNS de la técnica
+Cc144e294b5,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cc42551d812,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cc4582f30e3,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cc6e68e6308,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cd354c6f15a,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cde77453558,NO,,Set-ExecutionPolicy de la línea 19 solo habilita cargar el script; preparación
+Ce6f31b1dd4,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Ce752f30914,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Ce7c2c0b918,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Ce92eacdaea,SI,21,Invoke-Inveigh arranca el envenenador LLMNR/NBNS de la técnica
+Ce9695dc15b,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cecbfdfffe2,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cf1754d461f,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cf813229b13,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cfb7375fcca,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cfbb869ae30,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cfdfb89faaa,SI,20,Código de Inveigh cargado con dot-source en la línea 20 para la técnica
+Cd656292924,NO,,Solo dispara un comentario (línea 2); el guion no usa Compress-Archive
+Cfeae09528a,NO,,Solo dispara un comentario (línea 2); el guion no usa Compress-Archive
+C1af5fb5570,SI,41,Ofuscación por acentos graves en la cabecera que el proxy reescribe (línea 41)
+C27b2792646,NO,,La línea 59 simula la transmisión legítima; la manipulación la hace el proxy (línea 33)
+C37af7739eb,SI,41,Texto del proxy que altera y reenvía los datos; acentos graves en línea 41
+C43eb6f6efa,SI,41,Ofuscación por acentos graves en la cabecera que el proxy reescribe (línea 41)
+Cac6865d43e,SI,41,Texto del proxy que altera y reenvía los datos; acentos graves en línea 41
+Cc480d80d55,NO,,La línea 59 simula la transmisión legítima; la manipulación la hace el proxy (línea 33)
+Cca3a1d0366,NO,,La línea 59 simula la subida legítima; la manipulación la hace el proxy (línea 33)
+Cf70281511f,NO,,La línea 59 simula la subida legítima; la manipulación la hace el proxy (línea 33)
+C093395b519,SI,28,Importa de kernel32 OpenProcess y WriteProcessMemory para alterar la memoria
+C098a39ffb6,SI,24,Add-Type del guion compila la clase WriteProcessMemory de la técnica
+C0bba50dcfd,SI,28,Importa de kernel32 OpenProcess y WriteProcessMemory para alterar la memoria
+C0ca1c4aae5,NO,,Start-Process lanza el proceso víctima juguete (preparación) y línea 59 es evidencia
+C175da6beaa,SI,24,csc compila la clase WriteProcessMemory pedida por Add-Type del guion
+C1eabeaa678,SI,42,Incluye OpenProcess y WriteProcessMemory sobre el proceso víctima (líneas 38 y 42)
+C4446310e1a,NO,,csc compila la DLL del proceso víctima juguete (VirtualAlloc); no la manipulación
+C9767429969,NO,,"Texto del proceso víctima juguete (VirtualAlloc); preparación, no la técnica"
+C992ebb6ce0,NO,,"Texto del proceso víctima juguete (VirtualAlloc); preparación, no la técnica"
+Cb763296106,SI,24,Add-Type del guion compila la clase WriteProcessMemory de la técnica
+Cc35c64ae31,NO,,"DLL compilada por el proceso víctima juguete; preparación, no la técnica"
+Ce244265c51,NO,,"DLL compilada por el proceso víctima juguete; preparación, no la técnica"
+Ce5a916b347,NO,,"Texto del proceso víctima juguete (VirtualAlloc); preparación, no la técnica"
+Cf6bed3e790,NO,,"Texto del proceso víctima juguete (VirtualAlloc); preparación, no la técnica"
+Cfde51de978,SI,42,Incluye OpenProcess y WriteProcessMemory sobre el proceso víctima (líneas 38 y 42)
+C41e657d108,NO,,Mount-DiskImage de la línea 84 comprueba si el disco sigue montable: verificación
+Cbac3155844,NO,,Mount-DiskImage de la línea 84 comprueba si el disco sigue montable: verificación
+Cfe22f7c45c,NO,,Módulo Storage cargado por Mount-DiskImage de comprobación (línea 84); no la técnica
+C28e745d4e7,NO,,Módulo Storage cargado al montar el VHD que simula conectar el medio; preparación
+C692a809d85,NO,,Mount/Dismount-DiskImage simulan conectar y retirar el medio; la técnica es la copia (116)
+C7f62eab4a6,NO,,Windows registra el disco virtual al montarlo: simulación de conectar el medio
+C91787f8873,NO,,Mount/Dismount-DiskImage simulan conectar y retirar el medio; la técnica es la copia (116)
+C94ed2728bb,NO,,Mount/Dismount-DiskImage simulan conectar y retirar el medio; la técnica es la copia (116)
+Cd934476c22,NO,,Módulo Storage cargado al montar el VHD que simula conectar el medio; preparación
+Cf4b90646c6,NO,,Mount/Dismount-DiskImage simulan conectar y retirar el medio; la técnica es la copia (116)
+C45b16e9a92,NO,,Mount/Dismount-DiskImage simulan conectar el USB y comprobar; la técnica es la copia (114)
+C92032b5496,NO,,Mount/Dismount-DiskImage simulan conectar el USB y comprobar; la técnica es la copia (114)
+C9300a09dc1,NO,,Registro del disco virtual en el segundo montaje de comprobación (línea 123)
+C9a7016883a,NO,,Windows registra el disco virtual al montarlo: simulación de conectar el USB
+Cc7997a2f51,NO,,Mount/Dismount-DiskImage simulan conectar el USB y comprobar; la técnica es la copia (114)
+Cd639fa598f,NO,,Mount/Dismount-DiskImage simulan conectar el USB y comprobar; la técnica es la copia (114)
+C1a47463da8,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C22902efbc0,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C2e329724e9,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C3bd34f91f8,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C439fad0ecd,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C43ec8e2672,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C51fc87e302,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C5b4b1d0b62,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C774b81ce6b,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C78d79e42f6,NO,,"Remove-SmbShare de líneas 15 y 33: limpieza previa y final, no la copia"
+C8dff73272c,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C933a67eeef,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C9559ea5091,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C957192199d,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+Cc15fdfe735,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+Cc1cca51662,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+Cd8653137a2,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+Cdadbbba22c,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+Ce386818248,NO,,"Remove-SmbShare de líneas 15 y 33: limpieza previa y final, no la copia"
+Ce860661175,NO,,Código del módulo SmbShare cargado al crear/borrar el recurso (preparación); no la copia
+C256153f02e,DUDA,,CopyFromScreen guarda captura usada para comprobar éxito; no está claro si es técnica o evidencia
+C431484f771,DUDA,,CopyFromScreen guarda captura usada para comprobar éxito; no está claro si es técnica o evidencia
+C1200a15ac6,NO,,La línea 32 simula a la víctima enviando credenciales; la captura la hace el portal falso
+C3523b4668f,NO,,La línea 32 simula a la víctima enviando credenciales; la captura la hace el portal falso
+Cbb9ba5001b,NO,,La línea 32 simula a la víctima enviando credenciales; la captura la hace el portal falso
+Cccaaa678d0,NO,,La línea 32 simula a la víctima enviando credenciales; la captura la hace el portal falso
+C03b2c5a4b4,NO,,Línea 24 es el código del proceso víctima que genera tráfico TLS; la técnica es mavinject (54)
+C26c0308adb,NO,,"Servidor TLS de laboratorio (job); acentos graves de la línea 38, infraestructura, no el hooking"
+C4181070e1b,NO,,El proceso víctima juguete hace su petición TLS; la técnica es la inyección (línea 54)
+C4d462ca6c3,NO,,Línea 24 es el código del proceso víctima que genera tráfico TLS; la técnica es mavinject (54)
+C532a735442,NO,,Ofuscación por acentos graves de la línea 38 del servidor TLS de laboratorio; no la inyección
+C5db1db626f,NO,,El proceso víctima juguete hace su petición TLS; la técnica es la inyección (línea 54)
+C7e883b735d,NO,,Ofuscación por acentos graves de la línea 38 del servidor TLS de laboratorio; no la inyección
+Ca9812c475a,NO,,"Servidor TLS de laboratorio (job); acentos graves de la línea 38, infraestructura, no el hooking"
+Cc89448002f,NO,,Start-Process lanza el proceso víctima juguete (preparación); línea 70 es evidencia
+C8c20aaa140,SI,21,Invoke-WebRequest PUT de cada fichero al staging remoto: la técnica
+C8feca80a2c,SI,21,Invoke-WebRequest PUT de cada fichero al staging remoto: la técnica
+C95534a9114,SI,21,Invoke-WebRequest PUT de cada fichero al staging remoto: la técnica
+Cb259d45026,SI,21,Invoke-WebRequest PUT de cada fichero al staging remoto: la técnica
+C26aa677fd0,NO,,"Fichero de sesiones de systemd; actividad del sistema, no el dd del guion"
+C0c160e58aa,NO,,"Fichero de sesiones de systemd; actividad del sistema de sesión, no el systemctl stop"
+Ce6802f97f8,NO,,"Unidades de systemd de usuario; actividad de sesión, no la copia del defacement"
+C19a83d1f78,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el curl"
+C1a0b014a81,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el curl"
+C3775b1e27c,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el curl"
+Ced8cfe93ef,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el curl"
+Cf9336d8711,NO,,"Inhibidor de systemd-logind; actividad normal del sistema, no el guion"
+Cfedaa39aa1,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el curl"
+C45356a42b5,NO,,"Fichero de sesiones de systemd; actividad del sistema, no el staging"
+Ccd8b1b6d72,NO,,Fichero de usuarios de systemd-logind al abrir sesión; no la regla de reenvío
+Cbbe1f90e60,NO,,Fichero de sesiones de systemd-logind al abrir sesión; no el fraude
+C010d890c3d,SI,88,crontab instala la entrada de cron de la técnica (fichero temporal y crontab angel)
+C03764ad560,SI,88,crontab instala la entrada de cron de la técnica (fichero temporal y crontab angel)
+C747533a2ac,SI,88,crontab instala la entrada de cron de la técnica (fichero temporal y crontab angel)
+Cc467f701b7,SI,88,crontab instala la entrada de cron de la técnica (fichero temporal y crontab angel)
+Ca978df2994,NO,,"Borrado en sesiones de systemd; actividad del sistema, no el git push"
+C0135f0e0d8,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C0184202cd6,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C05e5fac195,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C079b3de177,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C0b64a9754c,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C0db86260ea,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C1055f4c63b,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C1958f31fab,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C1e69ff76ea,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C25edad533c,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C26ae7c3b56,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C2da4bf5f03,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C3004396860,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C31f3c292d7,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C40227196fb,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C41fea48ebd,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C423d898f75,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C4d9fe58f68,NO,,"Alta de usuario por useradd: preparación de la víctima, no la retirada de acceso"
+C4f8d5db24f,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C4fd46bd36d,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C574ec80be1,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C5a25b4fa93,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C5b6f382d02,SI,117,userdel -r borra la cuenta (técnica) y toma /etc/.pwd.lock
+C6ecf7d4fac,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C794735ffc2,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C7db360121c,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C7f7f35a736,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C7fa7707bcf,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C80223905b3,SI,112,passwd -l bloquea la cuenta (técnica) y toma /etc/.pwd.lock
+C891dcf3e19,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C8c479373d4,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C8d8dea262e,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C92771ade41,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C96808f07fb,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C989d8577fc,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C9e061cb3fd,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cac7f3f5032,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cb23f294c29,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cb92e4f60ef,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cc1aad0e1c4,NO,,"Creación del home por useradd: preparación de la víctima, no la retirada de acceso"
+Cd8f7b76869,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cda219c54b4,NO,,"Borrado en sesiones de systemd; actividad del sistema, no el guion"
+Cdb434cfe9b,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cdb8b700aba,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cdfb8fc370a,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cf169e20eca,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cf6fe31d493,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cfaad8311f7,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cfb4bc2e149,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+Cfc7862c78b,NO,,Bloqueo .pwd.lock tomado por useradd: preparación de la cuenta víctima
+Cffc4948ea1,NO,,useradd (línea 105) crea la cuenta víctima: preparación; la técnica es bloquear y borrar
+C071ed0f0d4,NO,,udev crea enlaces del dispositivo loop al montar para comprobar; no es el borrado
+C3e8d9762b1,NO,,"udev reacciona al losetup de comprobación (líneas 105/131), no al wipe"
+C4d2cdd3290,NO,,udev en /dev/block; enlace de dispositivo por losetup de comprobación o sistema
+C65d989f9ce,NO,,"udev en /dev/block/7:0 por losetup de comprobación, no por wipefs/dd"
+C915105f1f3,NO,,udev crea enlace por UUID del ext4 intacto: losetup de comprobación previa
+Ca67ad02242,SI,120,dd if=/dev/zero sobre disk.img con conv=notrunc: borrado de estructura de la técnica
+Ca921606fca,NO,,"udev enlaza disk.img como loop por losetup de comprobación, no el wipe"
+Cedb89b2066,NO,,"Datos de udev del loop7:0 por losetup de comprobación, no por la técnica"
+C05ba238efd,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el portal falso"
+C3f0ad5f765,NO,,"Inhibidor de systemd-logind; actividad normal del sistema, no el portal falso"
+C40ed19b3c6,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el portal falso"
+C78acf5397d,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el portal falso"
+C95e3ce2bc0,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el portal falso"
+C9fd83ac5db,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el portal falso"
+Ca284dd2a78,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el portal falso"
+C0233a8bab8,NO,,"udev enlaza el ext4 del loop montado en preparación/comprobación, no el dd urandom"
+C1d3a2932a2,NO,,udev enlaza disk.img como loop por losetup de preparación/comprobación
+C8e970ef343,NO,,"udev por losetup de preparación/comprobación, no por la sobrescritura del dato"
+Cbf662c2c68,NO,,"Borrado en sesiones de systemd; actividad del sistema de sesión, no la técnica"
+Cdf7064615e,NO,,Datos de udev; reacción a losetup de preparación o actividad del sistema
+C06e4813da9,NO,,logind escribe seat0 durante el arranque tras reinicio; actividad normal de arranque
+C0ff46542cf,NO,,systemd de usuario al abrir sesión tras arranque; actividad normal
+C1a23822cc1,NO,,udev sobre disco sda durante/tras arranque; actividad normal del sistema
+C218de6b0cd,NO,,udev sobre disco sda tras arranque; actividad normal del sistema
+C3541b132e4,NO,,logind escribe seat0 durante el arranque tras reinicio; actividad normal de arranque
+C4695fdeac0,SI,98,shutdown -r +1 programa el reinicio y logind crea /run/nologin
+C5637751e3d,NO,,logind escribe seat0 durante el arranque tras reinicio; actividad normal de arranque
+C622d566645,SI,98,Parada en curso del reinicio programado: systemd-user-sessions escribe /run/nologin
+C637c874431,NO,,Inhibidor de logind al arrancar tras el reinicio; actividad normal
+C79d37fb8e5,NO,,udev sobre disco sda durante/tras arranque; actividad normal del sistema
+C7e93ab4f2e,SI,98,shutdown -r +1 hace que logind escriba /run/systemd/shutdown/scheduled
+C88305192c2,NO,,udev sobre disco sda tras arranque; actividad normal del sistema
+C88b7089f6f,NO,,systemd de usuario al abrir sesión tras arranque; actividad normal
+Cac77884b69,NO,,udev sobre disco sda tras arranque; actividad normal del sistema
+Cb280ce2ba9,NO,,"wazuh-modulesd toma .pwd.lock (inventario); actividad del agente, no la técnica"
+Cd7da265784,NO,,logind registra usuario 1000 al reconectar tras reinicio; actividad de sesión
+Cdd0cda3b10,NO,,udev sobre disco sda durante/tras arranque; actividad normal del sistema
+C7e9249004d,NO,,El guion no ejecuta id -u; viene del lanzador u otro proceso
+C0e520be3ad,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el wget"
+C61f2275081,NO,,"Inhibidor de systemd-logind; actividad normal del sistema, no el wget"
+C73baa37627,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el wget"
+C8cb7f1caa5,NO,,udev en /dev/block del disco sda; actividad normal del sistema
+Ca404839b6d,NO,,"Fichero temporal de udevadm; actividad normal del sistema, no el wget"
+C0989012e1e,NO,,"udev por losetup que simula conectar el medio (preparación), no la recogida de datos"
+C1c8ee969ae,NO,,"udev por aparición del medio simulado (losetup/prestaging), no la copia de datos"
+C8806117d65,NO,,"udev por losetup que simula conectar el medio (preparación), no la copia"
+C9e484981db,NO,,"udev por losetup que simula conectar el medio (preparación), no la copia"
+Cbdd9f88b2b,NO,,"udev por losetup que simula conectar el medio (preparación), no la copia"
+Cdff5e870de,NO,,"udev enlaza removable.img como loop: simulación de conexión, no recogida"
+C168c3c310c,NO,,"Borrado en sesiones de systemd; actividad del sistema de sesión, no el relleno de memoria"
+C4b837a9c06,NO,,"Unidades de systemd de usuario; actividad de sesión, no el relleno de memoria"
+Ce881d6aba1,NO,,"Sesiones de systemd; actividad del sistema de sesión, no el flood TCP"
+C06341c4073,NO,,El guion no ejecuta uname; procede de otro proceso o del sistema
+C54212267d5,NO,,El guion no ejecuta uname; procede de otro proceso o del sistema
+C8c72d616ff,NO,,El guion no ejecuta uname; procede de otro proceso o del sistema
+C8c796943a7,NO,,El guion no ejecuta uname; procede de otro proceso o del sistema
+C1be616b748,NO,,El guion no ejecuta uname; procede de otro proceso o del sistema
+C558884f08f,NO,,El guion no ejecuta uname; procede de otro proceso o del sistema
+C2b152035a0,NO,,"udev registra la interfaz veth creada al montar el segmento (preparación), no el spoofer"
+C366d29f93b,NO,,Fichero temporal de udevadm sobre disco sda; actividad normal del sistema
+C390aaf3885,NO,,Inhibidor de systemd-logind; actividad normal del sistema
+C6345dba4d7,NO,,udev sobre disco sda; actividad normal del sistema
+C86e21f7c3b,NO,,udev sobre disco sda; actividad normal del sistema
+Ca08bdd435b,NO,,Fichero temporal de udevadm sobre disco sda; actividad normal del sistema
+Cb58b4dd6c5,NO,,"Datos de udev; por veth de preparación o actividad normal, no la amplificación"
+Cdd7b728a0b,NO,,Fichero temporal de udevadm sobre disco sda; actividad normal del sistema
+Cde9a96a173,NO,,udev sobre disco sda; actividad normal del sistema
+Ce74120561e,NO,,"udev registra la interfaz veth creada al montar el segmento (preparación), no el spoofer"
+C7531d6e911,NO,,"udev registra la veth del segmento aislado (preparación), no el servidor DHCP señuelo"
+C77061cecf9,NO,,"Datos de udev por veth de preparación o sistema, no el DHCP señuelo"
+Cc408e17e9c,NO,,"udev registra la veth del segmento aislado (preparación), no el servidor DHCP señuelo"
+Ce4937e7a48,NO,,"Datos de udev por veth de preparación o sistema, no el DHCP señuelo"

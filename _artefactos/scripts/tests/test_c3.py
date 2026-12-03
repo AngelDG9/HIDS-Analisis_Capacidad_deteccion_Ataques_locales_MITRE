@@ -64,3 +64,24 @@ def test_origen_de_avisos_en_lo_normal():
     assert LG.clase_de_cadena([(r"C:\Windows\System32\cmd.exe", "cmd /c dir"), (r"C:\Users\angel\ghosts-client\ghosts.exe", "")]) == "receta"
     assert LG.clase_de_cadena([(r"C:\Program Files (x86)\ossec-agent\wazuh-agent.exe", "")]) == "hids"
     assert LG.clase_de_cadena([(r"C:\Windows\System32\svchost.exe", "svchost -k netsvcs")]) == "sistema"
+
+
+def test_arbol_linux_por_pid_y_tiempo():
+    import c3_legitimo as LG
+    ev = [{"_categoria": "process_creation", "_t": 10, "ProcessId": "50", "ParentProcessId": "1", "Image": "/usr/bin/bash",
+           "CommandLine": "/bin/bash /home/angel/ghosts-client/tfg_keepalive.sh 74 2026"},
+          {"_categoria": "process_creation", "_t": 500, "ProcessId": "50", "ParentProcessId": "1",
+           "Image": "/home/angel/ghosts-client/ghosts.client.linux", "CommandLine": "ghosts.client.linux"}]
+    a = LG.ArbolLinux(ev)
+    hijo_antes = {"ProcessId": "60", "_t": 100, "Image": "/usr/bin/date", "CommandLine": "date -u +%s"}
+    a.p["60"] = [(100.0, "50", "/usr/bin/date", "date -u +%s")]
+    assert a.origen(hijo_antes) == "instrumentacion"          # el PID 50 era el vigilante en t=100
+    hijo_despues = {"ProcessId": "61", "_t": 600, "Image": "/usr/bin/mkdir", "CommandLine": "mkdir x"}
+    a.p["61"] = [(600.0, "50", "/usr/bin/mkdir", "mkdir x")]
+    assert a.origen(hijo_despues) == "receta"                 # y el simulador en t=600 (PID reutilizado)
+    sub = {"ProcessId": "70", "_t": 700, "Image": "/usr/bin/curl", "CommandLine": "curl -s --max-time 5 http://192.168.65.1:5000/api/machines?q="}
+    a.p["70"] = [(700.0, "69", "/usr/bin/curl", sub["CommandLine"])]
+    assert a.origen(sub) == "instrumentacion"                # orden escrita tal cual en tfg_keepalive.sh
+    raro = {"ProcessId": "80", "_t": 800, "Image": "/usr/bin/xyz", "CommandLine": "xyz --algo-que-no-esta-en-ningun-sitio"}
+    a.p["80"] = [(800.0, "79", "/usr/bin/xyz", raro["CommandLine"])]
+    assert a.origen(raro) == "sin_arbol"

@@ -90,6 +90,21 @@ def de_wazuh(d, ventana=""):
                         s.get("processID"))
 
 
+def cargar_esquema(ruta):
+    """{'canal|evento': [campos]} sacado de los .evtx de la MISMA maquina (c3: esquema_campos_evtx.json)."""
+    return {k: set(v) for k, v in json.load(open(ruta, encoding="utf-8")).items()}
+
+
+def restaurar_campos(e, esquema):
+    """Funcion pura. Wazuh NO guarda los campos cuyo valor es `-` o vacio (medido el 3-dic: 0 en Wazuh frente a miles en los
+    mismos tipos de evento de los .evtx). Se devuelven con valor `-` los campos que ese tipo de evento tiene en Windows."""
+    k = "%s|%s" % (e["System"]["Channel"], e["System"]["EventID"]["Value"])
+    for c in esquema.get(k, ()):
+        if c not in e["EventData"]:
+            e["EventData"][c] = "-"
+    return e
+
+
 def wazuh_archives(ruta, t_ini, t_fin, ventana=""):
     """Eventos comunes de un `archives` (jsonl o jsonl.gz) en [t_ini, t_fin] (hora del suceso)."""
     op = gzip.open if ruta.endswith(".gz") else open

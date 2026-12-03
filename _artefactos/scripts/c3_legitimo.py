@@ -51,6 +51,7 @@ FICHEROS = {
 }
 SYSMON_PREVIO = {"wazuh_windows": r"D:\TFG-VMs\legitimo-windows-2026-11-17\cosecha\invitado\evtx\Sysmon.evtx"}
 NIVEL = CW.NIVEL
+ESQUEMA_W = E.cargar_esquema(CW.ESQUEMA) if os.path.isfile(CW.ESQUEMA) else {}
 
 
 def inicios_sysmon_evtx(ruta, t_ini, t_fin, tmp):
@@ -93,6 +94,8 @@ def eventos_windows_wazuh(fuente, fe):
                     continue
                 try:
                     e = E.de_wazuh(json.loads(l, strict=False), fuente)
+                    if e and ESQUEMA_W:
+                        E.restaurar_campos(e, ESQUEMA_W)
                 except ValueError:
                     continue
                 if e and t0 <= e["System"]["TimeCreated"]["SystemTime"] < t1:
@@ -240,23 +243,77 @@ class ArbolWindows:
 
 
 class ArbolLinux:
+    """Arbol por PID y TIEMPO: en 72 h los PID se reutilizan (medido el 3-dic: con un solo valor por PID, parte del vigilante
+    caia en «sistema»). El proceso de un PID en el instante t es el ULTIMO execve de ese PID anterior o igual a t."""
     def __init__(self, eventos):
-        self.p = {}
+        import bisect
+        self._b = bisect
+        self.p = collections.defaultdict(list)          # pid -> [(t, ppid, img, cmd)] ordenado
+        self.exe = collections.defaultdict(list)        # pid -> [(t, exe)] de CUALQUIER llamada auditada (procesos sin execve visto)
         for e in eventos:
             if e.get("_categoria") == "process_creation":
-                self.p[e["ProcessId"]] = (e["ParentProcessId"], e["Image"], e["CommandLine"])
+                self.p[e["ProcessId"]].append((float(e.get("_t") or 0), e["ParentProcessId"], e["Image"], e["CommandLine"]))
+            elif e.get("_pid") and e.get("_exe"):
+                v = self.exe[e["_pid"]]
+                if not v or v[-1][1] != e["_exe"]:
+                    v.append((float(e.get("_t") or 0), e["_exe"]))
+        for v in list(self.p.values()) + list(self.exe.values()):
+            v.sort()
+
+    def _en(self, pid, t):
+        v = self.p.get(pid)
+        if not v:
+            return None
+        i = self._b.bisect_right(v, (t, "￿")) - 1
+        return v[i] if i >= 0 else None
 
     def origen(self, e):
         pid = e.get("ProcessId") or e.get("_pid")
         if not pid:
             return "sin_proceso"
+        t = float(e.get("_t") or 0)
         out, visto, x = [(e.get("Image") or e.get("_exe", ""), e.get("CommandLine", ""))], set(), pid
-        while x in self.p and x not in visto:
-            visto.add(x)
-            pp, img, cmd = self.p[x]
+        roto = False
+        while x and (x, t) not in visto:
+            visto.add((x, t))
+            r = self._en(x, t)
+            if not r:
+                v = self.exe.get(x) or []
+                i = self._b.bisect_right(v, (t, "￿")) - 1
+                # proceso arrancado antes: su ejecutable sale de sus otras llamadas, SOLO si se vio en la ultima hora (los PID se
+                # reutilizan: un dato viejo puede ser de otro proceso; medido el 3-dic con `pgrep` del vigilante)
+                if i >= 0 and t - v[i][0] <= 3600:
+                    out += [(v[i][1], "")]
+                roto = x not in ("0", "1")                # padre sin execve conocido (p. ej. subshell `$(...)`)
+                break
+            t, pp, img, cmd = r
             out += [(img, cmd)]
             x = pp
-        return clase_de_cadena(out)
+        c = clase_de_cadena(out)
+        if c != "sistema":
+            return c
+        # regla declarada: una orden escrita TAL CUAL en los programas del vigilante es instrumentacion (sus subshells no
+        # dejan execve y cortan el arbol; medido el 3-dic con `curl .../api/machines` de tfg_keepalive.sh)
+        if any(orden_en_vigilante(cmd) for _img, cmd in out[:2]):
+            return "instrumentacion"
+        return "sin_arbol" if roto else "sistema"
+
+
+_VIGILANTE = None
+
+
+def orden_en_vigilante(orden):
+    global _VIGILANTE
+    if _VIGILANTE is None:
+        base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "Soporte", "Laboratorio")
+        textos = []
+        for p in (os.path.join(base, "legitimo_72h", "guest", "tfg_keepalive.sh"), os.path.join(base, "ghosts", "client_ctl.sh"),
+                  os.path.join(base, "windows", "guest", "tfg_keepalive_windows.ps1")):
+            if os.path.isfile(p):
+                textos.append(open(p, encoding="utf-8", errors="replace").read())
+        _VIGILANTE = re.sub(r"[\"'\s]+", " ", "\n".join(textos)).lower()
+    o = re.sub(r"[\"'\s]+", " ", orden or "").strip().lower()
+    return len(o) >= 12 and o in _VIGILANTE
 
 
 # ------------------------------------------------------------------ fases
@@ -298,7 +355,7 @@ def f_resumen(d, fuentes, vr_win):
         def inicios(ruta=os.path.join(d, "eventos_%s.jsonl" % f)):
             with open(ruta, encoding="utf-8") as fh:
                 for l in fh:
-                    if ('"process_creation"' in l) if pl == "linux" else ('"Value": 1}' in l and "Sysmon" in l):
+                    if ('"process_creation"' in l or ('"_categoria": "auditd"' in l and '"type": "SYSCALL"' in l)) if pl == "linux" else ('"Value": 1}' in l and "Sysmon" in l):
                         yield json.loads(l)
         t0, t1 = (ep(x) for x in (VENTANAS.get(f) or (vr_win["t0"], vr_win["t1"])))
         if pl == "windows":
@@ -351,6 +408,7 @@ def f_resumen(d, fuentes, vr_win):
             tot = sum(c.values())
             filas.append([f, conj, u, tot, round(tot / horas, 2), c.get("receta", 0), round(c.get("receta", 0) / 504.0, 3),
                           c.get("instrumentacion", 0), c.get("hids", 0), c.get("sistema", 0), c.get("sin_proceso", 0),
+                          c.get("sin_arbol", 0),
                           len(reglas[(conj, u, "*")])])
         for (conj, u, orig), rs in sorted(reglas.items()):
             for r in sorted(rs):
@@ -359,7 +417,7 @@ def f_resumen(d, fuentes, vr_win):
     with open(os.path.join(d, "falsas_alarmas.csv"), "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["fuente", "conjunto", "umbral", "avisos", "avisos_por_hora", "receta", "receta_por_accion", "instrumentacion",
-                    "hids", "sistema", "sin_proceso", "reglas_distintas"])
+                    "hids", "sistema", "sin_proceso", "sin_arbol", "reglas_distintas"])
         w.writerows(filas)
     with open(os.path.join(d, "reglas_en_normal.csv"), "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")

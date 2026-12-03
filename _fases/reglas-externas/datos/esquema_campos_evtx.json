@@ -1,0 +1,723 @@
+{
+"Application|0": [
+"Data"
+],
+"Application|1": [
+"Data"
+],
+"Application|1000": [
+"Data"
+],
+"Application|1003": [
+"Data"
+],
+"Application|102": [
+"Data"
+],
+"Application|105": [
+"Data"
+],
+"Application|1066": [
+"Data"
+],
+"Application|108": [],
+"Application|1531": [],
+"Application|1532": [],
+"Application|16384": [
+"Data"
+],
+"Application|16394": [],
+"Application|258": [],
+"Application|260": [],
+"Application|271": [],
+"Application|272": [],
+"Application|326": [
+"Data"
+],
+"Application|4202": [
+"param1",
+"param10",
+"param11",
+"param12",
+"param2",
+"param3",
+"param4",
+"param5",
+"param6",
+"param7",
+"param8",
+"param9"
+],
+"Application|4625": [
+"param1",
+"param2",
+"param3"
+],
+"Application|5615": [],
+"Application|5617": [],
+"Application|6000": [
+"Binary",
+"Data"
+],
+"Application|6003": [
+"Binary",
+"Data"
+],
+"Application|781": [
+"param1",
+"param2",
+"param3"
+],
+"Application|8198": [
+"Data"
+],
+"Application|8224": [
+"Binary",
+"Data"
+],
+"Application|900": [
+"Data"
+],
+"Application|902": [
+"Data"
+],
+"Microsoft-Windows-PowerShell/Operational|12039": [],
+"Microsoft-Windows-PowerShell/Operational|40961": [],
+"Microsoft-Windows-PowerShell/Operational|40962": [],
+"Microsoft-Windows-PowerShell/Operational|4100": [
+"ContextInfo",
+"Payload",
+"UserData"
+],
+"Microsoft-Windows-PowerShell/Operational|4103": [
+"ContextInfo",
+"Payload",
+"UserData"
+],
+"Microsoft-Windows-PowerShell/Operational|4104": [
+"MessageNumber",
+"MessageTotal",
+"Path",
+"ScriptBlockId",
+"ScriptBlockText"
+],
+"Microsoft-Windows-PowerShell/Operational|53504": [
+"param1",
+"param2"
+],
+"Microsoft-Windows-PowerShell/Operational|8193": [
+"Data"
+],
+"Microsoft-Windows-PowerShell/Operational|8194": [
+"InstanceId",
+"MaxRunspaces",
+"MinRunspaces"
+],
+"Microsoft-Windows-PowerShell/Operational|8195": [],
+"Microsoft-Windows-PowerShell/Operational|8196": [],
+"Microsoft-Windows-PowerShell/Operational|8197": [
+"Data"
+],
+"Microsoft-Windows-Sysmon/Operational|1": [
+"CommandLine",
+"Company",
+"CurrentDirectory",
+"Description",
+"FileVersion",
+"Hashes",
+"Image",
+"IntegrityLevel",
+"LogonGuid",
+"LogonId",
+"OriginalFileName",
+"ParentCommandLine",
+"ParentImage",
+"ParentProcessGuid",
+"ParentProcessId",
+"ParentUser",
+"ProcessGuid",
+"ProcessId",
+"Product",
+"RuleName",
+"TerminalSessionId",
+"User",
+"UtcTime"
+],
+"Microsoft-Windows-Sysmon/Operational|11": [
+"CreationUtcTime",
+"Image",
+"ProcessGuid",
+"ProcessId",
+"RuleName",
+"TargetFilename",
+"User",
+"UtcTime"
+],
+"Microsoft-Windows-Sysmon/Operational|12": [
+"EventType",
+"Image",
+"ProcessGuid",
+"ProcessId",
+"RuleName",
+"TargetObject",
+"User",
+"UtcTime"
+],
+"Microsoft-Windows-Sysmon/Operational|13": [
+"Details",
+"EventType",
+"Image",
+"ProcessGuid",
+"ProcessId",
+"RuleName",
+"TargetObject",
+"User",
+"UtcTime"
+],
+"Microsoft-Windows-Sysmon/Operational|22": [
+"Image",
+"ProcessGuid",
+"ProcessId",
+"QueryName",
+"QueryResults",
+"QueryStatus",
+"RuleName",
+"User",
+"UtcTime"
+],
+"Microsoft-Windows-Sysmon/Operational|255": [
+"Description",
+"ID",
+"UtcTime"
+],
+"Microsoft-Windows-Sysmon/Operational|3": [
+"DestinationHostname",
+"DestinationIp",
+"DestinationIsIpv6",
+"DestinationPort",
+"DestinationPortName",
+"Image",
+"Initiated",
+"ProcessGuid",
+"ProcessId",
+"Protocol",
+"RuleName",
+"SourceHostname",
+"SourceIp",
+"SourceIsIpv6",
+"SourcePort",
+"SourcePortName",
+"User",
+"UtcTime"
+],
+"Microsoft-Windows-Sysmon/Operational|4": [
+"SchemaVersion",
+"State",
+"UtcTime",
+"Version"
+],
+"Microsoft-Windows-Sysmon/Operational|5": [
+"Image",
+"ProcessGuid",
+"ProcessId",
+"RuleName",
+"User",
+"UtcTime"
+],
+"Security|1100": [],
+"Security|4608": [],
+"Security|4624": [
+"AuthenticationPackageName",
+"ElevatedToken",
+"ImpersonationLevel",
+"IpAddress",
+"IpPort",
+"KeyLength",
+"LmPackageName",
+"LogonGuid",
+"LogonProcessName",
+"LogonType",
+"ProcessId",
+"ProcessName",
+"RestrictedAdminMode",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetLinkedLogonId",
+"TargetLogonId",
+"TargetOutboundDomainName",
+"TargetOutboundUserName",
+"TargetUserName",
+"TargetUserSid",
+"TransmittedServices",
+"VirtualAccount",
+"WorkstationName"
+],
+"Security|4634": [
+"LogonType",
+"TargetDomainName",
+"TargetLogonId",
+"TargetUserName",
+"TargetUserSid"
+],
+"Security|4647": [
+"TargetDomainName",
+"TargetLogonId",
+"TargetUserName",
+"TargetUserSid"
+],
+"Security|4648": [
+"IpAddress",
+"IpPort",
+"LogonGuid",
+"ProcessId",
+"ProcessName",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetInfo",
+"TargetLogonGuid",
+"TargetServerName",
+"TargetUserName"
+],
+"Security|4672": [
+"PrivilegeList",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid"
+],
+"Security|4688": [
+"CommandLine",
+"MandatoryLabel",
+"NewProcessId",
+"NewProcessName",
+"ParentProcessName",
+"ProcessId",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetLogonId",
+"TargetUserName",
+"TargetUserSid",
+"TokenElevationType"
+],
+"Security|4696": [
+"ProcessId",
+"ProcessName",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetLogonId",
+"TargetProcessId",
+"TargetProcessName",
+"TargetUserName",
+"TargetUserSid"
+],
+"Security|4717": [
+"AccessGranted",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetSid"
+],
+"Security|4718": [
+"AccessRemoved",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetSid"
+],
+"Security|4720": [
+"AccountExpires",
+"AllowedToDelegateTo",
+"DisplayName",
+"HomeDirectory",
+"HomePath",
+"LogonHours",
+"NewUacValue",
+"OldUacValue",
+"PasswordLastSet",
+"PrimaryGroupId",
+"PrivilegeList",
+"ProfilePath",
+"SamAccountName",
+"ScriptPath",
+"SidHistory",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName",
+"UserAccountControl",
+"UserParameters",
+"UserPrincipalName",
+"UserWorkstations"
+],
+"Security|4722": [
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName"
+],
+"Security|4726": [
+"PrivilegeList",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName"
+],
+"Security|4728": [
+"MemberName",
+"MemberSid",
+"PrivilegeList",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName"
+],
+"Security|4729": [
+"MemberName",
+"MemberSid",
+"PrivilegeList",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName"
+],
+"Security|4738": [
+"AccountExpires",
+"AllowedToDelegateTo",
+"DisplayName",
+"Dummy",
+"HomeDirectory",
+"HomePath",
+"LogonHours",
+"NewUacValue",
+"OldUacValue",
+"PasswordLastSet",
+"PrimaryGroupId",
+"PrivilegeList",
+"ProfilePath",
+"SamAccountName",
+"ScriptPath",
+"SidHistory",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName",
+"UserAccountControl",
+"UserParameters",
+"UserPrincipalName",
+"UserWorkstations"
+],
+"Security|4798": [
+"CallerProcessId",
+"CallerProcessName",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName"
+],
+"Security|4799": [
+"CallerProcessId",
+"CallerProcessName",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetDomainName",
+"TargetSid",
+"TargetUserName"
+],
+"Security|4826": [
+"AdvancedOptions",
+"ConfigAccessPolicy",
+"DisableIntegrityChecks",
+"FlightSigning",
+"HypervisorDebug",
+"HypervisorLaunchType",
+"HypervisorLoadOptions",
+"KernelDebug",
+"LoadOptions",
+"RemoteEventLogging",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TestSigning",
+"VsmLaunchType"
+],
+"Security|4902": [
+"PuaCount",
+"PuaPolicyId"
+],
+"Security|5024": [],
+"Security|5033": [],
+"Security|5058": [
+"AlgorithmName",
+"ClientCreationTime",
+"ClientProcessId",
+"KeyFilePath",
+"KeyName",
+"KeyType",
+"Operation",
+"ProviderName",
+"ReturnCode",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid"
+],
+"Security|5059": [
+"AlgorithmName",
+"ClientCreationTime",
+"ClientProcessId",
+"KeyName",
+"KeyType",
+"Operation",
+"ProviderName",
+"ReturnCode",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid"
+],
+"Security|5061": [
+"AlgorithmName",
+"KeyName",
+"KeyType",
+"Operation",
+"ProviderName",
+"ReturnCode",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid"
+],
+"Security|5379": [
+"ClientProcessId",
+"CountOfCredentialsReturned",
+"ProcessCreationTime",
+"ReadOperation",
+"ReturnCode",
+"SubjectDomainName",
+"SubjectLogonId",
+"SubjectUserName",
+"SubjectUserSid",
+"TargetName",
+"Type"
+],
+"System|1": [
+"DeviceName",
+"DeviceNameLength",
+"DeviceTime",
+"DeviceVersionMajor",
+"DeviceVersionMinor",
+"FinalStatus"
+],
+"System|10016": [
+"param1",
+"param10",
+"param11",
+"param2",
+"param3",
+"param4",
+"param5",
+"param6",
+"param7",
+"param8",
+"param9"
+],
+"System|1074": [
+"param1",
+"param2",
+"param3",
+"param4",
+"param5",
+"param6",
+"param7"
+],
+"System|109": [
+"ShutdownActionType",
+"ShutdownEventCode",
+"ShutdownReason"
+],
+"System|12": [
+"BootMode",
+"BuildVersion",
+"MajorVersion",
+"MinorVersion",
+"QfeVersion",
+"ServiceVersion",
+"StartTime"
+],
+"System|13": [
+"Data"
+],
+"System|14": [
+"Config",
+"IsTestConfig"
+],
+"System|153": [
+"EnableDisableReason",
+"Status",
+"VsmPolicy"
+],
+"System|16": [
+"DirtyPages",
+"HiveName",
+"HiveNameLength",
+"KeysUpdated"
+],
+"System|16962": [
+"Data",
+"Name"
+],
+"System|16977": [
+"MinimumPasswordLength",
+"MinimumPasswordLengthAudit",
+"RelaxMinimumPasswordLengthLimits"
+],
+"System|16983": [
+"Name"
+],
+"System|172": [
+"Reason",
+"State"
+],
+"System|18": [
+"Data"
+],
+"System|20": [
+"BootStatusPolicy",
+"CountNew",
+"CountOld",
+"EnabledNew",
+"LastBootGood",
+"LastBootId",
+"LastShutdownGood",
+"UpdateReason"
+],
+"System|24": [
+"CurrentBias",
+"CurrentTimeZoneID",
+"ExitReason",
+"FirstRefresh",
+"TimeZoneInfoCacheUpdated"
+],
+"System|25": [
+"Data"
+],
+"System|27": [
+"Binary",
+"BootType",
+"Data",
+"LoadOptions"
+],
+"System|3": [
+"Binary",
+"Data"
+],
+"System|32": [
+"Binary",
+"Data"
+],
+"System|50036": [],
+"System|50037": [
+"Data"
+],
+"System|50103": [],
+"System|50104": [],
+"System|50105": [],
+"System|50106": [],
+"System|51046": [],
+"System|51047": [
+"Data"
+],
+"System|51057": [
+"Data"
+],
+"System|55": [
+"Group",
+"IdleImplementation",
+"IdleStateCount",
+"MaximumPerformancePercent",
+"MinimumPerformancePercent",
+"MinimumThrottlePercent",
+"NominalFrequency",
+"Number",
+"PerformanceImplementation"
+],
+"System|6": [
+"DeviceName",
+"DeviceNameLength",
+"DeviceTime",
+"DeviceVersionMajor",
+"DeviceVersionMinor",
+"FinalStatus"
+],
+"System|6005": [
+"Binary"
+],
+"System|6006": [
+"Binary"
+],
+"System|6009": [
+"Data"
+],
+"System|6013": [
+"Binary",
+"Data"
+],
+"System|7001": [
+"TSId",
+"UserSid"
+],
+"System|7002": [
+"TSId",
+"UserSid"
+],
+"System|7026": [
+"Data"
+],
+"System|7034": [
+"param1",
+"param2"
+],
+"System|98": [
+"CorruptionActionState",
+"DeviceName",
+"DriveName"
+]
+}

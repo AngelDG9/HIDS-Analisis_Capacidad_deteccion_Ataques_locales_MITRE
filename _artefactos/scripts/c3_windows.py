@@ -84,8 +84,13 @@ def reglas_de_conjuntos(inv):
 
 
 # ------------------------------------------------------------------ fase eventos
+ESQUEMA = r"D:\TFG-VMs\c3\esquema_campos_evtx.json"
+SOLO = None          # --solo wazuh|velociraptor: rehacer eventos y sigma de una fuente
+
+
 def f_eventos(d):
-    for fuente in FUENTES:
+    esquema = E.cargar_esquema(ESQUEMA) if os.path.isfile(ESQUEMA) else {}
+    for fuente in [f for f in FUENTES if SOLO in (None, f)]:
         raw = os.path.join(d, "raw_" + fuente)
         os.makedirs(raw, exist_ok=True)
         n_total = 0
@@ -107,6 +112,8 @@ def f_eventos(d):
                                 gz.write((l + "\n").encode("utf-8"))
                                 continue
                             e = E.de_wazuh(d0, tag)          # ANTES de tocar d0 (se desescapa una sola vez)
+                            if e and esquema:
+                                E.restaurar_campos(e, esquema)   # campos con `-` que Wazuh no guarda
                             w = (d0.get("data") or {}).get("win") or {}
                             if isinstance(w.get("eventdata"), dict):
                                 w["eventdata"] = {k: E.desescapar_wazuh(v) for k, v in w["eventdata"].items()}
@@ -131,7 +138,7 @@ def f_eventos(d):
 def f_sigma(d):
     inv = inventario()
     fs = reglas_de_conjuntos(inv)
-    for fuente in FUENTES:
+    for fuente in [f for f in FUENTES if SOLO in (None, f)]:
         rc, nc, nf = CS.ejecutar(os.path.join(d, "eventos_%s.jsonl" % fuente), fs, os.path.join(d, "avisos_%s.jsonl" % fuente))
         n = sum(1 for _ in open(os.path.join(d, "avisos_%s.jsonl" % fuente), "rb"))
         print("SIGMA", fuente, "reglas", len(fs), "campos", nc, "fuentes", nf, "rc", rc, "avisos", n, flush=True)
@@ -319,7 +326,10 @@ def main(argv=None):
     ap.add_argument("--fase", required=True, choices=("eventos", "sigma", "rastro", "contar"))
     ap.add_argument("--dir", required=True)
     ap.add_argument("--datos", default="")
+    ap.add_argument("--solo", default=None, choices=("wazuh", "velociraptor"))
     a = ap.parse_args(argv)
+    global SOLO
+    SOLO = a.solo
     os.makedirs(a.dir, exist_ok=True)
     {"eventos": f_eventos, "sigma": f_sigma, "rastro": f_rastro}.get(a.fase, lambda d: f_contar(d, a.datos))(a.dir)
     return 0

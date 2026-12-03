@@ -1,0 +1,28 @@
+{
+ "ventanas": [
+  "ATA004_iter1",
+  "ATA004_iter2",
+  "ATA005_iter2",
+  "ATA007_iter1",
+  "ATA010_iter2",
+  "ATA021_iter2",
+  "ATA024_iter1",
+  "ATA026_iter1",
+  "ATA035_iter1",
+  "ATA038_iter1",
+  "ATA042_iter2",
+  "ATA053_iter2"
+ ],
+ "reglas": 188,
+ "eventos": 87814,
+ "reglas_que_avisaron": 24,
+ "no_verificables": {
+  "4cb57c2f-1f29-41f8-893d-8bed8e1c1d2f": "seleccion de palabras sueltas"
+ },
+ "avisos_de_mas": 0,
+ "avisos_que_faltan": 0,
+ "reglas_mudas_muestra": 60,
+ "faltan_en_reglas_mudas": 0,
+ "detalle": [],
+ "n_no_verificables": 1
+}

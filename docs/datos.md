@@ -45,6 +45,9 @@ Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/RESULT
 - **No comparar el número bruto de eventos** entre sistemas: usar falsas alarmas por hora o por acción.
 - Si se promedia todo a nivel 3, casi cualquier evento de Linux da alarma: lo más comparable es **nivel 7+ y por hora**.
 
+## Reglas externas (C3)
+Casos detectados y falsas alarmas con conjuntos de reglas publicados (SigmaHQ, Hayabusa), iguales para los dos HIDS: [`_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) y sus `datos/`. Intermedios regenerables en `D:\TFG-VMs\c3\`.
+
 ## Tablas
 Cuál es la buena de cada una: [`../Hojas/LEEME.md`](../Hojas/LEEME.md).
 
