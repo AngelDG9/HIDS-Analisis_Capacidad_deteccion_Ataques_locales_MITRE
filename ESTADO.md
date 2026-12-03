@@ -15,13 +15,13 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 **Ojo al comparar:** los totales de Linux y Windows dependen mucho de cómo están escritos los ataques y no se presentan solos ([autoevaluación](_fases/repetir-windows/autoevaluacion.md)).
 
 ## Qué toca (orden recomendado; **no empezar sin que se pida**)
-1. **Velociraptor Windows, 72 h de actividad normal** (la campaña de ataques ya está hecha: [resultado](_fases/velociraptor-windows/RESULTADO.md)). Necesita su propio plan: convertir `lab-listo-windows-legit-v2` a Velociraptor, 504 acciones con la misma receta que Wazuh Windows, registros ampliados al inicio y **guardar el resultado de cada acción**. Con dos máquinas encendidas el PC queda con unos 2 GB: cerrar todo lo demás.
+1. **Velociraptor Windows, 72 h de actividad normal** (`velociraptor-windows-legit`, [plan](_fases/velociraptor-windows-legit/plan.md), [runbook](Soporte/Laboratorio/velociraptor/windows/legit/RUNBOOK.md)): foto y programas hechos; mini-ensayo de 2 h **válido**; ensayo nocturno 3→4 dic en marcha. **Siguiente:** avisar al usuario y, con su acuerdo (PC 3 días encendido), ventana lun 7-dic 00:00Z → jue 10-dic 00:00Z.
 2. **Reglas añadidas** (C2 propias, C3 externas), **si se decide**, sobre lo ya grabado; sin ellas no hay falsas alarmas de Velociraptor. No se han elegido (hay una prueba provisional que **no es resultado**). Antes: fijar la unidad y los perfiles P1–P4 de Velociraptor (la métrica los dejó pendientes) y pasar el [control de enmascaramiento](docs/normas-y-trampas.md#antes-de-añadir-reglas-c2c3).
 3. **Análisis final:** tablas y comparativa Wazuh ↔ Velociraptor.
 4. **Memoria** (en el repositorio no hay todavía ningún texto). Con ella: gráficas, Excel de resultados (faltan Windows y Velociraptor, y el programa que exporta usa tablas antiguas) y completar la hoja de requisitos.
 
 ## Pendiente suelto
-- [ ] Comprobar que las acciones de las 72 h normales **funcionaron** (hoy solo consta que se lanzaron).
+- [ ] Comprobar que las acciones de las 72 h normales **funcionaron**: **Windows (Wazuh) hecho** (502 de 502 registradas se ejecutaron; [registro](_fases/velociraptor-windows-legit/plan.md)); faltan Linux (Wazuh y Velociraptor).
 - [ ] Comparar Wazuh y Velociraptor en **lo mismo** (visibilidad contra visibilidad, desde el crudo guardado).
 - [ ] **Revisar tú una muestra de juicios** de los evaluadores automáticos: [`_fases/repetir-windows/revision_humana.md`](_fases/repetir-windows/revision_humana.md) (30 casos, con casillas).
 - [x] **Copia externa:** crudo en pendrive (32 GB + campaña de Velociraptor Windows, 19 GB, verificada) pero **sin las máquinas virtuales** (107 GB, no caben): [`docs/datos.md`](docs/datos.md#copias).
