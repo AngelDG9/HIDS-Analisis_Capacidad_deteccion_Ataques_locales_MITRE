@@ -1,0 +1,1880 @@
+id,createdutc,orden,proceso_visto,web_codigos,salida_ghosts,resultado
+7980,2026-11-25 08:00:00,cd /home/angel && mkdir -p /home/angel/Documentos/informes /home/angel/Documentos/actas /home/angel/Documentos/copias /home/angel/Documentos/correo /home/angel/Descargas /home/angel/.cache/tfg-web,1,,,ok_comprobada
+7981,2026-11-25 08:00:55,cd /home/angel/Documentos && date -u +%FT%TZ > /home/angel/Documentos/llegada_$(date -u +%F).txt,1,,,ok_comprobada
+7982,2026-11-25 08:02:29,cd /home/angel/Documentos && ls -la /home/angel/Documentos,1,,"total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",ok_comprobada
+7983,2026-11-25 08:03:13,cd /home/angel/Documentos && echo '09:30 reunion de area; 12:00 informe; 17:00 cierre' > /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",ok_comprobada
+7984,2026-11-25 08:04:12,cd /home/angel/Documentos && ls -la /home/angel/Documentos/informe 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error ruta_mal 'ls -la /home/angel/Documentos/informe' $r >> /home/angel/Documentos/errores.log,1,,"total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",error_programado
+7985,2026-11-25 08:05:59,cd /home/angel/Documentos && ls -la /home/angel/Documentos/informes; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento ruta_mal 'ls -la /home/angel/Documentos/informes' $r >> /home/angel/Documentos/errores.log,1,,"total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",error_programado
+7986,2026-11-25 08:06:40,cd /home/angel/Documentos && cat /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",ok_comprobada
+7987,2026-11-25 08:08:18,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -c /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed -o /home/angel/.cache/tfg-web/index.ht",1,"8080:200,8080:200,8080:200,8080:200","total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",ok_comprobada
+7988,2026-11-25 08:09:15,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed -o /hom",1,"8080:200,8080:200,8080:200,8080:200","total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",ok_comprobada
+7989,2026-11-25 08:09:58,cd /home/angel/.cache/tfg-web && wc -c /home/angel/.cache/tfg-web/index.html && sha256sum /home/angel/.cache/tfg-web/styles.css,1,,"total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",ok_comprobada
+7990,2026-11-25 08:11:00,cd /home/angel/Documentos/correo && echo 're: estado del informe mensual' > /home/angel/Documentos/correo/borrador_1.txt,1,,"total 32
+drwxrwxr-x 7 angel angel 4096 Nov 25 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:47 actas
+drwxrwxr-x 2 angel angel 4096 Oct 28 03:45 camp",ok_comprobada
+7991,2026-11-25 08:12:00,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d1_r1' -o /home/angel/.cache/tfg-web/buzon_1.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,200,ok_comprobada
+7992,2026-11-25 08:12:59,cd /home/angel/Documentos/correo && echo 'ronda 1: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_1.txt,1,,200,ok_comprobada
+7993,2026-11-25 08:13:40,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_1.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area",ok_comprobada
+7994,2026-11-25 08:20:26,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d1_r2' -o /home/angel/.cache/tfg-web/buzon_2.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200",ok_comprobada
+7995,2026-11-25 08:24:27,cd /home/angel/Documentos/correo && echo 'ronda 2: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_2.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200",ok_comprobada
+7996,2026-11-25 08:25:24,cd /home/angel && ip -brief addr,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+7997,2026-11-25 08:26:07,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_2.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+7998,2026-11-25 08:27:09,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d1_r3' -o /home/angel/.cache/tfg-web/buzon_3.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+7999,2026-11-25 08:27:57,cd /home/angel/Documentos/correo && echo 'ronda 3: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_3.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8000,2026-11-25 08:38:31,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_3.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8001,2026-11-25 08:39:26,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d1_r4' -o /home/angel/.cache/tfg-web/buzon_4.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8002,2026-11-25 08:44:30,cd /home/angel/Documentos/correo && echo 'ronda 4: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_4.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8003,2026-11-25 08:45:14,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_4.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8004,2026-11-25 08:46:13,cd /home/angel/Documentos/informes && echo 'informe del area - jornada 1' > /home/angel/Documentos/informes/informe.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8005,2026-11-25 08:46:54,cd /home/angel/Documentos/informes && tar -czf /home/angel/Documentos/informes/adjunto_1_$(date -u +%F).tar.gz -C /home/angel/Documentos/informes informe.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8006,2026-11-25 09:01:17,cd /home/angel && df -h --max-depth=1 / 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error opcion 'df -h --max-depth=1 /' $r >> /home/angel/Documentos/errores.log,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",error_programado
+8007,2026-11-25 09:06:59,cd /home/angel && df -h /; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento opcion 'df -h /' $r >> /home/angel/Documentos/errores.log,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",error_programado
+8008,2026-11-25 09:07:56,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes_2026/informe.bak 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cp_dir 'cp -f /home/angel/Documentos/informes/informe.txt /home/angel/,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",error_programado
+8009,2026-11-25 09:08:39,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cp_dir 'cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.b,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",error_programado
+8010,2026-11-25 09:13:05,cd /home/angel/Documentos/informes && sha256sum /home/angel/Documentos/informes/adjunto_1_$(date -u +%F).tar.gz,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8011,2026-11-25 09:14:07,cd /home/angel/Documentos/informes && du -sh /home/angel/Documentos/informes/adjunto_1_$(date -u +%F).tar.gz,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8012,2026-11-25 09:18:46,cd /home/angel/Documentos/informes && ls -la /home/angel/Documentos/informes,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8013,2026-11-25 09:19:34,cd /home/angel/Documentos/informes && tar -czf /home/angel/Documentos/informes/adjunto_2_$(date -u +%F).tar.gz -C /home/angel/Documentos/informes informe.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8014,2026-11-25 09:20:29,cd /home/angel/Documentos/informes && sha256sum /home/angel/Documentos/informes/adjunto_2_$(date -u +%F).tar.gz,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8015,2026-11-25 09:21:13,cd /home/angel/Documentos/informes && du -sh /home/angel/Documentos/informes/adjunto_2_$(date -u +%F).tar.gz,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8016,2026-11-25 09:22:12,cd /home/angel/Documentos/informes && ls -la /home/angel/Documentos/informes,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8017,2026-11-25 09:28:33,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.bak,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8018,2026-11-25 09:47:35,cd /home/angel/Documentos/informes && stat /home/angel/Documentos/informes/informe_2026.txt 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error ruta_mal 'stat /home/angel/Documentos/informes/informe_2026.txt' $r >> /home/angel/Documentos/errores.log,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",error_programado
+8019,2026-11-25 09:48:16,cd /home/angel/Documentos/informes && stat /home/angel/Documentos/informes/informe.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento ruta_mal 'stat /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",error_programado
+8020,2026-11-25 09:56:18,cd /home/angel/Documentos/correo && mv -f /home/angel/Documentos/correo/borrador_1.txt /home/angel/Documentos/correo/enviado_1.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8021,2026-11-25 09:57:15,cd /home/angel/Documentos && find /home/angel/Documentos -type f > /home/angel/.cache/tfg-web/lista_ficheros.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8022,2026-11-25 09:57:58,cd /home/angel/Documentos/correo && ls -la /home/angel/Documentos/correo,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8023,2026-11-25 09:59:00,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200re: estado del informe mensual
+ronda 1: pendiente de revisar el informe del area
+200lo               UNKNOWN        127.0.0.1/8 ::1/128 
+ens33            UP             192.168.65.129/24 fe80::2",ok_comprobada
+8024,2026-11-25 10:20:00,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/index.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,"8080:200,8080:200",200,ok_comprobada
+8025,2026-11-25 10:20:57,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/Descargas/noticias.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed",1,"8080:200,8080:200",200200,ok_comprobada
+8026,2026-11-25 10:25:15,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ayuda.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,8080:200,200200200,ok_comprobada
+8027,2026-11-25 10:32:09,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/Descargas/noticias.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed",1,8080:200,200200200200,ok_comprobada
+8028,2026-11-25 10:32:52,cd /home/angel/Descargas && wc -c /home/angel/Descargas/manual_empleado.pdf && sha256sum /home/angel/Descargas/manual_empleado.pdf,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8029,2026-11-25 10:33:54,cd /home/angel/Documentos/informes && echo 'referencia;area;importe' > /home/angel/Documentos/informes/export.csv,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8030,2026-11-25 10:34:42,"cd /home/angel/Documentos/informes && sed -i 's/;/,/g' /home/angel/Documentos/informes/export.csv",1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8031,2026-11-25 10:37:49,"cd /home/angel/Documentos/informes && sed -n '1,5p' /home/angel/Documentos/informes/export.csv",1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe",ok_comprobada
+8032,2026-11-25 10:38:44,cd /home/angel/Documentos/informes && echo '1. alcance del informe (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe",ok_comprobada
+8033,2026-11-25 10:39:28,cd /home/angel/Descargas && openssl dgst -sha256 /home/angel/Descargas/manual_empleado.pdf,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8034,2026-11-25 10:45:04,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8035,2026-11-25 10:46:03,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8036,2026-11-25 10:54:36,cd /home/angel/Documentos/informes && echo '2. actividades del area (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8037,2026-11-25 10:55:17,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8038,2026-11-25 10:56:14,cd /home/angel/Documentos/informes && gzip -d /home/angel/Documentos/informes/informe.txt 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error gzip 'gzip -d /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8039,2026-11-25 10:56:57,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento gzip 'gzip -kf /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8040,2026-11-25 10:57:59,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8041,2026-11-25 10:58:47,cd /home/angel/Documentos/informes && echo '3. incidencias de la semana (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8042,2026-11-25 11:02:44,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8043,2026-11-25 11:07:20,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8044,2026-11-25 11:08:15,cd /home/angel/Documentos/informes && echo '4. indicadores del mes (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8045,2026-11-25 11:08:59,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8046,2026-11-25 11:11:57,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8047,2026-11-25 11:12:56,cd /home/angel/Documentos/informes && echo '5. riesgos identificados (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8048,2026-11-25 11:19:31,cd /home/angel && free -m,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8049,2026-11-25 11:20:12,cd /home/angel && logger -t ofimatica 'repaso del informe del area',1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8050,2026-11-25 11:21:09,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8051,2026-11-25 11:21:52,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8052,2026-11-25 11:26:09,cd /home/angel/Documentos/informes && echo '6. plan de accion (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8053,2026-11-25 11:46:59,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8054,2026-11-25 11:48:01,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8055,2026-11-25 11:48:49,cd /home/angel/Documentos/informes && echo '7. conclusiones (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8056,2026-11-25 11:49:44,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8057,2026-11-25 11:50:28,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8058,2026-11-25 11:54:05,cd /home/angel/Documentos/informes && echo '8. anexo de datos (dia 1)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8059,2026-11-25 11:55:04,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8060,2026-11-25 12:03:17,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8061,2026-11-25 12:03:58,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8062,2026-11-25 12:04:55,cd /home/angel/Descargas && rm /home/angel/Descargas/tmp_borradores.csv 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error rm_inexistente 'rm /home/angel/Descargas/tmp_borradores.csv' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8063,2026-11-25 12:08:02,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_borradores.csv; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento rm_inexistente 'rm -f /home/angel/Descargas/tmp_borradores.csv' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8064,2026-11-25 12:11:59,cd /home/angel/Documentos/informes && md5sum /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8065,2026-11-25 12:12:42,cd /home/angel/Documentos/informes && sha256sum /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8066,2026-11-25 12:13:44,cd /home/angel/Documentos/informes && seq 1 12 > /home/angel/.cache/tfg-web/lotes.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8067,2026-11-25 12:14:32,cd /home/angel/Documentos/informes && xargs -a /home/angel/.cache/tfg-web/lotes.txt -I{} cp /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/lote_{}.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8068,2026-11-25 12:21:46,cd /home/angel/Documentos/informes && ls -la /home/angel/Documentos/informes,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8069,2026-11-25 12:22:41,cd /home/angel/Documentos/informes && du -sh /home/angel/Documentos/informes,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8070,2026-11-25 12:35:11,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8071,2026-11-25 12:35:55,cd /home/angel/Descargas && tar -czf /home/angel/Descargas/informes.tar.gz -C /home/angel/Documentos informes,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8072,2026-11-25 12:36:54,cd /home/angel/Descargas && cp -f /home/angel/Descargas/informes.tar.gz /home/angel/Descargas/informes_copia_1.tar.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8073,2026-11-25 12:37:35,cd /home/angel/Descargas && sha256sum /home/angel/Descargas/informes.tar.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8074,2026-11-25 12:38:32,cd /home/angel/Documentos/informes && echo 'pendiente: firmar el acta de la reunion' > /home/angel/Documentos/informes/nota.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8075,2026-11-25 12:39:15,cd /home/angel/Documentos/informes && tee -a /home/angel/Documentos/informes/bitacora.txt < /home/angel/Documentos/informes/nota.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8076,2026-11-25 12:42:22,cd /home/angel/Documentos && find /home/angel/Documentos -type f > /home/angel/.cache/tfg-web/lista_ficheros_d1.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8077,2026-11-25 12:57:10,cd /home/angel/Descargas && du -sh /home/angel/Descargas,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8078,2026-11-25 12:58:12,cd /home/angel/Descargas && ls -la /home/angel/Descargas,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8079,2026-11-25 12:59:00,cd /home/angel/Documentos/informes && grep -c 'informe' /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8080,2026-11-25 14:00:00,cd /home/angel/Documentos/actas && echo 'acta de reunion 1 del area (dia 1)' > /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,,ok_comprobada
+8081,2026-11-25 14:01:02,cd /home/angel/Documentos/actas && cat /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,acta de reunion 1 del area (dia 1),ok_comprobada
+8082,2026-11-25 14:11:01,cd /home/angel/Documentos && cat /home/angel/Documentos/actas 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cat_dir 'cat /home/angel/Documentos/actas' $r >> /home/angel/Documentos/errores.log,1,,acta de reunion 1 del area (dia 1),error_programado
+8083,2026-11-25 14:11:49,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cat_dir 'cat /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1",error_programado
+8084,2026-11-25 14:12:44,cd /home/angel/Documentos/actas && wc -c /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt",ok_comprobada
+8085,2026-11-25 14:13:28,cd /home/angel/Documentos/informes && rsync -a --delete /home/angel/Documentos/informes/ /home/angel/Documentos/copias/informes/,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt",ok_comprobada
+8086,2026-11-25 14:14:27,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt",ok_comprobada
+8087,2026-11-25 14:22:22,cd /home/angel/Documentos/actas && sha256sum /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8088,2026-11-25 14:31:19,cd /home/angel/Documentos/actas && ls -la /home/angel/Documentos/actas,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8089,2026-11-25 14:32:00,cd /home/angel/Documentos/informes && echo 'borrador previo del informe del area' > /home/angel/Documentos/informes/borrador_previo.txt,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8090,2026-11-25 14:33:54,cd /home/angel/Documentos/informes && shred -n 1 -z -u /home/angel/Documentos/informes/borrador_previo.txt,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8091,2026-11-25 14:34:51,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/compartidas/ 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cp_dir 'cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/c,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",error_programado
+8092,2026-11-25 14:35:34,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/actas/compartida_copia.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cp_dir 'cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/actas/compa,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",error_programado
+8093,2026-11-25 14:36:36,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/actas/,1,9092:rx,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8094,2026-11-25 14:56:46,cd /home/angel/Descargas && wget -q -O /home/angel/Descargas/manual_empleado_wget.pdf http://intranet.local:8080/descargas/manual_empleado.pdf,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8095,2026-11-25 14:57:34,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/nube_listado.txt -w '%{http_code}' http://nube.local:9092/nube/,1,"8080:200,9092:rx","acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8096,2026-11-25 14:58:29,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/informes/informe.txt -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/informes/,1,"8080:200,9092:rx","acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8097,2026-11-25 15:08:59,cd /home/angel/Documentos && ls -la --clasificar /home/angel/Documentos 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error opcion 'ls -la --clasificar /home/angel/Documentos' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",error_programado
+8098,2026-11-25 15:14:50,cd /home/angel/Documentos && ls -la --classify /home/angel/Documentos; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento opcion 'ls -la --classify /home/angel/Documentos' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",error_programado
+8099,2026-11-25 15:15:34,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/nube_actas.txt -w '%{http_code}' http://nube.local:9092/nube/actas/,1,"8080:200,8080:200","acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8100,2026-11-25 15:16:33,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ayuda.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,"8080:200,8080:200,8080:200","acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8101,2026-11-25 15:17:14,cd /home/angel/Descargas && timeout 5 curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -o /home/angel/.cache/tfg-web/intranet_tarde.html -w '%{http_code}' http://intranet.local:8080/,1,"8080:200,8080:200,8080:200","acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8102,2026-11-25 15:18:11,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/portal_tarde.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --c",1,"8080:200,8080:200,8080:200","acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8103,2026-11-25 15:18:54,cd /home/angel/Descargas && tar -czf /home/angel/Descargas/informe_dia1.tar.gz -C /home/angel/Documentos/informes informe.txt,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8104,2026-11-25 15:34:24,cd /home/angel/Descargas && sha256sum /home/angel/Descargas/informe_dia1.tar.gz,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8105,2026-11-25 15:35:26,cd /home/angel/Descargas && du -sh /home/angel/Descargas/informe_dia1.tar.gz,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8106,2026-11-25 15:43:42,cd /home/angel/Descargas && ls -la /home/angel/Descargas,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8107,2026-11-25 15:55:45,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/portal_tarde.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --c",1,8080:200,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8108,2026-11-25 15:56:33,cd /home/angel/Descargas && wc -c /home/angel/Descargas/plantilla_dia1.csv,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8109,2026-11-25 15:57:28,cd /home/angel/Documentos/informes && gzip -d /home/angel/Documentos/informes/informe.bak 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error gzip 'gzip -d /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",error_programado
+8110,2026-11-25 15:58:12,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento gzip 'gzip -kf /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",error_programado
+8111,2026-11-25 16:02:41,cd /home/angel/Descargas && sha256sum /home/angel/Descargas/plantilla_dia1.csv,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8112,2026-11-25 16:03:40,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed -o /hom",1,8080:200,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8113,2026-11-25 16:13:19,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ayuda.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,8080:200,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8114,2026-11-25 16:14:00,cd /home/angel/.cache/tfg-web && wc -l /home/angel/.cache/tfg-web/ayuda_tarde.html,1,,"acta de reunion 1 del area (dia 1)
+informe del area - jornada 1
+35 /home/angel/Documentos/actas/acta_1_2026-11-25.txt
+1bbe0270a61c49a9d89b31558e6cb2e315ff8a6223277a90f91daec9cc0bc9f7  /home/angel/D",ok_comprobada
+8115,2026-11-25 16:15:00,cd /home/angel/Documentos/copias && tar -czf /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz -C /home/angel/Documentos informes actas,1,,,ok_comprobada
+8116,2026-11-25 16:15:55,cd /home/angel/Documentos/copias && sha256sum /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz > /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz.sha256,1,,,ok_comprobada
+8117,2026-11-25 16:16:39,cd /home/angel/Documentos/copias && cat /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz.sha256,1,,1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz,ok_comprobada
+8118,2026-11-25 16:17:38,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/copias/,1,9092:rx,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201",ok_comprobada
+8119,2026-11-25 16:27:52,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/copias_nube.txt -w '%{http_code}' http://nube.local:9092/nube/copias/,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207",ok_sin_prueba
+8120,2026-11-25 16:28:33,cd /home/angel/Documentos && du -sh /home/angel/Documentos,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207240K	/home/angel/Documentos",ok_comprobada
+8121,2026-11-25 16:37:18,cd /home/angel && df -h /,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207240K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8122,2026-11-25 16:38:15,cd /home/angel/Documentos/copias && cp -f /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz /home/angel/Descargas/copia_final_1.tar.gz,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207240K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8123,2026-11-25 16:38:58,cd /home/angel/Descargas && wc -c /home/angel/Descargas/copia_final_1.tar.gz,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207240K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8124,2026-11-25 16:46:24,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_*.csv,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207240K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8125,2026-11-25 16:57:58,cd /home/angel && date -u +%FT%TZ,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207240K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8126,2026-11-25 16:59:00,cd /home/angel/Documentos && ls -la /home/angel/Documentos /home/angel/Descargas,1,,"1205194b56e487189d49fa47af9489b3409f1edcd43fb1ebe57a0b815b288155  /home/angel/Documentos/copias/copia_2026-11-25.tar.gz
+201207240K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8127,2026-11-25 17:06:00,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-01 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-01/inicio.txt,1,,,ok_comprobada
+8128,2026-11-25 17:06:08,cd /home/angel/Documentos/campana_fp/C-01 && free -m > /home/angel/Documentos/campana_fp/C-01/free.txt,1,,,ok_comprobada
+8129,2026-11-25 17:06:14,cd /home/angel/Documentos/campana_fp/C-01 && systemctl --failed --no-pager > /home/angel/Documentos/campana_fp/C-01/fallidos.txt,1,,,ok_comprobada
+8130,2026-11-25 17:06:24,cd /home/angel/Documentos/campana_fp/C-01 && systemctl list-units --type=service --state=running --no-pager > /home/angel/Documentos/campana_fp/C-01/servicios.txt,1,,,ok_comprobada
+8131,2026-11-25 17:06:31,cd /home/angel/Documentos/campana_fp/C-01 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-01/hecho.txt && wc -l /home/angel/Documentos/campana_fp/C-01/servicios.txt /home/angel/Documentos/campana_fp/C-01/free.txt /home/angel/Documentos/campana_fp/C-01/fallidos.txt >> /home/angel/Documen,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8132,2026-11-25 17:06:40,cd /home/angel/Documentos/campana_fp/C-01 && rm -f /home/angel/Documentos/campana_fp/C-01/servicios.txt /home/angel/Documentos/campana_fp/C-01/free.txt /home/angel/Documentos/campana_fp/C-01/fallidos.txt && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-01/fin.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8133,2026-11-25 17:15:20,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-02 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-02/inicio.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8134,2026-11-25 17:15:27,cd /home/angel/Documentos/campana_fp/C-02 && ip -brief addr > /home/angel/Documentos/campana_fp/C-02/ip_addr.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8135,2026-11-25 17:15:36,cd /home/angel/Documentos/campana_fp/C-02 && ip route > /home/angel/Documentos/campana_fp/C-02/ip_route.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8136,2026-11-25 17:15:41,cd /home/angel/Documentos/campana_fp/C-02 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-02/hecho.txt && grep '192.168.65.' /home/angel/Documentos/campana_fp/C-02/ip_addr.txt >> /home/angel/Documentos/campana_fp/C-02/hecho.txt && cat /home/angel/Documentos/campana_fp/C-02/ip_route.txt ,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8137,2026-11-25 17:15:49,cd /home/angel/Documentos/campana_fp/C-02 && rm -f /home/angel/Documentos/campana_fp/C-02/ip_addr.txt /home/angel/Documentos/campana_fp/C-02/ip_route.txt && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-02/fin.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8138,2026-11-25 17:24:40,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-03 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-03/inicio.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8139,2026-11-25 17:24:48,cd /home/angel/Documentos/campana_fp/C-03 && systemctl list-timers --all --no-pager > /home/angel/Documentos/campana_fp/C-03/timers.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8140,2026-11-25 17:24:55,cd /home/angel/Documentos/campana_fp/C-03 && crontab -l > /home/angel/Documentos/campana_fp/C-03/crontab.txt 2>/dev/null; r=$?; printf 'crontab_rc=%s\n' $r > /home/angel/Documentos/campana_fp/C-03/crontab_rc.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8141,2026-11-25 17:25:04,cd /home/angel/Documentos/campana_fp/C-03 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-03/hecho.txt && wc -l /home/angel/Documentos/campana_fp/C-03/timers.txt >> /home/angel/Documentos/campana_fp/C-03/hecho.txt && cat /home/angel/Documentos/campana_fp/C-03/crontab_rc.txt >> /home/ang,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8142,2026-11-25 17:25:09,cd /home/angel/Documentos/campana_fp/C-03 && rm -f /home/angel/Documentos/campana_fp/C-03/timers.txt /home/angel/Documentos/campana_fp/C-03/crontab.txt /home/angel/Documentos/campana_fp/C-03/crontab_rc.txt && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-03/fin.txt,1,,"RESULTADO=OK
+  30 /home/angel/Documentos/campana_fp/C-01/servicios.txt
+   3 /home/angel/Documentos/campana_fp/C-01/free.txt
+   3 /home/angel/Documentos/campana_fp/C-01/fallidos.txt
+  36 total",ok_comprobada
+8143,2026-11-26 08:00:00,cd /home/angel && mkdir -p /home/angel/Documentos/informes /home/angel/Documentos/actas /home/angel/Documentos/copias /home/angel/Documentos/correo /home/angel/Descargas /home/angel/.cache/tfg-web,1,,,ok_comprobada
+8144,2026-11-26 08:00:43,cd /home/angel/Documentos && date -u +%FT%TZ > /home/angel/Documentos/llegada_$(date -u +%F).txt,1,,,ok_comprobada
+8145,2026-11-26 08:01:45,cd /home/angel/Documentos && ls -la /home/angel/Documentos,1,,"total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8146,2026-11-26 08:02:33,cd /home/angel/Documentos && echo '09:30 reunion de area; 12:00 informe; 17:00 cierre' > /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8147,2026-11-26 08:04:09,cd /home/angel/Documentos && ls -la /home/angel/Documentos/informe 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error ruta_mal 'ls -la /home/angel/Documentos/informe' $r >> /home/angel/Documentos/errores.log,1,,"total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",error_programado
+8148,2026-11-26 08:05:04,cd /home/angel/Documentos && ls -la /home/angel/Documentos/informes; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento ruta_mal 'ls -la /home/angel/Documentos/informes' $r >> /home/angel/Documentos/errores.log,1,,"total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",error_programado
+8149,2026-11-26 08:06:55,cd /home/angel/Documentos && cat /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8150,2026-11-26 08:07:39,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -c /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed -o /home/angel/.cache/tfg-web/index.ht",1,"8080:200,8080:200,8080:200,8080:200","total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8151,2026-11-26 08:08:38,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed -o /hom",1,"8080:200,8080:200,8080:200,8080:200","total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8152,2026-11-26 08:10:19,cd /home/angel/.cache/tfg-web && wc -c /home/angel/.cache/tfg-web/index.html && sha256sum /home/angel/.cache/tfg-web/styles.css,1,,"total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8153,2026-11-26 08:11:00,cd /home/angel/Documentos/correo && echo 're: confirmacion de la reunion de area' > /home/angel/Documentos/correo/borrador_1.txt,1,,"total 44
+drwxrwxr-x 7 angel angel 4096 Nov 26 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 25 15:35 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8154,2026-11-26 08:12:00,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d2_r1' -o /home/angel/.cache/tfg-web/buzon_1.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,200,ok_comprobada
+8155,2026-11-26 08:12:48,cd /home/angel/Documentos/correo && echo 'ronda 1: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_1.txt,1,,200,ok_comprobada
+8156,2026-11-26 08:16:10,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_1.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area",ok_comprobada
+8157,2026-11-26 08:17:05,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d2_r2' -o /home/angel/.cache/tfg-web/buzon_2.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200",ok_comprobada
+8158,2026-11-26 08:17:49,cd /home/angel/Documentos/correo && echo 'ronda 2: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_2.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200",ok_comprobada
+8159,2026-11-26 08:18:48,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_2.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area",ok_comprobada
+8160,2026-11-26 08:23:24,cd /home/angel && ip -brief addr,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8161,2026-11-26 08:37:13,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d2_r3' -o /home/angel/.cache/tfg-web/buzon_3.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8162,2026-11-26 08:37:54,cd /home/angel/Documentos/correo && echo 'ronda 3: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_3.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8163,2026-11-26 08:38:51,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_3.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8164,2026-11-26 08:44:41,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d2_r4' -o /home/angel/.cache/tfg-web/buzon_4.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8165,2026-11-26 08:45:24,cd /home/angel/Documentos/correo && echo 'ronda 4: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_4.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8166,2026-11-26 08:53:04,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_4.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8167,2026-11-26 08:54:06,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.bak,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8168,2026-11-26 08:54:54,cd /home/angel/Documentos/correo && mv -f /home/angel/Documentos/correo/borrador_1.txt /home/angel/Documentos/correo/enviado_1.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8169,2026-11-26 08:55:49,cd /home/angel/Documentos && find /home/angel/Documentos -type f > /home/angel/.cache/tfg-web/lista_ficheros.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8170,2026-11-26 08:56:33,cd /home/angel/Documentos/correo && ls -la /home/angel/Documentos/correo,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8171,2026-11-26 08:59:37,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8172,2026-11-26 09:11:17,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/enviado_1.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8173,2026-11-26 09:12:16,cd /home/angel && df -h --max-depth=1 / 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error opcion 'df -h --max-depth=1 /' $r >> /home/angel/Documentos/errores.log,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",error_programado
+8174,2026-11-26 09:16:34,cd /home/angel && df -h /; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento opcion 'df -h /' $r >> /home/angel/Documentos/errores.log,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",error_programado
+8175,2026-11-26 09:17:15,cd /home/angel/Documentos/correo && du -sh /home/angel/Documentos/correo,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8176,2026-11-26 09:18:12,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Descargas/informe_copia_2.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8177,2026-11-26 09:18:55,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_borradores.csv,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8178,2026-11-26 09:22:27,cd /home/angel/Documentos && echo 'revisado el buzon de la manana' >> /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8179,2026-11-26 09:31:58,cd /home/angel/Documentos/informes && md5sum /home/angel/Documentos/informes/informe.bak,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8180,2026-11-26 09:33:00,cd /home/angel/Documentos && ls -la /home/angel/Documentos,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8181,2026-11-26 09:33:48,cd /home/angel/Documentos/informes && echo 'informe del area - jornada 2' > /home/angel/Documentos/informes/informe.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8182,2026-11-26 09:38:43,cd /home/angel/Documentos/informes && tar -czf /home/angel/Documentos/informes/adjunto_1_$(date -u +%F).tar.gz -C /home/angel/Documentos/informes informe.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8183,2026-11-26 09:39:38,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes_2026/informe.bak 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cp_dir 'cp -f /home/angel/Documentos/informes/informe.txt /home/angel/,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",error_programado
+8184,2026-11-26 09:42:33,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cp_dir 'cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.b,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",error_programado
+8185,2026-11-26 09:43:17,cd /home/angel/Documentos/informes && sha256sum /home/angel/Documentos/informes/adjunto_1_$(date -u +%F).tar.gz,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8186,2026-11-26 09:44:16,cd /home/angel/Documentos/informes && stat /home/angel/Documentos/informes/informe_2026.txt 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error ruta_mal 'stat /home/angel/Documentos/informes/informe_2026.txt' $r >> /home/angel/Documentos/errores.log,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",error_programado
+8187,2026-11-26 09:44:57,cd /home/angel/Documentos/informes && stat /home/angel/Documentos/informes/informe.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento ruta_mal 'stat /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",error_programado
+8188,2026-11-26 09:45:54,cd /home/angel/Documentos/informes && du -sh /home/angel/Documentos/informes/adjunto_1_$(date -u +%F).tar.gz,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8189,2026-11-26 09:46:37,cd /home/angel/Documentos/informes && ls -la /home/angel/Documentos/informes,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8190,2026-11-26 09:54:17,cd /home/angel/Documentos/informes && tar -czf /home/angel/Documentos/informes/adjunto_2_$(date -u +%F).tar.gz -C /home/angel/Documentos/informes informe.txt,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8191,2026-11-26 09:57:58,cd /home/angel/Documentos/informes && sha256sum /home/angel/Documentos/informes/adjunto_2_$(date -u +%F).tar.gz,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8192,2026-11-26 09:59:00,cd /home/angel/Documentos/informes && du -sh /home/angel/Documentos/informes/adjunto_2_$(date -u +%F).tar.gz,1,,"200re: confirmacion de la reunion de area
+ronda 1: pendiente de revisar el informe del area
+200ronda 2: pendiente de revisar el informe del area
+ronda 2: pendiente de revisar el informe del area
+l",ok_comprobada
+8193,2026-11-26 10:20:00,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/index.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,"8080:200,8080:200,8080:200",200,ok_comprobada
+8194,2026-11-26 10:20:44,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/Descargas/noticias.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed",1,"8080:200,8080:200,8080:200",200200,ok_comprobada
+8195,2026-11-26 10:21:43,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ayuda.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,"8080:200,8080:200,8080:200",200200200,ok_comprobada
+8196,2026-11-26 10:25:22,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/Descargas/noticias.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed",1,8080:200,200200200200,ok_comprobada
+8197,2026-11-26 10:26:03,cd /home/angel/Descargas && wc -c /home/angel/Descargas/manual_empleado.pdf && sha256sum /home/angel/Descargas/manual_empleado.pdf,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8198,2026-11-26 10:34:11,cd /home/angel/Documentos/informes && echo 'referencia;area;importe' > /home/angel/Documentos/informes/export.csv,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8199,2026-11-26 10:35:08,"cd /home/angel/Documentos/informes && sed -i 's/;/,/g' /home/angel/Documentos/informes/export.csv",1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8200,2026-11-26 10:35:51,"cd /home/angel/Documentos/informes && sed -n '1,5p' /home/angel/Documentos/informes/export.csv",1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe",ok_comprobada
+8201,2026-11-26 10:36:53,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe",ok_comprobada
+8202,2026-11-26 10:37:41,cd /home/angel/Descargas && openssl dgst -sha256 /home/angel/Descargas/manual_empleado.pdf,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8203,2026-11-26 10:38:36,cd /home/angel/Documentos/informes && md5sum /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8204,2026-11-26 10:43:53,cd /home/angel/Documentos/informes && sha256sum /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8205,2026-11-26 10:50:23,cd /home/angel/Documentos/informes && seq 1 12 > /home/angel/.cache/tfg-web/lotes.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8206,2026-11-26 10:51:07,cd /home/angel/Documentos/informes && xargs -a /home/angel/.cache/tfg-web/lotes.txt -I{} cp /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/lote_{}.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8207,2026-11-26 10:52:06,cd /home/angel/Documentos/informes && gzip -d /home/angel/Documentos/informes/informe.txt 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error gzip 'gzip -d /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8208,2026-11-26 10:56:34,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento gzip 'gzip -kf /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8209,2026-11-26 10:57:15,cd /home/angel/Documentos/informes && ls -la /home/angel/Documentos/informes,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8210,2026-11-26 11:07:25,cd /home/angel/Documentos/informes && du -sh /home/angel/Documentos/informes,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8211,2026-11-26 11:08:22,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8212,2026-11-26 11:09:05,cd /home/angel/Documentos/informes && echo '1. alcance del informe (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8213,2026-11-26 11:10:07,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8214,2026-11-26 11:13:59,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8215,2026-11-26 11:18:52,cd /home/angel && free -m,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8216,2026-11-26 11:19:40,cd /home/angel && logger -t ofimatica 'repaso del informe del area',1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8217,2026-11-26 11:20:35,cd /home/angel/Documentos/informes && echo '2. actividades del area (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8218,2026-11-26 11:21:19,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8219,2026-11-26 11:22:18,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8220,2026-11-26 11:43:08,cd /home/angel/Documentos/informes && echo '3. incidencias de la semana (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8221,2026-11-26 11:43:49,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8222,2026-11-26 11:59:16,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8223,2026-11-26 12:00:13,cd /home/angel/Documentos/informes && echo '4. indicadores del mes (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8224,2026-11-26 12:00:56,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8225,2026-11-26 12:04:48,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8226,2026-11-26 12:23:06,cd /home/angel/Documentos/informes && echo '5. riesgos identificados (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8227,2026-11-26 12:24:08,cd /home/angel/Descargas && rm /home/angel/Descargas/tmp_borradores.csv 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error rm_inexistente 'rm /home/angel/Descargas/tmp_borradores.csv' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8228,2026-11-26 12:24:56,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_borradores.csv; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento rm_inexistente 'rm -f /home/angel/Descargas/tmp_borradores.csv' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",error_programado
+8229,2026-11-26 12:25:51,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8230,2026-11-26 12:33:10,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8231,2026-11-26 12:33:54,cd /home/angel/Documentos/informes && echo '6. plan de accion (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8232,2026-11-26 12:44:28,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8233,2026-11-26 12:45:27,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8234,2026-11-26 12:46:08,cd /home/angel/Documentos/informes && echo '7. conclusiones (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8235,2026-11-26 12:47:05,cd /home/angel/Documentos/informes && echo 'pendiente: firmar el acta de la reunion' > /home/angel/Documentos/informes/nota.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8236,2026-11-26 12:47:48,cd /home/angel/Documentos/informes && tee -a /home/angel/Documentos/informes/bitacora.txt < /home/angel/Documentos/informes/nota.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8237,2026-11-26 12:48:50,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8238,2026-11-26 12:54:32,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8239,2026-11-26 12:58:12,cd /home/angel/Documentos/informes && echo '8. anexo de datos (dia 2)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8240,2026-11-26 12:59:00,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+SHA2-25",ok_comprobada
+8241,2026-11-26 14:00:00,cd /home/angel/Documentos/actas && echo 'acta de reunion 1 del area (dia 2)' > /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,,ok_comprobada
+8242,2026-11-26 14:00:41,cd /home/angel/Documentos/actas && cat /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,acta de reunion 1 del area (dia 2),ok_comprobada
+8243,2026-11-26 14:10:49,cd /home/angel/Documentos/actas && wc -c /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt",ok_comprobada
+8244,2026-11-26 14:11:46,cd /home/angel/Documentos && cat /home/angel/Documentos/actas 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cat_dir 'cat /home/angel/Documentos/actas' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt",error_programado
+8245,2026-11-26 14:12:29,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cat_dir 'cat /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2",error_programado
+8246,2026-11-26 14:13:31,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2",ok_comprobada
+8247,2026-11-26 14:18:55,cd /home/angel/Documentos/informes && rsync -a --delete /home/angel/Documentos/informes/ /home/angel/Documentos/copias/informes/,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2",ok_comprobada
+8248,2026-11-26 14:19:43,cd /home/angel/Documentos/actas && sha256sum /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8249,2026-11-26 14:20:38,cd /home/angel/Documentos/actas && ls -la /home/angel/Documentos/actas,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8250,2026-11-26 14:28:31,cd /home/angel/Documentos/informes && echo 'borrador previo del informe del area' > /home/angel/Documentos/informes/borrador_previo.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8251,2026-11-26 14:31:26,cd /home/angel/Documentos/informes && shred -n 1 -z -u /home/angel/Documentos/informes/borrador_previo.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8252,2026-11-26 14:32:10,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/compartidas/ 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cp_dir 'cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/c,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",error_programado
+8253,2026-11-26 14:33:09,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/actas/compartida_copia.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cp_dir 'cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/actas/compa,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",error_programado
+8254,2026-11-26 14:33:50,cd /home/angel/Documentos/actas && echo 'acta de reunion 1 del area (dia 2)' > /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8255,2026-11-26 14:34:47,cd /home/angel/Documentos/actas && cat /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8256,2026-11-26 14:35:30,cd /home/angel/Documentos/actas && wc -c /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8257,2026-11-26 14:41:49,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8258,2026-11-26 14:42:51,cd /home/angel/Descargas && wget -q -O /home/angel/Descargas/manual_empleado_wget.pdf http://intranet.local:8080/descargas/manual_empleado.pdf,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8259,2026-11-26 15:03:01,cd /home/angel/Documentos/actas && sha256sum /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8260,2026-11-26 15:12:57,cd /home/angel/Documentos/actas && ls -la /home/angel/Documentos/actas,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8261,2026-11-26 15:13:45,cd /home/angel/Documentos && ls -la --clasificar /home/angel/Documentos 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error opcion 'ls -la --clasificar /home/angel/Documentos' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",error_programado
+8262,2026-11-26 15:14:40,cd /home/angel/Documentos && ls -la --classify /home/angel/Documentos; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento opcion 'ls -la --classify /home/angel/Documentos' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",error_programado
+8263,2026-11-26 15:15:24,cd /home/angel/Documentos/actas && echo 'acta de reunion 2 del area (dia 2)' > /home/angel/Documentos/actas/acta_2_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8264,2026-11-26 15:22:37,cd /home/angel/Documentos/actas && cat /home/angel/Documentos/actas/acta_2_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8265,2026-11-26 15:23:36,cd /home/angel/Documentos/actas && wc -c /home/angel/Documentos/actas/acta_2_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8266,2026-11-26 15:26:59,cd /home/angel/Descargas && timeout 5 curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -o /home/angel/.cache/tfg-web/intranet_tarde.html -w '%{http_code}' http://intranet.local:8080/,1,8080:200,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8267,2026-11-26 15:27:40,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/acta_2_$(date -u +%F).txt /home/angel/Documentos/actas/compartida_2.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8268,2026-11-26 15:28:37,cd /home/angel/Documentos/actas && sha256sum /home/angel/Documentos/actas/compartida_2.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8269,2026-11-26 15:37:05,cd /home/angel/Documentos/actas && ls -la /home/angel/Documentos/actas,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8270,2026-11-26 15:39:27,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/actas/,1,"9092:rx,9092:rx","acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8271,2026-11-26 15:40:10,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/nube_listado.txt -w '%{http_code}' http://nube.local:9092/nube/,1,"9092:rx,9092:rx","acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8272,2026-11-26 15:41:12,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/informes/informe.txt -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/informes/,1,"8080:200,9092:rx,9092:rx","acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8273,2026-11-26 15:42:00,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/nube_actas.txt -w '%{http_code}' http://nube.local:9092/nube/actas/,1,"8080:200,9092:rx","acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8274,2026-11-26 15:42:55,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ayuda.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,"8080:200,9092:rx","acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8275,2026-11-26 15:49:28,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/portal_tarde.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --c",1,8080:200,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8276,2026-11-26 15:50:12,cd /home/angel/Documentos/informes && gzip -d /home/angel/Documentos/informes/informe.bak 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error gzip 'gzip -d /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",error_programado
+8277,2026-11-26 15:55:23,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento gzip 'gzip -kf /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",error_programado
+8278,2026-11-26 15:56:22,cd /home/angel/Descargas && tar -czf /home/angel/Descargas/informe_dia2.tar.gz -C /home/angel/Documentos/informes informe.txt,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8279,2026-11-26 15:57:03,cd /home/angel/Descargas && sha256sum /home/angel/Descargas/informe_dia2.tar.gz,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8280,2026-11-26 16:02:55,cd /home/angel/Descargas && du -sh /home/angel/Descargas/informe_dia2.tar.gz,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8281,2026-11-26 16:04:15,cd /home/angel/Descargas && ls -la /home/angel/Descargas,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8282,2026-11-26 16:05:12,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/portal_tarde.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --c",1,8080:200,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8283,2026-11-26 16:14:00,cd /home/angel/Descargas && wc -c /home/angel/Descargas/plantilla_dia2.csv,1,,"acta de reunion 1 del area (dia 2)
+35 /home/angel/Documentos/actas/acta_1_2026-11-26.txt
+informe del area - jornada 2
+035efd801c8600aa04283f1f99987f4755c2fefdb33d1ec08a601d2a567a6719  /home/angel/D",ok_comprobada
+8284,2026-11-26 16:15:00,cd /home/angel/Documentos/copias && tar -czf /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz -C /home/angel/Documentos informes actas,1,,,ok_comprobada
+8285,2026-11-26 16:23:36,cd /home/angel/Documentos/copias && sha256sum /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz > /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz.sha256,1,,,ok_comprobada
+8286,2026-11-26 16:24:19,cd /home/angel/Documentos/copias && cat /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz.sha256,1,,2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz,ok_comprobada
+8287,2026-11-26 16:25:21,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/copias/,1,9092:rx,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201",ok_comprobada
+8288,2026-11-26 16:26:09,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/copias_nube.txt -w '%{http_code}' http://nube.local:9092/nube/copias/,1,9092:rx,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207",ok_comprobada
+8289,2026-11-26 16:33:30,cd /home/angel/Documentos && du -sh /home/angel/Documentos,1,,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207336K	/home/angel/Documentos",ok_comprobada
+8290,2026-11-26 16:34:25,cd /home/angel && df -h /,1,,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207336K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8291,2026-11-26 16:40:39,cd /home/angel/Documentos/copias && cp -f /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz /home/angel/Descargas/copia_final_2.tar.gz,1,,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207336K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8292,2026-11-26 16:41:23,cd /home/angel/Descargas && wc -c /home/angel/Descargas/copia_final_2.tar.gz,1,,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207336K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8293,2026-11-26 16:42:22,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_*.csv,1,,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207336K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8294,2026-11-26 16:52:04,cd /home/angel && date -u +%FT%TZ,1,,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207336K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8295,2026-11-26 16:59:00,cd /home/angel/Documentos && ls -la /home/angel/Documentos /home/angel/Descargas,1,,"2efd656a5c573cce6fa7929aac55889f368d42e6c34995075f3a29973bb9e76a  /home/angel/Documentos/copias/copia_2026-11-26.tar.gz
+201207336K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8296,2026-11-26 17:17:00,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-05 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-05/inicio.txt,1,,,ok_comprobada
+8297,2026-11-26 17:17:08,"cd /home/angel/Documentos/campana_fp/C-05 && echo 'informe del area: datos de cliente, importe 1200' > /home/angel/Documentos/campana_fp/C-05/informe.txt",1,,,ok_comprobada
+8298,2026-11-26 17:17:14,cd /home/angel/Documentos/campana_fp/C-05 && openssl enc -aes-256-cbc -pbkdf2 -salt -in /home/angel/Documentos/campana_fp/C-05/informe.txt -out /home/angel/Documentos/campana_fp/C-05/informe.txt.enc -pass pass:demo-c05,1,,,ok_comprobada
+8299,2026-11-26 17:17:24,cd /home/angel/Documentos/campana_fp/C-05 && openssl enc -d -aes-256-cbc -pbkdf2 -in /home/angel/Documentos/campana_fp/C-05/informe.txt.enc -out /home/angel/Documentos/campana_fp/C-05/informe.txt.rec -pass pass:demo-c05,1,,,ok_comprobada
+8300,2026-11-26 17:17:31,cd /home/angel/Documentos/campana_fp/C-05 && sha256sum /home/angel/Documentos/campana_fp/C-05/informe.txt /home/angel/Documentos/campana_fp/C-05/informe.txt.rec > /home/angel/Documentos/campana_fp/C-05/huellas.txt,1,,,ok_comprobada
+8301,2026-11-26 17:17:40,cd /home/angel/Documentos/campana_fp/C-05 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-05/hecho.txt && cat /home/angel/Documentos/campana_fp/C-05/huellas.txt >> /home/angel/Documentos/campana_fp/C-05/hecho.txt,1,,,ok_comprobada
+8302,2026-11-26 17:17:45,cd /home/angel/Documentos/campana_fp/C-05 && rm -f /home/angel/Documentos/campana_fp/C-05/informe.txt /home/angel/Documentos/campana_fp/C-05/informe.txt.enc /home/angel/Documentos/campana_fp/C-05/informe.txt.rec /home/angel/Documentos/campana_fp/C-05/huellas.txt && date -u +%FT%TZ > /home/angel/Docu,1,,,ok_comprobada
+8303,2026-11-26 17:25:30,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-06 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-06/inicio.txt,1,,,ok_comprobada
+8304,2026-11-26 17:25:37,cd /home/angel/Documentos/campana_fp/C-06 && mkdir -p /home/angel/Documentos/campana_fp/C-06/tmp && echo 'temporal del dia' > /home/angel/Documentos/campana_fp/C-06/tmp/borrador_tmp.txt && echo 'borrador con datos personales' > /home/angel/Documentos/campana_fp/C-06/borrador.txt,1,,,ok_comprobada
+8305,2026-11-26 17:25:46,cd /home/angel/Documentos/campana_fp/C-06 && stat -c %s /home/angel/Documentos/campana_fp/C-06/borrador.txt > /home/angel/Documentos/campana_fp/C-06/antes.txt,1,,,ok_comprobada
+8306,2026-11-26 17:25:51,cd /home/angel/Documentos/campana_fp/C-06 && rm -rf /home/angel/Documentos/campana_fp/C-06/tmp,1,,,ok_comprobada
+8307,2026-11-26 17:25:59,cd /home/angel/Documentos/campana_fp/C-06 && shred -n 1 -z -u /home/angel/Documentos/campana_fp/C-06/borrador.txt,1,,,ok_comprobada
+8308,2026-11-26 17:26:06,cd /home/angel/Documentos/campana_fp/C-06 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-06/hecho.txt && cat /home/angel/Documentos/campana_fp/C-06/antes.txt >> /home/angel/Documentos/campana_fp/C-06/hecho.txt; stat -c %s /home/angel/Documentos/campana_fp/C-06/borrador.txt > /dev/null ,1,,,ok_comprobada
+8309,2026-11-26 17:26:15,cd /home/angel/Documentos/campana_fp/C-06 && rm -f /home/angel/Documentos/campana_fp/C-06/antes.txt && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-06/fin.txt,1,,,ok_comprobada
+8310,2026-11-26 17:33:10,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-07 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-07/inicio.txt,1,,,ok_comprobada
+8311,2026-11-26 17:33:18,cd /home/angel/Documentos/campana_fp/C-07 && mkdir -p /home/angel/Documentos/campana_fp/C-07/origen /home/angel/Documentos/campana_fp/C-07/destino && echo 'informe uno' > /home/angel/Documentos/campana_fp/C-07/origen/informe_1.txt && echo 'informe dos' > /home/angel/Documentos/campana_fp/C-07/origen,1,,,ok_comprobada
+8312,2026-11-26 17:33:25,cd /home/angel/Documentos/campana_fp/C-07 && rsync -a --delete /home/angel/Documentos/campana_fp/C-07/origen/ /home/angel/Documentos/campana_fp/C-07/destino/,1,,,ok_comprobada
+8313,2026-11-26 17:33:34,cd /home/angel/Documentos/campana_fp/C-07 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-07/hecho.txt && du -sb /home/angel/Documentos/campana_fp/C-07/origen /home/angel/Documentos/campana_fp/C-07/destino >> /home/angel/Documentos/campana_fp/C-07/hecho.txt && ls -la /home/angel/Documen,1,,,ok_comprobada
+8314,2026-11-26 17:33:39,cd /home/angel/Documentos/campana_fp/C-07 && rm -rf /home/angel/Documentos/campana_fp/C-07/origen /home/angel/Documentos/campana_fp/C-07/destino && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-07/fin.txt,1,,,ok_comprobada
+8315,2026-11-26 17:41:20,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-08 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-08/inicio.txt,1,,,ok_comprobada
+8316,2026-11-26 17:41:25,cd /home/angel/Documentos/campana_fp/C-08 && echo 'referencia;area;importe' > /home/angel/Documentos/campana_fp/C-08/export.csv && echo 'A-01;compras;1200' >> /home/angel/Documentos/campana_fp/C-08/export.csv && echo 'A-02;ventas;980' >> /home/angel/Documentos/campana_fp/C-08/export.csv,1,,,ok_comprobada
+8317,2026-11-26 17:41:33,"cd /home/angel/Documentos/campana_fp/C-08 && sed -i 's/;/,/g' /home/angel/Documentos/campana_fp/C-08/export.csv",1,,,ok_comprobada
+8318,2026-11-26 17:41:39,"cd /home/angel/Documentos/campana_fp/C-08 && sed -n '1,5p' /home/angel/Documentos/campana_fp/C-08/export.csv > /home/angel/Documentos/campana_fp/C-08/export_normalizado.txt",1,,,ok_comprobada
+8319,2026-11-26 17:41:49,cd /home/angel/Documentos/campana_fp/C-08 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-08/hecho.txt && head -1 /home/angel/Documentos/campana_fp/C-08/export.csv >> /home/angel/Documentos/campana_fp/C-08/hecho.txt && grep -c ';' /home/angel/Documentos/campana_fp/C-08/export.csv >> /ho,1,,,ok_comprobada
+8320,2026-11-26 17:41:56,cd /home/angel/Documentos/campana_fp/C-08 && rm -f /home/angel/Documentos/campana_fp/C-08/export.csv /home/angel/Documentos/campana_fp/C-08/export_normalizado.txt && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-08/fin.txt,1,,,ok_comprobada
+8321,2026-11-27 08:00:00,cd /home/angel && mkdir -p /home/angel/Documentos/informes /home/angel/Documentos/actas /home/angel/Documentos/copias /home/angel/Documentos/correo /home/angel/Descargas /home/angel/.cache/tfg-web,1,,,ok_comprobada
+8322,2026-11-27 08:00:59,cd /home/angel/Documentos && date -u +%FT%TZ > /home/angel/Documentos/llegada_$(date -u +%F).txt,1,,,ok_comprobada
+8323,2026-11-27 08:02:31,cd /home/angel/Documentos && ls -la /home/angel/Documentos,1,,"total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8324,2026-11-27 08:03:12,cd /home/angel/Documentos && echo '09:30 reunion de area; 12:00 informe; 17:00 cierre' > /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8325,2026-11-27 08:04:09,cd /home/angel/Documentos && ls -la /home/angel/Documentos/informe 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error ruta_mal 'ls -la /home/angel/Documentos/informe' $r >> /home/angel/Documentos/errores.log,1,,"total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",error_programado
+8326,2026-11-27 08:04:52,cd /home/angel/Documentos && ls -la /home/angel/Documentos/informes; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento ruta_mal 'ls -la /home/angel/Documentos/informes' $r >> /home/angel/Documentos/errores.log,1,,"total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",error_programado
+8327,2026-11-27 08:06:38,cd /home/angel/Documentos && cat /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8328,2026-11-27 08:07:40,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -c /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed -o /home/angel/.cache/tfg-web/index.ht",1,"8080:200,8080:200,8080:200,8080:200","total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8329,2026-11-27 08:09:17,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed -o /hom",1,"8080:200,8080:200,8080:200,8080:200","total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8330,2026-11-27 08:10:05,cd /home/angel/.cache/tfg-web && wc -c /home/angel/.cache/tfg-web/index.html && sha256sum /home/angel/.cache/tfg-web/styles.css,1,,"total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8331,2026-11-27 08:11:00,cd /home/angel/Documentos/correo && echo 're: revision de las copias de seguridad' > /home/angel/Documentos/correo/borrador_1.txt,1,,"total 52
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:00 .
+drwxr-x--- 8 angel angel 4096 Oct 18 19:51 ..
+drwxrwxr-x 2 angel angel 4096 Nov 26 16:27 actas
+-rw-rw-r-- 1 angel angel   51 Nov 25 09:03 agen",ok_comprobada
+8332,2026-11-27 08:12:00,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.bak,1,,,ok_comprobada
+8333,2026-11-27 08:12:57,cd /home/angel/Documentos/correo && mv -f /home/angel/Documentos/correo/borrador_1.txt /home/angel/Documentos/correo/enviado_1.txt,1,,,ok_comprobada
+8334,2026-11-27 08:13:40,cd /home/angel/Documentos && find /home/angel/Documentos -type f > /home/angel/.cache/tfg-web/lista_ficheros.txt,1,,,ok_comprobada
+8335,2026-11-27 08:21:17,cd /home/angel/Documentos/correo && ls -la /home/angel/Documentos/correo,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8336,2026-11-27 08:22:19,cd /home/angel && ip -brief addr,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8337,2026-11-27 08:28:35,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8338,2026-11-27 08:29:23,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/enviado_1.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8339,2026-11-27 08:30:18,cd /home/angel/Documentos/correo && du -sh /home/angel/Documentos/correo,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8340,2026-11-27 08:31:02,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Descargas/informe_copia_3.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8341,2026-11-27 08:32:01,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_borradores.csv,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8342,2026-11-27 08:48:54,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes_2026/informe.bak 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cp_dir 'cp -f /home/angel/Documentos/informes/informe.txt /home/angel/,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",error_programado
+8343,2026-11-27 08:57:37,cd /home/angel/Documentos/informes && cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cp_dir 'cp -f /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/informe.b,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",error_programado
+8344,2026-11-27 08:58:18,cd /home/angel/Documentos && echo 'revisado el buzon de la manana' >> /home/angel/Documentos/agenda_$(date -u +%F).txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8345,2026-11-27 09:03:28,cd /home/angel/Documentos/informes && md5sum /home/angel/Documentos/informes/informe.bak,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8346,2026-11-27 09:04:25,cd /home/angel/Documentos && ls -la /home/angel/Documentos,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8347,2026-11-27 09:05:08,cd /home/angel && df -h --max-depth=1 / 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error opcion 'df -h --max-depth=1 /' $r >> /home/angel/Documentos/errores.log,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",error_programado
+8348,2026-11-27 09:06:10,cd /home/angel && df -h /; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento opcion 'df -h /' $r >> /home/angel/Documentos/errores.log,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",error_programado
+8349,2026-11-27 09:19:47,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d3_r1' -o /home/angel/.cache/tfg-web/buzon_1.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8350,2026-11-27 09:26:19,cd /home/angel/Documentos/correo && echo 'ronda 1: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_1.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8351,2026-11-27 09:27:07,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_1.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8352,2026-11-27 09:28:02,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d3_r2' -o /home/angel/.cache/tfg-web/buzon_2.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8353,2026-11-27 09:46:33,cd /home/angel/Documentos/correo && echo 'ronda 2: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_2.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8354,2026-11-27 09:47:17,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_2.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8355,2026-11-27 09:54:38,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d3_r3' -o /home/angel/.cache/tfg-web/buzon_3.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8356,2026-11-27 09:55:37,cd /home/angel/Documentos/informes && stat /home/angel/Documentos/informes/informe_2026.txt 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error ruta_mal 'stat /home/angel/Documentos/informes/informe_2026.txt' $r >> /home/angel/Documentos/errores.log,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",error_programado
+8357,2026-11-27 09:56:18,cd /home/angel/Documentos/informes && stat /home/angel/Documentos/informes/informe.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento ruta_mal 'stat /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",error_programado
+8358,2026-11-27 09:57:15,cd /home/angel/Documentos/correo && echo 'ronda 3: pendiente de revisar el informe del area' >> /home/angel/Documentos/correo/borrador_3.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8359,2026-11-27 09:57:58,cd /home/angel/Documentos/correo && cat /home/angel/Documentos/correo/borrador_3.txt,1,,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8360,2026-11-27 09:59:00,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -H 'Accept: text/plain;q=0.9,*/*;q=0.8' -X POST --data 'consulta_buzon_d3_r4' -o /home/angel/.cache/tfg-web/buzon_4.txt -w '%{http_code}' http://intranet.local:9090/paste",1,9090:rx,"total 24
+drwxrwxr-x 2 angel angel 4096 Nov 27 09:12 .
+drwxrwxr-x 7 angel angel 4096 Nov 27 09:03 ..
+-rw-rw-r-- 1 angel angel  100 Nov 26 09:17 borrador_2.txt
+-rw-rw-r-- 1 angel angel  100 Nov 26 0",ok_comprobada
+8361,2026-11-27 10:20:00,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/index.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,8080:200,200,ok_comprobada
+8362,2026-11-27 10:23:11,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/Descargas/noticias.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed",1,"8080:200,8080:200,8080:200",200200,ok_comprobada
+8363,2026-11-27 10:24:13,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ayuda.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,"8080:200,8080:200,8080:200",200200200,ok_comprobada
+8364,2026-11-27 10:25:01,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/Descargas/noticias.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compressed",1,"8080:200,8080:200,8080:200",200200200200,ok_comprobada
+8365,2026-11-27 10:30:50,cd /home/angel/Descargas && wc -c /home/angel/Descargas/manual_empleado.pdf && sha256sum /home/angel/Descargas/manual_empleado.pdf,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8366,2026-11-27 10:31:45,cd /home/angel/Documentos/informes && echo 'referencia;area;importe' > /home/angel/Documentos/informes/export.csv,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8367,2026-11-27 10:41:46,"cd /home/angel/Documentos/informes && sed -i 's/;/,/g' /home/angel/Documentos/informes/export.csv",1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf",ok_comprobada
+8368,2026-11-27 10:42:30,"cd /home/angel/Documentos/informes && sed -n '1,5p' /home/angel/Documentos/informes/export.csv",1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe",ok_comprobada
+8369,2026-11-27 10:43:29,cd /home/angel/Documentos/informes && grep -c 'informe' /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2",ok_comprobada
+8370,2026-11-27 10:44:10,cd /home/angel/Descargas && openssl dgst -sha256 /home/angel/Descargas/manual_empleado.pdf,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8371,2026-11-27 10:46:40,cd /home/angel/Documentos/informes && head -n 5 /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8372,2026-11-27 10:58:32,cd /home/angel/Documentos/informes && tail -n 5 /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8373,2026-11-27 10:59:29,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8374,2026-11-27 11:00:12,cd /home/angel/Documentos/informes && ls -la /home/angel/Documentos/informes,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8375,2026-11-27 11:01:14,cd /home/angel && df -h /,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8376,2026-11-27 11:02:02,cd /home/angel/Documentos/informes && stat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8377,2026-11-27 11:06:47,cd /home/angel/Documentos/informes && gzip -d /home/angel/Documentos/informes/informe.txt 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error gzip 'gzip -d /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",error_programado
+8378,2026-11-27 11:07:42,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento gzip 'gzip -kf /home/angel/Documentos/informes/informe.txt' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",error_programado
+8379,2026-11-27 11:14:33,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.bak,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8380,2026-11-27 11:15:17,cd /home/angel/Documentos/informes && echo '1. alcance del informe (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8381,2026-11-27 11:16:16,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8382,2026-11-27 11:19:58,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8383,2026-11-27 11:22:20,cd /home/angel/Documentos/informes && echo '2. actividades del area (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8384,2026-11-27 11:23:01,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8385,2026-11-27 11:23:58,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8386,2026-11-27 11:24:41,cd /home/angel && free -m,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8387,2026-11-27 11:33:07,cd /home/angel && logger -t ofimatica 'repaso del informe del area',1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8388,2026-11-27 11:34:09,cd /home/angel/Documentos/informes && echo '3. incidencias de la semana (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8389,2026-11-27 11:54:59,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8390,2026-11-27 11:55:47,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8391,2026-11-27 11:56:42,cd /home/angel/Documentos/informes && echo '4. indicadores del mes (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8392,2026-11-27 11:57:26,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8393,2026-11-27 11:58:25,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8394,2026-11-27 11:59:06,cd /home/angel/Documentos/informes && echo '5. riesgos identificados (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8395,2026-11-27 12:02:00,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8396,2026-11-27 12:13:20,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8397,2026-11-27 12:14:17,cd /home/angel/Documentos/informes && echo '6. plan de accion (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8398,2026-11-27 12:15:00,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8399,2026-11-27 12:18:26,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8400,2026-11-27 12:19:28,cd /home/angel/Documentos/informes && echo '7. conclusiones (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8401,2026-11-27 12:25:00,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8402,2026-11-27 12:25:48,cd /home/angel/Descargas && rm /home/angel/Descargas/tmp_borradores.csv 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error rm_inexistente 'rm /home/angel/Descargas/tmp_borradores.csv' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",error_programado
+8403,2026-11-27 12:26:43,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_borradores.csv; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento rm_inexistente 'rm -f /home/angel/Descargas/tmp_borradores.csv' $r >> /home/angel/Documentos/errores.log,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",error_programado
+8404,2026-11-27 12:27:27,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8405,2026-11-27 12:29:57,cd /home/angel/Documentos/informes && echo '8. anexo de datos (dia 3)' >> /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8406,2026-11-27 12:30:56,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8407,2026-11-27 12:35:25,cd /home/angel/Documentos/informes && wc -l /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8408,2026-11-27 12:36:06,cd /home/angel/Descargas && tar -czf /home/angel/Descargas/informes.tar.gz -C /home/angel/Documentos informes,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8409,2026-11-27 12:37:03,cd /home/angel/Descargas && cp -f /home/angel/Descargas/informes.tar.gz /home/angel/Descargas/informes_copia_3.tar.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8410,2026-11-27 12:37:46,cd /home/angel/Descargas && sha256sum /home/angel/Descargas/informes.tar.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8411,2026-11-27 12:44:37,cd /home/angel/Documentos && find /home/angel/Documentos -type f > /home/angel/.cache/tfg-web/lista_ficheros_d3.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8412,2026-11-27 12:47:47,cd /home/angel/Descargas && du -sh /home/angel/Descargas,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8413,2026-11-27 12:48:49,cd /home/angel/Documentos/informes && echo 'pendiente: firmar el acta de la reunion' > /home/angel/Documentos/informes/nota.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8414,2026-11-27 12:49:37,cd /home/angel/Documentos/informes && tee -a /home/angel/Documentos/informes/bitacora.txt < /home/angel/Documentos/informes/nota.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8415,2026-11-27 12:53:19,cd /home/angel/Descargas && ls -la /home/angel/Descargas,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8416,2026-11-27 12:54:14,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8417,2026-11-27 12:54:58,cd /home/angel/Documentos/informes && md5sum /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8418,2026-11-27 12:55:57,cd /home/angel/Documentos/informes && sha256sum /home/angel/Documentos/informes/informe.txt.gz,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8419,2026-11-27 12:56:38,cd /home/angel/Documentos/informes && seq 1 12 > /home/angel/.cache/tfg-web/lotes.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8420,2026-11-27 12:59:00,cd /home/angel/Documentos/informes && xargs -a /home/angel/.cache/tfg-web/lotes.txt -I{} cp /home/angel/Documentos/informes/informe.txt /home/angel/Documentos/informes/lote_{}.txt,1,,"200200200200633 /home/angel/Descargas/manual_empleado.pdf
+a217f1bf08006df393d43567c738c8daccc7a651f98832b340331d4138bff4e3  /home/angel/Descargas/manual_empleado.pdf
+referencia,area,importe
+2
+SHA2",ok_comprobada
+8421,2026-11-27 14:00:00,cd /home/angel/Documentos/actas && echo 'acta de reunion 1 del area (dia 3)' > /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,,ok_comprobada
+8422,2026-11-27 14:13:17,cd /home/angel/Documentos/actas && cat /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,acta de reunion 1 del area (dia 3),ok_comprobada
+8423,2026-11-27 14:14:12,cd /home/angel/Documentos/informes && rsync -a --delete /home/angel/Documentos/informes/ /home/angel/Documentos/copias/informes/,1,,acta de reunion 1 del area (dia 3),ok_comprobada
+8424,2026-11-27 14:14:56,cd /home/angel/Documentos && cat /home/angel/Documentos/actas 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cat_dir 'cat /home/angel/Documentos/actas' $r >> /home/angel/Documentos/errores.log,1,,acta de reunion 1 del area (dia 3),error_programado
+8425,2026-11-27 14:15:55,cd /home/angel/Documentos/informes && cat /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cat_dir 'cat /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",error_programado
+8426,2026-11-27 14:16:36,cd /home/angel/Documentos/actas && wc -c /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8427,2026-11-27 14:17:33,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8428,2026-11-27 14:23:46,cd /home/angel/Documentos/actas && sha256sum /home/angel/Documentos/actas/compartida_1.txt,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8429,2026-11-27 14:24:29,cd /home/angel/Descargas && wget -q -O /home/angel/Descargas/manual_empleado_wget.pdf http://intranet.local:8080/descargas/manual_empleado.pdf,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8430,2026-11-27 14:40:03,cd /home/angel/Documentos/actas && ls -la /home/angel/Documentos/actas,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8431,2026-11-27 15:00:13,cd /home/angel/Documentos/informes && echo 'borrador previo del informe del area' > /home/angel/Documentos/informes/borrador_previo.txt,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8432,2026-11-27 15:01:15,cd /home/angel/Documentos/informes && shred -n 1 -z -u /home/angel/Documentos/informes/borrador_previo.txt,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8433,2026-11-27 15:02:03,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/compartidas/ 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error cp_dir 'cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/c,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",error_programado
+8434,2026-11-27 15:02:58,cd /home/angel/Documentos/actas && cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/actas/compartida_copia.txt; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento cp_dir 'cp -f /home/angel/Documentos/actas/compartida_1.txt /home/angel/Documentos/actas/compa,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",error_programado
+8435,2026-11-27 15:15:00,cd /home/angel/Documentos && ls -la --clasificar /home/angel/Documentos 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error opcion 'ls -la --clasificar /home/angel/Documentos' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",error_programado
+8436,2026-11-27 15:15:44,cd /home/angel/Documentos && ls -la --classify /home/angel/Documentos; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento opcion 'ls -la --classify /home/angel/Documentos' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",error_programado
+8437,2026-11-27 15:25:17,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/actas/acta_1_$(date -u +%F).txt -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/actas/,1,"8080:200,9092:rx","acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8438,2026-11-27 15:26:16,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/nube_listado.txt -w '%{http_code}' http://nube.local:9092/nube/,1,"8080:200,9092:rx","acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8439,2026-11-27 15:26:57,cd /home/angel/Descargas && timeout 5 curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -o /home/angel/.cache/tfg-web/intranet_tarde.html -w '%{http_code}' http://intranet.local:8080/,1,"8080:200,9092:rx","acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8440,2026-11-27 15:37:44,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/informes/informe.txt -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/informes/,1,9092:rx,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8441,2026-11-27 15:40:01,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/nube_actas.txt -w '%{http_code}' http://nube.local:9092/nube/actas/,1,"8080:200,8080:200","acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8442,2026-11-27 15:40:58,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e http://intranet.local:8080/ayuda.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --compress",1,"8080:200,8080:200","acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8443,2026-11-27 15:41:41,"cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -e /home/angel/.cache/tfg-web/portal_tarde.html -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' -H 'Accept-Language: es-ES,es;q=0.9,en;q=0.5' --c",1,"8080:200,8080:200","acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8444,2026-11-27 15:42:43,cd /home/angel/Descargas && tar -czf /home/angel/Descargas/informe_dia3.tar.gz -C /home/angel/Documentos/informes informe.txt,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8445,2026-11-27 15:43:31,cd /home/angel/Documentos/informes && gzip -d /home/angel/Documentos/informes/informe.bak 2>/dev/null; r=$?; [ $r -ne 0 ] && printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) error gzip 'gzip -d /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",error_programado
+8446,2026-11-27 15:59:42,cd /home/angel/Documentos/informes && gzip -kf /home/angel/Documentos/informes/informe.bak; r=$?; printf '%s\t%s\t%s\t%s\trc=%s\n' $(date -u +%FT%TZ) reintento gzip 'gzip -kf /home/angel/Documentos/informes/informe.bak' $r >> /home/angel/Documentos/errores.log,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",error_programado
+8447,2026-11-27 16:00:37,cd /home/angel/Descargas && sha256sum /home/angel/Descargas/informe_dia3.tar.gz,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8448,2026-11-27 16:13:16,cd /home/angel/Descargas && du -sh /home/angel/Descargas/informe_dia3.tar.gz,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8449,2026-11-27 16:14:00,cd /home/angel/Descargas && ls -la /home/angel/Descargas,1,,"acta de reunion 1 del area (dia 3)
+informe del area - jornada 2
+1. alcance del informe (dia 2)
+2. actividades del area (dia 2)
+3. incidencias de la semana (dia 2)
+4. indicadores del mes (dia 2)
+",ok_comprobada
+8450,2026-11-27 16:15:00,cd /home/angel/Documentos/copias && tar -czf /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz -C /home/angel/Documentos informes actas,1,,,ok_comprobada
+8451,2026-11-27 16:15:59,cd /home/angel/Documentos/copias && sha256sum /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz > /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz.sha256,1,,,ok_comprobada
+8452,2026-11-27 16:16:40,cd /home/angel/Documentos/copias && cat /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz.sha256,1,,ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz,ok_comprobada
+8453,2026-11-27 16:26:54,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -T /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz -o /dev/null -w '%{http_code}' http://nube.local:9092/nube/copias/,1,9092:rx,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201",ok_comprobada
+8454,2026-11-27 16:35:38,cd /home/angel/Descargas && curl -sS -A 'TFG-Legit/1.0 (Linux; x86_64; sesion-web)' -b /home/angel/.cache/tfg-web/cookies.txt -X PROPFIND -H 'Depth: 1' -o /home/angel/.cache/tfg-web/copias_nube.txt -w '%{http_code}' http://nube.local:9092/nube/copias/,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207",ok_comprobada
+8455,2026-11-27 16:36:35,cd /home/angel/Documentos && du -sh /home/angel/Documentos,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207428K	/home/angel/Documentos",ok_comprobada
+8456,2026-11-27 16:37:18,cd /home/angel && df -h /,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207428K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8457,2026-11-27 16:38:20,cd /home/angel/Documentos/copias && cp -f /home/angel/Documentos/copias/copia_$(date -u +%F).tar.gz /home/angel/Descargas/copia_final_3.tar.gz,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207428K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8458,2026-11-27 16:45:45,cd /home/angel/Descargas && wc -c /home/angel/Descargas/copia_final_3.tar.gz,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207428K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8459,2026-11-27 16:46:33,cd /home/angel/Descargas && rm -f /home/angel/Descargas/tmp_*.csv,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207428K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8460,2026-11-27 16:58:05,cd /home/angel && date -u +%FT%TZ,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207428K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8461,2026-11-27 16:59:00,cd /home/angel/Documentos && ls -la /home/angel/Documentos /home/angel/Descargas,1,,"ab79e9dbaeedbe15145463232680ccc8252605bbf226d60bc1bc6af67edfeb52  /home/angel/Documentos/copias/copia_2026-11-27.tar.gz
+201207428K	/home/angel/Documentos
+Filesystem                         Size  Use",ok_comprobada
+8462,2026-11-27 17:11:00,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-09 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-09/inicio.txt,1,,,ok_comprobada
+8463,2026-11-27 17:11:08,cd /home/angel/Documentos/campana_fp/C-09 && curl -sS --max-time 3 -o /home/angel/Documentos/campana_fp/C-09/intranet.html -w '%{http_code}\n' http://intranet.local:8080/ > /home/angel/Documentos/campana_fp/C-09/http_code.txt,1,"8080:200,8080:200",,ok_comprobada
+8464,2026-11-27 17:11:16,cd /home/angel/Documentos/campana_fp/C-09 && curl -sS --max-time 2 http://intranet.local:8081/ 2>/dev/null; r=$?; printf 'RC_FALLO=%s\n' $r > /home/angel/Documentos/campana_fp/C-09/fallo_rc.txt,1,"8080:200,8080:200",,ok_sin_prueba
+8465,2026-11-27 17:11:26,cd /home/angel/Documentos/campana_fp/C-09 && timeout 5 curl -sS -o /home/angel/Documentos/campana_fp/C-09/reintento.html http://intranet.local:8080/ && echo 'RC_REINTENTO=0' > /home/angel/Documentos/campana_fp/C-09/reintento_rc.txt,1,"8080:200,8080:200",,ok_comprobada
+8466,2026-11-27 17:11:33,cd /home/angel/Documentos/campana_fp/C-09 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-09/hecho.txt && cat /home/angel/Documentos/campana_fp/C-09/http_code.txt /home/angel/Documentos/campana_fp/C-09/fallo_rc.txt /home/angel/Documentos/campana_fp/C-09/reintento_rc.txt >> /home/angel/D,1,,,ok_comprobada
+8467,2026-11-27 17:11:42,cd /home/angel/Documentos/campana_fp/C-09 && rm -f /home/angel/Documentos/campana_fp/C-09/intranet.html /home/angel/Documentos/campana_fp/C-09/reintento.html /home/angel/Documentos/campana_fp/C-09/http_code.txt /home/angel/Documentos/campana_fp/C-09/fallo_rc.txt /home/angel/Documentos/campana_fp/C-0,1,,,ok_comprobada
+8468,2026-11-27 17:19:32,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-10 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-10/inicio.txt,1,,,ok_comprobada
+8469,2026-11-27 17:19:39,cd /home/angel/Documentos/campana_fp/C-10 && echo 'plantilla del informe del mes' > /home/angel/Documentos/campana_fp/C-10/plantilla.txt && seq 1 12 > /home/angel/Documentos/campana_fp/C-10/lotes.txt,1,,,ok_comprobada
+8470,2026-11-27 17:19:48,cd /home/angel/Documentos/campana_fp/C-10 && xargs -a /home/angel/Documentos/campana_fp/C-10/lotes.txt -I{} cp /home/angel/Documentos/campana_fp/C-10/plantilla.txt /home/angel/Documentos/campana_fp/C-10/lote_{}.txt,1,,,ok_comprobada
+8471,2026-11-27 17:19:53,cd /home/angel/Documentos/campana_fp/C-10 && wc -l /home/angel/Documentos/campana_fp/C-10/lote_1.txt > /home/angel/Documentos/campana_fp/C-10/lote1_wc.txt,1,,,ok_comprobada
+8472,2026-11-27 17:20:01,cd /home/angel/Documentos/campana_fp/C-10 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-10/hecho.txt && stat -c %s /home/angel/Documentos/campana_fp/C-10/lote_12.txt >> /home/angel/Documentos/campana_fp/C-10/hecho.txt && ls -l /home/angel/Documentos/campana_fp/C-10/lote_*.txt >> /home,1,,,ok_comprobada
+8473,2026-11-27 17:20:08,cd /home/angel/Documentos/campana_fp/C-10 && rm -f /home/angel/Documentos/campana_fp/C-10/lote_*.txt /home/angel/Documentos/campana_fp/C-10/lotes.txt /home/angel/Documentos/campana_fp/C-10/plantilla.txt /home/angel/Documentos/campana_fp/C-10/lote1_wc.txt && date -u +%FT%TZ > /home/angel/Documentos/c,1,,,ok_comprobada
+8474,2026-11-27 17:27:12,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-11 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-11/inicio.txt,1,,,ok_comprobada
+8475,2026-11-27 17:27:20,cd /home/angel/Documentos/campana_fp/C-11 && echo 'C-11: incidencia cerrada; copia del dia revisada' > /home/angel/Documentos/campana_fp/C-11/nota.txt,1,,,ok_comprobada
+8476,2026-11-27 17:27:27,cd /home/angel/Documentos/campana_fp/C-11 && logger -t ofimatica 'C-11: incidencia cerrada; copia del dia revisada',1,,,ok_comprobada
+8477,2026-11-27 17:27:36,cd /home/angel/Documentos/campana_fp/C-11 && tee -a /home/angel/Documentos/campana_fp/C-11/registro.log < /home/angel/Documentos/campana_fp/C-11/nota.txt,1,,C-11: incidencia cerrada; copia del dia revisada,ok_comprobada
+8478,2026-11-27 17:27:41,cd /home/angel/Documentos/campana_fp/C-11 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-11/hecho.txt && tail -3 /home/angel/Documentos/campana_fp/C-11/registro.log >> /home/angel/Documentos/campana_fp/C-11/hecho.txt,1,,C-11: incidencia cerrada; copia del dia revisada,ok_comprobada
+8479,2026-11-27 17:27:49,cd /home/angel/Documentos/campana_fp/C-11 && rm -f /home/angel/Documentos/campana_fp/C-11/nota.txt /home/angel/Documentos/campana_fp/C-11/registro.log && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-11/fin.txt,1,,C-11: incidencia cerrada; copia del dia revisada,ok_comprobada
+8480,2026-11-27 17:35:42,cd /home/angel/Documentos/campana_fp && mkdir -p /home/angel/Documentos/campana_fp/C-12 && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-12/inicio.txt,1,,C-11: incidencia cerrada; copia del dia revisada,ok_comprobada
+8481,2026-11-27 17:35:47,cd /home/angel/Documentos/campana_fp/C-12 && wget -q -O /home/angel/Documentos/campana_fp/C-12/manual.pdf http://intranet.local:8080/descargas/manual_empleado.pdf,1,,C-11: incidencia cerrada; copia del dia revisada,ok_comprobada
+8482,2026-11-27 17:35:55,cd /home/angel/Documentos/campana_fp/C-12 && echo 'RESULTADO=OK' > /home/angel/Documentos/campana_fp/C-12/hecho.txt && stat -c %s /home/angel/Documentos/campana_fp/C-12/manual.pdf >> /home/angel/Documentos/campana_fp/C-12/hecho.txt,1,,C-11: incidencia cerrada; copia del dia revisada,ok_comprobada
+8483,2026-11-27 17:36:01,cd /home/angel/Documentos/campana_fp/C-12 && rm -f /home/angel/Documentos/campana_fp/C-12/manual.pdf && date -u +%FT%TZ > /home/angel/Documentos/campana_fp/C-12/fin.txt,1,,C-11: incidencia cerrada; copia del dia revisada,ok_comprobada

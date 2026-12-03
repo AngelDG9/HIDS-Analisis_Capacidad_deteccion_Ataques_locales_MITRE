@@ -64,23 +64,32 @@ def es_error_programado(cmd):
     return "errores.log" in (cmd or "").lower()
 
 
+def puertos_web(cmd):
+    """Servicios del PC a los que va la orden (8080 web, 9090 receptor, 9092 nube WebDAV)."""
+    return sorted(set(re.findall(r"\.local:(8080|9090|9092)", cmd or "")))
+
+
 def clasificar(accion, procesos, web):
-    """Funcion pura. accion: dict(t, command, result). procesos: [(t, cmdline_normalizada)]. web: [(t, codigo)]."""
+    """Funcion pura. accion: dict(t, command, result). procesos: [(t, cmdline_normalizada)]. web: [(t, puerto, codigo)]
+    (codigo HTTP para la web; `rx` = el receptor anoto la peticion)."""
     t, cmd = accion["t"], accion["command"]
     k = clave(cmd)
     visto = any(abs(tp - t) <= VENT_S and k and k in cl for tp, cl in procesos)
-    w = [c for tw, c in web if abs(tw - t) <= VENT_S] if es_web(cmd) else []
+    cerca = [(p, c) for tw, p, c in web if abs(tw - t) <= VENT_S] if es_web(cmd) else []
     if not visto:
         res = "no_visto"
     elif es_error_programado(cmd):
         res = "error_programado"
     elif es_web(cmd):
-        # prueba del efecto: respuesta 2xx del PC (registro web) o el codigo 2xx que curl escribe y GHOSTS guarda (WebDAV: 201/207)
-        ok_web = any(c.startswith("2") for c in w) or re.search(r"(^|\D)2\d\d($|\D)", accion.get("result") or "")
-        res = "ok_comprobada" if ok_web else "ok_sin_prueba"
+        # prueba del efecto: CADA servicio al que va la orden anoto la peticion (web: codigo 2xx) o curl escribio un codigo 2xx
+        # que GHOSTS guardo (WebDAV PROPFIND: 207; el receptor no lo anota)
+        por_puerto = all(any(p == q and (c == "rx" or c.startswith("2")) for p, c in cerca) for q in puertos_web(cmd))
+        en_salida = re.search(r"(^|\D)2\d\d($|\D)", accion.get("result") or "")
+        res = "ok_comprobada" if (puertos_web(cmd) and por_puerto) or en_salida else "ok_sin_prueba"
     else:
         res = "ok_comprobada"
-    return {"proceso_visto": int(visto), "web": ",".join(w), "salida": (accion.get("result") or "").strip()[:200], "resultado": res}
+    return {"proceso_visto": int(visto), "web": ",".join("%s:%s" % pc for pc in cerca), "salida": (accion.get("result") or "").strip()[:200],
+            "resultado": res}
 
 
 def leer_acciones(p, t0, t1):
@@ -109,14 +118,27 @@ def leer_sysmon(p, t0, t1):
     return out
 
 
-def leer_web(p, t0, t1):
+def leer_web(rutas, t0, t1):
+    """[(t, puerto, codigo)] de las peticiones de la victima: `web_access.log` (8080, con codigo), `sink_http.log` (9090) y
+    `sink_webdav.log` (9092) (estos dos solo anotan lo que reciben: codigo `rx`)."""
+    if isinstance(rutas, str):
+        rutas = [rutas]
     out = []
-    for l in open(p, encoding="utf-8", errors="replace"):
-        m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) (\S+) \"[^\"]*\" (\d{3})", l)
-        if m and m.group(2) == IP_VICTIMA:
+    for p in rutas:
+        if not os.path.isfile(p):
+            continue
+        for l in open(p, encoding="utf-8", errors="replace"):
+            m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) (\S+) \"[^\"]*\" (\d{3})", l)
+            if m and m.group(2) == IP_VICTIMA:
+                puerto, cod = "8080", m.group(3)
+            else:
+                m = re.match(r"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ) \S+ \S+ from=(\S+)", l)
+                if not (m and m.group(2) == IP_VICTIMA):
+                    continue
+                puerto, cod = ("9092" if "webdav" in os.path.basename(p).lower() else "9090"), "rx"
             t = iso(m.group(1))
             if t0 - 300 <= t <= t1 + 300:
-                out.append((t, m.group(3)))
+                out.append((t, puerto, cod))
     return out
 
 
@@ -124,7 +146,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--acciones", required=True)
     ap.add_argument("--sysmon", required=True)
-    ap.add_argument("--web", required=True)
+    ap.add_argument("--web", action="append", required=True, help="web_access.log, sink_http.log, sink_webdav.log (repetible)")
     ap.add_argument("--t0", required=True)
     ap.add_argument("--t1", required=True)
     ap.add_argument("--salida", required=True)

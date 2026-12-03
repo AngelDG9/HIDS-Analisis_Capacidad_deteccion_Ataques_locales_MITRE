@@ -21,7 +21,7 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 4. **Memoria** (en el repositorio no hay todavía ningún texto). Con ella: gráficas, Excel de resultados (faltan Windows y Velociraptor, y el programa que exporta usa tablas antiguas) y completar la hoja de requisitos.
 
 ## Pendiente suelto
-- [ ] Comprobar que las acciones de las 72 h normales **funcionaron**: **Windows (Wazuh) hecho** (502 de 502 registradas se ejecutaron; [registro](_fases/velociraptor-windows-legit/plan.md)); faltan Linux (Wazuh y Velociraptor).
+- [x] Comprobar que las acciones de las 72 h normales **funcionaron**: hecho para las tres ventanas grabadas (ninguna acción registrada sin ejecutar; en Wazuh Windows 2 de 504 no se lanzaron): [registro](_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución).
 - [ ] Comparar Wazuh y Velociraptor en **lo mismo** (visibilidad contra visibilidad, desde el crudo guardado).
 - [ ] **Revisar tú una muestra de juicios** de los evaluadores automáticos: [`_fases/repetir-windows/revision_humana.md`](_fases/repetir-windows/revision_humana.md) (30 casos, con casillas).
 - [x] **Copia externa:** crudo en pendrive (32 GB + campaña de Velociraptor Windows, 19 GB, verificada) pero **sin las máquinas virtuales** (107 GB, no caben): [`docs/datos.md`](docs/datos.md#copias).

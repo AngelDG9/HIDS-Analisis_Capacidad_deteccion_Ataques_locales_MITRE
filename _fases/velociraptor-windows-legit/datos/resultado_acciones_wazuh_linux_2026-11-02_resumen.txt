@@ -1,0 +1,4 @@
+acciones=504 (Linux) en [2026-11-02T00:00:00Z, 2026-11-05T00:00:00Z)
+por dia: {'2026-11-02': 163, '2026-11-03': 178, '2026-11-04': 163}
+resultado: {'ok_comprobada': 442, 'error_programado': 60, 'ok_sin_prueba': 2}
+EXECVE bash -c leidos=504; peticiones web de la victima=64
