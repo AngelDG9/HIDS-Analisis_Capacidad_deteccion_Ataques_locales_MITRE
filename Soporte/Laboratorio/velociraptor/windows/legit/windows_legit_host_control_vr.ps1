@@ -380,7 +380,23 @@ function Test-ManifiestoEsperado {
   # devuelve SKIP declarado (no se inventa una huella).
   if (-not (Test-Path $ManEsp)) { return @{ ok = $true; skip = $true; esp = ''; act = ''; detalle = "sin $ManEsp" } }
   $esp = ''
-  try { $esp = [string](Get-Content -Raw -LiteralPath $ManEsp | ConvertFrom-Json).MANIFEST_SHA256 } catch { }
+  # VR (3-dic, ensayo nocturno): el sello de Wazuh lleva SUS fechas en recetas\bloques_windows.env y
+  # recetas\calendario_windows.json; Velociraptor despliega las suyas (carpeta legit\recetas). Lo esperado es
+  # el sello de Wazuh con SOLO esas dos entradas cambiadas por la huella de los ficheros del HOST que se
+  # despliegan; todo lo demas (293 entradas: cliente, recetas w1-w3, guiones, tareas, hosts) debe coincidir.
+  # Mismo calculo que `verificar_windows.ps1 -Manifiesto` (comprobado: reproduce 77a8eb... del sello).
+  try {
+    $sello = Get-Content -Raw -LiteralPath $ManEsp | ConvertFrom-Json
+    $vrF = @{}
+    foreach ($f in @('bloques_windows.env', 'calendario_windows.json')) {
+      $vrF["c:\users\angel\ghosts-client\recetas\$f"] = (Get-FileHash -LiteralPath (Join-Path $Recetas $f) -Algorithm SHA256).Hash.ToLower()
+    }
+    $lineas = @($sello.ficheros | ForEach-Object {
+        $k = $_.ruta.ToLower(); $s = if ($vrF.ContainsKey($k)) { $vrF[$k] } else { $_.sha256 }
+        [pscustomobject]@{ ruta = $_.ruta; sha = $s } } | Sort-Object { $_.ruta.ToLower() } | ForEach-Object { "$($_.ruta.ToLower())`t$($_.sha)" })
+    $esp = [System.BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash(
+        [System.Text.Encoding]::UTF8.GetBytes(($lineas -join "`n")))).Replace('-', '').ToLower()
+  } catch { $esp = '' }
   $man = Invoke-Remote "powershell -NoProfile -ExecutionPolicy Bypass -File `"$RVerif`" -Manifiesto" -PermitirFallo
   $act = if ($man -match 'MANIFEST_SHA256=([0-9a-f]{64})') { $Matches[1] } else { '' }
   $ok = ([bool]$esp -and $act -eq $esp)
