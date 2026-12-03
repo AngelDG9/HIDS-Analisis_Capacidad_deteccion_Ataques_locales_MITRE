@@ -120,6 +120,50 @@ def wazuh_archives(ruta, t_ini, t_fin, ventana=""):
                 yield e
 
 
+SYSMON = "Microsoft-Windows-Sysmon/Operational"
+
+
+def _iso_etw(s):
+    return iso_a_epoch((s or "").replace("‎", "").replace("‏", ""))
+
+
+def etw_a_sysmon(fila, sensor, guid_de, ventana=""):
+    """Funcion pura. Traduccion DECLARADA del ojo propio de Velociraptor (ETW) al esquema de Sysmon que esperan las reglas:
+      KernelFile  CreateNewFile -> Sysmon 11 (fichero creado) · NameDelete -> Sysmon 26 (fichero borrado)
+      KernelNetwork ConnectionAttempted -> Sysmon 3 saliente · ConnectionAccepted -> Sysmon 3 entrante
+      DNS -> Sysmon 22 (consulta DNS)
+    `guid_de(pid, t)` da el ProcessGuid del proceso (del Sysmon 1 de los .evtx de la misma ventana) o ''. None si no aplica."""
+    tipo = fila.get("EventType")
+    pi = fila.get("ProcInfo") or {}
+    ed = fila.get("EventData") or {}
+    if sensor == "Windows.ETW.DNS":
+        t = _iso_etw(fila.get("EventTime"))
+        eid, datos = 22, {"QueryName": fila.get("Query", ""), "QueryStatus": "0", "QueryResults": fila.get("Answer", "") or "",
+                          "Image": (fila.get("Process") or {}).get("Exe", "") if isinstance(fila.get("Process"), dict) else ""}
+        pid = ""
+    else:
+        t = _iso_etw((fila.get("_System") or {}).get("TimeStamp"))
+        pid = str(pi.get("Pid", ""))
+        comun = {"Image": pi.get("Exe", ""), "User": pi.get("Username", ""), "ProcessId": pid}
+        if sensor == "Windows.ETW.KernelFile" and tipo in ("CreateNewFile", "NameDelete"):
+            eid = 11 if tipo == "CreateNewFile" else 26
+            datos = dict(comun, TargetFilename=ed.get("FileName", ""))
+        elif sensor == "Windows.ETW.KernelNetwork" and tipo in ("ConnectionAttempted", "ConnectionAccepted"):
+            sal = tipo == "ConnectionAttempted"
+            datos = dict(comun, Protocol="tcp", Initiated="true" if sal else "false",
+                         SourceIp=ed.get("saddr", "") if sal else ed.get("daddr", ""), SourcePort=ed.get("sport", "") if sal else ed.get("dport", ""),
+                         DestinationIp=ed.get("daddr", "") if sal else ed.get("saddr", ""),
+                         DestinationPort=ed.get("dport", "") if sal else ed.get("sport", ""), DestinationIsIpv6="false")
+            eid = 3
+        else:
+            return None
+    datos.update(RuleName="-", UtcTime=dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f")[:23],
+                 ProcessGuid=guid_de(pid, t) if pid else "")
+    e = evento_comun(eid, SYSMON, "", "Microsoft-Windows-Sysmon", t, datos, "velociraptor_etw", ventana, pid)
+    e["_ojo"] = "etw"
+    return e
+
+
 def vr_evtx(carpeta_gz, t_ini, t_fin, tmp, ventana=""):
     """Eventos comunes de los .evtx subidos por Velociraptor (gz) en [t_ini, t_fin]."""
     os.makedirs(tmp, exist_ok=True)

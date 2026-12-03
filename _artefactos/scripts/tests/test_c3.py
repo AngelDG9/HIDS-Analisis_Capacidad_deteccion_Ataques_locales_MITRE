@@ -85,3 +85,18 @@ def test_arbol_linux_por_pid_y_tiempo():
     raro = {"ProcessId": "80", "_t": 800, "Image": "/usr/bin/xyz", "CommandLine": "xyz --algo-que-no-esta-en-ningun-sitio"}
     a.p["80"] = [(800.0, "79", "/usr/bin/xyz", raro["CommandLine"])]
     assert a.origen(raro) == "sin_arbol"
+
+
+def test_etw_a_sysmon():
+    fila = {"EventType": "CreateNewFile", "_System": {"TimeStamp": "2026-12-02T13:13:24.2286253Z"},
+            "ProcInfo": {"Pid": "1444", "Exe": r"C:\x\a.exe", "Username": "u"}, "EventData": {"FileName": r"C:\t\f.txt"}}
+    e = E.etw_a_sysmon(fila, "Windows.ETW.KernelFile", lambda pid, t: "G-" + pid, "ATA001_iter1")
+    assert e["System"]["EventID"]["Value"] == 11 and e["System"]["Channel"] == E.SYSMON
+    assert e["EventData"]["TargetFilename"] == r"C:\t\f.txt" and e["EventData"]["ProcessGuid"] == "G-1444" and e["_ojo"] == "etw"
+    red = {"EventType": "ConnectionAttempted", "_System": {"TimeStamp": "2026-12-02T13:13:24Z"}, "ProcInfo": {"Pid": "7", "Exe": "c.exe"},
+           "EventData": {"saddr": "10.0.0.2", "sport": "5000", "daddr": "10.0.0.1", "dport": "9090"}}
+    r = E.etw_a_sysmon(red, "Windows.ETW.KernelNetwork", lambda pid, t: "", "x")
+    assert r["System"]["EventID"]["Value"] == 3 and r["EventData"]["DestinationPort"] == "9090" and r["EventData"]["Initiated"] == "true"
+    dns = {"EventTime": "2026-12-02T13:13:32.4338824Z", "Query": "x.tfg.invalid", "Answer": "", "Process": None}
+    assert E.etw_a_sysmon(dns, "Windows.ETW.DNS", lambda p, t: "", "x")["EventData"]["QueryName"] == "x.tfg.invalid"
+    assert E.etw_a_sysmon({"EventType": "FileOpen", "_System": {"TimeStamp": "2026-12-02T13:13:24Z"}}, "Windows.ETW.KernelFile", lambda p, t: "") is None

@@ -42,7 +42,8 @@ INVENTARIO = r"D:\TFG-VMs\c3\inventario_reglas.json"
 CONJUNTOS = ("S1_sigma_core", "S2_sigma_threat_hunting", "S3_hayabusa")
 NIVEL = {"informational": 0, "low": 3, "medium": 7, "high": 10, "critical": 12}
 UMBRALES = {"low+": 3, "medium+": 7, "high+": 10}
-FUENTES = ("wazuh", "velociraptor")
+# velociraptor_etw = los .evtx de Velociraptor MAS su ojo propio (ETW traducido al esquema de Sysmon, c3_eventos.etw_a_sysmon)
+FUENTES = ("wazuh", "velociraptor", "velociraptor_etw")
 MARGEN_FIN = X.MARGEN_FIN
 
 
@@ -55,7 +56,7 @@ def ventanas():
 
 
 def tiempos(fuente, tag):
-    if fuente == "velociraptor":
+    if fuente in ("velociraptor", "velociraptor_etw"):
         lj = json.load(open(os.path.join(VR_OUT, "Logs", tag, "lanzamiento.json"), encoding="utf-8"))
         return ep(lj["t0"]), ep(lj["t1"])
     out, _ = WAZUH["v4" if tag.split("_")[0] in REPETIDOS_V4 else "v2"]
@@ -99,7 +100,9 @@ def f_eventos(d):
                 t0, t1 = tiempos(fuente, tag)
                 dst = os.path.join(raw, "%s_archives_002.jsonl.gz" % tag)
                 n = 0
-                if fuente == "wazuh":
+                if fuente == "velociraptor_etw":
+                    n = _eventos_etw(d, tag, t0, t1, dst, fe)
+                elif fuente == "wazuh":
                     _, wraw = WAZUH["v4" if tag.split("_")[0] in REPETIDOS_V4 else "v2"]
                     org = os.path.join(wraw, "%s_archives_002.jsonl.gz" % tag)
                     # copia con los valores de `data.win.eventdata` DESESCAPADOS (igual que ve el motor); misma linea por linea
@@ -132,6 +135,49 @@ def f_eventos(d):
                 n_total += n
                 print(fuente, tag, n, flush=True)
         print("FUENTE", fuente, "eventos", n_total, flush=True)
+
+
+_EVTX_VR = None
+
+
+def _eventos_etw(d, tag, t0, t1, dst, fe):
+    """Eventos de la ventana: los del .evtx de Velociraptor (ya convertidos) + los de ETW traducidos a Sysmon."""
+    global _EVTX_VR
+    if _EVTX_VR is None:
+        _EVTX_VR = collections.defaultdict(list)
+        for l in open(os.path.join(d, "eventos_velociraptor.jsonl"), encoding="utf-8"):
+            e = json.loads(l)
+            _EVTX_VR[e["_ventana"]].append(e)
+    evtx = sorted(_EVTX_VR.get(tag, []), key=lambda e: e["_ref"])
+    procs = collections.defaultdict(list)            # pid -> [(t, guid)] de los inicios de proceso de Sysmon
+    for e in evtx:
+        if e["System"]["EventID"]["Value"] == 1 and "Sysmon" in e["System"]["Channel"]:
+            procs[str(e["EventData"].get("ProcessId", ""))].append((e["System"]["TimeCreated"]["SystemTime"], e["EventData"].get("ProcessGuid", "")))
+
+    def guid_de(pid, t):
+        c = [x for x in procs.get(str(pid), []) if x[0] <= t + 2]
+        return max(c)[1] if c else ""
+    sinteticos = []
+    for sensor in ("Windows.ETW.KernelFile", "Windows.ETW.KernelNetwork", "Windows.ETW.DNS"):
+        p = os.path.join(VR_RAW, tag, sensor + ".jsonl.gz")
+        if not os.path.isfile(p):
+            continue
+        with gzip.open(p, "rt", encoding="utf-8", errors="replace") as fh:
+            for l in fh:
+                try:
+                    e = E.etw_a_sysmon(json.loads(l), sensor, guid_de, tag)
+                except (ValueError, TypeError):
+                    continue
+                if e and t0 - 60 <= e["System"]["TimeCreated"]["SystemTime"] <= t1 + 120:
+                    sinteticos.append(e)
+    n = 0
+    with gzip.GzipFile(dst, "wb", mtime=0) as gz:
+        for i, e in enumerate(evtx + sinteticos):
+            e = dict(e, _ref=i, _fuente="velociraptor_etw")
+            gz.write((json.dumps(E.a_archivo_wazuh(e), ensure_ascii=False) + "\n").encode("utf-8"))
+            fe.write(json.dumps(e, ensure_ascii=False) + "\n")
+            n += 1
+    return n
 
 
 # ------------------------------------------------------------------ fase sigma
@@ -326,7 +372,7 @@ def main(argv=None):
     ap.add_argument("--fase", required=True, choices=("eventos", "sigma", "rastro", "contar"))
     ap.add_argument("--dir", required=True)
     ap.add_argument("--datos", default="")
-    ap.add_argument("--solo", default=None, choices=("wazuh", "velociraptor"))
+    ap.add_argument("--solo", default=None, choices=("wazuh", "velociraptor", "velociraptor_etw"))
     a = ap.parse_args(argv)
     global SOLO
     SOLO = a.solo

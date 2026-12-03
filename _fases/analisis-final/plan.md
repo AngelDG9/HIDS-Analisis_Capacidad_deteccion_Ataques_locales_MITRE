@@ -1,0 +1,30 @@
+---
+nombre: analisis-final — tablas comparativas Wazuh ↔ Velociraptor y Linux ↔ Windows para la memoria
+version: 1
+fecha: 2026-12-03
+estado: PLAN (el usuario quiere la parte técnica terminada la semana del 7-dic y empezar la memoria después)
+depende_de: _fases/recuento-wazuh, _fases/repetir-windows (Wazuh C1 vigente, v4) · _fases/velociraptor-windows (campaña y visibilidad Windows) · _fases/reglas-externas (C3) · _fases/velociraptor-windows-legit (72 h que faltan)
+---
+
+# Análisis final
+
+## 1. Qué produce
+Un único sitio con **todas las cifras comparables**, sacadas por programa de los datos vigentes, y las gráficas para la memoria:
+| # | Pieza | Estado de los datos |
+|---|---|---|
+| A1 | **Visibilidad en Linux** con la misma «verdad común» que Windows (huellas de los dos evaluadores, `senales_evaluador*.csv`, que ya cubren los guiones de Linux) buscadas en Wazuh (`archives`: auditd) y en Velociraptor (auditd subido y EBPF) | falta: los lectores de Linux en `visibilidad_comun.py` |
+| A2 | **Visibilidad en Windows** completa (108 ventanas) | hecho (`_fases/velociraptor-windows/RESULTADO.md`) |
+| A3 | **Detección**: Wazuh C1 (de fábrica, v4) y C3 (reglas externas) de los dos HIDS; tres lecturas y variante alta | hecho (`Hojas/*_v4`, `_fases/reglas-externas/datos/`) |
+| A4 | **Falsas alarmas** de las 72 h: Wazuh C1 (T3), C3 de las cuatro combinaciones | falta Velociraptor Windows (7–10 dic) |
+| A5 | **Por técnica y táctica de MITRE**: qué combinación ve/detecta cada técnica | por hacer (programa) |
+| A6 | **Coste**: volumen de datos por hora, ruido propio del HIDS (efecto del observador), recursos | parcial (medidas sueltas en cada bloque) |
+| A7 | **Tabla maestra** (CSV y hoja de cálculo) + gráficas | por hacer; `exportar_excel.py` usa tablas v1: se escribe uno nuevo sin tocar el viejo |
+
+## 2. Reglas
+- Cada cifra sale de un programa que lee los ficheros vigentes (los de `docs/datos.md`); nada se copia a mano.
+- Comparaciones **por caso y por técnica**, nunca solo totales (los totales Linux/Windows dependen de cómo están escritos los ataques).
+- Lo que falte (Velociraptor Windows normal) queda marcado «pendiente» y se rellena con una orden cuando exista.
+- Límites declarados en la propia tabla (evaluadores = misma IA; escalas de nivel distintas; atribución de falsas alarmas aproximada).
+
+## 3. Orden
+A1 (lo único que necesita código nuevo de lectura) → A5 → A6 → A7 → al terminar la ventana de Velociraptor Windows, A4 y regenerar todo.
