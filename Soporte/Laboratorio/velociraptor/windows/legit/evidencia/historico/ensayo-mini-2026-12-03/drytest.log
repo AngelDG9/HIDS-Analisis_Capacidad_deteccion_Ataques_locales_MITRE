@@ -1,0 +1,14 @@
+﻿=== DRYTEST 2026-12-03T09:26:11Z host=DESKTOP-OIOLOPO vm_windows=off fases=prep ===
+DRYTEST FASE=prep
+  G-W1 OK TFG-Baseline-* activas=0 (total=0)
+  G-W2 OK snapshots=11 (incluye lab-listo-vr-windows-legit)
+  G-W3 OK D_libre_gb=553.4 min=60
+  G-W4 OK check=True espejo=True sha=41d6ea7a9f2a/ed1734dc96a6/0dfce1b2ac09 recetas_vr_identicas=True
+  G-W5 SKIP VM apagada (no evaluable)
+  G-W6 SKIP VM apagada (no evaluable)
+  G-W7 OK tabla_vr=[TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS]
+  G-W9 SKIP VM apagada (no evaluable)
+  G-W10 SKIP VM apagada (no evaluable)
+  G-W12 OK ram_libre_mb=11997 min=1500 wu=Running/Manual pausa_host=[NoAutoUpdate=1 NoAutoReboot=1] [info: wuauserv en marcha; la politica lo neutraliza]
+DRYTEST prep PASS_CON_SKIP (ok=6 fallos=0 skip=4)
+DRYTEST_RESULT=PASS

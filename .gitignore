@@ -71,3 +71,7 @@ Soporte/Laboratorio/windows/legit/evidencia/heartbeat_sink.stdout.log
 Soporte/Laboratorio/windows/legit/evidencia/heartbeat_sink.stderr.log
 Soporte/Laboratorio/windows/legit/evidencia/heartbeat_sink.stdin.log
 Soporte/Laboratorio/windows/legit/evidencia/heartbeat_sink_ctl.log
+# Excepción velociraptor-windows-legit (3-dic): la evidencia de la ventana de 72 h de Velociraptor en Windows (control, vigilancia,
+# latido y ensayos) SÍ se versiona, igual que la de Wazuh.
+!Soporte/Laboratorio/velociraptor/windows/legit/evidencia/
+!Soporte/Laboratorio/velociraptor/windows/legit/evidencia/**/*.log

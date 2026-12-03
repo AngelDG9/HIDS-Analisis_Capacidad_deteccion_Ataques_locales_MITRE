@@ -1,0 +1,7 @@
+﻿[2026-12-03T09:37:45Z] suspension del PC bloqueada mientras corra el watch_loop (SetThreadExecutionState)
+[2026-12-03T09:37:45Z] watch_loop arranca: t0=2026-12-03T09:45:00Z t1=2026-12-03T11:45:00Z intervalo_s=1800 ticks=4 min_ok=1 control=D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\windows_legit_host_control_vr.ps1
+[2026-12-03T09:45:03Z] tick 0/4 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=7 KA_PID=6872 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-03T10:15:02Z] tick 1/4 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=13 KA_PID=6872 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-03T10:45:02Z] tick 2/4 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=19 KA_PID=6872 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-03T11:15:02Z] tick 3/4 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=25 KA_PID=6872 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-03T11:15:02Z] watch_loop FIN: esperados=4 ejecutados=4 saltados=0 alarmas=0 veredicto=OK

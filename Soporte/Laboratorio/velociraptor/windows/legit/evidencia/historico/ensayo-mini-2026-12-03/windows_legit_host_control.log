@@ -1,0 +1,31 @@
+﻿[2026-12-03T09:26:21Z] [prep] prep: gate de sellos Windows OK (C8)
+[2026-12-03T09:26:21Z] [prep] prep: gate Defender/sesion NO EVALUABLE en entrada (sin salida de verificar_windows.ps1)
+[2026-12-03T09:26:23Z] [prep] firewall: TFG-hb-9095 creada y verificada (enabled=True dir=Inbound action=Allow proto=TCP puerto=9095 remoto=192.168.65.0/255.255.255.0)
+[2026-12-03T09:26:25Z] [prep] test-sink: inicio
+[2026-12-03T09:26:25Z] [prep] test-sink: conectado
+[2026-12-03T09:26:25Z] [prep] test-sink: escrito
+[2026-12-03T09:26:25Z] [prep] test-sink: leido len=206
+[2026-12-03T09:26:25Z] [prep] prep: sink OK (POST /test ok len=51)
+[2026-12-03T09:26:29Z] [prep] prep: arrancando la "internet local" (start_internet_local.ps1)
+[2026-12-03T09:26:30Z] [prep] prep: pila del host viva (GHOSTS API, PostgreSQL, web 8080, sink 9090, webdav 9092)
+[2026-12-03T09:26:30Z] [prep] prep: revert a snapshot y arranque
+[2026-12-03T09:27:10Z] [prep] prep: heartbeat.seq SEQ_ARCHIVADO
+[2026-12-03T09:27:11Z] [prep] prep: log 'Security' maxSize=536870912 (pedido 536870912)
+[2026-12-03T09:27:12Z] [prep] prep: log 'Microsoft-Windows-Sysmon/Operational' maxSize=268435456 (pedido 268435456)
+[2026-12-03T09:27:13Z] [prep] prep: log 'Microsoft-Windows-PowerShell/Operational' maxSize=134217728 (pedido 134217728)
+[2026-12-03T09:27:13Z] [prep] prep: deploy idempotente
+[2026-12-03T09:28:15Z] [prep] prep: gate Defender/sesion OK (DEFENDER_OFF=1 SESION_ANGEL=1)
+[2026-12-03T09:28:15Z] [prep] prep: lista negra 7.3 OK (0 residuos)
+[2026-12-03T09:28:15Z] [prep] prep: internet local alcanzable desde el invitado (HTTP 200)
+[2026-12-03T09:28:18Z] [prep] prep: manifiesto OK (77a8eba864a3a901157441fad1b444efe51daae4e703c7cc589c5607e413d562)
+[2026-12-03T09:28:18Z] [prep] prep OK (NO armado)
+[2026-12-03T09:36:56Z] [arm] arm: fijando mapa de dias con --t0 2026-12-03
+[2026-12-03T09:37:38Z] [arm] arm: tabla de Velociraptor y cliente verificados (TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS | SERVIDOR=OK CLIENTE_EDAD_S=0 ETW_CRECE=[KernelProcess:+689438 KernelFile:+20493119 KernelNetwork:+0 DNS:+0] RESULT=PASS)
+[2026-12-03T09:37:38Z] [arm] arm: ventana_actual.json escrito (D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\ventana_actual.json)
+[2026-12-03T09:37:38Z] [arm] arm OK
+[2026-12-03T11:47:16Z] [cosecha] cosecha: copiando evidencia del invitado a D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha
+[2026-12-03T11:47:28Z] [cosecha] cosecha: avisos del invitado: AVISO AUSENTE C:\Users\angel\ghosts-client\keepalive.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\recovery.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\client.out.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\stop.flag ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.log ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.conf
+[2026-12-03T11:47:32Z] [cosecha] cosecha OK: D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha (ficheros=32 verificados=32 avisos=6 evtx=5 delta_reloj_s=0.15 manifest=231d4e68e52eac3e1d463f69d15a19cb4ae9b61d727b2b2b796f7b004e3fb874)
+[2026-12-03T11:47:41Z] [crudo] crudo: sello V7 (despues) :: [11:47:41Z] sello despues: D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\sello_despues.json python.exe : Traceback (most recent call last): En D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\window s_legit_host_control_vr.ps1: 1513 Carácter: 13 + $sel = (& $Py $VrPy 'sellar' '--fase' 'despues' 2>&1 | Out-String ... + ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ + CategoryInfo : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException + FullyQualifiedErrorId : NativeCommandError File "D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\_artefactos\scripts\legit_vr_windows.py", line 282, in <module> sys.exit(main()) ~~~~^^ File "D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\_artefactos\scripts\legit_vr_windows.py", line 277, in main return sellar(a.fase) File "D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\_artefactos\scripts\legit_vr_windows.py", line 126, in sellar a = json.load(open(os.path.join(EVID, "sello_antes.json"), encoding="utf-8")) ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ FileNotFoundError: [Errno 2] No such file or directory: 'D:\\TFG\\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MIT RE\\Soporte\\Laboratorio\\velociraptor\\windows\\legit\\evidencia\\sello_antes.json'
+[2026-12-03T11:47:41Z] [crudo] crudo: legit_vr_windows.py cierre -> D:\TFG-VMs\legitimo-vr-windows-2026-12-03\crudo_vr
+[2026-12-03T11:49:58Z] [crudo] crudo OK: crudo_utc=2026-12-03T11:49:58Z t0=2026-12-03T09:45:00Z t1=2026-12-03T11:45:00Z ficheros=93 manifest_sha256=c487edc52e453fed9401ca47edfaf3504dba4c08cf3a67d14a1f9ab9687f9c07
