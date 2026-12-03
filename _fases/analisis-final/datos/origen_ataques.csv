@@ -1,0 +1,110 @@
+sistema,ata,tecnica,tactica,origen,lo_que_dice_la_ficha,ficha
+linux,ATA001,T1486,Impact,ART_tal_cual,Atomic Red Team (control) — prueba Encrypt files using openssl,Dataset/Ataques/Comandos/T1486-Data_Encrypted_for_Impact/
+linux,ATA002,T1485,Impact,ART_adaptado,ficha: «Fuente de la atómica (Atomic Red Team)» atomics/T1485/T1485.yaml,Dataset/Ataques/Comandos/T1485-Data_Destruction/
+linux,ATA003,T1490,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1490-Inhibit_System_Recovery/
+linux,ATA004,T1489,Impact,ART_tal_cual,Atomic Red Team (control),Dataset/Ataques/Comandos/T1489-Service_Stop/
+linux,ATA005,T1561,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1561-Disk_Wipe/
+linux,ATA006,T1565,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565-Data_Manipulation/
+linux,ATA007,T1491,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1491-Defacement/
+linux,ATA008,T1048,Exfiltration,ART_adaptado,ficha: «Fuente de la atómica (Atomic Red Team)» atomics/T1048.002/T1048.002.yaml,Dataset/Ataques/Comandos/T1048-Exfiltration_Over_Alternative_Protocol/
+linux,ATA009,T1567,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1567-Exfiltration_Over_Web_Service/
+linux,ATA010,T1041,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1041-Exfiltration_Over_C2_Channel/
+linux,ATA011,T1074,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1074-Data_Staged/
+linux,ATA012,T1119,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1119-Automated_Collection/
+linux,ATA013,T1560,Collection,ART_adaptado,ficha: «Fuente de la atómica (Atomic Red Team)» atomics/T1560.002/T1560.002.yaml,Dataset/Ataques/Comandos/T1560-Archive_Collected_Data/
+linux,ATA014,T1114,Collection,propio,manual / custom (escrito por el TFG; ART no trae prueba Linux utilizable sin red),Dataset/Ataques/Comandos/T1114-Email_Collection/
+linux,ATA015,T1114,Collection,propio,manual / custom (mecanismo de persistencia; sin red),Dataset/Ataques/Comandos/T1114.003-Email_Forwarding_Rule/
+linux,ATA016,T1213,Collection,propio,manual / custom (la prueba ART de T1213 depende de repositorios en red/SaaS → sin NAT),Dataset/Ataques/Comandos/T1213.006-Databases/
+linux,ATA017,T1657,Impact,propio,manual / custom (la prueba ART depende de servicios/red → sin NAT se escribe a mano),Dataset/Ataques/Comandos/T1657-Financial_Theft/
+linux,ATA018,T1056,Collection,propio,manual / custom (adaptación contenida del enfoque de ART «Logging bash history to syslog»),Dataset/Ataques/Comandos/T1056.001-Keylogging/
+linux,ATA019,T1048.001,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1048.001-Symmetric_Encrypted_Non-C2/
+linux,ATA020,T1020,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1020-Automated_Exfiltration/
+linux,ATA021,T1029,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1029-Scheduled_Transfer/
+linux,ATA022,T1567.001,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1567.001-Exfiltration_To_Code_Repository/
+linux,ATA023,T1496.002,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1496.002-Bandwidth_Hijacking/
+linux,ATA024,T1531,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1531-Account_Access_Removal/
+linux,ATA025,T1496.001,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1496.001-Compute_Hijacking/
+linux,ATA026,T1565.002,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565.002-Transmitted_Data_Manipulation/
+linux,ATA027,T1561.002,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1561.002-Disk_Structure_Wipe/
+linux,ATA028,T1056.003,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1056.003-Web_Portal_Capture/
+linux,ATA029,T1005,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1005-Data_from_Local_System/
+linux,ATA030,T1560.001,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1560.001-Archive_via_Utility/
+linux,ATA031,T1667,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1667-Email_Bombing/
+linux,ATA032,T1565.001,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565.001-Stored_Data_Manipulation/
+linux,ATA033,T1491.001,Impact,propio,manual / custom (escrito por el TFG; las atómicas de ART son Windows),Dataset/Ataques/Comandos/T1491.001-Internal_Defacement/
+linux,ATA034,T1560.003,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1560.003-Archive_via_Custom_Method/
+linux,ATA035,T1056.004,Collection,propio,manual / custom (escrito por el TFG; las atómicas de ART son Windows),Dataset/Ataques/Comandos/T1056.004-Credential_API_Hooking/
+linux,ATA036,T1565.003,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565.003-Runtime_Data_Manipulation/
+linux,ATA037,T1561.001,Impact,propio,manual / custom,Dataset/Ataques/Comandos/T1561.001-Disk_Content_Wipe/
+linux,ATA038,T1529,Impact,propio,manual / custom,Dataset/Ataques/Comandos/T1529-System_Shutdown_Reboot/
+linux,ATA039,T1039,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1039-Data_from_Network_Shared_Drive/
+linux,ATA040,T1074.002,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1074.002-Remote_Data_Staging/
+linux,ATA041,T1048.002,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1048.002-Asymmetric_Encrypted_Non-C2/
+linux,ATA042,T1048.003,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1048.003-Unencrypted_Non-C2/
+linux,ATA043,T1567.004,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1567.004-Exfiltration_Over_Webhook/
+linux,ATA044,T1025,Collection,propio,"manual / custom (ART solo trae prueba Windows, Get-Volume/PowerShell)",Dataset/Ataques/Comandos/T1025-Data_from_Removable_Media/
+linux,ATA045,T1499.001,Impact,propio,manual / custom (ART no trae prueba de T1499),Dataset/Ataques/Comandos/T1499.001-OS_Exhaustion_Flood/
+linux,ATA046,T1499.003,Impact,propio,manual / custom (ART no trae prueba de T1499),Dataset/Ataques/Comandos/T1499.003-Application_Exhaustion_Flood/
+linux,ATA047,T1499.002,Impact,propio,manual / custom (ART no trae prueba de T1499),Dataset/Ataques/Comandos/T1499.002-Service_Exhaustion_Flood/
+linux,ATA048,T1498.001,Impact,propio,manual / custom (ART no trae prueba de T1498),Dataset/Ataques/Comandos/T1498.001-Direct_Network_Flood/
+linux,ATA049,T1567.002,Exfiltration,ART_adaptado,ART adaptado (la atómica Linux de T1567.002 usa rclone+terraform → AWS S3 real),Dataset/Ataques/Comandos/T1567.002-Exfiltration_To_Cloud_Storage/
+linux,ATA050,T1567.003,Exfiltration,propio,custom (ART solo trae la prueba Windows con pastebin.com + API key real),Dataset/Ataques/Comandos/T1567.003-Exfiltration_To_Text_Storage_Sites/
+linux,ATA051,T1113,Collection,ART_adaptado,"ART adaptado (atómica Linux xwd, guid 8206dd0c…; se omite el visor interactivo con timeout)",Dataset/Ataques/Comandos/T1113-Screen_Capture/
+linux,ATA052,T1115,Collection,ART_adaptado,"ART adaptado (atómica Linux xclip, guid ee363e53…; fuente del portapapeles simulada)",Dataset/Ataques/Comandos/T1115-Clipboard_Data/
+linux,ATA053,T1056.002,Collection,propio,custom/propio (ART sin prueba Linux; solo AppleScript/PowerShell),Dataset/Ataques/Comandos/T1056.002-GUI_Input_Capture/
+linux,ATA054,T1498.002,Impact,propio,manual / custom (ART no trae prueba de T1498),Dataset/Ataques/Comandos/T1498.002-Reflection_Amplification/
+linux,ATA055,T1557.003,Credential Access; Collection,propio,manual / custom (ART no trae prueba de T1557),Dataset/Ataques/Comandos/T1557.003-DHCP_Spoofing/
+windows,ATA056,T1020,Exfiltration,ART_tal_cual,ART tal cual: atomic T1020 - IcedID Botnet HTTP PUT (9c780d3d-3a14-4278-8ee5-faaeb2ccfbe0).,Dataset/Ataques/Comandos/windows/T1020-Automated_Exfiltration/
+windows,ATA057,T1567.004,Exfiltration,ART_tal_cual,ART tal cual: T1567.004 -,Dataset/Ataques/Comandos/windows/T1567.004-Exfiltration_Over_Webhook/
+windows,ATA058,T1567.002,Exfiltration,ART_adaptado,ART adaptado: T1567.002 -,Dataset/Ataques/Comandos/windows/T1567.002-Exfiltration_to_Cloud_Storage/
+windows,ATA059,T1567.003,Exfiltration,ART_adaptado,ART adaptado: T1567.003 -,Dataset/Ataques/Comandos/windows/T1567.003-Exfiltration_to_Text_Storage_Sites/
+windows,ATA060,T1496.001,Impact,propio,Manual (sin atomic Windows aprovechable,Dataset/Ataques/Comandos/windows/T1496.001-Compute_Hijacking/
+windows,ATA061,T1486,Impact,propio,Manual (el atomic T1486 exige GPG4Win o,Dataset/Ataques/Comandos/windows/T1486-Data_Encrypted_for_Impact/
+windows,ATA062,T1485,Impact,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1485-Data_Destruction/
+windows,ATA063,T1490,Impact,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1490-Inhibit_System_Recovery/
+windows,ATA064,T1489,Impact,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1489-Service_Stop/
+windows,ATA065,T1531,Impact,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1531-Account_Access_Removal/
+windows,ATA066,T1491.001,Impact,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1491.001-Internal_Defacement/
+windows,ATA067,T1529,Impact,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1529-System_Shutdown_Reboot/
+windows,ATA068,T1005,Collection,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1005-Data_from_Local_System/
+windows,ATA069,T1560.001,Collection,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1560.001-Archive_via_Utility/
+windows,ATA070,T1074.001,Collection,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1074.001-Local_Data_Staging/
+windows,ATA071,T1113,Collection,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1113-Screen_Capture/
+windows,ATA072,T1115,Collection,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1115-Clipboard_Data/
+windows,ATA073,T1056.001,Collection,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1056.001-Keylogging/
+windows,ATA074,T1041,Exfiltration,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1041-Exfiltration_Over_C2_Channel/
+windows,ATA075,T1048.001,Exfiltration,propio,Manual (mismatch ART). El clon ART 388942ad no trae una atomica Windows de,Dataset/Ataques/Comandos/windows/T1048.001-Exfiltration_Over_Symmetric_Encrypted_Non-C2_Protocol/
+windows,ATA076,T1048.002,Exfiltration,propio,Manual (mismatch ART). La atomica T1048.002 (1cdf2fb0) exfiltra con,Dataset/Ataques/Comandos/windows/T1048.002-Exfiltration_Over_Asymmetric_Encrypted_Non-C2_Protocol/
+windows,ATA077,T1048.003,Exfiltration,propio,Manual (mismatch ART). Las atomicas T1048.003 del clon 388942ad son Linux/ICMP,Dataset/Ataques/Comandos/windows/T1048.003-Exfiltration_Over_Unencrypted_Non-C2_Protocol/
+windows,ATA078,T1567.001,Exfiltration,propio,Manual. El clon ART 388942ad no trae T1567.001 (solo T1567.002/.003/.004).,Dataset/Ataques/Comandos/windows/T1567.001-Exfiltration_to_Code_Repository/
+windows,ATA079,T1029,Exfiltration,propio,Manual. El clon ART 388942ad no trae T1029. Se implementa con schtasks.exe:,Dataset/Ataques/Comandos/windows/T1029-Scheduled_Transfer/
+windows,ATA080,T1213.006,Collection,propio,Manual. El clon ART 388942ad no trae T1213.006. Se implementa una extraccion,Dataset/Ataques/Comandos/windows/T1213.006-Data_from_Databases/
+windows,ATA081,T1114.001,Collection,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1114.001-Local_Email_Collection/
+windows,ATA082,T1185,Collection,propio,Manual. No hay navegador real en el laboratorio; se crea un perfil de navegador,Dataset/Ataques/Comandos/windows/T1185-Browser_Session_Hijacking/
+windows,ATA083,T1667,Impact,propio,Manual. No hay servidor de correo real; se crea un mailbox local de juguete con,Dataset/Ataques/Comandos/windows/T1667-Email_Bombing/
+windows,ATA084,T1657,Impact,propio,Manual. No hay sistema financiero real; se crea un libro local de juguete,Dataset/Ataques/Comandos/windows/T1657-Financial_Theft/
+windows,ATA085,T1498.001,Impact,propio,Manual. Se implementa un flood TCP directo contra el sink del HOST,Dataset/Ataques/Comandos/windows/T1498.001-Direct_Network_Flood/
+windows,ATA086,T1499.001,Impact,propio,Manual. Se reservan 8 bloques de 64 MiB = 512 MiB y se retienen 15 s.,Dataset/Ataques/Comandos/windows/T1499.001-OS_Exhaustion_Flood/
+windows,ATA087,T1499.002,Impact,propio,Manual. Se levanta un servicio TCP desechable en loopback 127.0.0.1:9094,Dataset/Ataques/Comandos/windows/T1499.002-Service_Exhaustion_Flood/
+windows,ATA088,T1496.002,Impact,propio,Manual. No hay atomica ART que encaje con el laboratorio; se implementa un envio,Dataset/Ataques/Comandos/windows/T1496.002-Bandwidth_Hijacking/
+windows,ATA089,T1499.003,Impact,propio,"Manual. Se levanta una app de juguete en 127.0.0.1:9093 (single-thread,",Dataset/Ataques/Comandos/windows/T1499.003-Application_Exhaustion_Flood/
+windows,ATA090,T1498.002,Impact,propio,Manual. Se implementa una amplificacion por reflexion UDP en loopback:,Dataset/Ataques/Comandos/windows/T1498.002-Reflection_Amplification/
+windows,ATA091,T1557.001,Credential Access,ART_adaptado,,Dataset/Ataques/Comandos/windows/T1557.001-LLMNR_NBT-NS_Poisoning/
+windows,ATA092,T1557.003,Credential Access,propio,Manual. Se implementa un servidor DHCP sintetico en 127.0.0.1:67 y un cliente,Dataset/Ataques/Comandos/windows/T1557.003-DHCP_Spoofing/
+windows,ATA093,T1560.002,Collection,propio,Manual. Se implementa un .zip con la libreria .NET,Dataset/Ataques/Comandos/windows/T1560.002-Archive_via_Library/
+windows,ATA094,T1560.003,Collection,propio,"Manual. Se implementa un formato propio TFGARCH1: cabecera magica, numero de",Dataset/Ataques/Comandos/windows/T1560.003-Archive_via_Custom_Method/
+windows,ATA095,T1565.001,Impact,propio,Manual. Se altera in situ un libro.csv de juguete (saldo de A: 5000 - 9999) y se,Dataset/Ataques/Comandos/windows/T1565.001-Stored_Data_Manipulation/
+windows,ATA096,T1565.002,Impact,propio,Manual. Se interpone un proxy local 127.0.0.1:9095 que reescribe el body en,Dataset/Ataques/Comandos/windows/T1565.002-Transmitted_Data_Manipulation/
+windows,ATA097,T1565.003,Impact,propio,Manual. Se usa WriteProcessMemory (P/Invoke) sobre un proceso PowerShell de,Dataset/Ataques/Comandos/windows/T1565.003-Runtime_Data_Manipulation/
+windows,ATA098,T1561,Impact,propio,"Manual. Pareja Windows de ATA005 (T1561, Linux). No hay test ART para T1561.",Dataset/Ataques/Comandos/windows/T1561-Disk_Wipe/
+windows,ATA099,T1561.001,Impact,propio,"Manual. Pareja Windows de ATA037 (T1561.001, Linux). No hay test ART para T1561.001.",Dataset/Ataques/Comandos/windows/T1561.001-Disk_Content_Wipe/
+windows,ATA100,T1561.002,Impact,propio,"Manual. Pareja Windows de ATA027 (T1561.002, Linux). No hay test ART para T1561.002.",Dataset/Ataques/Comandos/windows/T1561.002-Disk_Structure_Wipe/
+windows,ATA101,T1025,Collection,ART_adaptado,"ART adaptado. Test #1 ""Identify Documents on USB and Removable Media via PowerShell"":",Dataset/Ataques/Comandos/windows/T1025-Data_from_Removable_Media/
+windows,ATA102,T1052.001,Exfiltration,propio,Manual. No hay test ART para T1052.001 en el clon. Se adapta el escenario USB al VHD,Dataset/Ataques/Comandos/windows/T1052.001-Exfiltration_over_USB/
+windows,ATA103,T1039,Collection,ART_adaptado,"ART adaptado. Test #2 ""Copy a sensitive File over Administrative share with Powershell"":",Dataset/Ataques/Comandos/windows/T1039-Data_from_Network_Shared_Drive/
+windows,ATA104,T1056.002,Collection,ART_adaptado,"ART adaptado. Test #2 ""PowerShell - Prompt User for Password"":",Dataset/Ataques/Comandos/windows/T1056.002-GUI_Input_Capture/
+windows,ATA105,T1056.003,Collection,propio,Manual. No hay test ART para T1056.003 en el clon. Pareja Windows de ATA028 (Linux).,Dataset/Ataques/Comandos/windows/T1056.003-Web_Portal_Capture/
+windows,ATA106,T1056.004,Collection,ART_adaptado,"ART adaptado. Test ""Hook PowerShell TLS Encrypt/Decrypt Messages"":",Dataset/Ataques/Comandos/windows/T1056.004-Credential_API_Hooking/
+windows,ATA107,T1074.002,Collection,propio,Manual. No hay test ART para T1074.002 en el clon. Pareja Windows de ATA040 (Linux).,Dataset/Ataques/Comandos/windows/T1074.002-Remote_Data_Staging/
+windows,ATA108,T1119,Collection,ART_adaptado,"ART adaptado. Test #1 ""Automated Collection Command Prompt"":",Dataset/Ataques/Comandos/windows/T1119-Automated_Collection/
+windows,ATA109,T1114.003,Collection,propio,Manual. No hay test ART para T1114.003 en el clon. Pareja Windows de ATA015 (Linux).,Dataset/Ataques/Comandos/windows/T1114.003-Email_Forwarding_Rule/

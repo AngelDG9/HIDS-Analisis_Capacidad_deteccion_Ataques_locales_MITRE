@@ -1,0 +1,90 @@
+tecnica,nombre,tactica,plataformas,estado_en_windows,detalle
+T1005,Data from Local System,Collection,ESXi;Linux;macOS;Network Devices;Windows,medida,ATA068
+T1011,Exfiltration Over Other Network Medium,Exfiltration,Linux;macOS;Windows,no_factible,ninguna subtecnica factible
+T1011.001,Exfiltration Over Bluetooth,Exfiltration,Linux;macOS;Windows,no_factible,mismo motivo que en Linux: Sin adaptador Bluetooth; sin prueba ART.
+T1020,Automated Exfiltration,Exfiltration,Linux;macOS;Network Devices;Windows,medida,ATA056
+T1025,Data from Removable Media,Collection,Linux;macOS;Windows,medida,ATA101
+T1029,Scheduled Transfer,Exfiltration,Linux;macOS;Windows,medida,ATA079
+T1039,Data from Network Shared Drive,Collection,Linux;macOS;Windows,medida,ATA103
+T1041,Exfiltration Over C2 Channel,Exfiltration,ESXi;Linux;macOS;Windows,medida,ATA074
+T1048,Exfiltration Over Alternative Protocol,Exfiltration,ESXi;IaaS;Linux;macOS;Network Devices;Office Suite;SaaS;Windows,cubierta_por_subtecnicas,medidas: T1048.001 T1048.002 T1048.003
+T1048.001,Exfiltration Over Symmetric Encrypted Non-C2 Protocol,Exfiltration,Linux;macOS;Windows;ESXi,medida,ATA075
+T1048.002,Exfiltration Over Asymmetric Encrypted Non-C2 Protocol,Exfiltration,ESXi;Linux;macOS;Windows,medida,ATA076
+T1048.003,Exfiltration Over Unencrypted Non-C2 Protocol,Exfiltration,ESXi;Linux;macOS;Network Devices;Windows,medida,ATA077
+T1052,Exfiltration Over Physical Medium,Exfiltration,Linux;macOS;Windows,cubierta_por_subtecnicas,medidas: T1052.001
+T1052.001,Exfiltration over USB,Exfiltration,Linux;Windows;macOS,medida,ATA102
+T1056,Input Capture,Collection;Credential Access,Linux;macOS;Network Devices;Windows,cubierta_por_subtecnicas,medidas: T1056.001 T1056.002 T1056.003 T1056.004
+T1056.001,Keylogging,Collection;Credential Access,Linux;macOS;Network Devices;Windows,medida,ATA073
+T1056.002,GUI Input Capture,Collection;Credential Access,Linux;macOS;Windows,medida,ATA104
+T1056.003,Web Portal Capture,Collection;Credential Access,Linux;macOS;Windows,medida,ATA105
+T1056.004,Credential API Hooking,Collection;Credential Access,Windows;Linux;macOS,medida,ATA106
+T1074,Data Staged,Collection,ESXi;IaaS;Linux;macOS;Windows,cubierta_por_subtecnicas,medidas: T1074.001 T1074.002
+T1074.001,Local Data Staging,Collection,ESXi;Linux;macOS;Windows,medida,ATA070
+T1074.002,Remote Data Staging,Collection,ESXi;IaaS;Linux;macOS;Windows,medida,ATA107
+T1113,Screen Capture,Collection,Linux;macOS;Windows,medida,ATA071
+T1114,Email Collection,Collection,Windows;macOS;Linux;Office Suite,cubierta_por_subtecnicas,medidas: T1114.001 T1114.003 · no factibles: T1114.002
+T1114.001,Local Email Collection,Collection,Windows,medida,ATA081
+T1114.002,Remote Email Collection,Collection,Office Suite;Windows,no_factible,"baja factibilidad: Windows-only, pero requiere servidor Exchange/nube (no hay servicio real)"
+T1114.003,Email Forwarding Rule,Collection,Linux;macOS;Office Suite;Windows,medida,ATA109
+T1115,Clipboard Data,Collection,Linux;macOS;Windows,medida,ATA072
+T1119,Automated Collection,Collection,IaaS;Linux;macOS;Office Suite;SaaS;Windows,medida,ATA108
+T1123,Audio Capture,Collection,Linux;macOS;Windows,no_factible,fuera por la decision D14 (_fases/fase-03b-b2/plan.md): sin audio/video/web publica/aplicacion vulnerable; simularlas seria inventar
+T1125,Video Capture,Collection,Linux;macOS;Windows,no_factible,fuera por la decision D14 (_fases/fase-03b-b2/plan.md): sin audio/video/web publica/aplicacion vulnerable; simularlas seria inventar
+T1185,Browser Session Hijacking,Collection,Windows,medida,ATA082
+T1213,Data from Information Repositories,Collection,Linux;Windows;macOS;SaaS;IaaS;Office Suite,cubierta_por_subtecnicas,medidas: T1213.006 · no factibles: T1213.001 T1213.002 T1213.003 T1213.004 T1213.005
+T1213.001,Confluence,Collection,SaaS,no_factible,no factible: SaaS (no hay servicio real en el laboratorio)
+T1213.002,Sharepoint,Collection,Office Suite;Windows,no_factible,no factible: SaaS/SharePoint (no hay servicio real en el laboratorio)
+T1213.003,Code Repositories,Collection,SaaS,no_factible,no factible: SaaS (no hay servicio real en el laboratorio)
+T1213.004,Customer Relationship Management Software,Collection,SaaS,no_factible,no factible: SaaS (no hay servicio real en el laboratorio)
+T1213.005,Messaging Applications,Collection,Office Suite;SaaS,no_factible,no factible: servicio Office/SaaS (no hay servicio real)
+T1213.006,Databases,Collection,IaaS;Linux;macOS;SaaS;Windows,medida,ATA080
+T1485,Data Destruction,Impact,Containers;ESXi;IaaS;Linux;macOS;Windows,medida,ATA062
+T1485.001,Lifecycle-Triggered Deletion,Impact,IaaS,no_factible,no factible: nube/IaaS (no hay servicio real en el laboratorio)
+T1486,Data Encrypted for Impact,Impact,ESXi;IaaS;Linux;macOS;Windows,medida,ATA061
+T1489,Service Stop,Impact,ESXi;IaaS;Linux;macOS;Windows,medida,ATA064
+T1490,Inhibit System Recovery,Impact,Containers;ESXi;IaaS;Linux;macOS;Network Devices;Windows,medida,ATA063
+T1491,Defacement,Impact,Windows;IaaS;Linux;macOS;ESXi,cubierta_por_subtecnicas,medidas: T1491.001 · no factibles: T1491.002
+T1491.001,Internal Defacement,Impact,ESXi;Linux;macOS;Windows,medida,ATA066
+T1491.002,External Defacement,Impact,Windows;IaaS;Linux;macOS,no_factible,fuera por la decision D14 (_fases/fase-03b-b2/plan.md): sin audio/video/web publica/aplicacion vulnerable; simularlas seria inventar
+T1495,Firmware Corruption,Impact,Linux;macOS;Network Devices;Windows,no_factible,mismo motivo que en Linux: Requiere firmware real; corromperlo dejaria la VM inutilizable; sin prueba ART.
+T1496,Resource Hijacking,Impact,Windows;IaaS;Linux;macOS;Containers;SaaS,cubierta_por_subtecnicas,medidas: T1496.001 T1496.002 · no factibles: T1496.003 T1496.004
+T1496.001,Compute Hijacking,Impact,Windows;IaaS;Linux;macOS;Containers,medida,ATA060
+T1496.002,Bandwidth Hijacking,Impact,Linux;Windows;macOS;IaaS;Containers,medida,ATA088
+T1496.003,SMS Pumping,Impact,SaaS,no_factible,no factible: SaaS (no hay servicio real en el laboratorio)
+T1496.004,Cloud Service Hijacking,Impact,SaaS,no_factible,no factible: SaaS (no hay servicio real en el laboratorio)
+T1498,Network Denial of Service,Impact,Windows;IaaS;Linux;macOS;Containers,cubierta_por_subtecnicas,medidas: T1498.001 T1498.002
+T1498.001,Direct Network Flood,Impact,Windows;IaaS;Linux;macOS,medida,ATA085
+T1498.002,Reflection Amplification,Impact,Windows;IaaS;Linux;macOS,medida,ATA090
+T1499,Endpoint Denial of Service,Impact,Windows;Linux;macOS;Containers;IaaS,cubierta_por_subtecnicas,medidas: T1499.001 T1499.002 T1499.003 · no factibles: T1499.004
+T1499.001,OS Exhaustion Flood,Impact,Linux;macOS;Windows,medida,ATA086
+T1499.002,Service Exhaustion Flood,Impact,Windows;IaaS;Linux;macOS,medida,ATA087
+T1499.003,Application Exhaustion Flood,Impact,Windows;IaaS;Linux;macOS,medida,ATA089
+T1499.004,Application or System Exploitation,Impact,Windows;IaaS;Linux;macOS,no_factible,fuera por la decision D14 (_fases/fase-03b-b2/plan.md): sin audio/video/web publica/aplicacion vulnerable; simularlas seria inventar
+T1529,System Shutdown/Reboot,Impact,ESXi;Linux;macOS;Network Devices;Windows,medida,ATA067
+T1530,Data from Cloud Storage,Collection,IaaS;Office Suite;SaaS,no_factible,no factible: nube/IaaS (no hay servicio real en el laboratorio)
+T1531,Account Access Removal,Impact,Linux;macOS;Windows;SaaS;IaaS;Office Suite;ESXi,medida,ATA065
+T1537,Transfer Data to Cloud Account,Exfiltration,IaaS;Office Suite;SaaS,no_factible,no factible: nube/IaaS (no hay servicio real en el laboratorio)
+T1557,Adversary-in-the-Middle,Credential Access;Collection,Linux;macOS;Network Devices;Windows,cubierta_por_subtecnicas,medidas: T1557.001 T1557.003 · no factibles: T1557.004
+T1557.001,Name Resolution Poisoning and SMB Relay,Credential Access;Collection,Windows,medida,ATA091
+T1557.003,DHCP Spoofing,Credential Access;Collection,Linux;Windows;macOS,medida,ATA092
+T1557.004,Evil Twin,Credential Access;Collection,Network Devices,no_factible,no factible: dispositivo de red (no está en el laboratorio)
+T1560,Archive Collected Data,Collection,Linux;macOS;Windows,cubierta_por_subtecnicas,medidas: T1560.001 T1560.002 T1560.003
+T1560.001,Archive via Utility,Collection,Linux;macOS;Windows,medida,ATA069
+T1560.002,Archive via Library,Collection,Linux;macOS;Windows,medida,ATA093
+T1560.003,Archive via Custom Method,Collection,Linux;macOS;Windows,medida,ATA094
+T1561,Disk Wipe,Impact,Linux;macOS;Windows;Network Devices,medida,ATA098
+T1561.001,Disk Content Wipe,Impact,Linux;macOS;Network Devices;Windows,medida,ATA099
+T1561.002,Disk Structure Wipe,Impact,Linux;macOS;Network Devices;Windows,medida,ATA100
+T1565,Data Manipulation,Impact,Linux;macOS;Windows,cubierta_por_subtecnicas,medidas: T1565.001 T1565.002 T1565.003
+T1565.001,Stored Data Manipulation,Impact,Linux;macOS;Windows,medida,ATA095
+T1565.002,Transmitted Data Manipulation,Impact,Linux;macOS;Windows,medida,ATA096
+T1565.003,Runtime Data Manipulation,Impact,Linux;macOS;Windows,medida,ATA097
+T1567,Exfiltration Over Web Service,Exfiltration,ESXi;Linux;macOS;Office Suite;SaaS;Windows,cubierta_por_subtecnicas,medidas: T1567.001 T1567.002 T1567.003 T1567.004
+T1567.001,Exfiltration to Code Repository,Exfiltration,ESXi;Linux;macOS;Windows,medida,ATA078
+T1567.002,Exfiltration to Cloud Storage,Exfiltration,ESXi;Linux;macOS;Windows,medida,ATA058
+T1567.003,Exfiltration to Text Storage Sites,Exfiltration,Linux;macOS;Windows;ESXi,medida,ATA059
+T1567.004,Exfiltration Over Webhook,Exfiltration,ESXi;Linux;macOS;Office Suite;SaaS;Windows,medida,ATA057
+T1602.001,SNMP (MIB Dump),Collection,Network Devices,no_factible,no factible: dispositivo de red (no está en el laboratorio)
+T1602.002,Network Device Configuration Dump,Collection,Network Devices,no_factible,no factible: dispositivo de red (no está en el laboratorio)
+T1657,Financial Theft,Impact,Linux;macOS;Office Suite;SaaS;Windows,medida,ATA084
+T1667,Email Bombing,Impact,Linux;Office Suite;Windows;macOS,medida,ATA083
