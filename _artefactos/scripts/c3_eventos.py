@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""c3_eventos.py - bloque `reglas-externas` (capa C3): convierte lo que guardo cada HIDS al MISMO formato de evento, para aplicar
+las mismas reglas con el mismo motor.
+
+Formato comun (el de `parse_evtx` de Velociraptor, con todos los valores de EventData como texto):
+  {"System": {"EventID": {"Value": int}, "Channel": str, "Computer": str, "Provider": {"Name": str},
+              "TimeCreated": {"SystemTime": epoch}}, "EventData": {campo: texto}, "_fuente": ..., "_ventana": ...}
+Fuentes Windows:
+  * Velociraptor: los `.evtx` subidos (gz), leidos con `parse_evtx`.
+  * Wazuh: los `archives` (`data.win`). Wazuh guarda los valores con las barras invertidas DUPLICADAS y las comillas escapadas
+    (`C:\\\\Windows`, `\\"`): se deshace (`\\\\` -> `\\`, `\\"` -> `"`) y la primera letra de cada campo pasa a mayuscula
+    (`commandLine` -> `CommandLine`), que es como lo escribe Windows. Declarado.
+Solo lee. Sin secretos.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import gzip
+import json
+import os
+import subprocess
+
+VR_EXE = r"D:\TFG-VMs\material-velociraptor\velociraptor.exe"
+CANALES_EVTX = ["Security", "System", "Application", "Microsoft-Windows-Sysmon%4Operational", "Microsoft-Windows-PowerShell%4Operational"]
+
+
+def _texto(v):
+    if isinstance(v, (dict, list)):
+        return json.dumps(v, ensure_ascii=False)
+    return "" if v is None else str(v)
+
+
+def evento_comun(eid, canal, equipo, proveedor, t, eventdata, fuente, ventana, pid=None):
+    return {"System": {"EventID": {"Value": int(eid)}, "Channel": canal, "Computer": equipo, "Provider": {"Name": proveedor},
+                       "TimeCreated": {"SystemTime": float(t)}, "Execution": {"ProcessID": "" if pid is None else str(pid)}},
+            "EventData": {k: _texto(v) for k, v in (eventdata or {}).items()}, "_fuente": fuente, "_ventana": ventana}
+
+
+def a_archivo_wazuh(ev):
+    """Linea de `archives` al estilo de Wazuh a partir de un evento comun (para el lector de procedencia del recuento, que
+    no se toca). Campos con la primera letra en minuscula, como los escribe Wazuh."""
+    s = ev["System"]
+    t = s["TimeCreated"]["SystemTime"]
+    iso = dt.datetime.fromtimestamp(t, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f") + "0Z"
+    sistema = {"eventID": str(s["EventID"]["Value"]), "channel": s["Channel"], "computer": s["Computer"],
+               "providerName": s["Provider"]["Name"], "systemTime": iso, "processID": s.get("Execution", {}).get("ProcessID", "")}
+    datos = {k[:1].lower() + k[1:]: v for k, v in ev["EventData"].items()}
+    return {"timestamp": iso[:23] + "+0000", "agent": {"id": "002", "name": "victima-windows"}, "data": {"win": {"system": sistema,
+            "eventdata": datos}}, "location": "EventChannel"}
+
+
+def desescapar_wazuh(s):
+    """Funcion pura: deshace el doble escape de Wazuh en los valores de los registros de Windows: barras invertidas duplicadas,
+    comillas escapadas y entidades XML (`&gt;` `&lt;` `&quot;` `&apos;` `&amp;`, medido: `&gt;&gt;` en lugar de `>>`)."""
+    if not isinstance(s, str):
+        return s
+    s = s.replace("\\\\", "\\").replace('\\"', '"')
+    return s.replace("&gt;", ">").replace("&lt;", "<").replace("&quot;", '"').replace("&apos;", "'").replace("&amp;", "&")
+
+
+def campo_windows(k):
+    return k[:1].upper() + k[1:]
+
+
+def iso_a_epoch(s):
+    s = s.rstrip("Z")
+    if "." in s:
+        base, frac = s.split(".", 1)
+        s = base + "." + frac[:6]
+        fmt = "%Y-%m-%dT%H:%M:%S.%f"
+    else:
+        fmt = "%Y-%m-%dT%H:%M:%S"
+    return dt.datetime.strptime(s, fmt).replace(tzinfo=dt.timezone.utc).timestamp()
+
+
+def de_wazuh(d, ventana=""):
+    """Evento comun a partir de una linea de `archives` de Wazuh (None si no es un registro de Windows)."""
+    w = (d.get("data") or {}).get("win")
+    if not w or "system" not in w:
+        return None
+    s = w["system"]
+    try:
+        t = iso_a_epoch(s["systemTime"])
+        eid = int(s["eventID"])
+    except (KeyError, ValueError):
+        return None
+    ed = {campo_windows(k): desescapar_wazuh(v) for k, v in (w.get("eventdata") or {}).items()}
+    return evento_comun(eid, s.get("channel", ""), s.get("computer", ""), s.get("providerName", ""), t, ed, "wazuh", ventana,
+                        s.get("processID"))
+
+
+def wazuh_archives(ruta, t_ini, t_fin, ventana=""):
+    """Eventos comunes de un `archives` (jsonl o jsonl.gz) en [t_ini, t_fin] (hora del suceso)."""
+    op = gzip.open if ruta.endswith(".gz") else open
+    with op(ruta, "rt", encoding="utf-8", errors="replace") as fh:
+        for l in fh:
+            if '"win"' not in l:
+                continue
+            try:
+                e = de_wazuh(json.loads(l), ventana)
+            except ValueError:
+                continue
+            if e and t_ini <= e["System"]["TimeCreated"]["SystemTime"] <= t_fin:
+                yield e
+
+
+def vr_evtx(carpeta_gz, t_ini, t_fin, tmp, ventana=""):
+    """Eventos comunes de los .evtx subidos por Velociraptor (gz) en [t_ini, t_fin]."""
+    os.makedirs(tmp, exist_ok=True)
+    for canal in CANALES_EVTX:
+        p = os.path.join(carpeta_gz, canal + ".evtx.gz")
+        if not os.path.isfile(p):
+            continue
+        destino = os.path.join(tmp, canal.replace("%", "_") + ".evtx")
+        with gzip.open(p, "rb") as a, open(destino, "wb") as b:
+            for blk in iter(lambda: a.read(1 << 20), b""):
+                b.write(blk)
+        q = ("SELECT System, EventData, UserData FROM parse_evtx(filename='%s') WHERE System.TimeCreated.SystemTime >= %f "
+             "AND System.TimeCreated.SystemTime <= %f" % (destino.replace("\\", "/"), t_ini, t_fin))
+        r = subprocess.run([VR_EXE, "query", q, "--format", "jsonl"], capture_output=True,
+                           env=dict(os.environ, __COMPAT_LAYER="RunAsInvoker"), timeout=3600)
+        for l in r.stdout.decode("utf-8", "replace").splitlines():
+            if not l.startswith("{"):
+                continue
+            d = json.loads(l)
+            s = d.get("System") or {}
+            ed = d.get("EventData")
+            if not isinstance(ed, dict):
+                ed = {}
+            if isinstance(d.get("UserData"), dict):           # algunos eventos traen los datos en UserData (un nivel mas)
+                for v in d["UserData"].values():
+                    if isinstance(v, dict):
+                        ed = dict(ed, **{k: x for k, x in v.items() if not k.endswith("_attributes")})
+            yield evento_comun((s.get("EventID") or {}).get("Value", 0), s.get("Channel", ""), s.get("Computer", ""),
+                               (s.get("Provider") or {}).get("Name", ""), (s.get("TimeCreated") or {}).get("SystemTime", 0),
+                               ed, "velociraptor", ventana, (s.get("Execution") or {}).get("ProcessID"))
+        os.remove(destino)
