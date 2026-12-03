@@ -41,7 +41,7 @@ Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/RESULT
 | **Velociraptor Linux** (25–28 nov) | ✅ grabada y válida (V1–V9) · ⬜ sin falsas alarmas | 504 acciones; EBPF 10 657 709 filas; auditd 247 309 eventos | `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/` |
 | Prueba de reglas Sigma | 🧪 | **Prohibido** usar sus cifras | `.../Velociraptor/linux_prueba_reglas_PROVISIONAL/` |
 
-- Las 504 acciones se han buscado una a una en lo grabado: Wazuh Linux **504**, Wazuh Windows **501** (faltan 3, sin explicación), Velociraptor Linux **504**.
+- Las 504 acciones se han buscado una a una en lo grabado: Wazuh Linux **504**, Velociraptor Linux **504**, Wazuh Windows **502**: las 2 que faltan **no se lanzaron** (última acción del tramo 10:20–13:00 de los días 1 y 3: sus esperas suman 159 de los 160 min y, con lo que tardan las órdenes en Windows, cae después de las 13:00; GHOSTS cierra el tramo). Las 502 lanzadas están en los `archives` y en Sysmon, y se ejecutaron: [registro](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución). La «tercera que faltaba» (mapa del 29-nov) era un fallo de aquella búsqueda.
 - **No comparar el número bruto de eventos** entre sistemas: usar falsas alarmas por hora o por acción.
 - Si se promedia todo a nivel 3, casi cualquier evento de Linux da alarma: lo más comparable es **nivel 7+ y por hora**.
 

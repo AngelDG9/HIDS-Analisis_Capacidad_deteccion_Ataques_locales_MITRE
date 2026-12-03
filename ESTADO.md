@@ -6,7 +6,7 @@
 | Parte | Ataques | 72 h de actividad normal |
 |---|---|---|
 | Wazuh Linux | ✅ recontados con la regla única (ATA049 repetido con el receptor correcto) | ✅ analizadas |
-| Wazuh Windows | ✅ 54 casos ejecutados y recontados (los 10 que faltaban se repitieron el 1-dic) | ✅ analizadas (halladas 501 de 504 acciones) |
+| Wazuh Windows | ✅ 54 casos ejecutados y recontados (los 10 que faltaban se repitieron el 1-dic) | ✅ analizadas (502 de 504 acciones; las 2 restantes no se lanzaron: no cabían en su tramo) |
 | Velociraptor Linux | ✅ 55 casos (mide si queda rastro, no si avisa; ATA049 repetido) | ✅ grabadas y comprobadas · ⬜ falsas alarmas sin medir |
 | Velociraptor Windows | ✅ 54 casos × 2 (108 ventanas; mide qué ve cada ojo, no si avisa) · [resultado](_fases/velociraptor-windows/RESULTADO.md) | ⬜ 72 h normales sin grabar |
 
@@ -31,6 +31,6 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 - [ ] Declaración de uso de IA para la memoria ([`Soporte/Normativa_IA.md`](Soporte/Normativa_IA.md)).
 - [ ] Recomendado: cambiar la contraseña del laboratorio (hubo un incidente contenido; ver [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md#contraseña-y-claves)).
 - [ ] Opcional: borrar la copia de la VM Windows `D:\TFG-VMs\revision-vr-windows\` (21 GB) cuando ya no haga falta.
-- [ ] Deudas técnicas: finales de línea y huellas; que el filtro de Wazuh trate las reglas `19010/19011`; 3 acciones de las 72 h de Windows sin explicar.
+- [ ] Deudas técnicas: finales de línea y huellas; que el filtro de Wazuh trate las reglas `19010/19011`.
 - [ ] Decidir si se quita del PC la política que bloquea las actualizaciones automáticas.
 - [ ] Trabajo futuro: ataques disfrazados (evasión).
