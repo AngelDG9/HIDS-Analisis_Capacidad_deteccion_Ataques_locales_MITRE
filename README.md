@@ -12,6 +12,7 @@ Mide cuántos ataques locales (Impact, Exfiltration y Collection) detectan **Waz
 | **Qué resultados valen** y dónde están los datos | [`docs/datos.md`](docs/datos.md) |
 | Cómo se trabaja y qué cuidados hay | [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md) |
 | Qué se ha ido haciendo | [`_fases/INDICE.md`](_fases/INDICE.md) |
+| **Cómo redactar la memoria** (qué contar y de dónde sale cada cosa) | [`docs/guia-memoria.md`](docs/guia-memoria.md) |
 
 Los agentes (Claude Code) leen [`CLAUDE.md`](CLAUDE.md). `_archivo/` guarda lo retirado: no usarlo.
 
