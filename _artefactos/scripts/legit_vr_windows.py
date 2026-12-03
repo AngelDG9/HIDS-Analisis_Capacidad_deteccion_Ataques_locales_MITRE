@@ -123,7 +123,11 @@ def sellar(fase):
     json.dump(d, open(p, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     log("sello %s: %s" % (fase, p))
     if fase == "despues":
-        a = json.load(open(os.path.join(EVID, "sello_antes.json"), encoding="utf-8"))
+        pa = os.path.join(EVID, "sello_antes.json")
+        if not os.path.isfile(pa):
+            print("V7_DIFERENCIAS=sin_sello_antes")
+            return 1
+        a = json.load(open(pa, encoding="utf-8"))
         dif = [k for k in ("ficheros_pc", "client_config_pc", "tabla_sha", "victima") if a.get(k) != d.get(k)]
         print("V7_DIFERENCIAS=%s" % (",".join(dif) or "ninguna"))
         return 1 if dif else 0

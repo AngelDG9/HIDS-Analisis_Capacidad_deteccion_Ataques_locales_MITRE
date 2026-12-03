@@ -90,7 +90,7 @@ def evtx_tiempos(ruta_evtx, t0, t1, tmp):
             for blk in iter(lambda: a.read(1 << 20), b""):
                 b.write(blk)
     q = ("SELECT System.TimeCreated.SystemTime AS t, System.EventID.Value AS id, EventData.IpAddress AS ip, "
-         "EventData.LogonType AS lt FROM parse_evtx(filename='%s') WHERE t >= %f AND t <= %f" % (p.replace("\\", "/"), t0, t1))
+         "EventData.LogonType AS lt, EventData.ProcessName AS pn FROM parse_evtx(filename='%s') WHERE t >= %f AND t <= %f" % (p.replace("\\", "/"), t0, t1))
     env = dict(os.environ, __COMPAT_LAYER="RunAsInvoker")
     r = subprocess.run([VR_EXE, "query", q, "--format", "jsonl"], capture_output=True, env=env, timeout=3600)
     out = []
@@ -98,7 +98,7 @@ def evtx_tiempos(ruta_evtx, t0, t1, tmp):
         if linea.startswith("{"):
             try:
                 d = json.loads(linea)
-                out.append((float(d["t"]), d.get("id"), d.get("ip"), d.get("lt")))
+                out.append((float(d["t"]), d.get("id"), d.get("ip"), d.get("lt"), d.get("pn") or ""))
             except (ValueError, KeyError):
                 pass
     if p != ruta_evtx:
@@ -172,7 +172,7 @@ def main(argv=None):
     vig = os.path.join(cru, "registros_pc", "evidencia_vigilancia_windows.log")
     n_ok = n_al = 0
     if os.path.isfile(vig):
-        for l in open(vig, encoding="utf-8", errors="replace"):
+        for l in open(vig, encoding="utf-8-sig", errors="replace"):
             m = re.match(r"\[(\S+)\] (.*)", l)
             if not m:
                 continue
@@ -190,7 +190,9 @@ def main(argv=None):
                  "chequeos sin alarma=%d con alarma=%d (esperados ~%d)" % (n_ok, n_al, esperados))
 
     # V4 contaminacion: inicios de sesion desde el PC dentro de la ventana; hijos de vmtoolsd en el latido
-    logon_pc = [x for x in sec if x[1] == 4624 and str(x[2]) == "192.168.65.1"]
+    # En Windows, el SSH del PC deja 4624 de tipo 3 SIN direccion ("-") y con proceso `sshd.exe` (medido en el ensayo del 3-dic):
+    # se cuentan esas sesiones y, por si acaso, cualquier 4624 desde la IP del PC.
+    logon_pc = [x for x in sec if x[1] == 4624 and (str(x[2]) == "192.168.65.1" or "sshd" in str(x[4]).lower())]
     hb = os.path.join(cru, "registros_pc", "evidencia_heartbeat.jsonl")
     hijos = 0
     rutas = 0
@@ -209,7 +211,7 @@ def main(argv=None):
                 rutas += int(o.get("ruta_defecto") or 0)
                 if o.get("delta_s") is not None:
                     deltas.append(float(o["delta_s"]))
-    res["V4"] = ("PASS" if not logon_pc and hijos == 0 else "FAIL", "4624 desde 192.168.65.1=%d; hijos de vmtoolsd en %d latidos=%d" % (len(logon_pc), n_hb, hijos))
+    res["V4"] = ("PASS" if not logon_pc and hijos == 0 else "FAIL", "sesiones 4624 por SSH (sshd.exe) o desde 192.168.65.1=%d; hijos de vmtoolsd en %d latidos=%d" % (len(logon_pc), n_hb, hijos))
     res["V5"] = ("PASS" if rutas == 0 and n_hb > 0 else "FAIL", "latidos con ruta por defecto=%d de %d" % (rutas, n_hb))
 
     # V6 crudo: MANIFEST de crudo_vr y de la cosecha recomprobados; copia 2

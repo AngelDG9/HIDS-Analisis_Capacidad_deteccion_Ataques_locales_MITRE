@@ -1,0 +1,4 @@
+acciones=35 (Command) en [2026-12-03T09:45:00Z, 2026-12-03T11:45:00Z)
+por dia: {'2026-12-03': 35}
+resultado: {'ok_comprobada': 33, 'error_programado': 2}
+procesos Sysmon 1 leidos=114; peticiones web de la victima=4

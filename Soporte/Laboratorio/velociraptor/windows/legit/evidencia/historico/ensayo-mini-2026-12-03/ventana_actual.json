@@ -1,0 +1,8 @@
+﻿{
+    "t0":  "2026-12-03T09:45:00Z",
+    "t1":  "2026-12-03T11:45:00Z",
+    "fecha":  "2026-12-03",
+    "armado_utc":  "2026-12-03T09:37:38Z",
+    "tabla_vr":  "TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS",
+    "servidor_vr":  "SERVIDOR=OK CLIENTE_EDAD_S=0 ETW_CRECE=[KernelProcess:+689438 KernelFile:+20493119 KernelNetwork:+0 DNS:+0] RESULT=PASS"
+}
