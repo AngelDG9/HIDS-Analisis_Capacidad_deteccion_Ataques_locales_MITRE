@@ -8,6 +8,7 @@ y de la visibilidad (nada se copia a mano). Imagenes fijas (PNG, 200 ppp) en --s
   g2_visibilidad.png       % de huellas de los ataques que quedan en los datos de cada HIDS, por tipo de huella y sistema
   g3_falsas_alarmas.png    avisos por hora en las 72 h normales con las reglas externas (por nivel minimo)
   g4_volumen.png           MB por hora que guarda cada HIDS en las 72 h normales
+  g5_por_tactica.png       % de casos detectados por tactica (Recoleccion, Exfiltracion, Impacto): Wazuh de fabrica y reglas externas
 Paleta: 3 colores de la paleta de referencia de la guia de graficas, validados (daltonismo y vision normal, todos los pares);
 como dos de ellos tienen poco contraste con el fondo blanco, cada barra lleva su valor escrito.
 Requiere matplotlib. Uso: python graficas_analisis.py [--salida carpeta]
@@ -171,6 +172,27 @@ def g4(sal):
     plt.close(fig)
 
 
+def g5(sal):
+    """% de casos detectados por tactica de P1 (las 3 del alcance; los 3 casos con otra tactica principal no salen)."""
+    t = leer(os.path.join(DATOS, "por_tactica.csv"))
+    tacs = (("Collection", "Recolección"), ("Exfiltration", "Exfiltración"), ("Impact", "Impacto"))
+    series = (("Wazuh de fábrica: cualquier aviso", "c1_cualquiera", AZUL), ("Wazuh de fábrica: nivel 7 o más", "c1_7+", NARANJA),
+              ("Reglas externas, nivel medio o más (Wazuh = Velociraptor)", "c3_wazuh_medio+", AGUAMARINA))
+    fig, axs = plt.subplots(1, 2, figsize=(8.2, 3.8), sharey=True)
+    for ax, so in zip(axs, ("linux", "windows")):
+        filas = {r["tactica"]: r for r in t if r["sistema"] == so}
+        vals = [[round(100.0 * int(filas[k][c]) / int(filas[k]["casos"])) for k, _ in tacs] for _n, c, _col in series]
+        barras(ax, ["%s\n(%s casos)" % (n, filas[k]["casos"]) for k, n in tacs], vals, [(n, col) for n, _c, col in series],
+               fmt="{:g} %", maximo=112)
+        ax.set_title(so.capitalize(), loc="left")
+    axs[0].set_ylabel("% de casos detectados")
+    leyenda_arriba(fig, axs[0], 1)
+    fig.suptitle("Detección por tipo de ataque", x=0.01, ha="left", fontsize=11, color=TEXTO)
+    fig.tight_layout(rect=(0, 0, 1, 0.8))
+    fig.savefig(os.path.join(sal, "g5_por_tactica.png"), dpi=200)
+    plt.close(fig)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default=os.path.join(REPO, "_fases", "analisis-final", "graficas"))
@@ -182,6 +204,7 @@ def main(argv=None):
     g2(a.salida)
     g3(maestra, a.salida)
     g4(a.salida)
+    g5(a.salida)
     print("graficas en", a.salida)
     return 0
 
