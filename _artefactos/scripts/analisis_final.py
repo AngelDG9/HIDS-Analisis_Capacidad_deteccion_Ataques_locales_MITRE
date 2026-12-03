@@ -109,10 +109,24 @@ CRUDO_COSTE = (
 )
 
 
-def coste(salida):
+def crudo_vr_windows(crudo_vr, t0):
+    """Velociraptor Windows: el ETW (monitoring, dias completos de la ventana) y los .evtx subidos al cierre (solo las 72 h no se
+    pueden separar del .evtx: se cuenta el fichero entero y se declara)."""
+    import datetime as dt
+    d0 = dt.datetime.strptime(t0, "%Y-%m-%d")
+    dias = [(d0 + dt.timedelta(days=i)).strftime("%Y-%m-%d") for i in range(3)]
+    mon = os.path.join(crudo_vr, "datastore_cliente", "monitoring")
+    out = [("windows", "velociraptor", "sensores ETW (monitoring)",
+            [os.path.join(mon, s, d + ".json") for s in ("Windows.ETW.KernelProcess", "Windows.ETW.KernelFile",
+                                                        "Windows.ETW.KernelNetwork", "Windows.ETW.DNS") for d in dias])]
+    return out
+
+
+def coste(salida, crudo_vr="", t0=""):
     import gzip
     filas = []
-    for so, hids, que, ficheros in CRUDO_COSTE:
+    extra = crudo_vr_windows(crudo_vr, t0) if crudo_vr else []
+    for so, hids, que, ficheros in CRUDO_COSTE + tuple(extra):
         b = n = 0
         faltan = [f for f in ficheros if not os.path.isfile(f)]
         if faltan:
@@ -123,9 +137,10 @@ def coste(salida):
                 for blk in iter(lambda: fh.read(1 << 22), b""):
                     b += len(blk)
                     n += blk.count(b"\n")
-        horas = 24.0 * len(ficheros)
+        horas = 72.0 if "ETW" in que else 24.0 * len(ficheros)        # el ETW son 4 sensores x 3 dias
         filas.append([so, hids, que, len(ficheros), b, n, round(b / horas / 1e6, 2), round(n / horas, 1), horas])
-    filas.append(["windows", "velociraptor", "ETW + .evtx", "", "pendiente (ventana 7-10 dic)", "", "", "", ""])
+    if not extra:
+        filas.append(["windows", "velociraptor", "ETW + .evtx", "", "pendiente (ventana 7-10 dic)", "", "", "", ""])
     with open(os.path.join(salida, "coste.csv"), "w", encoding="utf-8", newline="") as fh:
         wr = csv.writer(fh, lineterminator="\n")
         wr.writerow(["sistema", "hids", "que", "dias", "bytes_sin_comprimir", "eventos", "MB_por_hora", "eventos_por_hora", "horas"])
@@ -138,10 +153,12 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default=R("_fases", "analisis-final", "datos"))
     ap.add_argument("--coste", action="store_true", help="A6: mide el volumen del crudo de las 72 h (lento: lee unos 10 GB)")
+    ap.add_argument("--vr-windows-crudo", default="", help="con --coste: carpeta crudo_vr de la ventana de Velociraptor Windows")
+    ap.add_argument("--t0", default="", help="con --vr-windows-crudo: primer dia de la ventana (AAAA-MM-DD)")
     a = ap.parse_args(argv)
     os.makedirs(a.salida, exist_ok=True)
     if a.coste:
-        coste(a.salida)
+        coste(a.salida, a.vr_windows_crudo, a.t0)
         return 0
     c3 = c3_detectados()
     c3f = c3_falsas()

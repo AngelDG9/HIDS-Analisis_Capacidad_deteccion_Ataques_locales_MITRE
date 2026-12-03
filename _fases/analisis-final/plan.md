@@ -39,3 +39,9 @@ A1 (lo único que necesita código nuevo de lectura) → A5 → A6 → A7 → al
 | A5 | **hecho**: por táctica y por caso | `datos/por_tactica.csv`, `datos/por_caso.csv` |
 | A6 | **volumen hecho** (MB y eventos por hora de las 72 h normales; Velociraptor Windows pendiente); ruido propio del HIDS en `falsas_alarmas_c3.csv` (columna `hids`); CPU/RAM no se midió de forma comparable (declarado) | `datos/coste.csv` (`--coste`) |
 | A7 | tabla maestra **hecha** (CSV); **4 gráficas** para la memoria (detección C3, visibilidad por tipo de huella, falsas alarmas por hora, volumen), con «pendiente» donde falta Velociraptor Windows: se regeneran con una orden; paleta validada (daltonismo) y valor escrito en cada barra. Hoja de cálculo: al final | `datos/tabla_maestra.csv`, [`graficas/`](graficas/) (`graficas_analisis.py`, necesita matplotlib) |
+
+## 5. Al terminar la ventana de Velociraptor Windows (órdenes)
+Con `C=D:\TFG-VMs\legitimo-vr-windows-<fecha>\crudo_vr` y `PY=D:\TFG-VMs\material-sigma\venv\Scripts\python.exe` (tiene PyYAML y matplotlib):
+1. Falsas alarmas con las reglas externas, sin y con ETW: `%PY% _artefactos/scripts/c3_legitimo.py --dir D:\TFG-VMs\c3\legitimo --fuentes vr_windows,vr_windows_ojo --fase eventos --vr-windows %C%\evtx_vr --t0 <t0> --t1 <t1>`, lo mismo con `--fase sigma`, y `--fase resumen` con **todas** las fuentes (`wazuh_windows,wazuh_linux,vr_linux,vr_linux_ojo,vr_windows,vr_windows_ojo`): el resumen reescribe la tabla entera. Probado con el mini-ensayo (`D:\TFG-VMs\c3\legitimo_mini_vrw\`).
+2. Tablas C3: `%PY% _artefactos/scripts/c3_tablas.py --windows D:\TFG-VMs\c3\windows --linux D:\TFG-VMs\c3\linux --legitimo D:\TFG-VMs\c3\legitimo --salida _fases/reglas-externas/datos`
+3. Volumen: `python _artefactos/scripts/analisis_final.py --coste --vr-windows-crudo %C% --t0 <AAAA-MM-DD>` · tabla maestra: `python _artefactos/scripts/analisis_final.py` · gráficas: `%PY% _artefactos/scripts/graficas_analisis.py`.
