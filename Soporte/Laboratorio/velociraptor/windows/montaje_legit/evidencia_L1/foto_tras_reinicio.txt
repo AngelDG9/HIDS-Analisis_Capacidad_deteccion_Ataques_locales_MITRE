@@ -1,0 +1,265 @@
+## auditpol
+System audit policy
+
+Category/Subcategory                      Setting
+System
+  Security System Extension               No Auditing
+
+  System Integrity                        Success and Failure
+
+  IPsec Driver                            No Auditing
+
+  Other System Events                     Success and Failure
+
+  Security State Change                   Success
+
+Logon/Logoff
+  Logon                                   Success and Failure
+
+  Logoff                                  Success
+
+  Account Lockout                         Success
+
+  IPsec Main Mode                         No Auditing
+
+  IPsec Quick Mode                        No Auditing
+
+  IPsec Extended Mode                     No Auditing
+
+  Special Logon                           Success
+
+  Other Logon/Logoff Events               No Auditing
+
+  Network Policy Server                   Success and Failure
+
+  User / Device Claims                    No Auditing
+
+  Group Membership                        No Auditing
+
+Object Access
+  File System                             No Auditing
+
+  Registry                                No Auditing
+
+  Kernel Object                           No Auditing
+
+  SAM                                     No Auditing
+
+  Certification Services                  No Auditing
+
+  Application Generated                   No Auditing
+
+  Handle Manipulation                     No Auditing
+
+  File Share                              No Auditing
+
+  Filtering Platform Packet Drop          No Auditing
+
+  Filtering Platform Connection           No Auditing
+
+  Other Object Access Events              No Auditing
+
+  Detailed File Share                     No Auditing
+
+  Removable Storage                       No Auditing
+
+  Central Policy Staging                  No Auditing
+
+Privilege Use
+  Non Sensitive Privilege Use             No Auditing
+
+  Other Privilege Use Events              No Auditing
+
+  Sensitive Privilege Use                 No Auditing
+
+Detailed Tracking
+  Process Creation                        Success and Failure
+
+  Process Termination                     No Auditing
+
+  DPAPI Activity                          No Auditing
+
+  RPC Events                              No Auditing
+
+  Plug and Play Events                    No Auditing
+
+  Token Right Adjusted Events             No Auditing
+
+Policy Change
+  Audit Policy Change                     Success
+
+  Authentication Policy Change            Success
+
+  Authorization Policy Change             No Auditing
+
+  MPSSVC Rule-Level Policy Change         No Auditing
+
+  Filtering Platform Policy Change        No Auditing
+
+  Other Policy Change Events              No Auditing
+
+Account Management
+  Computer Account Management             No Auditing
+
+  Security Group Management               Success
+
+  Distribution Group Management           No Auditing
+
+  Application Group Management            No Auditing
+
+  Other Account Management Events         No Auditing
+
+  User Account Management                 Success
+
+DS Access
+  Directory Service Access                No Auditing
+
+  Directory Service Changes               No Auditing
+
+  Directory Service Replication           No Auditing
+
+  Detailed Directory Service Replication  No Auditing
+
+Account Logon
+  Kerberos Service Ticket Operations      No Auditing
+
+  Other Account Logon Events              No Auditing
+
+  Kerberos Authentication Service         No Auditing
+
+  Credential Validation                   No Auditing
+
+## defender
+
+
+## sysmon
+Name      Status
+----      ------
+Sysmon64 Running
+
+## sysmon_config
+- Config hash:                   SHA256=055FEBC600E6D7448CDF3812307275912927A62B1F94D0D933B64B294BC87162
+
+## internet
+False
+Write-Progress : Win32 internal error "Access is denied" 0x5 occurred while reading the console output buffer. Contact 
+Microsoft Customer Support Services.
+At C:\Windows\system32\WindowsPowerShell\v1.0\Modules\NetTCPIP\Test-NetConnection.psm1:262 char:13
++             Write-Progress -Activity $ProgressString -Status "Attempt ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ReadError: (:) [Write-Progress], HostException
+    + FullyQualifiedErrorId : ReadConsoleOutput,Microsoft.PowerShell.Commands.WriteProgressCommand
+
+## sesion
+USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+ angel                 console             1  Active      none   12/3/2026 10:23 AM
+
+## cliente_vr
+Name          Status StartType
+----          ------ ---------
+Velociraptor Running Automatic
+
+
+
+0.77.3.0
+
+## sin_wazuh
+servicios=0 procesos=0 carpeta=False
+
+## autologon
+AutoAdminLogon DefaultUserName
+-------------- ---------------
+1              angel
+
+## tareas_tfg
+TaskName                 State
+--------                 -----
+TFG-WinLegit-Actividad   Ready
+TFG-WinLegit-Keepalive Running
+
+## hosts
+192.168.65.1 intranet.local nube.local paste.local hook.local
+
+## logs_tamano
+Security 20971520
+Microsoft-Windows-Sysmon/Operational 67108864
+Microsoft-Windows-PowerShell/Operational 15728640
+System 20971520
+Application 20971520
+
+## disco
+21280
+
+## rutas
+0
+
+## defender_detalle
+Get-MpComputerStatus : A general error occurred that is not covered by a more specific error code.
+At line:1 char:1
++ Get-MpComputerStatus | Select-Object AntivirusEnabled,RealTimeProtect ...
++ ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (MSFT_MpComputerStatus:ROOT\Microsoft\...pComputerStatus) [Get-MpComputerS 
+   tatus], CimException
+    + FullyQualifiedErrorId : HRESULT 0x800106ba,Get-MpComputerStatus
+
+## wazuh_paquete
+
+
+## manifiesto_ghosts
+MANIFEST_FILES=294
+MANIFEST_SHA256=4621046f028cb37ad8bbc6a1e9c5adae29bc8c238f774471b6d579011afdf3f0
+CLIENTE_GHOSTS_EXE_FILEVERSION=8.2.2.0
+CLIENTE_GHOSTS_EXE_PRODUCTVERSION=8.0.0.0
+CLIENTE_GHOSTS_EXE_SHA256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+CLIENTE_GHOSTS_DOMAIN_FILEVERSION=8.2.7.90
+CLIENTE_GHOSTS_DOMAIN_PRODUCTVERSION=1.0.0+4d2e160860f508f699f935472b5515358f534844
+CLIENTE_GHOSTS_DOMAIN_SHA256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+
+## verificar_windows
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21280 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL

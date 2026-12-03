@@ -1,0 +1,15 @@
+{
+ "cliente": "C.0a7873b8f7ffb83d",
+ "reconecta_tras_reinicio": true,
+ "secciones_que_cambian": [
+  "sesion",
+  "cliente_vr",
+  "sin_wazuh",
+  "disco",
+  "wazuh_paquete",
+  "verificar_windows"
+ ],
+ "sin_wazuh_tras": "servicios=0 procesos=0 carpeta=False",
+ "sha256_exe": "3d20a5a2d272e3eb2bccae4a80ebe469fc1a6f63eb4a8f8a586dbae356437d32",
+ "auditpol_igual_que_campana_vr": true
+}

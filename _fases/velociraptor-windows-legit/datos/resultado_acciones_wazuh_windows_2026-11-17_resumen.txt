@@ -1,0 +1,4 @@
+acciones=502 (Command) en [2026-11-17T00:00:00Z, 2026-11-20T00:00:00Z)
+por dia: {'2026-11-17': 162, '2026-11-18': 178, '2026-11-19': 162}
+resultado: {'ok_comprobada': 442, 'error_programado': 60}
+procesos Sysmon 1 leidos=2244; peticiones web de la victima=43
