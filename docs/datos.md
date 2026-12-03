@@ -56,6 +56,7 @@ Desde la v3 lo decide la regla única: listas de **programas de la técnica** y 
 |---|---|
 | `ataques-linux-v2-2026-11-20\` · `ataques-windows-v2-2026-11-20\` | **Ataques Wazuh vigentes** (20-nov; todos los eventos) |
 | `repetir-windows-2026-12\` | **Repetición del 1-dic**: 10 casos de Windows + 3 testigos, ATA049 en Wazuh Linux y en Velociraptor Linux (todos los eventos, con huellas `MANIFEST_*`; segunda copia comprobada) |
+| `vr-windows-campana\` | **Campaña de Velociraptor en Windows (2–3 dic)**: `raw\` (huellas `MANIFEST_raw_sha256.txt`: `.evtx` y recortes ETW de cada ventana), `crudo\` (copia íntegra de lo que entregó el cliente al servidor, 19 GB, con `MANIFEST.tsv`), `fallos\` (intentos fallidos conservados), registros y validez. Resultados y huellas en el repositorio: `Dataset/Ataques/Resultados/Velociraptor/windows_v1/` y `_fases/velociraptor-windows/datos/` |
 | `recuento-v4\` | Base de recuento (enlaces al crudo), rastro v4 y comprobaciones |
 | `crudo-ataques\` · `crudo-linux\` | Ataques antiguos (de los de entonces no hay todos los eventos) |
 | `legitimo-2026-11-02\` · `legitimo-windows-2026-11-17\` | **72 h de Wazuh** |
@@ -85,6 +86,7 @@ Cómo se montó y se accede: `Soporte/Laboratorio/README.md`, `Soporte/Laborator
 - **Sin copia comprobada** (fuera de esa revisión o posteriores): `analisis-v1l-comprobacion\` (ficheros intermedios regenerables), `material-sigma\` (reglas descargadas), `mapa-velociraptor-windows\`, `limpieza-documentacion-2026-12-01\`, `recuento-wazuh\`, `recuento-v4\`.
 - El código y los documentos están además en GitHub (rama `main`).
 - **Copia fuera del PC (pendrive de 58 GB, FAT32), hecha el 2-dic:** `E:\TFG-copia-externa\` con todo el crudo que no está en GitHub (ataques de Wazuh y Velociraptor, 72 h, rastro del recuento, material de ataques): **21 212 ficheros, 32,1 GB, verificados uno a uno (0 distintos)**; inventario en su `LEEME.md` (copia en `D:\TFG-VMs\LEEME_copia_externa.md`). Los ficheros previos del pendrive están en `E:\Mis archivos\`. **No incluye:** las máquinas virtuales (unos 107 GB), `ISO\`, `velociraptor-server\` (claves), `material-ghosts` (7,8 GB) ni 2 ficheros que el antivirus bloquea (Inveigh y un módulo de PortableGit; se pueden descargar de nuevo). **La campaña de Velociraptor en Windows se añadirá al terminar.**
+- **Campaña de Velociraptor Windows (3-dic):** copiada también al pendrive en `E:\TFG-copia-externar-windows-campana\` (el fichero de más de 4 GB, que FAT32 no admite, va partido en trozos de 3 GB: `FICHEROS_PARTIDOS.txt` da su huella para volver a unirlo). Verificación: `E:\TFG-copia-externa\VERIFICACION_vr-windows-campana.txt`.
 - **Sin ninguna copia:** las tres máquinas virtuales, `ISO\` y `material-ghosts`.
 
 ## Hallazgos que conviene contar en la memoria

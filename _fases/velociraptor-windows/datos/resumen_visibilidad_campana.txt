@@ -1,0 +1,38 @@
+filas=2802 ventanas=108 (repeticion 1 para las tablas)
+
+== evaluador 1: huellas vistas / huellas
+tipo                       wazuh   vr_evtx    vr_etw
+fichero                    57/64      3/64     61/64
+linea_de_comandos          15/19     15/19      0/19
+proceso                    12/12     12/12     10/12
+red                        11/24     10/24     19/24
+registro                     1/4       1/4       0/4
+servicio_o_tarea             3/4       2/4       0/4
+texto_de_guion             85/88     88/88      0/88
+TOTAL                    184/215   131/215    90/215
+
+== evaluador 2: huellas vistas / huellas
+tipo                       wazuh   vr_evtx    vr_etw
+fichero                    67/74      3/74     72/74
+linea_de_comandos          17/18     17/18      0/18
+proceso                    14/14     14/14     12/14
+red                        11/24     10/24     19/24
+registro                     1/5       1/5       0/5
+servicio_o_tarea             3/4       2/4       0/4
+texto_de_guion           107/113   113/113     0/113
+TOTAL                    220/252   160/252   103/252
+
+== huellas unicas (ataque, evaluador, huella), repeticion 1
+huellas: 467
+wazuh: 404
+velociraptor (evtx o etw): 439
+alguno de los tres: 445
+solo wazuh: 6
+solo velociraptor: 41
+ninguno: 22
+
+== determinismo: 1401 comparaciones entre repeticion 1 y 2, 4 diferencias
+('ATA077', '1', 'red', '192.168.65.1:9091 tcp', 'vr_evtx') rep1=1 rep2=0
+('ATA077', '2', 'red', '192.168.65.1:9091 tcp', 'vr_evtx') rep1=1 rep2=0
+('ATA088', '1', 'red', '192.168.65.1:9091 tcp', 'vr_evtx') rep1=0 rep2=1
+('ATA088', '2', 'red', '192.168.65.1:9091 tcp', 'vr_evtx') rep1=0 rep2=1
