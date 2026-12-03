@@ -1,0 +1,10 @@
+ata=ATA076
+tecnica=T1048.002
+fuente=manual
+t0=2026-12-02T18:24:16Z
+t1=2026-12-02T18:24:16Z
+url=http://192.168.65.1:9090/upload/ATA076
+bytes_cifrado=256
+sha256_post=261f3f84fc29891e53c7a1376e840a836ab59085e5a728800332c80167bd2c5d
+descifrado_ok=True
+resultado=HTTP=200

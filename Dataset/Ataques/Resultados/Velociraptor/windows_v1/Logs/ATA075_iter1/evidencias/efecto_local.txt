@@ -1,0 +1,9 @@
+ata=ATA075
+tecnica=T1048.001
+fuente=manual
+t0=2026-12-02T18:08:50Z
+t1=2026-12-02T18:08:50Z
+destino=192.168.65.1:9091
+bytes=1536
+sha256_cifrado=3c839433a783c298f6c87bc70f497538f79c7cae20cc3bfb561eabe0fe861085
+aes=256

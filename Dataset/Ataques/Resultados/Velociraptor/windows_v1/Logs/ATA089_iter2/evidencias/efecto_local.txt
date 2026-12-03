@@ -1,0 +1,11 @@
+ata=ATA089
+tecnica=T1499.003
+fuente=manual
+t0=2026-12-02T21:34:51Z
+t1=2026-12-02T21:35:58Z
+endpoint=127.0.0.1:9093
+peticiones=200
+before_ms=0.7
+during_ms=5008
+after_ms=5000
+exhausted=True

@@ -1,0 +1,10 @@
+ata=ATA079
+tecnica=T1029
+fuente=manual
+t0=2026-12-02T19:11:54Z
+t1=2026-12-02T19:12:00Z
+task=TFG-ATA079
+trigger=20:12
+last_run=12/2/2026 8:12:00 PM
+post=C:\lab-attack\ATA079\post.cmd
+payload=C:\lab-attack\ATA079\payload.txt

@@ -1,0 +1,11 @@
+ata=ATA097
+tecnica=T1565.003
+fuente=manual
+t0=2026-12-02T23:38:07Z
+t1=2026-12-02T23:38:09Z
+pid=2104
+write_ok=True
+original=TFG-ORIGINAL-STRING
+manipulated=TFG-MANIPULATED-STRING
+ultima_lectura=TFG-MANIPULATED-STRING
+alterado=True

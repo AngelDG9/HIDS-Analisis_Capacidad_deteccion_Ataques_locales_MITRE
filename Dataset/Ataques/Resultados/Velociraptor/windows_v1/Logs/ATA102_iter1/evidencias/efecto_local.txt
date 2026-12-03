@@ -1,0 +1,10 @@
+ata=ATA102
+tecnica=T1052.001
+fuente=manual
+t0=2026-12-03T01:08:05Z
+t1=2026-12-03T01:08:31Z
+vhd=C:\lab-attack\ATA102\labdisk100.vhd
+bytes=104858112
+ficheros_en_vhd=20
+persistido=True
+exfil_ok=True

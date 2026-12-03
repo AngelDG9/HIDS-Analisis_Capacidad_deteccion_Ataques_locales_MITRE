@@ -1,0 +1,143 @@
+{
+ "tag": "ATA058_iter1",
+ "ata": "ATA058",
+ "variante": "base",
+ "iter": 1,
+ "hids": "velociraptor-0.77.3",
+ "snapshot": "lab-listo-vr-windows",
+ "so": "windows",
+ "sensores": [
+  "Windows.ETW.KernelProcess",
+  "Windows.ETW.KernelFile",
+  "Windows.ETW.KernelNetwork",
+  "Windows.ETW.DNS"
+ ],
+ "inicio_utc": "2026-12-02T14:47:16Z",
+ "script_sha256": "4aca5ed4ffad38f973359f034ad0100fde016a6a3e8b6fa9cc7c1d3c4570e49e",
+ "tabla": [
+  "Generic.Client.Stats",
+  "Windows.ETW.DNS",
+  "Windows.ETW.KernelFile",
+  "Windows.ETW.KernelNetwork",
+  "Windows.ETW.KernelProcess"
+ ],
+ "cliente_visto_tras_s": 37,
+ "desfase_reloj_s": 0.18,
+ "marca_ini": "TFGMARKINIATA058iter11796222896",
+ "marca_ini_desde_bytes": {
+  "Windows.ETW.KernelProcess": 238563531,
+  "Windows.ETW.KernelFile": 2602687729,
+  "Windows.ETW.KernelNetwork": 1117904,
+  "Windows.ETW.DNS": 9288743
+ },
+ "marca_ini_emitida": [
+  1796222896.8,
+  1796222927.0
+ ],
+ "sha256_en_victima": "4aca5ed4ffad38f973359f034ad0100fde016a6a3e8b6fa9cc7c1d3c4570e49e",
+ "tarea_create_rc": 0,
+ "tarea_run_rc": 0,
+ "tarea_estado_final": "Ready",
+ "t0_fuente": "times.log del ataque",
+ "t0": "2026-12-02T14:49:55Z",
+ "t1": "2026-12-02T14:50:39Z",
+ "receptores_bytes": {
+  "sink_http.log": 0,
+  "sink_webdav.log": 669,
+  "web_access.log": 0
+ },
+ "marca_fin": "TFGMARKFINATA058iter11796223164",
+ "marca_fin_seg": 87,
+ "marca_fin_por_sensor": {
+  "Windows.ETW.KernelFile": 7,
+  "Windows.ETW.KernelProcess": 33,
+  "Windows.ETW.KernelNetwork": 87,
+  "Windows.ETW.DNS": 87
+ },
+ "marca_fin_hasta_bytes": {
+  "Windows.ETW.KernelProcess": 247192133,
+  "Windows.ETW.KernelFile": 2700684703,
+  "Windows.ETW.KernelNetwork": 1173959,
+  "Windows.ETW.DNS": 9633308
+ },
+ "marca_ini_vista": {
+  "Windows.ETW.KernelProcess": true,
+  "Windows.ETW.KernelFile": true,
+  "Windows.ETW.KernelNetwork": true,
+  "Windows.ETW.DNS": true
+ },
+ "evtx": {
+  "flow_id": "F.DC8324RHJE7HS",
+  "ficheros": {
+   "Application.evtx": {
+    "bytes": 2138112,
+    "marcas": {
+     "TFGMARKINIATA058iter11796222896": 0,
+     "TFGMARKFINATA058iter11796223164": 0
+    }
+   },
+   "Microsoft-Windows-PowerShell%4Operational.evtx": {
+    "bytes": 15732736,
+    "marcas": {
+     "TFGMARKINIATA058iter11796222896": 4,
+     "TFGMARKFINATA058iter11796223164": 6
+    }
+   },
+   "Microsoft-Windows-Sysmon%4Operational.evtx": {
+    "bytes": 7038976,
+    "marcas": {
+     "TFGMARKINIATA058iter11796222896": 12,
+     "TFGMARKFINATA058iter11796223164": 18
+    }
+   },
+   "Security.evtx": {
+    "bytes": 13949440,
+    "marcas": {
+     "TFGMARKINIATA058iter11796222896": 6,
+     "TFGMARKFINATA058iter11796223164": 12
+    }
+   },
+   "System.evtx": {
+    "bytes": 730112,
+    "marcas": {
+     "TFGMARKINIATA058iter11796222896": 0,
+     "TFGMARKFINATA058iter11796223164": 0
+    }
+   }
+  }
+ },
+ "evtx_intentos": 1,
+ "recorte": {
+  "desde": "2026-12-02T14:48:55Z",
+  "hasta": "2026-12-02T14:52:39Z",
+  "Windows.ETW.KernelProcess": {
+   "filas": 10876,
+   "sin_hora": 0,
+   "hora_de_recepcion": 10743,
+   "bytes_leidos": 8628602
+  },
+  "Windows.ETW.KernelFile": {
+   "filas": 23994,
+   "sin_hora": 0,
+   "hora_de_recepcion": 0,
+   "bytes_leidos": 97996974
+  },
+  "Windows.ETW.KernelNetwork": {
+   "filas": 27,
+   "sin_hora": 0,
+   "hora_de_recepcion": 0,
+   "bytes_leidos": 56055
+  },
+  "Windows.ETW.DNS": {
+   "filas": 179,
+   "sin_hora": 0,
+   "hora_de_recepcion": 0,
+   "bytes_leidos": 344565
+  }
+ },
+ "estado": "OK",
+ "validez": "valido",
+ "validez_detalle": "valido | valido",
+ "fin_utc": "2026-12-02T14:54:21Z",
+ "segundos": 424
+}

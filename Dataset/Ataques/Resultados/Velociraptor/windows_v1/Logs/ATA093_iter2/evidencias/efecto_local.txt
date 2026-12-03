@@ -1,0 +1,9 @@
+ata=ATA093
+tecnica=T1560.002
+fuente=manual
+t0=2026-12-02T22:36:29Z
+t1=2026-12-02T22:36:29Z
+zip=C:\lab-attack\ATA093\archivo.zip
+entradas=20
+zip_sha256=7353deb782d913b5553d4ba238443e8619615cc192a811e2730042beff7b1fb1
+extraido_ok=True

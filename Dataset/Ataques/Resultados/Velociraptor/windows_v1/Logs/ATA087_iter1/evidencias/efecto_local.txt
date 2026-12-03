@@ -1,0 +1,10 @@
+ata=ATA087
+tecnica=T1499.002
+fuente=manual
+t0=2026-12-02T13:51:15Z
+t1=2026-12-02T13:51:55Z
+endpoint=127.0.0.1:9094
+peticiones=200
+ok=9
+fail=191
+servicio_responde=True
