@@ -1,0 +1,32 @@
+filas=3444 ventanas=110 fuentes=['wazuh', 'vr_audit', 'vr_ebpf'] (repeticion 1 en las tablas)
+
+== evaluador 1: huellas vistas / huellas
+tipo                        wazuh   vr_audit    vr_ebpf
+fichero                     24/88      24/88      87/88
+linea_de_comandos           79/84      79/84      79/84
+proceso                     71/75      71/75      75/75
+red                          0/23       0/23      20/23
+servicio_o_tarea              2/3        2/3        2/3
+texto_de_guion                0/1        0/1        0/1
+TOTAL                     176/274    176/274    263/274
+
+== evaluador 2: huellas vistas / huellas
+tipo                        wazuh   vr_audit    vr_ebpf
+fichero                     24/94      24/94      93/94
+linea_de_comandos           94/94      94/94      94/94
+proceso                     78/83      78/83      82/83
+red                          0/23       0/23      20/23
+servicio_o_tarea              2/3        2/3        2/3
+texto_de_guion                0/3        0/3        0/3
+TOTAL                     198/300    198/300    291/300
+
+== huellas unicas (ataque, evaluador, huella), repeticion 1
+huellas: 574
+wazuh: 374
+velociraptor (union de vr_audit+vr_ebpf): 557
+alguno: 557
+solo wazuh: 0
+solo velociraptor: 183
+ninguno: 17
+
+== determinismo: 1722 comparaciones entre repeticion 1 y 2, 0 diferencias

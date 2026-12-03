@@ -1,0 +1,9 @@
+sistema,tactica,casos,c1_cualquiera,c1_7+,c3_wazuh_bajo+,c3_wazuh_medio+,c3_vr_bajo+,c3_vr_medio+,c3_vr_ojo_propio_bajo+,c3_vr_ojo_propio_medio+,huellas_pct_wazuh,huellas_pct_velociraptor
+linux,Collection,18,16,0,4,0,4,0,4,0,59.4,96.8
+linux,Credential Access; Collection,1,1,0,0,0,0,0,0,0,60.0,86.7
+linux,Exfiltration,12,12,0,7,7,7,7,8,8,57.5,97.8
+linux,Impact,24,24,1,11,3,11,3,13,3,74.4,97.5
+windows,Collection,19,14,4,6,4,6,4,6,4,86.1,97.6
+windows,Credential Access,2,1,1,1,1,1,1,1,1,60.9,60.9
+windows,Exfiltration,11,4,0,7,7,7,7,7,7,92.7,96.3
+windows,Impact,22,5,2,6,6,6,6,6,6,86.5,93.5

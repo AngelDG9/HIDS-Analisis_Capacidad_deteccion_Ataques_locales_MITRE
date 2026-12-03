@@ -24,7 +24,7 @@ Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/RESULT
 | Nivel 7 o más | 1 (dudoso) | 7 |
 
 - La primera fila sigue casi exactamente a **cómo están escritos los ataques**: abren otro programa 54 de 55 en Linux y 9 de 54 en Windows. **No permite decir que Wazuh detecte mejor en Linux.**
-- Velociraptor (visibilidad) y Wazuh (alertas) **no se comparan entre sí** todavía.
+- Wazuh y Velociraptor se comparan en **lo mismo** de dos formas: **visibilidad** (las mismas huellas buscadas en el crudo de los dos) y **detección con las mismas reglas externas** (C3). Tabla única: [`_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv) (la genera `_artefactos/scripts/analisis_final.py`).
 - **Los 10 casos de Windows que el 20-nov no se ejecutaron** (ATA058, 078, 080, 091, 098–102 y 106) se **repitieron el 1-dic** con el material copiado y control de validez; los otros 98 casos salen idénticos. Son de otra sesión: 3 casos testigo la reproducen (12 de 12 comparaciones iguales).
 - ATA098–102 (borrar disco) **no se detectan**: su único rastro es un fichero VHD dentro de la carpeta del laboratorio, que la regla excluye. ATA091 se detecta por el texto del código de Inveigh, no por lo que hace.
 - **Linux sin detectar:** ATA013 y ATA034. **ATA049** se repitió el 1-dic con el receptor correcto (Wazuh y Velociraptor): ahora el envío funciona.
@@ -46,7 +46,7 @@ Dar siempre las tres lecturas juntas (fuente: [`../_fases/repetir-windows/RESULT
 - Si se promedia todo a nivel 3, casi cualquier evento de Linux da alarma: lo más comparable es **nivel 7+ y por hora**.
 
 ## Reglas externas (C3)
-Casos detectados y falsas alarmas con conjuntos de reglas publicados (SigmaHQ, Hayabusa), iguales para los dos HIDS: [`_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) y sus `datos/`. Intermedios regenerables en `D:\TFG-VMs\c3\`.
+Casos detectados y falsas alarmas con conjuntos de reglas publicados (SigmaHQ, Hayabusa), iguales para los dos HIDS, y con el ojo propio de Velociraptor (ETW/EBPF) como tercera fuente: [`_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) y sus `datos/`. Intermedios regenerables en `D:\TFG-VMs\c3\`.
 
 ## Tablas
 Cuál es la buena de cada una: [`../Hojas/LEEME.md`](../Hojas/LEEME.md).

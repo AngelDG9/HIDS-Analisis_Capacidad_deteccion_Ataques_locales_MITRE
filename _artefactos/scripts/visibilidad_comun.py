@@ -317,3 +317,133 @@ def inicio_guion(sucesos, ata, margen=0.0):
     clave = ("%s_ataque" % ata).lower()
     ts = [s["t"] for s in sucesos if s["k"] == "proc" and clave in s.get("cmd", "").lower()]
     return (min(ts) - margen) if ts else None
+
+
+# ----------------------------------------------------------------------------- fuentes de Linux
+TIPOS_SVC_AUDIT = ("ADD_USER", "DEL_USER", "ADD_GROUP", "DEL_GROUP", "USER_MGMT", "GRP_MGMT", "USER_CHAUTHTOK", "SERVICE_START",
+                   "SERVICE_STOP", "ACCT_LOCK", "ACCT_UNLOCK", "CRED_ACQ", "USER_ACCT")
+
+
+def _sockaddr(h):
+    """saddr de auditd (hex) -> (ip, puerto) si es IPv4."""
+    try:
+        b = bytes.fromhex(h)
+    except ValueError:
+        return None
+    if len(b) >= 8 and b[0] == 2 and b[1] == 0:
+        return ".".join(str(x) for x in b[4:8]), str(int.from_bytes(b[2:4], "big"))
+    return None
+
+
+def sucesos_de_audit(regs, padres):
+    """Sucesos comunes de UN suceso de auditd (registros con la misma serie; ver c3_linux.registros). `padres`: pid -> exe."""
+    if not regs:
+        return []
+    t = regs[0][1]
+    sc = next((c for tp, _t, _s, c in regs if tp == "SYSCALL"), {})
+    cwd = next((c.get("cwd", "") for tp, _t, _s, c in regs if tp == "CWD"), "")
+    out = []
+    ex = next((c for tp, _t, _s, c in regs if tp == "EXECVE"), None)
+    es_exec = sc.get("syscall") in ("59", "322") and ex is not None
+    if es_exec:
+        args = []
+        for i in range(0, 256):
+            if "a%d" % i not in ex:
+                break
+            args.append(ex["a%d" % i])
+        out.append(dict(t=t, k="proc", name=nombre_exe(sc.get("exe", "")), cmd=" ".join(args), parent=nombre_exe(padres.get(sc.get("ppid"), ""))))
+        padres[sc.get("pid")] = sc.get("exe", "")
+    for tp, _t, _s, c in regs:
+        if tp == "PATH" and not es_exec and c.get("name") and c.get("nametype") != "PARENT":
+            n = c["name"]
+            if not n.startswith("/"):
+                n = os.path.normpath((cwd or "/").rstrip("/") + "/" + n).replace("\\", "/")
+            out.append(dict(t=t, k="file", path=norm_path(n)))
+        elif tp == "SOCKADDR" and c.get("saddr"):
+            r = _sockaddr(c["saddr"])
+            if r:
+                out.append(dict(t=t, k="net", ip=r[0], port=r[1]))
+        elif tp in TIPOS_SVC_AUDIT:
+            out.append(dict(t=t, k="svc", text=json.dumps(c, ensure_ascii=False).lower()))
+    return out
+
+
+def sucesos_wazuh_linux(rutas_archives_gz):
+    """auditd tal como lo guardo Wazuh (`full_log` de `archives`), en orden de tiempo."""
+    from c3_linux import registros
+    grupos, fim = [], []
+    for r in rutas_archives_gz:
+        with gzip.open(r, "rt", encoding="utf-8", errors="replace") as fh:
+            for l in fh:
+                if '"audit"' not in l and '"syscheck"' not in l:
+                    continue
+                try:
+                    d = json.loads(l, strict=False)
+                except ValueError:
+                    continue
+                sc = d.get("syscheck")
+                if isinstance(sc, dict) and sc.get("path"):      # vigilancia de ficheros (FIM) de Wazuh, como en Windows
+                    try:
+                        fim.append(dict(t=epoch(d.get("timestamp")), k="file", path=norm_path(sc["path"])))
+                    except Exception:      # noqa: BLE001
+                        pass
+                    continue
+                regs = registros(d.get("full_log", ""))
+                if regs:
+                    grupos.append(regs)
+    # Wazuh parte a veces UN suceso de auditd en varias lineas (medido: 1,7 % en los ataques de Linux): se juntan por serie
+    por_serie = {}
+    for g in grupos:
+        por_serie.setdefault((g[0][1], g[0][2]), []).extend(g)
+    grupos = [por_serie[k] for k in sorted(por_serie)]
+    padres, res = {}, fim
+    for g in grupos:
+        res += sucesos_de_audit(g, padres)
+    return res
+
+
+def sucesos_vr_audit(rutas_auditlog_gz, t_ini, t_fin):
+    """El audit.log que subio Velociraptor en la ventana (mismos bytes que leia Wazuh)."""
+    from c3_linux import _sucesos_de_auditlog
+    padres, res = {}, []
+    for regs, _lineas in _sucesos_de_auditlog(rutas_auditlog_gz, t_ini, t_fin):
+        res += sucesos_de_audit(regs, padres)
+    return res
+
+
+EBPF_FICHERO = {"security_file_open": "pathname", "unlink": "pathname", "mkdir": "pathname", "security_inode_mknod": "pathname",
+                "fchownat": "pathname", "setxattr": "pathname", "security_inode_rename": "new_path", "security_inode_symlink": "linkpath"}
+
+
+def sucesos_vr_ebpf(ruta_gz):
+    """Sensor propio de Velociraptor en Linux (EBPF): ejecuciones, ficheros y conexiones."""
+    res, nombres = [], {}
+    with gzip.open(ruta_gz, "rt", encoding="utf-8", errors="replace") as fh:
+        for l in fh:
+            try:
+                d = json.loads(l)
+            except ValueError:
+                continue
+            s, ed = d.get("System") or {}, d.get("EventData") or {}
+            try:
+                t = epoch(s.get("Timestamp", ""))
+            except Exception:      # noqa: BLE001
+                continue
+            ev = s.get("EventName")
+            if ev == "sched_process_exec":
+                exe = ed.get("cmdpath") or ed.get("pathname") or ""
+                nombres[str(s.get("ProcessID"))] = exe
+                argv = ed.get("argv") or []
+                res.append(dict(t=t, k="proc", name=nombre_exe(exe), cmd=" ".join(str(x) for x in argv),
+                                parent=nombre_exe(nombres.get(str(s.get("ParentProcessID")), ""))))
+            elif ev in EBPF_FICHERO:
+                p = ed.get(EBPF_FICHERO[ev]) or ""
+                if p:
+                    res.append(dict(t=t, k="file", path=norm_path(p)))
+                if ev == "security_inode_rename" and ed.get("old_path"):
+                    res.append(dict(t=t, k="file", path=norm_path(ed["old_path"])))
+            elif ev == "security_socket_connect":
+                ra = ed.get("remote_addr") or {}
+                if ra.get("sin_port"):
+                    res.append(dict(t=t, k="net", ip=ra.get("sin_addr", ""), port=str(ra.get("sin_port"))))
+    return res

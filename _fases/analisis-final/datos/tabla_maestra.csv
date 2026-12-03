@@ -1,0 +1,7 @@
+sistema,hids,casos,c1_cualquiera,c1_7+,c1_10+,c3_bajo+,c3_medio+,c3_alto+,huellas_vistas,c1_alarmas_hora_cualquiera,c1_alarmas_hora_7+,c1_alarmas_hora_10+,c3_alarmas_hora_bajo+,c3_alarmas_hora_medio+,c3_alarmas_hora_alto+
+linux,wazuh,55,53,1,0,22,10,0,374/574,4086.83,0.03,0.03,188.82,1.35,0.0
+linux,velociraptor (registros del sistema),55,,,,22,10,0,374/574,,,,135.03,1.26,0.0
+linux,velociraptor (con su ojo propio),55,,,,25,11,1,557/574,,,,135.03,1.26,0.0
+windows,wazuh,54,24,7,6,20,18,5,404/467,88.11,1.99,1.22,45.11,13.96,0.44
+windows,velociraptor (registros del sistema),54,,,,20,18,5,291/467,,,,pendiente,pendiente,pendiente
+windows,velociraptor (con su ojo propio),54,,,,20,18,5,439/467,,,,pendiente,pendiente,pendiente

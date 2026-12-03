@@ -2,7 +2,7 @@
 
 Trabajo Fin de Grado · Universidad de Sevilla, Dpto. Ingeniería Telemática.
 
-Mide cuántos ataques locales (Impact, Exfiltration y Collection) detectan **Wazuh** y **Velociraptor** tal como vienen de fábrica, en **Linux** y **Windows**, y cuántas falsas alarmas dan con actividad normal.
+Mide cuántos ataques locales (Impact, Exfiltration y Collection) detectan **Wazuh** y **Velociraptor**, en **Linux** y **Windows**, y cuántas falsas alarmas dan con actividad normal (72 h por HIDS y sistema). Dos configuraciones: **de fábrica** y con **reglas externas publicadas** (SigmaHQ y Hayabusa, aplicadas con el mismo motor a lo que guardó cada HIDS). Además mide la **visibilidad**: qué huellas de cada ataque quedan en los datos de cada HIDS.
 
 ## Por dónde entrar
 | Quiero saber... | Documento |

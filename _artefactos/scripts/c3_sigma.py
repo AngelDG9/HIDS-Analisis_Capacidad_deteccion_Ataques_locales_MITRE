@@ -77,7 +77,8 @@ def mapa_campos(ficheros, fuentes=None):
     return m
 
 
-CATEGORIAS_LINUX = {"process_creation/linux": "process_creation", "*/linux/auditd": "auditd", "file_event/linux": "file_event"}
+CATEGORIAS_LINUX = {"process_creation/linux": "process_creation", "*/linux/auditd": "auditd", "file_event/linux": "file_event",
+                    "network_connection/linux": "network_connection"}
 
 
 def ejecutar(eventos, ficheros, salida, log=None, lista_reglas=None, plataforma="windows"):

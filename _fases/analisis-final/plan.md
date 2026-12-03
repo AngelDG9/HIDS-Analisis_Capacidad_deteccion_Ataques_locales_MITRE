@@ -28,3 +28,14 @@ Un único sitio con **todas las cifras comparables**, sacadas por programa de lo
 
 ## 3. Orden
 A1 (lo único que necesita código nuevo de lectura) → A5 → A6 → A7 → al terminar la ventana de Velociraptor Windows, A4 y regenerar todo.
+
+## 4. Registro de avance
+**3-dic (tarde).** Programa único `_artefactos/scripts/analisis_final.py` (lee los ficheros vigentes; nada a mano) → [`datos/`](datos/):
+| # | Estado | Dónde |
+|---|---|---|
+| A1 | **hecho**: visibilidad Linux con la misma verdad común que Windows (574 huellas de la repetición 1): Wazuh 374, Velociraptor 557 (auditd 374 + EBPF, que ve ficheros y red); repetición 2 idéntica (0 diferencias en 1 722 comparaciones) | `datos/visibilidad_linux.csv`, `datos/resumen_visibilidad_linux.txt` (`analisis_visibilidad_linux.py`) |
+| A3 | **hecho**, incluida la tercera fuente de C3 (Velociraptor con su ojo propio) | `_fases/reglas-externas/RESULTADO.md` |
+| A4 | falta Velociraptor Windows (7–10 dic); el cálculo con ETW ya está probado en el mini-ensayo | — |
+| A5 | **hecho**: por táctica y por caso | `datos/por_tactica.csv`, `datos/por_caso.csv` |
+| A6 | **volumen hecho** (MB y eventos por hora de las 72 h normales; Velociraptor Windows pendiente); ruido propio del HIDS en `falsas_alarmas_c3.csv` (columna `hids`); CPU/RAM no se midió de forma comparable (declarado) | `datos/coste.csv` (`--coste`) |
+| A7 | tabla maestra **hecha** (CSV); hoja de cálculo y gráficas, cuando esté la última ventana | `datos/tabla_maestra.csv` |

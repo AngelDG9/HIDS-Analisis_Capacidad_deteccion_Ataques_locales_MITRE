@@ -72,8 +72,8 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | `velociraptor-v1l-comprobacion` | Comprobación de las 72 h y prueba **provisional** de reglas | ✅ comprobación |
 | `velociraptor-windows` | Mapa previo (29-nov), **plan** (2-dic), montaje y sondas (`RESULTADO_W0_W1.md`) y **campaña de 108 ventanas** (`RESULTADO.md`, 2–3 dic) | ✅ ataques hechos · ⬜ 72 h normales |
 | `velociraptor-windows-legit` | **Plan** (3-dic) de las 72 h normales de Velociraptor en Windows | 🔧 preparación |
-| `reglas-externas` | Capa C3: reglas de la comunidad (SigmaHQ, Hayabusa) sobre todo lo grabado, mismo motor y misma regla de pertenencia para los dos HIDS (`RESULTADO.md`, 3-dic) | ✅ (falta el normal de Velociraptor Windows) |
-| `analisis-final` | **Plan** (3-dic): tablas comparativas para la memoria (visibilidad Linux, técnica, coste, tabla maestra) | 🔧 |
+| `reglas-externas` | Capa C3: reglas de la comunidad (SigmaHQ, Hayabusa) sobre todo lo grabado, mismo motor y misma regla de pertenencia para los dos HIDS, más el ojo propio de Velociraptor (`RESULTADO.md`, 3-dic) | ✅ (falta el normal de Velociraptor Windows) |
+| `analisis-final` | Tablas comparativas para la memoria: visibilidad Linux, por táctica y caso, volumen, tabla maestra (`plan.md` §4, 3-dic) | 🔧 (faltan VR Windows normal, hoja y gráficas) |
 
 ## Organización
 | Bloque | Qué fue / en qué quedó | Sigue |

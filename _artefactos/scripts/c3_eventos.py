@@ -127,12 +127,15 @@ def _iso_etw(s):
     return iso_a_epoch((s or "").replace("‎", "").replace("‏", ""))
 
 
-def etw_a_sysmon(fila, sensor, guid_de, ventana=""):
+def etw_a_sysmon(fila, sensor, guid_de, ventana="", imagen_de=None):
     """Funcion pura. Traduccion DECLARADA del ojo propio de Velociraptor (ETW) al esquema de Sysmon que esperan las reglas:
       KernelFile  CreateNewFile -> Sysmon 11 (fichero creado) · NameDelete -> Sysmon 26 (fichero borrado)
       KernelNetwork ConnectionAttempted -> Sysmon 3 saliente · ConnectionAccepted -> Sysmon 3 entrante
       DNS -> Sysmon 22 (consulta DNS)
-    `guid_de(pid, t)` da el ProcessGuid del proceso (del Sysmon 1 de los .evtx de la misma ventana) o ''. None si no aplica."""
+    `guid_de(pid, t)` da el ProcessGuid del proceso (del Sysmon 1 de los .evtx de la misma ventana) o ''. None si no aplica.
+    Velociraptor deja `ProcInfo` vacio cuando no llega a identificar el proceso (medido en la campana de Windows: 61 % de los
+    ficheros creados/borrados y 28 % de las conexiones); el numero de proceso sigue en el evento (`EventData.PID` o
+    `_System.ProcessID`) y `imagen_de(pid, t)` -> (programa, usuario) lo completa con el Sysmon 1 de la misma ventana."""
     tipo = fila.get("EventType")
     pi = fila.get("ProcInfo") or {}
     ed = fila.get("EventData") or {}
@@ -143,8 +146,12 @@ def etw_a_sysmon(fila, sensor, guid_de, ventana=""):
         pid = ""
     else:
         t = _iso_etw((fila.get("_System") or {}).get("TimeStamp"))
-        pid = str(pi.get("Pid", ""))
-        comun = {"Image": pi.get("Exe", ""), "User": pi.get("Username", ""), "ProcessId": pid}
+        pid = str(pi.get("Pid") or ed.get("PID") or (fila.get("_System") or {}).get("ProcessID") or "")
+        img, usr = pi.get("Exe", ""), pi.get("Username", "")
+        if not img and pid and imagen_de:
+            img, usr2 = imagen_de(pid, t)
+            usr = usr or usr2
+        comun = {"Image": img, "User": usr, "ProcessId": pid}
         if sensor == "Windows.ETW.KernelFile" and tipo in ("CreateNewFile", "NameDelete"):
             eid = 11 if tipo == "CreateNewFile" else 26
             datos = dict(comun, TargetFilename=ed.get("FileName", ""))

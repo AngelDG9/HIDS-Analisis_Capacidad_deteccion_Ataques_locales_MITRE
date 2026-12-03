@@ -152,11 +152,21 @@ def _eventos_etw(d, tag, t0, t1, dst, fe):
     procs = collections.defaultdict(list)            # pid -> [(t, guid)] de los inicios de proceso de Sysmon
     for e in evtx:
         if e["System"]["EventID"]["Value"] == 1 and "Sysmon" in e["System"]["Channel"]:
-            procs[str(e["EventData"].get("ProcessId", ""))].append((e["System"]["TimeCreated"]["SystemTime"], e["EventData"].get("ProcessGuid", "")))
+            ed = e["EventData"]
+            procs[str(ed.get("ProcessId", ""))].append((e["System"]["TimeCreated"]["SystemTime"], ed.get("ProcessGuid", ""),
+                                                        ed.get("Image", ""), ed.get("User", "")))
+
+    def _ultimo(pid, t):
+        c = [x for x in procs.get(str(pid), []) if x[0] <= t + 2]
+        return max(c) if c else None
 
     def guid_de(pid, t):
-        c = [x for x in procs.get(str(pid), []) if x[0] <= t + 2]
-        return max(c)[1] if c else ""
+        u = _ultimo(pid, t)
+        return u[1] if u else ""
+
+    def imagen_de(pid, t):
+        u = _ultimo(pid, t)
+        return (u[2], u[3]) if u else ("", "")
     sinteticos = []
     for sensor in ("Windows.ETW.KernelFile", "Windows.ETW.KernelNetwork", "Windows.ETW.DNS"):
         p = os.path.join(VR_RAW, tag, sensor + ".jsonl.gz")
@@ -165,7 +175,7 @@ def _eventos_etw(d, tag, t0, t1, dst, fe):
         with gzip.open(p, "rt", encoding="utf-8", errors="replace") as fh:
             for l in fh:
                 try:
-                    e = E.etw_a_sysmon(json.loads(l), sensor, guid_de, tag)
+                    e = E.etw_a_sysmon(json.loads(l), sensor, guid_de, tag, imagen_de)
                 except (ValueError, TypeError):
                     continue
                 if e and t0 - 60 <= e["System"]["TimeCreated"]["SystemTime"] <= t1 + 120:

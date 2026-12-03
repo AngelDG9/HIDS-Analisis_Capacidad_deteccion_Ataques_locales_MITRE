@@ -1,13 +1,13 @@
 # Estado del TFG
 
-**Actualizado:** 2026-12-01 · **Entrega:** enero (apuntado el 13-nov; sin reconfirmar desde entonces).
+**Actualizado:** 2026-12-03 · **Entrega:** enero (apuntado el 13-nov; sin reconfirmar desde entonces).
 
 ## Dónde estamos
 | Parte | Ataques | 72 h de actividad normal |
 |---|---|---|
 | Wazuh Linux | ✅ recontados con la regla única (ATA049 repetido con el receptor correcto) | ✅ analizadas |
 | Wazuh Windows | ✅ 54 casos ejecutados y recontados (los 10 que faltaban se repitieron el 1-dic) | ✅ analizadas (502 de 504 acciones; las 2 restantes no se lanzaron: no cabían en su tramo) |
-| Velociraptor Linux | ✅ 55 casos (mide si queda rastro, no si avisa; ATA049 repetido) | ✅ grabadas y comprobadas · ⬜ falsas alarmas sin medir |
+| Velociraptor Linux | ✅ 55 casos (rastro; y avisos con las reglas externas) | ✅ grabadas, comprobadas y medidas con las reglas externas |
 | Velociraptor Windows | ✅ 54 casos × 2 (108 ventanas; mide qué ve cada ojo, no si avisa) · [resultado](_fases/velociraptor-windows/RESULTADO.md) | ⬜ 72 h normales sin grabar |
 
 Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento-wazuh/RESULTADO.md`](_fases/recuento-wazuh/RESULTADO.md) y [`_fases/repetir-windows/RESULTADO.md`](_fases/repetir-windows/RESULTADO.md).
@@ -16,13 +16,13 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 
 ## Qué toca (orden recomendado; **no empezar sin que se pida**)
 1. **Velociraptor Windows, 72 h de actividad normal** (`velociraptor-windows-legit`, [plan](_fases/velociraptor-windows-legit/plan.md), [runbook](Soporte/Laboratorio/velociraptor/windows/legit/RUNBOOK.md)): foto y programas hechos; mini-ensayo de 2 h **válido**; ensayo nocturno 3→4 dic en marcha. **Siguiente:** avisar al usuario y, con su acuerdo (PC 3 días encendido), ventana lun 7-dic 00:00Z → jue 10-dic 00:00Z.
-2. **Reglas externas (C3)** — hecho para ataques de los cuatro casos y para las 72 h normales ya grabadas ([resultado](_fases/reglas-externas/RESULTADO.md)): sin reglas propias (no hay C2, decisión del usuario). Falta añadir las 72 h normales de Velociraptor Windows cuando se graben (una orden, en el resultado). El control de enmascaramiento no aplica (no se despliega nada en Wazuh: se aplican fuera de línea).
-3. **Análisis final:** tablas y comparativa Wazuh ↔ Velociraptor.
+2. **Reglas externas (C3)** — hecho para ataques de los cuatro casos (también con el ojo propio de Velociraptor: ETW/EBPF) y para las 72 h normales ya grabadas ([resultado](_fases/reglas-externas/RESULTADO.md)): sin reglas propias (no hay C2, decisión del usuario). Falta añadir las 72 h normales de Velociraptor Windows cuando se graben (una orden, en el resultado; probada con el mini-ensayo).
+3. **Análisis final** ([plan y avance](_fases/analisis-final/plan.md)): visibilidad de Linux, tablas por táctica y por caso, volumen y tabla maestra **hechos**. Faltan las 72 h de Velociraptor Windows, la hoja de cálculo y las gráficas.
 4. **Memoria** (en el repositorio no hay todavía ningún texto). Con ella: gráficas, Excel de resultados (faltan Windows y Velociraptor, y el programa que exporta usa tablas antiguas) y completar la hoja de requisitos.
 
 ## Pendiente suelto
 - [x] Comprobar que las acciones de las 72 h normales **funcionaron**: hecho para las tres ventanas grabadas (ninguna acción registrada sin ejecutar; en Wazuh Windows 2 de 504 no se lanzaron): [registro](_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución).
-- [ ] Comparar Wazuh y Velociraptor en **lo mismo** (visibilidad contra visibilidad, desde el crudo guardado).
+- [x] Comparar Wazuh y Velociraptor en **lo mismo**: visibilidad (Linux y Windows) y mismas reglas externas → [tabla maestra](_fases/analisis-final/datos/tabla_maestra.csv).
 - [ ] **Revisar tú una muestra de juicios** de los evaluadores automáticos: [`_fases/repetir-windows/revision_humana.md`](_fases/repetir-windows/revision_humana.md) (30 casos, con casillas).
 - [x] **Copia externa:** crudo en pendrive (32 GB + campaña de Velociraptor Windows, 19 GB, verificada) pero **sin las máquinas virtuales** (107 GB, no caben): [`docs/datos.md`](docs/datos.md#copias).
 - [ ] **Contar al tutor** (borrador: [`nota_para_el_tutor.md`](_fases/repetir-windows/nota_para_el_tutor.md)): el cambio de regla para decidir qué es detección ([anexo](Soporte/Metrica/anexo_pertenencia_causal.md)) y que 10 ataques de Windows y ATA049 se repitieron el 1-dic (otra sesión; los testigos coinciden).

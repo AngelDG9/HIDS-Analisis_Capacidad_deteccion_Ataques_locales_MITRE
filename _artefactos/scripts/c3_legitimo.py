@@ -7,6 +7,8 @@ Fuentes (crudo ya guardado; solo lee):
   wazuh_linux     `archives` 2-5 nov (agente 001)            ventana 2026-11-02T00:00Z -> 2026-11-05T00:00Z
   vr_linux        `audit.log` copiado de la victima          ventana 2026-11-25T00:00Z -> 2026-11-28T00:00Z
   vr_windows      `.evtx` subidos por Velociraptor (cuando exista la ventana; --vr-windows <carpeta crudo_vr> --t0 --t1)
+  vr_windows_ojo  lo anterior MAS el ETW de ficheros, red y DNS (crudo_vr/datastore_cliente/monitoring) traducido a Sysmon
+  vr_linux_ojo    vr_linux MAS el EBPF de ficheros y red de las mismas 72 h
 Cada aviso (sin los de nivel `informational`) se atribuye por su ARBOL DE PROCESOS a quien lo causo:
   receta            desciende del cliente del simulador (GHOSTS: `ghosts.exe` / cliente de Linux)
   instrumentacion   desciende del latido/vigilante del laboratorio (`tfg_keepalive*`)
@@ -37,7 +39,10 @@ import c3_linux as CL                 # noqa: E402
 import c3_sigma as CS                 # noqa: E402
 import c3_windows as CW               # noqa: E402
 
+# vr_linux_ojo = el auditd de Velociraptor MAS su ojo propio (EBPF traducido como en los ataques: c3_linux.ebpf_a_eventos)
+EBPF_NORMAL = r"D:\TFG-VMs\legitimo-vr-2026-11-25\crudo_servidor\monitoring\Linux.Events.EBPF"
 VENTANAS = {
+    "vr_linux_ojo": ("2026-11-25T00:00:00Z", "2026-11-28T00:00:00Z"),
     "wazuh_windows": ("2026-11-17T00:00:00Z", "2026-11-20T00:00:00Z"),
     "wazuh_linux": ("2026-11-02T00:00:00Z", "2026-11-05T00:00:00Z"),
     "vr_linux": ("2026-11-25T00:00:00Z", "2026-11-28T00:00:00Z"),
@@ -155,7 +160,7 @@ def eventos_linux(fuente, fe):
             if regs:
                 sucesos.append((k[0], k[1], "%.3f:%d" % k, regs))
     padres, n = {}, 0
-    for _t, _s, ref, regs in sorted(sucesos, key=lambda x: (x[0], x[1])):
+    for _t, _s, ref, regs in CL.juntar_por_serie(sucesos):     # Wazuh parte algunos sucesos en varias lineas
         for ev in CL.eventos_de_suceso(regs, padres, fuente, ref):
             fe.write(json.dumps(ev, ensure_ascii=False) + "\n")
             n += 1
@@ -317,6 +322,104 @@ def orden_en_vigilante(orden):
 
 
 # ------------------------------------------------------------------ fases
+def eventos_windows_ojo(d, vr_win, fe):
+    """vr_windows_ojo = los .evtx de Velociraptor (ya generados como vr_windows) MAS su ETW de ficheros, red y DNS traducido a
+    Sysmon como en los ataques (c3_eventos.etw_a_sysmon). El ETW se lee del datastore copiado al cierre (monitoring/), linea a
+    linea (unos 200 MB por hora de ficheros)."""
+    base = os.path.join(d, "eventos_vr_windows.jsonl")
+    if not os.path.isfile(base):
+        raise SystemExit("antes hay que generar vr_windows (fase eventos)")
+    t0, t1 = ep(vr_win["t0"]), ep(vr_win["t1"])
+    procs = collections.defaultdict(list)            # pid -> [(t, guid)] de los inicios de proceso de Sysmon
+    evtx_previo = os.path.join(vr_win["evtx"], "Microsoft-Windows-Sysmon%4Operational.evtx.gz")
+    if os.path.isfile(evtx_previo):
+        for e in inicios_sysmon_evtx(evtx_previo, t0 - 48 * 3600, t0, os.path.join(d, "tmp")):
+            procs[str(e["EventData"].get("ProcessId", ""))].append((e["System"]["TimeCreated"]["SystemTime"], e["EventData"].get("ProcessGuid", ""),
+                                                                    e["EventData"].get("Image", ""), e["EventData"].get("User", "")))
+    n = 0
+    with open(base, encoding="utf-8") as fh:
+        for l in fh:
+            if '"Value": 1}' in l and "Sysmon" in l:
+                e = json.loads(l)
+                procs[str(e["EventData"].get("ProcessId", ""))].append((e["System"]["TimeCreated"]["SystemTime"], e["EventData"].get("ProcessGuid", ""),
+                                                                    e["EventData"].get("Image", ""), e["EventData"].get("User", "")))
+            fe.write(l)
+            n += 1
+    for v in procs.values():
+        v.sort()
+
+    def _ultimo(pid, t):
+        c = [x for x in procs.get(str(pid), []) if x[0] <= t + 2]
+        return c[-1] if c else None
+
+    def guid_de(pid, t):
+        u = _ultimo(pid, t)
+        return u[1] if u else ""
+
+    def imagen_de(pid, t):
+        u = _ultimo(pid, t)
+        return (u[2], u[3]) if u else ("", "")
+    mon = vr_win.get("monitoring") or os.path.join(os.path.dirname(os.path.normpath(vr_win["evtx"])), "datastore_cliente", "monitoring")
+    ref = 10 ** 9
+    for sensor, claves in (("Windows.ETW.KernelFile", ('"CreateNewFile"', '"NameDelete"')), ("Windows.ETW.KernelNetwork", None),
+                           ("Windows.ETW.DNS", None)):
+        for p in sorted(glob.glob(os.path.join(mon, sensor, "*.json"))):
+            with open(p, encoding="utf-8", errors="replace") as fh:
+                for l in fh:
+                    if claves and not any(c in l for c in claves):      # atajo: el resto de tipos no se traduce
+                        continue
+                    try:
+                        e = E.etw_a_sysmon(json.loads(l), sensor, guid_de, "vr_windows_ojo", imagen_de)
+                    except (ValueError, TypeError):
+                        continue
+                    if e and t0 <= e["System"]["TimeCreated"]["SystemTime"] < t1:
+                        e["_ref"] = ref
+                        ref += 1
+                        fe.write(json.dumps(e, ensure_ascii=False) + "\n")
+                        n += 1
+    return n
+
+
+def eventos_linux_ojo(d, fe):
+    """Los eventos de auditd de vr_linux (ya generados) + EBPF de las 72 h (y 6 h antes, solo para el arbol), linea a linea."""
+    base = os.path.join(d, "eventos_vr_linux.jsonl")
+    if not os.path.isfile(base):
+        raise SystemExit("antes hay que generar vr_linux (fase eventos)")
+    n = 0
+    with open(base, encoding="utf-8") as fh:
+        for l in fh:
+            fe.write(l.replace('"_ventana": "vr_linux"', '"_ventana": "vr_linux_ojo"'))
+            n += 1
+    t0, t1 = (ep(x) for x in VENTANAS["vr_linux_ojo"])
+    padres, ref = {}, 0
+    for dia in ("2026-11-24", "2026-11-25", "2026-11-26", "2026-11-27", "2026-11-28"):
+        p = os.path.join(EBPF_NORMAL, dia + ".json")
+        if not os.path.isfile(p):
+            continue
+        with open(p, encoding="utf-8", errors="replace") as fh:
+            for l in fh:
+                if '"security_file_open"' in l and '"flags"' in l:          # atajo: abrir sin crear no se usa (se mira O_CREAT)
+                    try:
+                        fl = int(l.split('"flags":', 1)[1].split(",", 1)[0])
+                    except ValueError:
+                        fl = 0
+                    if not fl & CL.O_CREAT:
+                        continue
+                try:
+                    fila = json.loads(l)
+                except ValueError:
+                    continue
+                evs, _texto = CL.ebpf_a_eventos(fila, padres, "vr_linux_ojo", 10 ** 9 + ref)   # numero (no choca con auditd)
+                ref += 1
+                for e in evs:
+                    # todas las clases, como en los ataques (c3_linux.eventos_vr_ebpf); la ejecucion que ven los dos ojos se cuenta
+                    # una vez en el resumen (mismo aviso, mismo PID, < 2 s)
+                    if t0 - PREVIO_S <= e["_t"] < t1:
+                        fe.write(json.dumps(e, ensure_ascii=False) + "\n")
+                        n += 1
+    return n
+
+
 def plataforma(fuente):
     return "linux" if "linux" in fuente else "windows"
 
@@ -326,10 +429,12 @@ def f_eventos(d, fuentes, vr_win):
         with open(os.path.join(d, "eventos_%s.jsonl" % f), "w", encoding="utf-8") as fe:
             if f == "vr_windows":
                 n = eventos_windows_vr(vr_win["evtx"], ep(vr_win["t0"]), ep(vr_win["t1"]), fe, os.path.join(d, "tmp"))
+            elif f == "vr_windows_ojo":
+                n = eventos_windows_ojo(d, vr_win, fe)
             elif plataforma(f) == "windows":
                 n = eventos_windows_wazuh(f, fe)
             else:
-                n = eventos_linux(f, fe)
+                n = eventos_linux(f, fe) if f != "vr_linux_ojo" else eventos_linux_ojo(d, fe)
         print("EVENTOS", f, n, flush=True)
 
 
@@ -373,6 +478,7 @@ def f_resumen(d, fuentes, vr_win):
         cuenta = collections.defaultdict(collections.Counter)
         reglas = collections.defaultdict(set)
         vistos = set()
+        doble = collections.defaultdict(list)
         with open(os.path.join(d, "avisos_origen_%s.csv" % f), "w", encoding="utf-8", newline="") as fo:
             w = csv.writer(fo, lineterminator="\n")
             w.writerow(["t", "conjunto", "regla_id", "regla_origen", "nivel", "titulo", "origen"])
@@ -394,6 +500,12 @@ def f_resumen(d, fuentes, vr_win):
                 if k in vistos:
                     continue
                 vistos.add(k)
+                if f.endswith("_ojo") and pl == "linux" and a.get("_categoria") == "process_creation":
+                    # la misma ejecucion vista por auditd y por EBPF: un solo aviso (misma regla, mismo PID, menos de 2 s)
+                    previas = doble[(a["regla_id"], a.get("_pid"))]
+                    if any(abs(ta - x) < 2 for x in previas):
+                        continue
+                    previas.append(ta)
                 orig = arbol.origen(a)
                 rid = ir.get("origen") or a["regla_id"]
                 t = a["System"]["TimeCreated"]["SystemTime"] if pl == "windows" else a.get("_t")

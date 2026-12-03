@@ -112,6 +112,8 @@ def compilar_condicion(cond, sels):
         if len(cond) != 1:
             raise NoVerificable("varias condiciones")
         cond = cond[0]
+    if not isinstance(cond, str):
+        raise NoVerificable("sin condicion")
     toks = re.findall(r"\(|\)|[\w*]+", cond)
     pos = [0]
 

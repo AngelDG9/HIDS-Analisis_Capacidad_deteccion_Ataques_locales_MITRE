@@ -24,8 +24,9 @@ import sys
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 C1 = os.path.join(REPO, "_fases", "repetir-windows", "datos", "recuento", "casos_por_variante.csv")
 UMBRALES = ("low+", "medium+", "high+")
-NORMAL = {("windows", "wazuh"): "wazuh_windows", ("windows", "velociraptor"): "vr_windows",
-          ("linux", "wazuh"): "wazuh_linux", ("linux", "velociraptor"): "vr_linux"}
+NORMAL = {("windows", "wazuh"): "wazuh_windows", ("windows", "velociraptor"): "vr_windows", ("windows", "velociraptor_etw"): "vr_windows_ojo",
+          ("linux", "wazuh"): "wazuh_linux", ("linux", "velociraptor"): "vr_linux", ("linux", "velociraptor_ebpf"): "vr_linux_ojo"}
+ORDEN = ("wazuh", "velociraptor", "velociraptor_etw", "velociraptor_ebpf")      # velociraptor_* = .evtx/auditd MAS su ojo propio
 
 
 def leer(p):
@@ -85,7 +86,7 @@ def main(argv=None):
                         det[(r["fuente"], conj, r["variante"], u, "sin_reglas_del_normal")].add(ata)
         rep = {(x["fuente"], x["conjunto"], x["variante"], x["umbral"]): x for x in leer(os.path.join(d, "casos_detectados.csv"))}
         conjs = sorted({k[1] for k in det} | {"TODOS"})
-        for fuente in ("wazuh", "velociraptor"):
+        for fuente in [f for f in ORDEN if f in {r["fuente"] for r in av} or f in ("wazuh", "velociraptor")]:
             normal_ok = NORMAL[(pl, fuente)] in fuentes_normales
             for conj in conjs:
                 for u in UMBRALES:
@@ -108,7 +109,7 @@ def main(argv=None):
     c1 = c1_wazuh()
     with open(os.path.join(a.salida, "por_caso_c3.csv"), "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        cols = ["c3_%s_%s" % (f, u) for f in ("wazuh", "velociraptor") for u in UMBRALES]
+        cols = ["c3_%s_%s" % (f, u) for f in ORDEN for u in UMBRALES]
         w.writerow(["plataforma", "ata", "tecnica", "wazuh_c1_cualquiera", "wazuh_c1_7+", "wazuh_c1_10+"] + cols)
         for pl, rango in (("linux", range(1, 56)), ("windows", range(56, 110))):
             for n in rango:

@@ -34,10 +34,12 @@ import recuento_contar as C           # noqa: E402
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 RES = os.path.join(REPO, "Dataset", "Ataques", "Resultados")
-FUENTES = ("wazuh", "velociraptor")
+# velociraptor_ebpf = el auditd de Velociraptor MAS su ojo propio (EBPF traducido, ebpf_a_eventos)
+FUENTES = ("wazuh", "velociraptor", "velociraptor_ebpf")
+SOLO = None
 SIGMA = r"D:\TFG-VMs\material-sigma\sigma"
 CONJ_DE_CARPETA = {"rules": "S1_sigma_core", "rules-threat-hunting": "S2_sigma_threat_hunting"}
-CATEGORIAS = ("process_creation", "auditd", "file_event")
+CATEGORIAS = ("process_creation", "auditd", "file_event", "network_connection")
 NIVEL = {"informational": 0, "low": 3, "medium": 7, "high": 10, "critical": 12}
 UMBRALES = {"low+": 3, "medium+": 7, "high+": 10}
 MARGEN_FIN = X.MARGEN_FIN
@@ -139,6 +141,114 @@ def eventos_de_suceso(regs, padres, tag, ref):
     return out
 
 
+O_CREAT = 0o100
+
+
+def ebpf_a_eventos(fila, padres, tag, ref):
+    """Funcion pura. Traduccion DECLARADA del ojo propio de Velociraptor en Linux (EBPF) a las clases de Sigma, como hace
+    `c3_eventos.etw_a_sysmon` en Windows:
+      sched_process_exec -> process_creation · security_file_open con O_CREAT, mknod, rename (destino), symlink -> file_event
+      security_socket_connect (IPv4) -> network_connection
+    Devuelve (eventos comunes, linea de auditd sintetica para el lector de procedencia) o ([], None)."""
+    s, ed = fila.get("System") or {}, fila.get("EventData") or {}
+    ev = s.get("EventName")
+    try:
+        t = P.epoch(s.get("Timestamp", "").replace("Z", ""))
+    except Exception:      # noqa: BLE001
+        return [], None
+    if t is None:
+        return [], None
+    pid, ppid = str(s.get("ProcessID", "")), str(s.get("ParentProcessID", ""))
+    exe = padres.get(pid, ("", ""))[0] or s.get("ProcessName", "")
+    comun = {"_ventana": tag, "_ref": ref, "_t": t, "_pid": pid, "_ppid": ppid, "_exe": exe, "_ojo": "ebpf"}
+    cab = 'type=SYSCALL msg=audit(%.3f:%d): syscall=%s success=yes ppid=%s pid=%s auid=%s uid=%s ses=4294967295 comm="%s" exe="%s"'
+    if ev == "sched_process_exec":
+        img = ed.get("cmdpath") or ed.get("pathname") or ""
+        argv = [str(x) for x in (ed.get("argv") or [])]
+        pimg, pcmd = padres.get(ppid, ("", ""))
+        padres[pid] = (img, " ".join(argv))
+        out = [dict(comun, _categoria="process_creation", Image=img, CommandLine=" ".join(argv), CurrentDirectory=ed.get("pwd", ""),
+                    User=str(s.get("UserID", "")), ProcessId=pid, ParentProcessId=ppid, LogonId="", ParentImage=pimg, ParentCommandLine=pcmd)]
+        texto = (cab % (t, ref, 59, ppid, pid, "4294967295", s.get("UserID"),
+                        os.path.basename(img), img) + " type=EXECVE msg=audit(%.3f:%d): argc=%d " % (t, ref, len(argv))
+                 + " ".join('a%d="%s"' % (i, a.replace('"', "'")) for i, a in enumerate(argv)) + ' type=CWD msg=audit(%.3f:%d): cwd="%s"' % (t, ref, ed.get("pwd", "")))
+        return out, texto
+    ruta = None
+    if ev == "security_file_open" and int(ed.get("flags") or 0) & O_CREAT:
+        ruta = ed.get("pathname")
+    elif ev in ("security_inode_mknod",):
+        ruta = ed.get("pathname")
+    elif ev == "security_inode_rename":
+        ruta = ed.get("new_path")
+    elif ev == "security_inode_symlink":
+        ruta = ed.get("linkpath")
+    if ruta:
+        out = [dict(comun, _categoria="file_event", TargetFilename=ruta, Image=exe)]
+        texto = (cab % (t, ref, 2, ppid, pid, "4294967295", s.get("UserID"), os.path.basename(exe), exe)
+                 + ' type=PATH msg=audit(%.3f:%d): item=0 name="%s" nametype=CREATE' % (t, ref, ruta))
+        return out, texto
+    if ev == "security_socket_connect":
+        ra = ed.get("remote_addr") or {}
+        if ra.get("sa_family") == "AF_INET" and ra.get("sin_port"):
+            out = [dict(comun, _categoria="network_connection", DestinationIp=ra.get("sin_addr", ""), DestinationPort=str(ra.get("sin_port")),
+                        Image=exe, Initiated="true")]
+            texto = cab % (t, ref, 42, ppid, pid, "4294967295", s.get("UserID"), os.path.basename(exe), exe)
+            return out, texto
+    return [], None
+
+
+def eventos_vr_ebpf(tag, t0, t1, raw_audit_vr, dst, fe):
+    """Fuente `velociraptor_ebpf`: los sucesos de auditd que subio Velociraptor (ya convertidos en raw_velociraptor) MAS su EBPF
+    traducido (ebpf_a_eventos). Escribe el `archives` sintetico de la ventana en `dst` (para la procedencia) y los eventos en fe."""
+    _, vraw = vr_origen(tag)
+    n, padres = 0, {}
+    with gzip.GzipFile(dst, "wb", mtime=0) as gz:
+        i = 0
+        rutas = sorted(glob.glob(os.path.join(vraw, tag, "audit.log*.gz")), reverse=True)
+        for regs, lineas in _sucesos_de_auditlog(rutas, t0 - 60, t1 + 120):
+            gz.write((json.dumps(linea_wazuh_de_suceso(regs, lineas), ensure_ascii=False) + "\n").encode("utf-8"))
+            for ev in eventos_de_suceso(regs, {}, tag, i):
+                fe.write(json.dumps(ev, ensure_ascii=False) + "\n")
+                n += 1
+            i += 1
+        eb = os.path.join(vraw, tag, "Linux.Events.EBPF.jsonl.gz")
+        filas = []
+        if os.path.isfile(eb):
+            with gzip.open(eb, "rt", encoding="utf-8", errors="replace") as fh:
+                for l in fh:
+                    try:
+                        filas.append(json.loads(l))
+                    except ValueError:
+                        continue
+        filas.sort(key=lambda r: (r.get("System") or {}).get("Timestamp", ""))
+        for r in filas:
+            evs, texto = ebpf_a_eventos(r, padres, tag, i)
+            if not evs or not (t0 - 60 <= evs[0]["_t"] <= t1 + 120):
+                continue
+            regs = registros(texto)
+            gz.write((json.dumps(linea_wazuh_de_suceso(regs, [texto]), ensure_ascii=False) + "\n").encode("utf-8"))
+            for ev in evs:
+                fe.write(json.dumps(ev, ensure_ascii=False) + "\n")
+                n += 1
+            i += 1
+    return n
+
+
+def juntar_por_serie(sucesos):
+    """Funcion pura. Wazuh parte a veces UN suceso de auditd en varias lineas de `archives` (medido el 3-dic: 1,7 % en los ataques
+    de Linux; p. ej. SYSCALL en una y EXECVE en otra). Se juntan por (hora, serie); la referencia es la linea que trae el SYSCALL
+    (la que lleva `data.audit` con pid/ppid para el lector de procedencia). Entrada/salida: [(t, serie, ref, regs)] en orden."""
+    por = {}
+    for t, s, ref, regs in sorted(sucesos, key=lambda x: (x[0], x[1])):
+        if (t, s) not in por:
+            por[(t, s)] = [t, s, ref, list(regs)]
+        else:
+            if any(r[0] == "SYSCALL" for r in regs) and not any(r[0] == "SYSCALL" for r in por[(t, s)][3]):
+                por[(t, s)][2] = ref
+            por[(t, s)][3].extend(regs)
+    return [tuple(v) for _k, v in sorted(por.items())]
+
+
 def linea_wazuh_de_suceso(regs, lineas_texto):
     """Linea de `archives` al estilo de Wazuh (para el lector de procedencia, que no se toca) a partir de un suceso de audit.log."""
     sc = next((c for tp, _t, _s, c in regs if tp == "SYSCALL"), {})
@@ -178,7 +288,7 @@ def _sucesos_de_auditlog(rutas, t_ini, t_fin):
 
 # ------------------------------------------------------------------ fases
 def f_eventos(d):
-    for fuente in FUENTES:
+    for fuente in [f for f in FUENTES if SOLO in (None, f)]:
         raw = os.path.join(d, "raw_" + fuente)
         os.makedirs(raw, exist_ok=True)
         tot = 0
@@ -186,6 +296,11 @@ def f_eventos(d):
             for tag in ventanas():
                 t0, t1 = tiempos(fuente, tag)
                 dst = os.path.join(raw, "%s_archives_001.jsonl.gz" % tag)
+                if fuente == "velociraptor_ebpf":
+                    n = eventos_vr_ebpf(tag, t0, t1, None, dst, fe)
+                    tot += n
+                    print(fuente, tag, n, flush=True)
+                    continue
                 padres, n = {}, 0
                 with gzip.GzipFile(dst, "wb", mtime=0) as gz:
                     if fuente == "wazuh":
@@ -205,7 +320,7 @@ def f_eventos(d):
                                 regs = registros(dd.get("full_log", ""))
                                 if regs:
                                     sucesos.append((regs[0][1], regs[0][2], i, regs))
-                        for _t, _s, i, regs in sorted(sucesos, key=lambda x: (x[0], x[1])):
+                        for _t, _s, i, regs in juntar_por_serie(sucesos):
                             for ev in eventos_de_suceso(regs, padres, tag, i):
                                 fe.write(json.dumps(ev, ensure_ascii=False) + "\n")
                                 n += 1
@@ -241,7 +356,7 @@ def reglas_linux():
 def f_sigma(d):
     fs, inv = reglas_linux()
     json.dump(inv, open(os.path.join(d, "inventario_reglas_linux.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    for fuente in FUENTES:
+    for fuente in [f for f in FUENTES if SOLO in (None, f)]:
         sal = os.path.join(d, "avisos_%s.jsonl" % fuente)
         rc, nc, nf = CS.ejecutar(os.path.join(d, "eventos_%s.jsonl" % fuente), fs, sal, plataforma="linux")
         print("SIGMA", fuente, "reglas", len(fs), "campos", nc, "fuentes", nf, "rc", rc, "avisos", sum(1 for _ in open(sal, "rb")), flush=True)
@@ -372,7 +487,10 @@ def main(argv=None):
     ap.add_argument("--fase", required=True, choices=("eventos", "sigma", "rastro", "contar"))
     ap.add_argument("--dir", required=True)
     ap.add_argument("--datos", default="")
+    ap.add_argument("--solo", default=None, choices=FUENTES)
     a = ap.parse_args(argv)
+    global SOLO
+    SOLO = a.solo
     os.makedirs(a.dir, exist_ok=True)
     {"eventos": f_eventos, "sigma": f_sigma, "rastro": f_rastro}.get(a.fase, lambda d: f_contar(d, a.datos))(a.dir)
     return 0
