@@ -268,8 +268,16 @@ def ventana(spec, it, args):
         # la marca de INICIO (emitida antes de t0) tiene que haber llegado ya a todos los sensores
         ini_vista = V.marca_vista(VR.SRV, marca_ini, args.sensores.split(","), desde_ini, ventana_s=150)
         meta["marca_ini_vista"] = ini_vista
-        if not all(ini_vista.values()):
-            raise RuntimeError("la marca de INICIO no llego a todos los sensores: %s" % ini_vista)
+        faltan = [s for s, ok in ini_vista.items() if not ok]
+        if faltan:
+            # Solo para ataques que REINICIAN la maquina: lo que un sensor tenia en memoria sin entregar al reiniciar se pierde.
+            # Se acepta unicamente si la marca FIN SI llego a ese sensor (sigue vivo) y se deja escrito en el resultado.
+            toleradas = [x for x in args.tolerar_ini_por_reinicio.split(",") if x]
+            if faltan and all(s in toleradas and meta["marca_fin_por_sensor"].get(s) is not None for s in faltan):
+                meta["marca_ini_tolerada_por_reinicio"] = faltan
+                log("%s AVISO: marca de INICIO no entregada por %s (reinicio); tolerado, FIN si llego" % (tag, faltan))
+            else:
+                raise RuntimeError("la marca de INICIO no llego a todos los sensores: %s" % ini_vista)
         # --- ojo principal: .evtx completos, con las dos marcas dentro
         for intento_evtx in (1, 2, 3):            # Windows escribe los .evtx con un pequeno retraso: si falta una marca, se espera y se repite
             try:
@@ -374,6 +382,9 @@ def main():
     ap.add_argument("--iters", default="1,2")
     ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--tolerar-ini-por-reinicio", default="",
+                    help="sensores (separados por comas) cuya marca de INICIO puede faltar porque el ataque reinicia la maquina; solo se "
+                         "acepta si la marca FIN si llego a ese sensor, y queda anotado en lanzamiento.json")
     ap.add_argument("--sensores", default=",".join(V.SENSORES_CAMPANA),
                     help="sensores ETW activos. Por defecto SIN registro ETW: 3,4 GB en 1,5 h (la documentacion de Velociraptor lo llama "
                          "experimental) y el registro ya queda en Sysmon (12/13/14) dentro de los .evtx")

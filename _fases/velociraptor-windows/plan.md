@@ -81,3 +81,7 @@ Foto nueva `lab-listo-vr-windows`; **no** se modifica ninguna foto existente ni 
 
 ## 10. Lo que NO es
 No mide falsas alarmas ni añade reglas (C2/C3); no cambia Wazuh ni sus tablas; no reescribe ataques; no usa `SysmonLogForward`; no usa ninguna cifra de Wazuh como verdad.
+
+## 11. Anexo (3-dic-2026): ATA067 (reinicio de la máquina) y la marca de INICIO
+- **Qué pasó:** en la campaña, ATA067 (`shutdown /r`) falló 2 veces × 2 intentos: al final, la marca de INICIO no estaba en el sensor ETW de DNS. La marca FIN **sí** llegó a los 4 sensores. Causa (a comprobar con los datos): los sensores entregan por tandas de 2–5 min y lo que tenía el cliente en memoria al reiniciar se pierde. Es un **límite real de Velociraptor ante reinicios**, no un fallo del ataque.
+- **Decisión (D11):** repetir ATA067 con la opción nueva `--tolerar-ini-por-reinicio Windows.ETW.DNS`: solo se acepta que falte la marca de INICIO en ese sensor si la marca FIN **sí** llegó a él, y queda escrito en `lanzamiento.json` (`marca_ini_tolerada_por_reinicio`). Resto de puertas intactas. Los intentos fallidos se conservan fuera del repositorio (`D:\TFG-VMs\vr-windows-campana\fallos\`). A declarar en la memoria.
