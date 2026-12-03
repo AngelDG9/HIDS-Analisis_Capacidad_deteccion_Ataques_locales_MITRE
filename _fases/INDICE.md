@@ -71,6 +71,7 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | `velociraptor-v1l` | **72 h Linux válidas** (25–28 nov) | ✅ |
 | `velociraptor-v1l-comprobacion` | Comprobación de las 72 h y prueba **provisional** de reglas | ✅ comprobación |
 | `velociraptor-windows` | Mapa previo (29-nov), **plan** (2-dic), montaje y sondas (`RESULTADO_W0_W1.md`) y **campaña de 108 ventanas** (`RESULTADO.md`, 2–3 dic) | ✅ ataques hechos · ⬜ 72 h normales |
+| `velociraptor-windows-legit` | **Plan** (3-dic) de las 72 h normales de Velociraptor en Windows | 🔧 preparación |
 
 ## Organización
 | Bloque | Qué fue / en qué quedó | Sigue |

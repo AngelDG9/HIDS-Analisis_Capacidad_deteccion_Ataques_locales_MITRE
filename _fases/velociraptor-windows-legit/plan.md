@@ -1,0 +1,77 @@
+---
+nombre: velociraptor-windows-legit — 72 h de actividad normal con Velociraptor en Windows
+version: 1
+fecha: 2026-12-03
+estado: PLAN (preparación autorizada por el usuario el 3-dic «hasta justo antes de empezar la nueva ventana»; la ventana NO se arma sin avisarle)
+depende_de: _fases/windows-legit/plan.md (ventana de Wazuh Windows que se replica, 17–20 nov) · _fases/velociraptor-v1l/plan.md (cómo se adaptó Linux) · _fases/velociraptor-windows/RESULTADO.md (ojos y sensores de Velociraptor en Windows)
+---
+
+# Velociraptor Windows: 72 h de actividad normal
+
+## 1. Para qué
+Grabar **72 h de actividad normal** en la víctima Windows con Velociraptor, **igual que se hizo con Wazuh** (17–20 nov), para medir después las falsas alarmas con las mismas reglas que se apliquen a los ataques. Velociraptor no trae reglas: este bloque **no da cifras de falsas alarmas**; deja el **crudo completo** y el **registro de cada acción con su resultado**.
+
+## 2. Qué se replica de Wazuh Windows (comprobado en sus ficheros, no en documentos)
+| Dimensión | Wazuh Windows (17–20 nov) | Velociraptor Windows | Estado |
+|---|---|---|---|
+| Máquina | foto `lab-listo-windows-legit-v2` | foto nueva **`lab-listo-vr-windows-legit`** = esa misma **sin Wazuh y con el cliente de Velociraptor** (mismo procedimiento que `lab-listo-vr-windows`) | IGUAL salvo el HIDS |
+| Receta | `w1/w2/w3.json` (504 acciones: 163/178/163) y campaña de 22 marcas | **los mismos ficheros, byte a byte** (se comprueba su sha-256); el mapa de fechas se escribe en una carpeta **aparte** (no se tocan los sellados) | IGUAL |
+| Ventana | lun 00:00Z → jue 00:00Z, 72 h | **lun 7-dic 00:00Z → jue 10-dic 00:00Z** (mismos días de la semana; sin cambio de hora) | IGUAL |
+| Registros de Windows | ampliados en `prep` (Security 512 MB, Sysmon 256 MB, PowerShell 128 MB) | **idéntico** (misma función) | IGUAL |
+| Latido, keepalive, vigilancia | latido cada 5 min a `:9095`; vigilancia cada 30 min **sin entrar en la víctima** | idénticos; la vigilancia mira además el servidor de Velociraptor (en el PC) | IGUAL + extra |
+| Pila del PC | GHOSTS API + PostgreSQL + «internet local» | la misma | IGUAL |
+| Cosecha de la víctima | `cosecha_invitado.ps1` (5 `.evtx` completos, conteo por evento, logs del cliente, marcas de campaña, estado) | **el mismo script** (lo del agente Wazuh sale como aviso «no existe») | IGUAL |
+| Lo que ve el HIDS | `archives` del manager | **dos ojos**: los `.evtx` subidos por Velociraptor y los sensores ETW (procesos, ficheros, red, DNS), los mismos de la campaña de ataques | INEVITABLE (otro HIDS) |
+| Servidor | VM `wazuh-server` (2 VMs, ~1,6 GB libres) | servidor de Velociraptor **en el PC** (1 VM: más memoria libre) | INEVITABLE |
+| Contraseña | hacía falta la del manager | **no hace falta ninguna** (clave SSH de la víctima) | MEJOR |
+| Registro de acciones | solo agregado; 501 de 504 halladas después en lo grabado | **una fila por acción con su resultado** (salida que guarda GHOSTS, `errores.log` de la receta, registro web del PC) | MEJOR (pedido) |
+
+## 3. Decisiones
+| # | Decisión | Por qué |
+|---|---|---|
+| D1 | Foto `lab-listo-vr-windows-legit` desde `lab-listo-windows-legit-v2`: quitar Wazuh (desinstalador + carpeta residual con su clave antigua), instalar el cliente de Velociraptor 0.77.3 con la **misma configuración** que en la campaña. Comprobar antes/después: política de auditoría, configuración de Sysmon, Defender apagado, sesión `angel`, manifiesto del cliente GHOSTS (`4621046f…`), ningún resto de Wazuh, cliente inscrito y que vuelve solo tras arrancar | Es la máquina de la ventana de Wazuh salvo el HIDS |
+| D2 | Sensores: **los de la campaña** (`Windows.ETW.KernelProcess`, `KernelFile`, `KernelNetwork`, `DNS` + `Generic.Client.Stats`); **sin** el de registro (excluido en la campaña) | Mismo ojo que en los ataques: lo que se mida en las 72 h se aplica a los ataques |
+| D3 | Ojo principal al cerrar: subir los 5 `.evtx` por Velociraptor (como en la campaña) **y** copiarlos por SSH (como Wazuh). Las dos copias se comparan | «Guardar todo» y comprobar que coinciden |
+| D4 | **Nada por SSH dentro de [t0, t1]**. Marca FIN después de t1 y esperar a que llegue a los 4 sensores antes de cerrar (la cola del cliente queda vacía) | Igual que Linux (D10) y que Wazuh (W-V4) |
+| D5 | Programas del PC: **copias** de los de Wazuh con los cambios mínimos y **declarados** (`DIFF_*.txt`); los de Wazuh no se modifican | Igual que Linux |
+| D6 | Si la ventana sale inválida, **se repite entera** | Igual que Wazuh |
+| D7 | Resultado de cada acción: se exporta `history_timeline` completo (GHOSTS guarda la salida de las órdenes) + `errores.log` + `web_access.log`, y un programa clasifica cada acción (hecha y comprobada / hecha sin prueba / fallida). **Se aplica también a la ventana de Wazuh Windows**: su registro sigue en la base de datos (exportado el 3-dic a `D:\TFG-VMs\ghosts-bd-export-2026-12-03\`) | Cierra el pendiente «comprobar que las acciones funcionaron» |
+
+## 4. Pasos y criterios de aceptación (fijados antes de ejecutar)
+| Paso | Qué | Criterio |
+|---|---|---|
+| **L0** | PC: `D:` ≥ 60 GB, política de pausa de Windows Update, sin suspensión, tareas antiguas desactivadas, `git status` limpio | cada punto anotado |
+| **L1** | Construir `lab-listo-vr-windows-legit` (D1) | 0 restos de Wazuh; cliente inscrito y vuelve tras arrancar; auditoría y Sysmon **idénticos** a `legit-v2`; manifiesto GHOSTS igual; **ninguna foto existente tocada** |
+| **L2** | Programas `*_vr` (control del PC, despliegue, vigilancia, cosecha de Velociraptor, validez, resultado por acción) con pruebas | batería completa en verde; `DIFF_*` revisados; 0 cambios en los de Wazuh |
+| **L3** | **Ensayo** (equivalente al WE0): `prep` + `arm` reales con una ventana corta (noche + primera hora de receta), vigilancia, cosecha, marca FIN, subida, verificación | 0 fallos; volumen por hora medido y proyectado a 72 h (disco del PC y de la víctima); acciones del ensayo con resultado |
+| **L4** | **Aviso al usuario** con el estado y la hora de armado. **No se arma sin ese aviso.** Después: `prep` (t0−45 min) y `arm` (t0−20 min) el domingo 6-dic | puertas G-W1…G-W15 adaptadas en OK; huellas selladas antes de t0 |
+| **L5** | 72 h sin tocar la víctima; vigilancia cada 30 min | V1–V10 |
+| **L6** | Cosecha (t1+2 min) → marca FIN en los 4 sensores → subida de `.evtx` → copia íntegra del servidor → acciones → MANIFEST → 2 copias (D: y pendrive) → foto final | todo con sha-256 |
+| **L7** | Verificación independiente y veredicto; `RESULTADO.md`; documentos | todo número sale de un programa |
+
+## 5. Validez de la ventana (adaptación de W-V1…W-V10)
+| # | Criterio |
+|---|---|
+| V1 Cobertura | hueco máximo entre sucesos de la víctima ≤ 10 min en **los `.evtx` subidos** y en el sensor ETW de red (el latido deja uno cada 5 min); primera fila ≤ t0+10 min, última ≥ t1−10 min |
+| V1b/V2 Receta | primera acción de `d1` a 08:00±10 min; cada día ≥ 90 % de su receta; 0 acciones fuera de bloque |
+| V3 Servidor y cliente | servidor vivo y cliente visto en todos los chequeos; si cae, se declara y se comprueba que no hubo pérdida |
+| V4 0 contaminación | 0 sesiones SSH en [t0,t1]; 0 hijos de `vmtoolsd`; 0 `4624` desde `192.168.65.1` |
+| V5 Aislamiento | sin ruta por defecto; solo la red del laboratorio |
+| V6 Crudo | copiado antes de parar; MANIFEST con sha-256; 2 copias |
+| V7 Sin cambios | sha-256 de Sysmon, configuración del cliente de Velociraptor, tabla de sensores, receta y campaña: iguales antes y después |
+| V8 Estabilidad | PC sin reiniciar desde antes de t0; víctima sin reinicios |
+| V9 Reloj | |Δ| ≤ 2 s en `prep` y en la cosecha |
+| V10 Completitud | marca FIN en los 4 sensores; `.evtx` por Velociraptor = `.evtx` por SSH; pérdidas del cliente (si las anota) = 0 |
+Válida con incidencia / inválida: las mismas reglas que Wazuh Windows (§5 de su plan).
+
+## 6. Riesgos
+| Riesgo | Trato |
+|---|---|
+| Volumen de ETW de ficheros (en la campaña, ~9 GB/día con 90 arranques) | el ensayo mide el volumen sin arranques; `D:` tiene > 500 GB |
+| Efecto del observador (los sensores pesan) | se mide el uso de CPU/memoria en el ensayo y se declara |
+| El servidor de Velociraptor cae | tarea del PC que lo relanza; el cliente guarda en su cola |
+| El sistema de Claude Code para procesos largos por memoria | una sola VM; la vigilancia es una tarea del PC, no de esta sesión |
+| PC reiniciado o suspendido | política de pausa de Windows Update y plan de energía (V8) |
+
+## 7. Lo que NO es
+No mide falsas alarmas (eso es C2/C3), no cambia la receta ni la métrica, no toca las fotos ni los programas de Wazuh.
