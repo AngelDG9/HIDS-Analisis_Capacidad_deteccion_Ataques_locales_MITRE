@@ -20,7 +20,7 @@
 
 ## Lo que te toca a ti
 - [ ] **Revisar 10 de los 30 juicios** de los evaluadores automáticos (media hora): [`revision_humana.md`](_fases/repetir-windows/revision_humana.md). Quita el punto débil de que los evaluadores sean una IA.
-- [ ] **Contar al tutor** ([borrador](_fases/repetir-windows/nota_para_el_tutor.md)): el cambio de regla de detección ([anexo](Soporte/Metrica/anexo_pertenencia_causal.md)); los 10 ataques de Windows y ATA049 repetidos el 1-dic; que no hay C2 y cómo se hizo C3; que el repositorio es público (con licencia); y confirmar la unidad de actividad legítima, los hitos, los umbrales de la poda (T5) y la fecha de entrega.
+- [ ] Al terminar la parte técnica, **correo al tutor** con el resumen de lo hecho y los resultados (lo escribes tú). Temas que conviene que salgan: la regla de detección fijada tras ver datos, los ataques repetidos el 1-dic, que no hay C2 y cómo se hizo C3, que el repositorio es público, y confirmar unidad de actividad normal, hitos, umbrales de la poda y fecha de entrega.
 - [ ] **Cambiar la contraseña del laboratorio** (hubo un incidente contenido: [`normas-y-trampas.md`](docs/normas-y-trampas.md#contraseña-y-claves)).
 - [ ] Declaración de uso de IA para la memoria ([`Soporte/Normativa_IA.md`](Soporte/Normativa_IA.md)).
 
