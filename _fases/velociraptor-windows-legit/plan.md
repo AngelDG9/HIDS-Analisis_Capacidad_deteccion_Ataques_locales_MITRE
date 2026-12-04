@@ -16,7 +16,7 @@ Grabar **72 h de actividad normal** en la víctima Windows con Velociraptor, **i
 |---|---|---|---|
 | Máquina | foto `lab-listo-windows-legit-v2` | foto nueva **`lab-listo-vr-windows-legit`** = esa misma **sin Wazuh y con el cliente de Velociraptor** (mismo procedimiento que `lab-listo-vr-windows`) | IGUAL salvo el HIDS |
 | Receta | `w1/w2/w3.json` (504 acciones: 163/178/163) y campaña de 22 marcas | **los mismos ficheros, byte a byte** (se comprueba su sha-256); el mapa de fechas se escribe en una carpeta **aparte** (no se tocan los sellados) | IGUAL |
-| Ventana | 72 h; Wazuh Windows fue de **martes a viernes** (17→20 nov; el plan de entonces decía lun→jue) | **por decidir con el usuario (4-dic):** mar 8-dic 00:00Z → vie 11-dic 00:00Z para los mismos días; la propuesta inicial lun 7 → jue 10 decía por error «mismos días de la semana» | IGUAL si se elige mar→vie; si no, DISTINTO declarado |
+| Ventana | 72 h; Wazuh Windows fue de **martes a viernes** (17→20 nov; el plan de entonces decía lun→jue) | **lun 7-dic 00:00Z → jue 10-dic 00:00Z** (decidido por el usuario el 4-dic; la propuesta inicial decía por error «mismos días de la semana») | DISTINTO declarado: lun–mié frente a mar–jue (la receta d1–d3 es la misma) |
 | Registros de Windows | ampliados en `prep` (Security 512 MB, Sysmon 256 MB, PowerShell 128 MB) | **idéntico** (misma función) | IGUAL |
 | Latido, keepalive, vigilancia | latido cada 5 min a `:9095`; vigilancia cada 30 min **sin entrar en la víctima** | idénticos; la vigilancia mira además el servidor de Velociraptor (en el PC) | IGUAL + extra |
 | Pila del PC | GHOSTS API + PostgreSQL + «internet local» | la misma | IGUAL |
