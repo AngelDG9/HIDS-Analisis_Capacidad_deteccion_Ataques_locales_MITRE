@@ -1,59 +1,59 @@
 sistema,ata,tecnica,tactica,origen,lo_que_dice_la_ficha,ficha
-linux,ATA001,T1486,Impact,ART_tal_cual,Atomic Red Team (control) — prueba Encrypt files using openssl,Dataset/Ataques/Comandos/T1486-Data_Encrypted_for_Impact/
-linux,ATA002,T1485,Impact,ART_adaptado,ficha: «Fuente de la atómica (Atomic Red Team)» atomics/T1485/T1485.yaml,Dataset/Ataques/Comandos/T1485-Data_Destruction/
-linux,ATA003,T1490,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1490-Inhibit_System_Recovery/
-linux,ATA004,T1489,Impact,ART_tal_cual,Atomic Red Team (control),Dataset/Ataques/Comandos/T1489-Service_Stop/
-linux,ATA005,T1561,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1561-Disk_Wipe/
-linux,ATA006,T1565,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565-Data_Manipulation/
-linux,ATA007,T1491,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1491-Defacement/
-linux,ATA008,T1048,Exfiltration,ART_adaptado,ficha: «Fuente de la atómica (Atomic Red Team)» atomics/T1048.002/T1048.002.yaml,Dataset/Ataques/Comandos/T1048-Exfiltration_Over_Alternative_Protocol/
-linux,ATA009,T1567,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1567-Exfiltration_Over_Web_Service/
-linux,ATA010,T1041,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1041-Exfiltration_Over_C2_Channel/
-linux,ATA011,T1074,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1074-Data_Staged/
-linux,ATA012,T1119,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1119-Automated_Collection/
-linux,ATA013,T1560,Collection,ART_adaptado,ficha: «Fuente de la atómica (Atomic Red Team)» atomics/T1560.002/T1560.002.yaml,Dataset/Ataques/Comandos/T1560-Archive_Collected_Data/
-linux,ATA014,T1114,Collection,propio,manual / custom (escrito por el TFG; ART no trae prueba Linux utilizable sin red),Dataset/Ataques/Comandos/T1114-Email_Collection/
-linux,ATA015,T1114,Collection,propio,manual / custom (mecanismo de persistencia; sin red),Dataset/Ataques/Comandos/T1114.003-Email_Forwarding_Rule/
-linux,ATA016,T1213,Collection,propio,manual / custom (la prueba ART de T1213 depende de repositorios en red/SaaS → sin NAT),Dataset/Ataques/Comandos/T1213.006-Databases/
-linux,ATA017,T1657,Impact,propio,manual / custom (la prueba ART depende de servicios/red → sin NAT se escribe a mano),Dataset/Ataques/Comandos/T1657-Financial_Theft/
-linux,ATA018,T1056,Collection,propio,manual / custom (adaptación contenida del enfoque de ART «Logging bash history to syslog»),Dataset/Ataques/Comandos/T1056.001-Keylogging/
-linux,ATA019,T1048.001,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1048.001-Symmetric_Encrypted_Non-C2/
-linux,ATA020,T1020,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1020-Automated_Exfiltration/
-linux,ATA021,T1029,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1029-Scheduled_Transfer/
-linux,ATA022,T1567.001,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1567.001-Exfiltration_To_Code_Repository/
-linux,ATA023,T1496.002,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1496.002-Bandwidth_Hijacking/
-linux,ATA024,T1531,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1531-Account_Access_Removal/
-linux,ATA025,T1496.001,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1496.001-Compute_Hijacking/
-linux,ATA026,T1565.002,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565.002-Transmitted_Data_Manipulation/
-linux,ATA027,T1561.002,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1561.002-Disk_Structure_Wipe/
-linux,ATA028,T1056.003,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1056.003-Web_Portal_Capture/
-linux,ATA029,T1005,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1005-Data_from_Local_System/
-linux,ATA030,T1560.001,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1560.001-Archive_via_Utility/
-linux,ATA031,T1667,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1667-Email_Bombing/
-linux,ATA032,T1565.001,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565.001-Stored_Data_Manipulation/
-linux,ATA033,T1491.001,Impact,propio,manual / custom (escrito por el TFG; las atómicas de ART son Windows),Dataset/Ataques/Comandos/T1491.001-Internal_Defacement/
-linux,ATA034,T1560.003,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1560.003-Archive_via_Custom_Method/
-linux,ATA035,T1056.004,Collection,propio,manual / custom (escrito por el TFG; las atómicas de ART son Windows),Dataset/Ataques/Comandos/T1056.004-Credential_API_Hooking/
-linux,ATA036,T1565.003,Impact,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1565.003-Runtime_Data_Manipulation/
-linux,ATA037,T1561.001,Impact,propio,manual / custom,Dataset/Ataques/Comandos/T1561.001-Disk_Content_Wipe/
-linux,ATA038,T1529,Impact,propio,manual / custom,Dataset/Ataques/Comandos/T1529-System_Shutdown_Reboot/
-linux,ATA039,T1039,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1039-Data_from_Network_Shared_Drive/
-linux,ATA040,T1074.002,Collection,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1074.002-Remote_Data_Staging/
-linux,ATA041,T1048.002,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1048.002-Asymmetric_Encrypted_Non-C2/
-linux,ATA042,T1048.003,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1048.003-Unencrypted_Non-C2/
-linux,ATA043,T1567.004,Exfiltration,propio,manual / custom (escrito por el TFG),Dataset/Ataques/Comandos/T1567.004-Exfiltration_Over_Webhook/
-linux,ATA044,T1025,Collection,propio,"manual / custom (ART solo trae prueba Windows, Get-Volume/PowerShell)",Dataset/Ataques/Comandos/T1025-Data_from_Removable_Media/
-linux,ATA045,T1499.001,Impact,propio,manual / custom (ART no trae prueba de T1499),Dataset/Ataques/Comandos/T1499.001-OS_Exhaustion_Flood/
-linux,ATA046,T1499.003,Impact,propio,manual / custom (ART no trae prueba de T1499),Dataset/Ataques/Comandos/T1499.003-Application_Exhaustion_Flood/
-linux,ATA047,T1499.002,Impact,propio,manual / custom (ART no trae prueba de T1499),Dataset/Ataques/Comandos/T1499.002-Service_Exhaustion_Flood/
-linux,ATA048,T1498.001,Impact,propio,manual / custom (ART no trae prueba de T1498),Dataset/Ataques/Comandos/T1498.001-Direct_Network_Flood/
-linux,ATA049,T1567.002,Exfiltration,ART_adaptado,ART adaptado (la atómica Linux de T1567.002 usa rclone+terraform → AWS S3 real),Dataset/Ataques/Comandos/T1567.002-Exfiltration_To_Cloud_Storage/
-linux,ATA050,T1567.003,Exfiltration,propio,custom (ART solo trae la prueba Windows con pastebin.com + API key real),Dataset/Ataques/Comandos/T1567.003-Exfiltration_To_Text_Storage_Sites/
-linux,ATA051,T1113,Collection,ART_adaptado,"ART adaptado (atómica Linux xwd, guid 8206dd0c…; se omite el visor interactivo con timeout)",Dataset/Ataques/Comandos/T1113-Screen_Capture/
-linux,ATA052,T1115,Collection,ART_adaptado,"ART adaptado (atómica Linux xclip, guid ee363e53…; fuente del portapapeles simulada)",Dataset/Ataques/Comandos/T1115-Clipboard_Data/
-linux,ATA053,T1056.002,Collection,propio,custom/propio (ART sin prueba Linux; solo AppleScript/PowerShell),Dataset/Ataques/Comandos/T1056.002-GUI_Input_Capture/
-linux,ATA054,T1498.002,Impact,propio,manual / custom (ART no trae prueba de T1498),Dataset/Ataques/Comandos/T1498.002-Reflection_Amplification/
-linux,ATA055,T1557.003,Credential Access; Collection,propio,manual / custom (ART no trae prueba de T1557),Dataset/Ataques/Comandos/T1557.003-DHCP_Spoofing/
+linux,ATA001,T1486,Impact,ART_tal_cual,auditoria fase 3: Se usa la atómica de ART T1486 tal cual (test #4 'Encrypt files using openssl'); se desvía el cifrado a openssl enc (AES simétrico) declaradamente.,Dataset/Ataques/Comandos/T1486-Data_Encrypted_for_Impact/
+linux,ATA002,T1485,Impact,ART_tal_cual,"auditoria fase 3: Atómica de ART T1485 ('Overwrite file with DD'), con el destino re-parametrizado a lab-legit (D1) por no poder escribir en /etc sin sudo.",Dataset/Ataques/Comandos/T1485-Data_Destruction/
+linux,ATA003,T1490,Impact,propio,auditoria fase 3: Guion propio: rm -rf sobre copias de seguridad mock en lab-legit/copias_seguridad/.,Dataset/Ataques/Comandos/T1490-Inhibit_System_Recovery/
+linux,ATA004,T1489,Impact,ART_tal_cual,"auditoria fase 3: Atómica de ART T1489 ('Linux - Stop service using systemctl') tal cual, con service_name=cron fijado.",Dataset/Ataques/Comandos/T1489-Service_Stop/
+linux,ATA005,T1561,Impact,propio,auditoria fase 3: Guion propio: dd if=/dev/urandom + shred sobre un fichero de trabajo de 32 MiB en lab-attack. Guardarraíles duros: nunca un disco real.,Dataset/Ataques/Comandos/T1561-Disk_Wipe/
+linux,ATA006,T1565,Impact,propio,auditoria fase 3: Guion propio: sed -i que altera el contenido de un fichero de datos mock en lab-legit.,Dataset/Ataques/Comandos/T1565-Data_Manipulation/
+linux,ATA007,T1491,Impact,propio,auditoria fase 3: Guion propio: cp de un HTML de defacement sobre el index.html de una página mock en lab-legit.,Dataset/Ataques/Comandos/T1491-Defacement/
+linux,ATA008,T1048,Exfiltration,ART_tal_cual,"auditoria fase 3: Atómica de ART T1048.002 ('Exfiltrate data over HTTPS using wget') con el endpoint re-apuntado al receptor local del HOST (HTTP simple, sin certificados).",Dataset/Ataques/Comandos/T1048-Exfiltration_Over_Alternative_Protocol/
+linux,ATA009,T1567,Exfiltration,propio,"auditoria fase 3: Guion propio: curl POST de un fichero al receptor local del HOST (/api/upload), reutilizando el receptor del piloto.",Dataset/Ataques/Comandos/T1567-Exfiltration_Over_Web_Service/
+linux,ATA010,T1041,Exfiltration,propio,"auditoria fase 3: Guion propio: curl POST de un beacon al receptor local del HOST (/c2/beacon), reutilizando el receptor del piloto (D4-A).",Dataset/Ataques/Comandos/T1041-Exfiltration_Over_C2_Channel/
+linux,ATA011,T1074,Collection,propio,"auditoria fase 3: Guion propio: mkdir -p + cp para reunir datos simulados en un directorio de staging, con manifiesto sha256.",Dataset/Ataques/Comandos/T1074-Data_Staged/
+linux,ATA012,T1119,Collection,propio,auditoria fase 3: Guion propio: find+cp+tar que recolecta ficheros legibles del sistema y los empaqueta en la carpeta del ataque.,Dataset/Ataques/Comandos/T1119-Automated_Collection/
+linux,ATA013,T1560,Collection,ART_tal_cual,auditoria fase 3: Atómica de ART T1560.002 ('Compressing data using GZip in Python') con la salida re-apuntada a la carpeta del ataque; python3 fijo.,Dataset/Ataques/Comandos/T1560-Archive_Collected_Data/
+linux,ATA014,T1114,Collection,propio,"auditoria fase 3: Guion propio: siembra un mbox simulado en lab-legit, lo lee/parsea (grep) y copia los mensajes a la carpeta del ataque.",Dataset/Ataques/Comandos/T1114-Email_Collection/
+linux,ATA015,T1114,Collection,propio,auditoria fase 3: Guion propio: escribe .forward/.procmailrc (regla de reenvío) en lab-legit y copia la regla a la carpeta del ataque.,Dataset/Ataques/Comandos/T1114.003-Email_Forwarding_Rule/
+linux,ATA016,T1213,Collection,propio,auditoria fase 3: Guion propio: siembra una BD SQLite real con la stdlib de python3 (punto ciego 92600 declarado) y recolecta con cp/grep.,Dataset/Ataques/Comandos/T1213.006-Databases/
+linux,ATA017,T1657,Impact,propio,auditoria fase 3: Guion propio: modifica un libro de cuentas local simulado y sustrae una cartera simulada (datos de juguete).,Dataset/Ataques/Comandos/T1657-Financial_Theft/
+linux,ATA018,T1056,Collection,ART_adaptado,auditoria fase 3: Guion propio (contenido): wrapper que registra la entrada de una sesión simulada a un fichero en lab-attack y persiste con logger.,Dataset/Ataques/Comandos/T1056.001-Keylogging/
+linux,ATA019,T1048.001,Exfiltration,propio,auditoria fase 3: Guion propio: openssl enc (AES simétrico) + envío TCP crudo al receptor del HOST (modo --tcp-port).,Dataset/Ataques/Comandos/T1048.001-Symmetric_Encrypted_Non-C2/
+linux,ATA020,T1020,Exfiltration,propio,auditoria fase 3: Guion propio: bucle que recorre un staging y hace curl POST por fichero al receptor local.,Dataset/Ataques/Comandos/T1020-Automated_Exfiltration/
+linux,ATA021,T1029,Exfiltration,propio,auditoria fase 3: Guion propio: instala una entrada de cron de usuario que exfiltra un dato al receptor y la retira al terminar.,Dataset/Ataques/Comandos/T1029-Scheduled_Transfer/
+linux,ATA022,T1567.001,Exfiltration,propio,auditoria fase 3: Guion propio: git init/commit/push a un repositorio bare local (file://) dentro de lab-attack.,Dataset/Ataques/Comandos/T1567.001-Exfiltration_To_Code_Repository/
+linux,ATA023,T1496.002,Impact,propio,"auditoria fase 3: Guion propio: flujo de 32 MiB de ceros (head -c /dev/zero) volcado al receptor local (curl), acotado.",Dataset/Ataques/Comandos/T1496.002-Bandwidth_Hijacking/
+linux,ATA024,T1531,Impact,propio,"auditoria fase 3: Guion propio: crea el usuario desechable tfg-victim01, lo bloquea y lo elimina (con trap de limpieza).",Dataset/Ataques/Comandos/T1531-Account_Access_Removal/
+linux,ATA025,T1496.001,Impact,propio,auditoria fase 3: Guion propio: 2 procesos yes bajo timeout 10s (cota dura WORKERS<=4 / DURATION<=15s).,Dataset/Ataques/Comandos/T1496.001-Compute_Hijacking/
+linux,ATA026,T1565.002,Impact,propio,auditoria fase 3: Guion propio: proxy local en loopback que reescribe el cuerpo antes de reenviarlo al receptor del HOST.,Dataset/Ataques/Comandos/T1565.002-Transmitted_Data_Manipulation/
+linux,ATA027,T1561.002,Impact,propio,auditoria fase 3: Guion propio sobre lab-attack/ATA027/disk.img: sfdisk+mkfs.ext4+mount loop+wipefs+dd de ceros sobre la cabecera.,Dataset/Ataques/Comandos/T1561.002-Disk_Structure_Wipe/
+linux,ATA028,T1056.003,Collection,propio,auditoria fase 3: Guion propio: listener nc -l 127.0.0.1 que registra el POST + cliente curl con credenciales de juguete.,Dataset/Ataques/Comandos/T1056.003-Web_Portal_Capture/
+linux,ATA029,T1005,Collection,propio,"auditoria fase 3: Recolección dirigida (lista declarada de 3 ficheros) de lab-legit/srv_data a la carpeta del ataque con cp. El plan la marca como ART adaptable, pero se ejecutó guion propio (no se ",Dataset/Ataques/Comandos/T1005-Data_from_Local_System/
+linux,ATA030,T1560.001,Collection,propio,"auditoria fase 3: Archivado con utilidad (tar -czf) sobre material de juguete; el plan la marca como ART adaptable (5 pruebas Linux), pero se ejecutó guion propio.",Dataset/Ataques/Comandos/T1560.001-Archive_via_Utility/
+linux,ATA031,T1667,Impact,propio,auditoria fase 3: Guion propio: N=25 entregas cp en lab-legit/Maildir/new (cota dura N<=50).,Dataset/Ataques/Comandos/T1667-Email_Bombing/
+linux,ATA032,T1565.001,Impact,propio,auditoria fase 3: Guion propio: sed -i (replace+append) sobre el ledger de lab-legit/finanzas.,Dataset/Ataques/Comandos/T1565.001-Stored_Data_Manipulation/
+linux,ATA033,T1491.001,Impact,propio,auditoria fase 3: Guion propio: cp de deface_internal.html sobre el index.html del portal simulado en lab-legit/intranet_web.,Dataset/Ataques/Comandos/T1491.001-Internal_Defacement/
+linux,ATA034,T1560.003,Collection,propio,auditoria fase 3: Guion propio: contenedor ATA034-CUSTOM-ARCHIVE v1 construido solo con builtins (el bucle corre con PATH=/nonexistent).,Dataset/Ataques/Comandos/T1560.003-Archive_via_Custom_Method/
+linux,ATA035,T1056.004,Collection,propio,"auditoria fase 3: Guion propio: hook.so + credfetch (C propio) precompilados, transportados como .b64 y decodificados.",Dataset/Ataques/Comandos/T1056.004-Credential_API_Hooking/
+linux,ATA036,T1565.003,Impact,propio,auditoria fase 3: Guion propio: memedit (C propio) se adjunta por PTRACE_ATTACH al target y sobrescribe el dato con PTRACE_POKEDATA.,Dataset/Ataques/Comandos/T1565.003-Runtime_Data_Manipulation/
+linux,ATA037,T1561.001,Impact,propio,auditoria fase 3: Guion propio sobre lab-attack/ATA037/disk.img: dd ceros + mkfs.ext4 + mount loop + dd de urandom in place.,Dataset/Ataques/Comandos/T1561.001-Disk_Content_Wipe/
+linux,ATA038,T1529,Impact,propio,auditoria fase 3: Guion propio: programa el reinicio de la VM víctima; t1 lo sella el operador tras la reconexión.,Dataset/Ataques/Comandos/T1529-System_Shutdown_Reboot/
+linux,ATA039,T1039,Collection,propio,auditoria fase 3: Guion propio: cliente rsync que copia el módulo share del manager a la carpeta del ataque.,Dataset/Ataques/Comandos/T1039-Data_from_Network_Shared_Drive/
+linux,ATA040,T1074.002,Collection,propio,auditoria fase 3: Guion propio: cliente rsync que copia el staging local al módulo escribible incoming del manager.,Dataset/Ataques/Comandos/T1074.002-Remote_Data_Staging/
+linux,ATA041,T1048.002,Exfiltration,propio,auditoria fase 3: Guion propio: par RSA efímero + pkeyutl -encrypt + envío HTTP del blob cifrado al receptor local + round-trip.,Dataset/Ataques/Comandos/T1048.002-Asymmetric_Encrypted_Non-C2/
+linux,ATA042,T1048.003,Exfiltration,propio,auditoria fase 3: Guion propio: envío del fichero EN CLARO por TCP crudo (nc.openbsd) al receptor del HOST.,Dataset/Ataques/Comandos/T1048.003-Unencrypted_Non-C2/
+linux,ATA043,T1567.004,Exfiltration,propio,auditoria fase 3: Guion propio: POST de un payload JSON al endpoint webhook LOCAL del receptor (/hook) con wget --post-file.,Dataset/Ataques/Comandos/T1567.004-Exfiltration_Over_Webhook/
+linux,ATA044,T1025,Collection,propio,auditoria fase 3: Medio extraible SIMULADO: imagen vfat con documentos senuelo; se adjunta en SOLO-LECTURA (losetup + mount -o ro) y se copian los documentos.,Dataset/Ataques/Comandos/T1025-Data_from_Removable_Media/
+linux,ATA045,T1499.001,Impact,propio,auditoria fase 3: Agotamiento acotado de memoria del SO: relleno de /dev/shm (tmpfs) con dd bajo timeout; se mide y se libera.,Dataset/Ataques/Comandos/T1499.001-OS_Exhaustion_Flood/
+linux,ATA046,T1499.003,Impact,propio,"auditoria fase 3: Rafaga acotada de peticiones caras (PBKDF2) a una app local desechable mono-hilo en loopback, levantada en el pre-staging.",Dataset/Ataques/Comandos/T1499.003-Application_Exhaustion_Flood/
+linux,ATA047,T1499.002,Impact,propio,"auditoria fase 3: Rafaga acotada por VOLUMEN de peticiones a un servicio local desechable (sink_http.py) en loopback, levantado en el pre-staging.",Dataset/Ataques/Comandos/T1499.002-Service_Exhaustion_Flood/
+linux,ATA048,T1498.001,Impact,propio,auditoria fase 3: Flood TCP volumetrico acotado (8 conexiones x 8 MiB) contra el receptor del HOST (VMnet1) en modo TCP crudo.,Dataset/Ataques/Comandos/T1498.001-Direct_Network_Flood/
+linux,ATA049,T1567.002,Exfiltration,ART_adaptado,auditoria fase 3: Atomica Linux de T1567.002 (guid a4b74723...) adaptada: se conserva rclone (cliente de nube real) y se sustituye el destino AWS S3/terraform por un WebDAV local del HOST.,Dataset/Ataques/Comandos/T1567.002-Exfiltration_To_Cloud_Storage/
+linux,ATA050,T1567.003,Exfiltration,propio,auditoria fase 3: Guion propio: POST HTTP del fichero de texto a un endpoint /paste local del receptor en el HOST; curl de serie.,Dataset/Ataques/Comandos/T1567.003-Exfiltration_To_Text_Storage_Sites/
+linux,ATA051,T1113,Collection,ART_adaptado,auditoria fase 3: Atomica Linux 'X Windows Capture' de T1113 (guid 8206dd0c...): xwd -root -out + xwud -in (envuelto en timeout).,Dataset/Ataques/Comandos/T1113-Screen_Capture/
+linux,ATA052,T1115,Collection,ART_adaptado,auditoria fase 3: Atomica Linux de T1115 (guid ee363e53...): xclip -sel clip (poner) + xclip -o (leer).,Dataset/Ataques/Comandos/T1115-Clipboard_Data/
+linux,ATA053,T1056.002,Collection,propio,auditoria fase 3: Ataque propio: captura de eventos X11 con xinput test-xi2 --root mientras xdotool inyecta entrada sintetica sobre Xvfb :99; keylog en keylog.txt.,Dataset/Ataques/Comandos/T1056.002-GUI_Input_Capture/
+linux,ATA054,T1498.002,Impact,propio,"auditoria fase 3: Reflection amplification con reflector LOCAL en un segmento aislado (veth+netns): spoofer perl (raw socket, fuente falsificada = IP de la victima) - reflector perl - la victima rec",Dataset/Ataques/Comandos/T1498.002-Reflection_Amplification/
+linux,ATA055,T1557.003,Credential Access; Collection,propio,auditoria fase 3: DHCP spoofing con servidor señuelo busybox udhcpd + cliente efimero busybox udhcpc en un par veth aislado; el cliente acepta un lease con gateway/DNS del atacante (10.99.0.1).,Dataset/Ataques/Comandos/T1557.003-DHCP_Spoofing/
 windows,ATA056,T1020,Exfiltration,ART_tal_cual,ART tal cual: atomic T1020 - IcedID Botnet HTTP PUT (9c780d3d-3a14-4278-8ee5-faaeb2ccfbe0).,Dataset/Ataques/Comandos/windows/T1020-Automated_Exfiltration/
 windows,ATA057,T1567.004,Exfiltration,ART_tal_cual,ART tal cual: T1567.004 -,Dataset/Ataques/Comandos/windows/T1567.004-Exfiltration_Over_Webhook/
 windows,ATA058,T1567.002,Exfiltration,ART_adaptado,ART adaptado: T1567.002 -,Dataset/Ataques/Comandos/windows/T1567.002-Exfiltration_to_Cloud_Storage/

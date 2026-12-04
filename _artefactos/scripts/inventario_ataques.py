@@ -69,10 +69,18 @@ def origen_de(texto):
 
 
 def origen_ataques():
+    """Linux: la auditoria caso a caso de la fase 3 (`Hojas/auditoria_origen.csv`, columna `fuente`), que es la fuente
+    con criterio declarado; la lectura automatica de la ficha discrepa en ATA002/008/013 (ART con parametros cambiados:
+    la auditoria los llama «tal cual») y ATA018. Windows: no hay auditoria equivalente, se lee la ficha."""
+    audit = {r["ata_id"]: r for r in leer(R("Hojas", "auditoria_origen.csv"))}
     filas = []
     for so, idx in (("linux", "ATA_index.csv"), ("windows", "ATA_index_windows_b2.csv")):
         for r in leer(R("Hojas", idx)):
-            o, mot = origen_de(texto_ficha(r["artefacto"]))
+            if so == "linux" and r["ata_id"] in audit:
+                a = audit[r["ata_id"]]
+                o, mot = a["fuente"], "auditoria fase 3: " + limpiar(a["como_se_construyo"] or a["motivo_detalle"])[:180]
+            else:
+                o, mot = origen_de(texto_ficha(r["artefacto"]))
             filas.append([so, r["ata_id"], r["tecnica"], r["tactica"], o, mot, r["artefacto"]])
     return filas
 
