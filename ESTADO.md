@@ -32,6 +32,6 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 - [ ] Recomendado: cambiar la contraseña del laboratorio (hubo un incidente contenido; ver [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md#contraseña-y-claves)).
 - [ ] Opcional: borrar la copia de la VM Windows `D:\TFG-VMs\revision-vr-windows\` (21 GB) cuando ya no haga falta.
 - [ ] Deudas técnicas: finales de línea y huellas; que el filtro de Wazuh trate las reglas `19010/19011`.
-- [ ] Dos caracteres de control antiguos en carpetas protegidas (no se tocan): una ruta de `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/INVENTARIO_COPIAS.md` (`C:\TFG-copiaelociraptor-v1l\…` perdió su ``) y el patrón `ausente` de `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` (perdió los ``). **Sin efecto en resultados:** comprobado el 4-dic, ninguna de las 236 salidas de ataques contiene «ausente».
+- [ ] Dos caracteres de control antiguos en carpetas protegidas (no se tocan): una ruta de `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/INVENTARIO_COPIAS.md` (`C:\TFG-copia\velociraptor-v1l\…` perdió su `\v`) y el patrón `\bausente\b` de `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` (perdió los `\b`). **Sin efecto en resultados:** comprobado el 4-dic, ninguna de las 236 salidas de ataques contiene «ausente».
 - [ ] Decidir si se quita del PC la política que bloquea las actualizaciones automáticas.
 - [ ] Trabajo futuro: ataques disfrazados (evasión).
