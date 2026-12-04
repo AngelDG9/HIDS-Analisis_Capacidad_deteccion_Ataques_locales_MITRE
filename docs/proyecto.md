@@ -8,7 +8,7 @@ Qué es el TFG y las decisiones que no cambian de un día para otro. El estado v
 - **Línea:** el tutor ha dirigido TFG de detección de ataques de **red**; este lo lleva al **equipo** (HIDS).
 
 ## Objetivo
-Analizar la capacidad de detección de ataques locales del subconjunto **P1** (Impact, Exfiltration, Collection; en la guía del profesor: ransomware, exfiltración y sabotaje) con **Wazuh** y **Velociraptor** **«vírgenes»** (de fábrica), midiendo la detección (**TPR**) y el error sobre la actividad legítima (**FP**), en **Linux** y **Windows**, con tablas homogéneas con los TFG hermanos.
+Analizar la capacidad de detección de ataques locales del subconjunto **P1** (Impact, Exfiltration, Collection; en la guía del profesor: ransomware, exfiltración y sabotaje) con **Wazuh** y **Velociraptor** **«vírgenes»** (de fábrica), midiendo la detección (**TPR**) y el error sobre la actividad legítima (**FP**), en **Linux** y **Windows**, y, para comparar los dos HIDS en lo mismo, la **visibilidad** (qué huellas de cada ataque guarda cada uno) y la detección con las **mismas reglas externas publicadas** (C3); con tablas homogéneas con los TFG hermanos.
 
 | # | Objetivo | Se ve en |
 |---|---|---|
@@ -17,7 +17,7 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 | O3 | Medir el error con actividad legítima real (GHOSTS) | T3 |
 | O4 | Calcular las métricas por nivel y configuración | T4 |
 | O5 | Medir el efecto de podar reglas (*pruning*) | T5 |
-| O6 | Evaluar Velociraptor con los mismos ataques y compararlo con Wazuh | T2, T4 |
+| O6 | Evaluar Velociraptor con los mismos ataques y compararlo con Wazuh | visibilidad (`_fases/velociraptor-windows/RESULTADO.md`, `_fases/analisis-final/datos/visibilidad_linux.csv`), C3 (`_fases/reglas-externas/RESULTADO.md`) y tabla maestra (`_fases/analisis-final/`) |
 | O7 | Homogeneidad con los trabajos hermanos | Hojas «Requisitos de estudios» y «Leyenda» |
 | O8 | Redactar la memoria | Memoria |
 
@@ -41,7 +41,7 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 |---|---|---|
 | Ataque | caso = una ventana `ATA<NNN>` | TPR |
 | Legítimo | evento o registro | FPR, TNR |
-| Alerta | una regla de Wazuh / una fila de artifact de Velociraptor | Precisión, F1, Usabilidad |
+| Alerta | una regla de Wazuh / una fila de artifact de Velociraptor (en C3: el aviso de una regla Sigma, igual en los dos HIDS) | Precisión, F1, Usabilidad |
 
 - `GM = √(TPR·(1−FPR))` · `Usabilidad = alertas FP / alertas TP`.
 - **Entre HIDS** se compara por unidad común (**acción de GHOSTS** u **hora**) y **por técnica**. Nunca por número bruto de eventos.
@@ -50,7 +50,7 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 ## Configuraciones
 - **Virgen:** de fábrica, sin reglas propias ni de terceros. La telemetría estándar (auditd en Linux; Sysmon y registros en Windows) **sí** se activa: es la fuente, no una regla.
 - **Wazuh:** `C0` = RS1 (de fábrica) · `C1` = RS1+RS2 (auditd) = **virgen** · `C2` = +RS3 · `C3` = +RS4. En Windows C0 = C1. Umbral: nivel de regla ≥ N.
-- **Reglas añadidas** (C2/C3 en Wazuh, equivalentes en Velociraptor): eje **posterior y condicionado** a decidirlo.
+- **Reglas añadidas** (decidido el 3-dic): **sin C2** (sin reglas propias, decisión del usuario). **C3** = reglas publicadas (SigmaHQ core y threat hunting, Hayabusa) aplicadas **fuera de línea** a lo que guardó cada HIDS, con el mismo motor y la misma regla de pertenencia: [`../_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). No se despliega nada en Wazuh.
 
 ## Decisiones fijadas
 | Tema | Decisión |
@@ -112,8 +112,8 @@ Los informes antiguos los citan por su código.
 ## Glosario
 - **HIDS / NIDS:** detector en el equipo / en la red.
 - **Wazuh:** HIDS libre con servidor y agentes; avisa con reglas (`rule.id`, nivel).
-- **Velociraptor (VR):** recoge información con *artifacts*; no es un motor de reglas.
-- **P1–P4:** grupos de tácticas (P1 es nuestro alcance). En Velociraptor, además, perfiles equivalentes a niveles.
+- **Velociraptor (VR):** recoge información con *artifacts*. De fábrica no trae reglas de aviso aplicables, pero tiene un motor Sigma (`sigma()`), que es el que se usó en C3 para los dos HIDS.
+- **P1–P4:** grupos de tácticas (P1 es nuestro alcance). (La idea inicial de «perfiles» de Velociraptor equivalentes a niveles no se usó: en C3 se usan los niveles de Sigma.)
 - **ATA<NNN>:** un ataque = un caso = una ventana de tiempo.
 - **Paquete equivalente a pcap:** carpeta del ataque con contexto, acciones y telemetría.
 - **TPR / FPR:** parte de ataques detectados / parte de la actividad normal que genera alarma.
@@ -131,5 +131,10 @@ Los informes antiguos los citan por su código.
 - **`Auditado`, M1b:** avisos ya clasificados uno a uno / su recuento usando el ruido de las 72 h.
 - **FIM:** vigilancia de cambios en ficheros (y registro) de Wazuh.
 - **Ojos:** los sensores de los que lee Velociraptor.
-- **V1 / V1-L:** ataques / 72 h con Velociraptor. En las 72 h, **V1–V9** son además los criterios de validez. **E0:** ensayo previo.
+- **V1 / V1-L:** ataques / 72 h con Velociraptor. En las 72 h, **V1–V9** (Linux) y **V1–V10** (Windows) son además los criterios de validez. **E0:** ensayo previo.
 - **Snapshot:** foto de una máquina virtual a la que se puede volver.
+- **C3 / S1–S3:** capa de reglas externas: SigmaHQ «core» (S1), SigmaHQ «threat hunting» (S2) y Hayabusa (S3).
+- **Visibilidad / huella:** si el rastro de un ataque (un fichero, una orden, una conexión…) está en lo que guardó el HIDS, avise o no.
+- **Ojo propio:** el sensor de Velociraptor (ETW en Windows, EBPF en Linux), frente a los registros del sistema que leen los dos HIDS.
+- **R1–R5:** los pasos de la regla de pertenencia causal (origen, hora, programa de la técnica, fichero del laboratorio, fondo).
+- **Repetición 1 / 2:** las dos ejecuciones de cada ataque; la 1 es la que cuenta y la 2 comprueba que sale lo mismo.

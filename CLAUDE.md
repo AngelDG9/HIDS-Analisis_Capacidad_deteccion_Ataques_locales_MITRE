@@ -9,6 +9,8 @@ TFG: **capacidad de detección de ataques locales (MITRE ATT&CK) con dos HIDS, W
    - Antes de ejecutar, mover o editar **cualquier cosa** → [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md)
    - Objetivo, alcance, método, tutor, glosario → [`docs/proyecto.md`](docs/proyecto.md)
    - Qué se hizo antes → [`_fases/INDICE.md`](_fases/INDICE.md)
+   - Redactar la memoria → [`docs/guia-memoria.md`](docs/guia-memoria.md)
+   - Qué carpeta de `Dataset/` vale → [`Dataset/LEEME.md`](Dataset/LEEME.md) · qué programa sirve → [`_artefactos/scripts/LEEME.md`](_artefactos/scripts/LEEME.md)
 
 **No uses `_archivo/`**: está desfasado.
 

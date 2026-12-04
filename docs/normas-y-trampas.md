@@ -33,10 +33,10 @@ Muchos ficheros llevan su **huella `sha256`** anotada en otro; se calcula sobre 
 - Más de 170 documentos `.md` tienen su huella citada (fichas de ataque y de laboratorio): **no se retocan**.
 
 ## Qué cuenta como detección
-**Regla de pertenencia causal v1** (Wazuh; usar la misma en Velociraptor): `_fases/recuento-wazuh/plan.md` y `Soporte/Metrica/anexo_pertenencia_causal.md`. Cambiarla obliga a aplicarla a todo o dar las dos cifras.
+**Regla de pertenencia causal v1** (Wazuh C1 y, en C3, los dos HIDS con los mismos programas: `recuento_procedencia`, `recuento_regla`, `recuento_contar`): `_fases/recuento-wazuh/plan.md` y `Soporte/Metrica/anexo_pertenencia_causal.md`. Cambiarla obliga a aplicarla a todo o dar las dos cifras.
 
-## Antes de añadir reglas (C2/C3)
-Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar cualquiera hay que pasar `_artefactos/scripts/preflight_enmascaramiento.py` (**solo si termina en 0** se despliega) y declarar los solapamientos. Norma: apartado 9 de `Soporte/Wazuh/Configuracion/rulesets_diseno.md`.
+## Antes de añadir reglas a Wazuh
+Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuera de línea y no hay C2). Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar cualquiera hay que pasar `_artefactos/scripts/preflight_enmascaramiento.py` (**solo si termina en 0** se despliega) y declarar los solapamientos. Norma: apartado 9 de `Soporte/Wazuh/Configuracion/rulesets_diseno.md`.
 
 ## Contraseña y claves
 - La contraseña de las VMs **no se escribe nunca** en ficheros, git, registros, argumentos, tareas programadas ni memorias. Solo en la variable `TFG_MANAGER_PW` del proceso. No usar opciones que la guarden.
@@ -48,7 +48,7 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 - **Comprobar las copias comparando cada fichero original** (tamaño y CRC). Que un zip pase su autotest no demuestra que esté completo: ya pasó.
 
 ## Máquinas y PC
-- Con servidor + víctima encendidos el PC queda con ~2 GB libres y **Claude Code puede cerrar un trabajo en segundo plano por falta de memoria** (pasó dos veces el 1-dic; se reanuda por ventana sin perder datos). Cerrar todo lo demás antes de una campaña.
+- Con servidor + víctima Linux encendidos el PC queda con ~2 GB libres y **Claude Code puede cerrar un trabajo en segundo plano por falta de memoria** (pasó dos veces el 1-dic; se reanuda por ventana sin perder datos). Cerrar todo lo demás antes de una campaña.
 - No tener encendidas dos VMs de víctima a la vez (PC de 16 GB). Con servidor y víctima Windows quedan pocos cientos de MB libres: cerrar navegadores y demás.
 - Para mirar una VM sin arriesgarla: **copiar la carpeta entera y encender solo la copia**.
 - Durante una ventana de medida **no se toca la VM** (ni SSH, ni `vmrun`, ni volver a una foto).
@@ -56,13 +56,13 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 - Servidor de Velociraptor: no arranca solo; usar `Soporte/Laboratorio/velociraptor/arrancar_servidor.ps1`.
 
 ## Trampas ya sufridas
-**Antes de Velociraptor en Windows**, leer además los apartados 6 y 7 de [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (cómo es la máquina y qué debe ser igual), Ojo: Wazuh descartaba **13** tipos de evento del registro Security (el mapa se [corrigió](../_fases/limpieza-documentacion/correcciones.md) el 1-dic). **Nada de Velociraptor Windows se ha probado en marcha**; parte de lo de abajo viene de Linux o de Wazuh.
+**Antes de Velociraptor en Windows**, leer además los apartados 6 y 7 de [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (cómo es la máquina y qué debe ser igual), Ojo: Wazuh descartaba **13** tipos de evento del registro Security (el mapa se [corrigió](../_fases/limpieza-documentacion/correcciones.md) el 1-dic). Velociraptor Windows ya se ha usado en marcha (campaña de ataques, 2–3 dic; ensayos de las 72 h, 3–4 dic): sus trampas están en las tablas de abajo, en el §8 de [`velociraptor-windows-legit/plan.md`](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución) y en [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) («Qué se hizo»).
 
 ### Al medir
 | Trampa | Qué hacer |
 |---|---|
 | **Un total de detecciones no compara sistemas** si los ataques están hechos de forma distinta o la regla salta también sin ataque | Dar las tres lecturas (cualquier alerta · regla que no salta en lo normal · nivel 7+) y comparar por técnica |
-| **Una ventana «OK» no significa que el ataque ocurriera:** 10 guiones de Windows se pararon y se dieron por buenos porque había datos | La campaña debe **leer la salida de cada guion y fallar** si se paró o no logró su efecto. Comprobador: `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` |
+| **Una ventana «OK» no significa que el ataque ocurriera:** 10 guiones de Windows se pararon y se dieron por buenos porque había datos | La campaña debe **leer la salida de cada guion y fallar** si se paró o no logró su efecto. Comprobador: `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` (ojo: su patrón «ausente» está dañado, ver `ESTADO.md`; para campañas nuevas, el control de validez de `repetir-windows`, `validez_ataques.py`) |
 | **El «OK» del orquestador no es el veredicto de validez** (en la repetición, 3 casos salieron «NO_VALIDO» por fallos de mi control, no del ataque) | Mirar `_fases/repetir-windows/datos/validez_automatica_*` y `validez.md`; si el control y la salida discrepan, leer la salida |
 | **PowerShell 5.1 guarda en UTF-16** lo que redirige con `*>>` (p. ej. `rclone.out`): un lector UTF-8 no encuentra nada | Leer con detección de BOM (`validez_ataques.leer_texto`) |
 | **Un receptor de pruebas equivocado hace fallar un ataque sin que el guion lo note** (ATA049: `sink_http` en vez de WebDAV) | Comprobar que el receptor admite lo que el guion usa (rclone/WebDAV necesita `MKCOL`) y mirar su registro |
@@ -77,6 +77,10 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 | En Velociraptor (EBPF) el **proceso padre** no viene en el evento | Usar también `sched_process_exit` |
 | El **vigilante del simulador** usa `curl` y generó la mayoría de avisos en la prueba de reglas | Hacerlo identificable y separarlo |
 | La receta usa `curl -A TFG-Legit/1.0`, que por sí solo dispara reglas | Declararlo |
+| **Wazuh altera los registros de Windows** al guardarlos: duplica las barras invertidas, escapa comillas y `<>&` y **borra los campos con valor `-`** | Deshacerlo antes de aplicar reglas (`c3_eventos.py`; [reglas externas](../_fases/reglas-externas/RESULTADO.md)) |
+| **Wazuh parte en dos líneas** el 1,7 % de los sucesos de auditd | Juntarlos por su número de serie (`c3_linux.juntar_por_serie`) |
+| El **ETW de Velociraptor no anota el programa** en el 61 % de los ficheros y el 28 % de las conexiones | Completarlo con el número de proceso y el Sysmon de la misma ventana (`c3_eventos.etw_a_sysmon`) |
+| GHOSTS lanza las órdenes escapando `%` como `%%` (se ve así en Sysmon) | Deshacerlo al comparar órdenes (`resultado_acciones_windows.py`) |
 
 ### Al montar y ejecutar
 | Trampa | Qué hacer |
@@ -94,4 +98,8 @@ Una regla propia o externa puede **tapar** una de fábrica. Antes de desplegar c
 | La «internet local» no se arrancaba y las descargas fallaban sin avisar | Comprobarla desde el invitado |
 | Windows **reactiva su servicio de actualizaciones** solo | Vigilarlo y volver a pausarlo; el control de fondo es la política y el aislamiento |
 | El cortafuegos del PC tiene reglas **por programa** (incluidas de bloqueo) | Pedir el cambio con permisos de administrador; **no** rodearlo |
+| En Windows, una conexión SSH desde el PC deja eventos `4624` **sin IP** | Contar las sesiones de `sshd.exe` (V4 de `verificar_validez_ventana_vr_windows.py`) |
+| Capturar con una tubería la salida de un paso largo (`prep`) puede **colgar la cadena** | Escribir la salida a un fichero |
+| Ficheros con **BOM** al principio rompen la primera línea al leerlos | Leer con `utf-8-sig` |
+| El sello de una ventana anterior lleva **sus fechas** (calendario y bloques de la receta) | Comparar la huella cambiando solo esos dos ficheros (`windows_legit_host_control_vr.ps1`; ensayo del 3-dic) |
 | No usar `tail -F` sobre ficheros que el PC está escribiendo; durante la ventana de Velociraptor no lanzar a mano sus comprobaciones (actúan dentro de la VM) | Solo leer el registro de vigilancia |

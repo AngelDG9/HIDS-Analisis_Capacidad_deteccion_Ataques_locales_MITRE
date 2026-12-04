@@ -29,7 +29,7 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | Bloque | Qué fue / en qué quedó | Sigue |
 |---|---|---|
 | `fase-03-filtro` | Programa que separa ruido y detección | 🔧 |
-| `fase-03-preflight` | Control para que una regla propia no **tape** una de fábrica | ✅ para C2/C3 |
+| `fase-03-preflight` | Control para que una regla propia no **tape** una de fábrica | 🔧 (no se usó: C3 se aplica fuera de línea y no hay C2) |
 | `fase-03-atomic` | Atomic Red Team como fuente de ataques | 🔧 |
 | `fase-03-piloto` · `-afinado` · `-piloto-custom` · `-cabos` · `-cabos-cierre` | Pilotos y arreglos | 🔧 |
 | `fase-03-gitattributes` | Protección de huellas | ✅ |
@@ -91,4 +91,4 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | Bloque | Qué fue / en qué quedó | Sigue |
 |---|---|---|
 | `limpieza-documentacion` | Documentos nuevos de entrada y archivo de los viejos (1-dic) | ✅ |
-| `orden-final` | Puesta a punto de todo el repositorio sin mover nada protegido: índices nuevos y documentos de orientación revisados (4-dic) | ⏳ |
+| `orden-final` | Puesta a punto de todo el repositorio sin mover nada protegido: índices nuevos, documentos de orientación revisados, licencias y copia al día (`plan.md` §4, 4-dic) | ✅ |

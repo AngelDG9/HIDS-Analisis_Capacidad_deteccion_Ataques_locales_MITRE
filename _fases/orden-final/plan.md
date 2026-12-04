@@ -2,7 +2,7 @@
 nombre: orden-final — ordenar la documentación para la memoria y para quien siga esta línea
 version: 2
 fecha: 2026-12-04
-estado: APROBADO 4-dic (el usuario amplía el alcance a todo el repositorio, «con cuidado»)
+estado: HECHO 4-dic (aprobado y ampliado por el usuario a todo el repositorio, «con cuidado»)
 ---
 
 # Orden final de la documentación
@@ -27,4 +27,10 @@ El repositorio tiene unos 12 700 ficheros (241 `.md` en `Dataset/`, 255 en `Sopo
 - No se cambia ningún resultado ni ningún programa.
 
 ## 4. Registro
-(se rellena al ejecutar)
+**4-dic, hecho** (nada borrado, movido ni renombrado; ningún fichero sellado tocado: los cambiados no figuran en ningún manifiesto de huellas):
+- **O1** `_artefactos/scripts/LEEME.md`: los 128 programas (borrador de un ayudante, revisado: 128 de 128, sin que falte ni sobre ninguno; afirmaciones comprobadas al azar en el código). 103 vigentes, 21 históricos y 4 dudosos con su motivo.
+- **O2** `Dataset/LEEME.md` · **O3** «Lo vigente en una página» en `_fases/INDICE.md` (y filas al día) · **O4** `Estudio-Velociraptor/README.md`, `Estudio-Wazuh/LEEME.md`.
+- **O6** auditoría de los documentos de orientación por un revisor independiente (52 hallazgos: 10 errores, 24 desfasados, 8 repetidos, 10 mejoras; 0 enlaces rotos), comprobados y aplicados en `ESTADO.md`, `CLAUDE.md`, `docs/*.md` y los resultados de bloques recientes. Los más serios: la ventana de Velociraptor Windows propuesta (lun→jue) **no** caía en los mismos días que la de Wazuh Windows (mar→vie): queda **por decidir con el usuario**; la orden corta de `reglas-externas` para añadir Velociraptor Windows habría borrado filas (ahora remite a `analisis-final/plan.md` §5); dos tablas de origen de los ataques no coincidían (ahora una sola fuente: la auditoría de la fase 3 en Linux); el límite 1 de `reglas-externas` decía «revisada a mano» una muestra que revisó el asistente, no una persona (corregido).
+- **O7** sin ficheros sueltos sin seguimiento; nada que mover (el mayor, 51 MB, está duplicado en dos carpetas protegidas). Copia al pendrive de lo que no tenía copia (exportación de GHOSTS y ensayos: 348 ficheros, 0 distintos) y `LEEME.md` del pendrive corregido.
+- **O5** 0 enlaces o anclas rotos en 17 documentos de entrada; 0 caracteres de control (salvo los dos antiguos anotados en `ESTADO.md`).
+- Además: licencias (`LICENSE`, `LICENSE-docs.md`, `TERCEROS.md`).

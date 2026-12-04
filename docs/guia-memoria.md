@@ -14,10 +14,10 @@ Qué contar en cada capítulo y **de dónde sale cada cosa**. Aquí no hay cifra
 - Reglas Sigma y por qué se usan como «reglas externas» (formato común, independiente del HIDS): [`../_fases/reglas-externas/plan.md`](../_fases/reglas-externas/plan.md).
 
 ## 3. Laboratorio y ataques
-- Montaje (Wazuh 4.14.7, Velociraptor 0.77.3, víctimas Linux y Windows, red aislada): `Soporte/Laboratorio/README.md`, `Soporte/Laboratorio/velociraptor/MONTAJE_V0.md`.
-- Los 109 casos (`ATA001`–`ATA109`), cada uno con contexto, guion y telemetría («paquete equivalente a pcap»): `Dataset/Ataques/Comandos/`, `Hojas/ATA_index*.csv`, cobertura: `Hojas/cobertura_p1_linux.csv`.
+- Montaje (versiones: [`datos.md`](datos.md#máquinas-virtuales); víctimas Linux y Windows, red aislada): `Soporte/Laboratorio/README.md`, `Soporte/Laboratorio/velociraptor/MONTAJE_V0.md`, `Soporte/Laboratorio/velociraptor/windows/`.
+- Los 109 casos (`ATA001`–`ATA109`), cada uno con contexto, guion y telemetría («paquete equivalente a pcap»): `Dataset/Ataques/Comandos/`, `Hojas/ATA_index*.csv`, cobertura: `Hojas/cobertura_p1_linux.csv` y `_fases/analisis-final/datos/cobertura_p1_windows.csv`; origen de cada ataque (Atomic Red Team o propio): `_fases/analisis-final/datos/origen_ataques.csv`.
 - Cómo se ejecuta cada caso (foto limpia, marcas de inicio y fin, dos repeticiones) y cómo se comprueba que el ataque funcionó: `_fases/repetir-windows/validez.md`, [`../_fases/velociraptor-windows/RESULTADO.md`](../_fases/velociraptor-windows/RESULTADO.md).
-- Actividad normal: GHOSTS, 72 h, la misma receta para las cuatro ventanas, y la comprobación de que las acciones se ejecutaron: [`../_fases/velociraptor-windows-legit/plan.md`](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución).
+- Actividad normal: GHOSTS, 72 h, la misma receta en las dos ventanas de cada sistema (Linux d1–d3, Windows w1–w3; mismo reparto de 504 acciones), y la comprobación de que las acciones se ejecutaron: [`../_fases/velociraptor-windows-legit/plan.md`](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución).
 
 ## 4. Análisis (método)
 - Tres preguntas distintas: **visibilidad** (¿queda rastro?), **detección** (¿avisa?, con reglas de fábrica C1 y con reglas externas C3) y **falsas alarmas** (72 h normales).
@@ -35,7 +35,7 @@ Tabla única: [`../_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/ana
 | Detección con reglas externas (los dos HIDS y el ojo propio) | [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) | `g1_deteccion_c3.png` |
 | Falsas alarmas (72 h) | [`datos.md`](datos.md#actividad-normal-72-h) (C1) y `reglas-externas/RESULTADO.md` (C3) | `g3_falsas_alarmas.png` |
 | Coste (volumen guardado por hora) | `_fases/analisis-final/datos/coste.csv` | `g4_volumen.png` |
-| Por táctica y técnica | `por_tactica.csv`, `por_caso.csv` | — |
+| Por táctica y técnica | `por_tactica.csv`, `por_caso.csv` | `g5_por_tactica.png` |
 
 **Ideas que sostienen los datos** (comprobadas; cada una con su fuente arriba):
 1. Con las **mismas reglas**, Wazuh y Velociraptor detectan **los mismos casos**: la diferencia entre ellos está en **qué datos recogen**, no en el motor.
@@ -51,6 +51,6 @@ Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.m
 Lista completa: [`datos.md`](datos.md#límites-que-hay-que-declarar) y los «Límites» de [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). Los que más pesan: evaluadores = la misma IA (falta revisión humana de una muestra: `_fases/repetir-windows/revision_humana.md`); regla de detección fijada después de ver datos; escalas de nivel distintas (Sigma ↔ Wazuh).
 
 ## Anexos y obligaciones
-- **Declaración de uso de IA:** [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md) (opencode hasta mediados de noviembre; después Claude Code).
+- **Declaración de uso de IA:** [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md) (qué herramientas se usaron: [`proyecto.md`](proyecto.md#memoria)).
 - Tablas del profesor (T1–T5 + Requisitos + Leyenda) y hoja de cálculo final: pendiente (A7 en [`analisis-final/plan.md`](../_fases/analisis-final/plan.md)).
 - Reproducibilidad: programas en `_artefactos/scripts/` (con pruebas) y crudo fuera de git ([`datos.md`](datos.md#datos-crudos-fuera-del-repo-en-dtfg-vms)).

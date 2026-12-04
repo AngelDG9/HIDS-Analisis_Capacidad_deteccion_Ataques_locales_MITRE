@@ -39,8 +39,9 @@ Plan: [`plan.md`](plan.md). Programas: `_artefactos/scripts/c3_*.py` (con prueba
 - Lectura «solo reglas que **no** saltan en lo normal»: Windows Wazuh 19 / 18 / 5; Linux Wazuh 11 / 4 / 0; Linux Velociraptor 12 / 4 / 0, con EBPF 15 / 5 / 1 (Velociraptor Windows, pendiente).
 
 ## Límites (a declarar)
-1. Los dos evaluadores son la misma IA (acuerdo muy alto); revisada a mano una muestra de 12 juicios: coherentes y con la línea citada.
+1. Los dos evaluadores son la misma IA (acuerdo muy alto). Una muestra de 12 juicios la revisó el asistente que dirige el trabajo (también una IA, **no una persona**): coherentes y con la línea citada. Falta la revisión humana (`_fases/repetir-windows/revision_humana.md`).
 2. Niveles de Sigma ≠ niveles de Wazuh: «medio+» y «7+» no son la misma escala; se comparan como lecturas paralelas.
 3. Linux: Velociraptor ejecutó el guion original en 9 casos que en Wazuh C1 tienen una versión revisada como ventana oficial; C3 usa en los dos HIDS las ventanas del guion original (comparables entre sí).
 4. Las traducciones del ojo propio son nuestras (declaradas y con pruebas): no hay un formato estándar de Sigma para ETW ni EBPF de Velociraptor. Cubren ficheros, red y DNS; no el registro de Windows (su sensor no se activó en la campaña).
-5. Pendiente: Velociraptor Windows normal → `python _artefactos/scripts/c3_legitimo.py --dir D:\TFG-VMs\c3\legitimo --fuentes vr_windows,vr_windows_ojo --vr-windows <crudo_vr\evtx_vr> --t0 ... --t1 ...` y volver a generar las tablas (`c3_tablas.py`, `analisis_final.py`).
+5. Pendiente: Velociraptor Windows normal. Órdenes, en su orden, en [`../analisis-final/plan.md` §5](../analisis-final/plan.md#5-al-terminar-la-ventana-de-velociraptor-windows-órdenes) (el resumen se rehace con **todas** las fuentes: si se pasan solo las de Velociraptor Windows, la tabla de falsas alarmas pierde las demás filas).
+6. «Receta por acción» divide siempre entre 504; en Wazuh Windows se lanzaron 502 (efecto 0,4 %).
