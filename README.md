@@ -32,3 +32,6 @@ La estructura de carpetas imita la de los TFG hermanos del grupo: no reorganizar
 
 ## ⚠️ Antes de tocar nada
 Muchos ficheros están **sellados con huellas** y este repositorio mezcla finales de línea. Leer [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md#huellas-y-finales-de-línea).
+
+## Licencia
+Código: **MIT** ([`LICENSE`](LICENSE)). Documentos, tablas y gráficas: **CC BY 4.0** ([`LICENSE-docs.md`](LICENSE-docs.md)). El material de terceros (MITRE ATT&CK, Atomic Red Team, GHOSTS, reglas Sigma y Hayabusa) conserva su licencia: [`TERCEROS.md`](TERCEROS.md).
