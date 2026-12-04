@@ -1,0 +1,28 @@
+---
+nombre: orden-final — ordenar la documentación para la memoria y para quien siga esta línea
+version: 1
+fecha: 2026-12-04
+estado: PLAN (pendiente de aprobación del usuario)
+---
+
+# Orden final de la documentación
+
+## 1. Por qué y con qué límite
+El repositorio tiene unos 12 700 ficheros (241 `.md` en `Dataset/`, 255 en `Soporte/`, 124 en `_fases/`, 128 programas). Casi todo está en carpetas **protegidas** (`Dataset/`, `Soporte/`, `Bitacora/`, `Hojas/`, `_fases/` antiguos): muchos ficheros están sellados con huellas y los resultados se reproducen con programas que los citan por su ruta. Por eso **no se borra ni se mueve nada**: el orden se consigue con **índices nuevos** y corrigiendo lo desfasado **fuera** de las carpetas protegidas. (Medido el 4-dic: 49 de los 128 programas no los cita ningún documento vigente, pero varios generaron resultados que siguen valiendo, como `recuento_tablas.py` con las tablas v4; moverlos rompería su reproducción.)
+
+## 2. Qué se hace
+| # | Pieza | Qué | Dónde (todo fichero nuevo o fuera de lo protegido) |
+|---|---|---|---|
+| O1 | **Índice de programas** | los 128 programas agrupados por para qué sirven (laboratorio y ataques, recuento de Wazuh, Velociraptor, reglas externas, análisis final, utilidades), una línea cada uno, y si es **vigente** (regenera un resultado que vale: cuál) o **histórico** (qué hizo y por qué ya no se usa) | `_artefactos/scripts/LEEME.md` (nuevo) |
+| O2 | **Mapa de `Dataset/`** | qué carpeta de resultados vale (Wazuh `linux_v2`/`windows_v4`, Velociraptor `linux_v1`/`windows_v1`, actividad normal) y cuáles son antiguas | `Dataset/LEEME.md` (nuevo) |
+| O3 | **Lo vigente en una página** | arriba de `_fases/INDICE.md`, los 8–10 bloques que sostienen los resultados actuales; el resto queda como historia debajo, sin tocarlo | `_fases/INDICE.md` (índice vivo) |
+| O4 | **Documentos desfasados fuera de lo protegido** | `docs/proyecto.md` (las reglas añadidas ya están decididas: C3 sin C2), `Estudio-Velociraptor/README.md` (dice «vacío, placeholder») y una nota en `Estudio-Wazuh/` (el Excel es del 16-oct, v1); `docs/datos.md`: avisar de que `Hojas/LEEME.md` dice que Velociraptor no tiene tablas (no se edita: es protegido) | esos ficheros |
+| O5 | **Comprobación** | todos los enlaces de los documentos de entrada (`README`, `ESTADO`, `docs/`, los índices nuevos) apuntan a algo que existe; ningún carácter de control; ninguna ruta protegida modificada (`git diff --stat` solo en los ficheros de esta tabla) | registro en §4 |
+
+## 3. Qué NO se hace
+- No se borra, mueve ni renombra nada; no se toca `_archivo/`.
+- No se reescriben documentos sellados aunque estén desfasados: se señalan desde los índices.
+- No se cambia ningún resultado ni ningún programa.
+
+## 4. Registro
+(se rellena al ejecutar)
