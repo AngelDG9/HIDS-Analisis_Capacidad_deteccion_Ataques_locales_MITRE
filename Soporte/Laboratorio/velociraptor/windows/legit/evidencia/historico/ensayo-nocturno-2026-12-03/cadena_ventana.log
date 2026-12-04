@@ -1,0 +1,384 @@
+[2026-12-03T11:52:06Z] VENTANA Velociraptor Windows t0=2026-12-03T23:00:00Z t1=2026-12-04T09:00:00Z ensayo=True (sin contrasenas)
+[2026-12-03T22:15:00Z] PREP intento 1
+[2026-12-03T22:15:10Z] [prep] prep: gate de sellos Windows OK (C8)
+[2026-12-03T22:15:24Z] [prep] sink: (ver heartbeat_sink_ctl.log)
+[2026-12-03T22:15:27Z] [prep] prep: heartbeat.jsonl anterior archivado -> D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\historico\heartbeat_20261203T221527Z.jsonl
+[2026-12-03T22:15:28Z] [prep] prep: sink OK (POST /test ok len=51)
+[2026-12-03T22:15:48Z] [prep] prep: pila del host viva (GHOSTS API, PostgreSQL, web 8080, sink 9090, webdav 9092)
+[2026-12-03T22:15:48Z] [prep] prep: revert a snapshot y arranque
+[2026-12-03T22:16:39Z] [prep] prep: heartbeat.seq SEQ_ARCHIVADO
+[2026-12-03T22:16:41Z] [prep] prep: log 'Security' maxSize=536870912 (pedido 536870912)
+[2026-12-03T22:16:47Z] [prep] prep: log 'Microsoft-Windows-Sysmon/Operational' maxSize=268435456 (pedido 268435456)
+[2026-12-03T22:16:47Z] [prep] prep: log 'Microsoft-Windows-PowerShell/Operational' maxSize=134217728 (pedido 134217728)
+[2026-12-03T22:16:47Z] [prep] prep: deploy idempotente
+[2026-12-03T22:16:48Z] SSH OK (desktop-btmcfa5\angel)
+[2026-12-03T22:16:48Z] apply: construyendo payload (huella)
+[2026-12-03T22:16:48Z] cliente_origen=D:\TFG-VMs\material-ghosts\client-windows\build-v8.3.1\client
+[2026-12-03T22:16:48Z] CLIENTE_HOST ghosts_exe=8.2.2.0 sha256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+[2026-12-03T22:16:48Z] CLIENTE_HOST ghosts_domain=8.2.7.90 sha256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-03T22:17:15Z] payload construido: C:\Users\angel\AppData\Local\Temp\opencode\tfg-win-legit\payload.zip (51.9 MB)
+[2026-12-03T22:17:46Z] apply: parando actividad/keepalive previos
+[2026-12-03T22:17:51Z] residuos invitado: LIMPIEZA_OK
+[2026-12-03T22:17:51Z] apply: subiendo payload
+[2026-12-03T22:17:56Z] apply: preparando el invitado (carpetas, campana, errores.log, hosts, payload)
+COPIADO client -> C:\Users\angel\ghosts-client (robocopy rc=3)
+
+COPIADO campana -> C:\lab-legit\campana (robocopy rc=1)
+CONSERVADO C:\Users\angel\Documentos\errores.log (bytes=2)
+CAMPANA_LIMPIADA dirs_borrados=0
+HOSTS_OK intranet.local
+RESULT=PASS
+[2026-12-03T22:18:00Z] apply: registrando tareas (actividad=angel/Interactive/Medium; keepalive=SYSTEM)
+TAREAS_FINGERPRINT=85af5338094dfe14358c8dc533ab72ffdcb2ff74163e7e798969bde2beead398
+[2026-12-03T22:18:02Z] apply: arrancando el bucle keepalive (unico emisor del latido)
+SUCCESS: Attempted to run the scheduled task "TFG-WinLegit-Keepalive".
+KEEPALIVE_ESTADO=Folder: \ HostName: DESKTOP-BTMCFA5 TaskName: \TFG-WinLegit-Keepalive Next Run Time: N/A Status: Running Logon Mode: Interactive/Background
+[2026-12-03T22:18:11Z] apply: verificando el invitado
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21280 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL
+MANIFEST_FILES=294
+MANIFEST_SHA256=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7
+CLIENTE_GHOSTS_EXE_FILEVERSION=8.2.2.0
+CLIENTE_GHOSTS_EXE_PRODUCTVERSION=8.0.0.0
+CLIENTE_GHOSTS_EXE_SHA256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+CLIENTE_GHOSTS_DOMAIN_FILEVERSION=8.2.7.90
+CLIENTE_GHOSTS_DOMAIN_PRODUCTVERSION=1.0.0+4d2e160860f508f699f935472b5515358f534844
+CLIENTE_GHOSTS_DOMAIN_SHA256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-03T22:18:17Z] apply: estado de despliegue guardado (payload=1bc0b06f6b83263eb8aa7f1529cb0cf849639ef4c24ceb11e3f9081f8dc8a8f3 manifest=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7)
+[2026-12-03T22:18:17Z] apply: FIN
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21280 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL
+[2026-12-03T22:18:34Z] [prep] prep: gate Defender/sesion OK (DEFENDER_OFF=1 SESION_ANGEL=1)
+[2026-12-03T22:18:34Z] [prep] prep: lista negra 7.3 OK (0 residuos)
+[2026-12-03T22:18:35Z] [prep] prep: internet local alcanzable desde el invitado (HTTP 200)
+MANIFIESTO_SNAPSHOT=DIFIERE
+[2026-12-03T22:18:37Z] [prep] prep FALLO: manifiesto DIFIERE (esperado=77a8eba864a3a901157441fad1b444efe51daae4e703c7cc589c5607e413d562 actual=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7) -> exit 46
+[2026-12-03T22:18:37Z] PREP rc=46
+[2026-12-03T22:20:37Z] PREP intento 2
+[2026-12-03T22:20:38Z] [prep] prep: gate de sellos Windows OK (C8)
+[2026-12-03T22:20:43Z] [prep] sink: (ver heartbeat_sink_ctl.log)
+[2026-12-03T22:20:45Z] [prep] prep: heartbeat.jsonl anterior archivado -> D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\historico\heartbeat_20261203T222045Z.jsonl
+[2026-12-03T22:20:47Z] [prep] prep: sink OK (POST /test ok len=51)
+[2026-12-03T22:21:02Z] [prep] prep: pila del host viva (GHOSTS API, PostgreSQL, web 8080, sink 9090, webdav 9092)
+[2026-12-03T22:21:02Z] [prep] prep: revert a snapshot y arranque
+[2026-12-03T22:21:31Z] [prep] prep: heartbeat.seq SEQ_ARCHIVADO
+[2026-12-03T22:21:32Z] [prep] prep: log 'Security' maxSize=536870912 (pedido 536870912)
+[2026-12-03T22:21:32Z] [prep] prep: log 'Microsoft-Windows-Sysmon/Operational' maxSize=268435456 (pedido 268435456)
+[2026-12-03T22:21:33Z] [prep] prep: log 'Microsoft-Windows-PowerShell/Operational' maxSize=134217728 (pedido 134217728)
+[2026-12-03T22:21:33Z] [prep] prep: deploy idempotente
+[2026-12-03T22:21:34Z] SSH OK (desktop-btmcfa5\angel)
+[2026-12-03T22:21:34Z] apply: construyendo payload (huella)
+[2026-12-03T22:21:34Z] cliente_origen=D:\TFG-VMs\material-ghosts\client-windows\build-v8.3.1\client
+[2026-12-03T22:21:34Z] CLIENTE_HOST ghosts_exe=8.2.2.0 sha256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+[2026-12-03T22:21:34Z] CLIENTE_HOST ghosts_domain=8.2.7.90 sha256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-03T22:21:46Z] payload construido: C:\Users\angel\AppData\Local\Temp\opencode\tfg-win-legit\payload.zip (51.9 MB)
+[2026-12-03T22:21:50Z] apply: parando actividad/keepalive previos
+[2026-12-03T22:21:53Z] residuos invitado: LIMPIEZA_OK
+[2026-12-03T22:21:53Z] apply: subiendo payload
+[2026-12-03T22:21:58Z] apply: preparando el invitado (carpetas, campana, errores.log, hosts, payload)
+COPIADO client -> C:\Users\angel\ghosts-client (robocopy rc=3)
+
+COPIADO campana -> C:\lab-legit\campana (robocopy rc=1)
+CONSERVADO C:\Users\angel\Documentos\errores.log (bytes=2)
+CAMPANA_LIMPIADA dirs_borrados=0
+HOSTS_OK intranet.local
+RESULT=PASS
+[2026-12-03T22:22:03Z] apply: registrando tareas (actividad=angel/Interactive/Medium; keepalive=SYSTEM)
+TAREAS_FINGERPRINT=85af5338094dfe14358c8dc533ab72ffdcb2ff74163e7e798969bde2beead398
+[2026-12-03T22:22:05Z] apply: arrancando el bucle keepalive (unico emisor del latido)
+SUCCESS: Attempted to run the scheduled task "TFG-WinLegit-Keepalive".
+KEEPALIVE_ESTADO=Folder: \ HostName: DESKTOP-BTMCFA5 TaskName: \TFG-WinLegit-Keepalive Next Run Time: N/A Status: Running Logon Mode: Interactive/Background
+[2026-12-03T22:22:14Z] apply: verificando el invitado
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21278 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL
+MANIFEST_FILES=294
+MANIFEST_SHA256=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7
+CLIENTE_GHOSTS_EXE_FILEVERSION=8.2.2.0
+CLIENTE_GHOSTS_EXE_PRODUCTVERSION=8.0.0.0
+CLIENTE_GHOSTS_EXE_SHA256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+CLIENTE_GHOSTS_DOMAIN_FILEVERSION=8.2.7.90
+CLIENTE_GHOSTS_DOMAIN_PRODUCTVERSION=1.0.0+4d2e160860f508f699f935472b5515358f534844
+CLIENTE_GHOSTS_DOMAIN_SHA256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-03T22:22:19Z] apply: estado de despliegue guardado (payload=1bc0b06f6b83263eb8aa7f1529cb0cf849639ef4c24ceb11e3f9081f8dc8a8f3 manifest=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7)
+[2026-12-03T22:22:19Z] apply: FIN
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21280 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL
+[2026-12-03T22:22:37Z] [prep] prep: gate Defender/sesion OK (DEFENDER_OFF=1 SESION_ANGEL=1)
+[2026-12-03T22:22:37Z] [prep] prep: lista negra 7.3 OK (0 residuos)
+[2026-12-03T22:22:37Z] [prep] prep: internet local alcanzable desde el invitado (HTTP 200)
+MANIFIESTO_SNAPSHOT=OK
+[2026-12-03T22:22:40Z] [prep] prep: manifiesto OK (963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7)
+[2026-12-03T22:22:40Z] [prep] prep OK (NO armado)
+[2026-12-03T22:22:40Z] PREP rc=0
+[2026-12-03T22:40:00Z] ARM
+[2026-12-03T22:40:18Z] [arm] arm: fijando mapa de dias con --t0 2026-12-03
+[2026-12-03T22:40:19Z] SSH OK (desktop-btmcfa5\angel)
+[2026-12-03T22:40:19Z] apply: construyendo payload (huella)
+[2026-12-03T22:40:19Z] cliente_origen=D:\TFG-VMs\material-ghosts\client-windows\build-v8.3.1\client
+[2026-12-03T22:40:19Z] CLIENTE_HOST ghosts_exe=8.2.2.0 sha256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+[2026-12-03T22:40:19Z] CLIENTE_HOST ghosts_domain=8.2.7.90 sha256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-03T22:40:30Z] payload construido: C:\Users\angel\AppData\Local\Temp\opencode\tfg-win-legit\payload.zip (51.9 MB)
+DEPLOY_SKIP=1 payload_sha256=1bc0b06f6b83263eb8aa7f1529cb0cf849639ef4c24ceb11e3f9081f8dc8a8f3 manifest_sha256=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7
+[2026-12-03T22:40:33Z] apply: SKIP (payload y manifiesto ya desplegados; no se sube ni se re-registran tareas)
+[2026-12-03T22:40:34Z] apply: FIN
+
+[2026-12-03T22:40:34Z] [arm] arm: G-8 deploy SKIP (payload y MANIFEST_SHA256 ya coinciden; no se re-sube ni se re-registran tareas)
+[2026-12-03T22:40:35Z] [arm] arm: deploy SKIP y cliente parado -> actividad arrancada
+[2026-12-03T22:40:35Z] [arm] arm: tabla de Velociraptor y cliente verificados (TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS | SERVIDOR=OK CLIENTE_EDAD_S=0 ETW_CRECE=[KernelProcess:+0 KernelFile:+11141269 KernelNetwork:+0 DNS:+0] RESULT=PASS)
+[2026-12-03T22:40:38Z] [arm] arm: sello V7 (antes) escrito
+[2026-12-03T22:40:38Z] [arm] arm: ventana_actual.json escrito (D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\ventana_actual.json)
+[2026-12-03T22:40:38Z] [arm] arm OK
+[2026-12-03T22:40:38Z] ARM rc=0
+[2026-12-03T22:40:38Z] WATCH_LOOP arranca
+[2026-12-03T22:40:39Z] suspension del PC bloqueada mientras corra el watch_loop (SetThreadExecutionState)
+[2026-12-03T22:40:39Z] watch_loop arranca: t0=2026-12-03T23:00:00Z t1=2026-12-04T09:00:00Z intervalo_s=1800 ticks=20 min_ok=16 control=D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\windows_legit_host_control_vr.ps1
+[2026-12-03T23:00:01Z] tick 0/20 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=10 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-03T23:30:02Z] tick 1/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=16 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T00:00:02Z] tick 2/20 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=5 SEQ=21 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T00:30:02Z] tick 3/20 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=28 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T01:00:02Z] tick 4/20 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=34 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T01:30:02Z] tick 5/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=40 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T02:00:02Z] tick 6/20 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=46 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T02:30:02Z] tick 7/20 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=52 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T03:00:08Z] tick 8/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=58 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T03:30:02Z] tick 9/20 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=64 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T04:00:01Z] tick 10/20 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=70 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T04:30:02Z] tick 11/20 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=76 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T05:00:02Z] tick 12/20 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=82 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T05:30:03Z] tick 13/20 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=88 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T06:00:02Z] tick 14/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=94 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T06:30:02Z] tick 15/20 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=100 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T07:00:03Z] tick 16/20 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=106 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T07:30:13Z] tick 17/20 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=112 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T08:00:01Z] tick 18/20 rc=0 tarde_s=0 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=118 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T08:30:01Z] tick 19/20 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=124 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T08:30:01Z] watch_loop FIN: esperados=20 ejecutados=20 saltados=0 alarmas=0 veredicto=OK
+[2026-12-04T08:30:01Z] WATCH_LOOP fin rc=0
+[2026-12-04T09:02:00Z] COSECHA
+[2026-12-04T09:02:01Z] [cosecha] cosecha: copiando evidencia del invitado a D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha
+[2026-12-04T09:02:17Z] [cosecha] cosecha: avisos del invitado: AVISO AUSENTE C:\Users\angel\ghosts-client\keepalive.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\recovery.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\client.out.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\stop.flag ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.log ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.conf
+[2026-12-04T09:02:22Z] [cosecha] cosecha OK: D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha (ficheros=32 verificados=32 avisos=6 evtx=5 delta_reloj_s=0.14 manifest=b95952482688bc0f830159b300f7e5f6104e100580de5d6032920935bd6f294f)
+[2026-12-04T09:02:22Z] COSECHA rc=0
+[2026-12-04T09:02:22Z] CRUDO
+[2026-12-04T09:02:25Z] [crudo] crudo: sello V7 (despues) :: [09:02:25Z] sello despues: D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\sello_despues.json V7_DIFERENCIAS=ninguna
+[2026-12-04T09:02:25Z] [crudo] crudo: legit_vr_windows.py cierre -> D:\TFG-VMs\legitimo-vr-windows-2026-12-03\crudo_vr
+[2026-12-04T09:06:28Z] [crudo] crudo OK: crudo_utc=2026-12-04T09:06:28Z t0=2026-12-03T23:00:00Z t1=2026-12-04T09:00:00Z ficheros=143 manifest_sha256=9db790b15bdc5d333a7da25fe5da78d8b74c284866a752d5c0950d7edc700e4f
+[2026-12-04T09:06:28Z] CRUDO rc=0
+[2026-12-04T09:06:28Z] VERIFICACION V1-V10
+# Validez de la ventana de Velociraptor Windows 2026-12-03T23:00:00Z -> 2026-12-04T09:00:00Z (ENSAYO)
+
+| Criterio | Estado | Detalle |
+|---|---|---|
+| V1 | PASS | hueco max .evtx (Sysmon+Security)=300 s (1095 sucesos); hueco max ETW red=303 s (147 filas); limite 600 s |
+| V2 | NA | ensayo: 29 acciones en [t0,t1] por dia {'2026-12-04': 29}; fuera de bloque=0 |
+| V3 | PASS | chequeos sin alarma=20 con alarma=0 (esperados ~20) |
+| V4 | PASS | sesiones 4624 por SSH (sshd.exe) o desde 192.168.65.1=0; hijos de vmtoolsd en 120 latidos=0 |
+| V5 | PASS | latidos con ruta por defecto=0 de 120 |
+| V6 | PASS | ficheros que no cuadran con MANIFEST=0; sin copia 2 indicada |
+| V7 | PASS | diferencias antes/despues: ninguna |
+| V8 | PASS | reinicios victima (6005/6006/6008/1074 en reinicios.txt)=0; PC arrancado 2026-12-03T09:02:29Z; Kernel-Power 41/42/107 en ventana=0 |
+| V9 | PASS | delta en la cosecha=0.14 s; max |delta| de los latidos=0.986 s |
+| V10 | PASS | marca FIN en 4/4 sensores; comparacion .evtx VR vs SSH: identicos en la ventana |
+
+**Veredicto: VALIDA**
+
+[2026-12-04T09:06:41Z] VERIFICACION rc=0
+[2026-12-04T09:06:41Z] RESULTADO POR ACCION
+acciones=29 (Command) en [2026-12-03T23:00:00Z, 2026-12-04T09:00:00Z)
+por dia: {'2026-12-04': 29}
+resultado: {'ok_comprobada': 27, 'error_programado': 2}
+procesos Sysmon 1 leidos=197; peticiones web de la victima=4
+[2026-12-04T09:06:42Z] ACCIONES rc=0
+[2026-12-04T09:06:42Z] CLEANUP
+[2026-12-04T09:06:42Z] [cleanup] cleanup: crudo.done presente (D:\TFG-VMs\legitimo-vr-windows-2026-12-03\crudo\crudo.done)
+[2026-12-04T09:06:42Z] [cleanup] cleanup: cosecha.done presente (D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha\cosecha.done)
+[2026-12-04T09:10:01Z] [cleanup] cleanup: bucle_salio=True
+[2026-12-04T09:10:03Z] [cleanup] sink: (ver heartbeat_sink_ctl.log)
+[2026-12-04T09:10:04Z] [cleanup] actividad: armado.flag FLAG_RETIRADO
+[2026-12-04T09:10:04Z] [cleanup] cleanup: tareas invitado retiradas [actividad=SUCCESS: The scheduled task "TFG-WinLegit-Actividad" was successfully deleted. keepalive=SUCCESS: The scheduled task "TFG-WinLegit-Keepalive" was successfully deleted.]
+[2026-12-04T09:10:19Z] [cleanup] cleanup: GHOSTS/PostgreSQL parados (api_procesos=0 postgres_parado=True)
+[2026-12-04T09:10:25Z] [cleanup] cleanup: internet local parada (puertos aun abiertos=0)
+[2026-12-04T09:10:25Z] [cleanup] cleanup: tabla de sensores identica (TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS)
+[2026-12-04T09:10:28Z] [cleanup] cleanup: guardarrailes fallos=0 victima_windows_off=True victima_linux_off=True manager_on=False
+[2026-12-04T09:10:28Z] CLEANUP rc=0
+[2026-12-04T09:10:28Z] VENTANA TERMINADA

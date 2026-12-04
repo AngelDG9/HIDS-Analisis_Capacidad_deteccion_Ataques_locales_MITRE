@@ -1,0 +1,23 @@
+﻿[2026-12-03T22:40:39Z] suspension del PC bloqueada mientras corra el watch_loop (SetThreadExecutionState)
+[2026-12-03T22:40:39Z] watch_loop arranca: t0=2026-12-03T23:00:00Z t1=2026-12-04T09:00:00Z intervalo_s=1800 ticks=20 min_ok=16 control=D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\windows_legit_host_control_vr.ps1
+[2026-12-03T23:00:01Z] tick 0/20 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=10 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-03T23:30:02Z] tick 1/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=16 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T00:00:02Z] tick 2/20 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=5 SEQ=21 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T00:30:02Z] tick 3/20 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=28 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T01:00:02Z] tick 4/20 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=34 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T01:30:02Z] tick 5/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=40 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T02:00:02Z] tick 6/20 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=46 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T02:30:02Z] tick 7/20 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=52 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T03:00:08Z] tick 8/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=58 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T03:30:02Z] tick 9/20 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=64 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T04:00:01Z] tick 10/20 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=70 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T04:30:02Z] tick 11/20 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=76 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T05:00:02Z] tick 12/20 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=82 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T05:30:03Z] tick 13/20 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=88 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T06:00:02Z] tick 14/20 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=94 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T06:30:02Z] tick 15/20 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=100 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T07:00:03Z] tick 16/20 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=106 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T07:30:13Z] tick 17/20 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=112 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T08:00:01Z] tick 18/20 rc=0 tarde_s=0 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=118 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T08:30:01Z] tick 19/20 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=124 KA_PID=6952 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-04T08:30:01Z] watch_loop FIN: esperados=20 ejecutados=20 saltados=0 alarmas=0 veredicto=OK

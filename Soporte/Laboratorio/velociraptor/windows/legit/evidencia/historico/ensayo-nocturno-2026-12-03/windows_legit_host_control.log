@@ -1,0 +1,73 @@
+﻿[2026-12-03T22:15:10Z] [prep] prep: gate de sellos Windows OK (C8)
+[2026-12-03T22:15:22Z] [prep] test-sink: inicio
+[2026-12-03T22:15:22Z] [prep] test-sink: conectado
+[2026-12-03T22:15:22Z] [prep] test-sink: escrito
+[2026-12-03T22:15:22Z] [prep] test-sink: leido len=206
+[2026-12-03T22:15:24Z] [prep] sink: (ver heartbeat_sink_ctl.log)
+[2026-12-03T22:15:27Z] [prep] firewall: TFG-hb-9095 ya existe y cuadra (enabled=True dir=Inbound action=Allow proto=TCP puerto=9095 remoto=192.168.65.0/255.255.255.0)
+[2026-12-03T22:15:27Z] [prep] prep: heartbeat.jsonl anterior archivado -> D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\historico\heartbeat_20261203T221527Z.jsonl
+[2026-12-03T22:15:28Z] [prep] test-sink: inicio
+[2026-12-03T22:15:28Z] [prep] test-sink: conectado
+[2026-12-03T22:15:28Z] [prep] test-sink: escrito
+[2026-12-03T22:15:28Z] [prep] test-sink: leido len=206
+[2026-12-03T22:15:28Z] [prep] prep: sink OK (POST /test ok len=51)
+[2026-12-03T22:15:48Z] [prep] prep: pila del host viva (GHOSTS API, PostgreSQL, web 8080, sink 9090, webdav 9092)
+[2026-12-03T22:15:48Z] [prep] prep: revert a snapshot y arranque
+[2026-12-03T22:16:39Z] [prep] prep: heartbeat.seq SEQ_ARCHIVADO
+[2026-12-03T22:16:41Z] [prep] prep: log 'Security' maxSize=536870912 (pedido 536870912)
+[2026-12-03T22:16:47Z] [prep] prep: log 'Microsoft-Windows-Sysmon/Operational' maxSize=268435456 (pedido 268435456)
+[2026-12-03T22:16:47Z] [prep] prep: log 'Microsoft-Windows-PowerShell/Operational' maxSize=134217728 (pedido 134217728)
+[2026-12-03T22:16:47Z] [prep] prep: deploy idempotente
+[2026-12-03T22:18:34Z] [prep] prep: gate Defender/sesion OK (DEFENDER_OFF=1 SESION_ANGEL=1)
+[2026-12-03T22:18:34Z] [prep] prep: lista negra 7.3 OK (0 residuos)
+[2026-12-03T22:18:35Z] [prep] prep: internet local alcanzable desde el invitado (HTTP 200)
+[2026-12-03T22:18:37Z] [prep] prep FALLO: manifiesto DIFIERE (esperado=77a8eba864a3a901157441fad1b444efe51daae4e703c7cc589c5607e413d562 actual=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7) -> exit 46
+[2026-12-03T22:20:38Z] [prep] prep: gate de sellos Windows OK (C8)
+[2026-12-03T22:20:41Z] [prep] test-sink: inicio
+[2026-12-03T22:20:41Z] [prep] test-sink: conectado
+[2026-12-03T22:20:41Z] [prep] test-sink: escrito
+[2026-12-03T22:20:41Z] [prep] test-sink: leido len=206
+[2026-12-03T22:20:43Z] [prep] sink: (ver heartbeat_sink_ctl.log)
+[2026-12-03T22:20:45Z] [prep] firewall: TFG-hb-9095 ya existe y cuadra (enabled=True dir=Inbound action=Allow proto=TCP puerto=9095 remoto=192.168.65.0/255.255.255.0)
+[2026-12-03T22:20:45Z] [prep] prep: heartbeat.jsonl anterior archivado -> D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\historico\heartbeat_20261203T222045Z.jsonl
+[2026-12-03T22:20:47Z] [prep] test-sink: inicio
+[2026-12-03T22:20:47Z] [prep] test-sink: conectado
+[2026-12-03T22:20:47Z] [prep] test-sink: escrito
+[2026-12-03T22:20:47Z] [prep] test-sink: leido len=206
+[2026-12-03T22:20:47Z] [prep] prep: sink OK (POST /test ok len=51)
+[2026-12-03T22:21:02Z] [prep] prep: pila del host viva (GHOSTS API, PostgreSQL, web 8080, sink 9090, webdav 9092)
+[2026-12-03T22:21:02Z] [prep] prep: revert a snapshot y arranque
+[2026-12-03T22:21:31Z] [prep] prep: heartbeat.seq SEQ_ARCHIVADO
+[2026-12-03T22:21:32Z] [prep] prep: log 'Security' maxSize=536870912 (pedido 536870912)
+[2026-12-03T22:21:32Z] [prep] prep: log 'Microsoft-Windows-Sysmon/Operational' maxSize=268435456 (pedido 268435456)
+[2026-12-03T22:21:33Z] [prep] prep: log 'Microsoft-Windows-PowerShell/Operational' maxSize=134217728 (pedido 134217728)
+[2026-12-03T22:21:33Z] [prep] prep: deploy idempotente
+[2026-12-03T22:22:37Z] [prep] prep: gate Defender/sesion OK (DEFENDER_OFF=1 SESION_ANGEL=1)
+[2026-12-03T22:22:37Z] [prep] prep: lista negra 7.3 OK (0 residuos)
+[2026-12-03T22:22:37Z] [prep] prep: internet local alcanzable desde el invitado (HTTP 200)
+[2026-12-03T22:22:40Z] [prep] prep: manifiesto OK (963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7)
+[2026-12-03T22:22:40Z] [prep] prep OK (NO armado)
+[2026-12-03T22:40:18Z] [arm] arm: fijando mapa de dias con --t0 2026-12-03
+[2026-12-03T22:40:34Z] [arm] arm: G-8 deploy SKIP (payload y MANIFEST_SHA256 ya coinciden; no se re-sube ni se re-registran tareas)
+[2026-12-03T22:40:35Z] [arm] arm: deploy SKIP y cliente parado -> actividad arrancada
+[2026-12-03T22:40:35Z] [arm] arm: tabla de Velociraptor y cliente verificados (TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS | SERVIDOR=OK CLIENTE_EDAD_S=0 ETW_CRECE=[KernelProcess:+0 KernelFile:+11141269 KernelNetwork:+0 DNS:+0] RESULT=PASS)
+[2026-12-03T22:40:38Z] [arm] arm: sello V7 (antes) escrito
+[2026-12-03T22:40:38Z] [arm] arm: ventana_actual.json escrito (D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\ventana_actual.json)
+[2026-12-03T22:40:38Z] [arm] arm OK
+[2026-12-04T09:02:01Z] [cosecha] cosecha: copiando evidencia del invitado a D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha
+[2026-12-04T09:02:17Z] [cosecha] cosecha: avisos del invitado: AVISO AUSENTE C:\Users\angel\ghosts-client\keepalive.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\recovery.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\client.out.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\stop.flag ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.log ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.conf
+[2026-12-04T09:02:22Z] [cosecha] cosecha OK: D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha (ficheros=32 verificados=32 avisos=6 evtx=5 delta_reloj_s=0.14 manifest=b95952482688bc0f830159b300f7e5f6104e100580de5d6032920935bd6f294f)
+[2026-12-04T09:02:25Z] [crudo] crudo: sello V7 (despues) :: [09:02:25Z] sello despues: D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\sello_despues.json V7_DIFERENCIAS=ninguna
+[2026-12-04T09:02:25Z] [crudo] crudo: legit_vr_windows.py cierre -> D:\TFG-VMs\legitimo-vr-windows-2026-12-03\crudo_vr
+[2026-12-04T09:06:28Z] [crudo] crudo OK: crudo_utc=2026-12-04T09:06:28Z t0=2026-12-03T23:00:00Z t1=2026-12-04T09:00:00Z ficheros=143 manifest_sha256=9db790b15bdc5d333a7da25fe5da78d8b74c284866a752d5c0950d7edc700e4f
+[2026-12-04T09:06:42Z] [cleanup] cleanup: crudo.done presente (D:\TFG-VMs\legitimo-vr-windows-2026-12-03\crudo\crudo.done)
+[2026-12-04T09:06:42Z] [cleanup] cleanup: cosecha.done presente (D:\TFG-VMs\legitimo-vr-windows-2026-12-03\cosecha\cosecha.done)
+[2026-12-04T09:10:01Z] [cleanup] cleanup: bucle_salio=True
+[2026-12-04T09:10:03Z] [cleanup] sink: (ver heartbeat_sink_ctl.log)
+[2026-12-04T09:10:04Z] [cleanup] actividad: armado.flag FLAG_RETIRADO
+[2026-12-04T09:10:04Z] [cleanup] cleanup: tareas invitado retiradas [actividad=SUCCESS: The scheduled task "TFG-WinLegit-Actividad" was successfully deleted. keepalive=SUCCESS: The scheduled task "TFG-WinLegit-Keepalive" was successfully deleted.]
+[2026-12-04T09:10:14Z] [cleanup] firewall: TFG-hb-9095 retirada y verificada ausente
+[2026-12-04T09:10:19Z] [cleanup] cleanup: GHOSTS/PostgreSQL parados (api_procesos=0 postgres_parado=True)
+[2026-12-04T09:10:25Z] [cleanup] cleanup: internet local parada (puertos aun abiertos=0)
+[2026-12-04T09:10:25Z] [cleanup] cleanup: tabla de sensores identica (TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS)
+[2026-12-04T09:10:28Z] [cleanup] cleanup: guardarrailes fallos=0 victima_windows_off=True victima_linux_off=True manager_on=False

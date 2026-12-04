@@ -1,0 +1,24 @@
+{
+ "utc": "2026-12-03T22:40:36Z",
+ "ficheros_pc": {
+  "Soporte/Laboratorio/velociraptor/windows/legit/windows_legit_host_control_vr.ps1": "6daa3f93d625b05cf81352fae056bb01256e8012485aeecff88c5951f21064ce",
+  "Soporte/Laboratorio/velociraptor/windows/legit/deploy_windows_vr.ps1": "b2124fbd1fc1f1fbf2464f82a6ddaf086be3bc7f4ac2bf3feed44a5679514c10",
+  "Soporte/Laboratorio/velociraptor/windows/legit/watch_loop_vr.ps1": "70ad3cc046e002b1e4ade24ec42e7dceb37652abbf0899e71d2dab0b1def458b",
+  "_artefactos/scripts/legit_vr_windows.py": "37d8df18dd448cdf5ba1616656654dae4493c1cf03ed771806cd67c48524a8a8",
+  "Soporte/Laboratorio/velociraptor/windows/legit/recetas/w1.json": "41d6ea7a9f2a7e26f5269621839586f86cdd92e1154dda5fe2c6c07df9f720cf",
+  "Soporte/Laboratorio/velociraptor/windows/legit/recetas/w2.json": "ed1734dc96a6fc2370000d286fa5256be75753408ec273180ee80ac5b2bd4e13",
+  "Soporte/Laboratorio/velociraptor/windows/legit/recetas/w3.json": "0dfce1b2ac098f41357a29a88ba7ce8fc0956450bcb5276f83367530bc9691f1",
+  "Soporte/Laboratorio/velociraptor/windows/legit/recetas/bloques_windows.env": "8612a8aae23aec3ebada4490e7798aed23e2e64e3a337c163a71e1305fd81ba2",
+  "Soporte/Laboratorio/velociraptor/windows/legit/recetas/calendario_windows.json": "88665fa7fd4079b84462db4fd6c82caf581468f402851e4a8e10b66512295cab",
+  "Soporte/Laboratorio/windows/campana/campana_windows.csv": "f26f441786b18c990c99a701962bde825d6fdbd57cbffd54bf5393a25a292cf3"
+ },
+ "faltan_pc": [],
+ "client_config_pc": "33776228e918cfe5b436d1137361430bd7985360344dd2e694ac221722f8c2f8",
+ "tabla_sha": "936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372",
+ "victima": {
+  "sysmon_config": "- Config hash:                   SHA256=055FEBC600E6D7448CDF3812307275912927A62B1F94D0D933B64B294BC87162",
+  "cliente_vr_config": "Resolve-Path : Cannot find path 'C:\\Program Files\\Velociraptor\\client.config.yaml' because it does not exist.\r\nAt \r\nC:\\Windows\\system32\\WindowsPowerShell\\v1.0\\Modules\\Microsoft.PowerShell.Utility\\Microsoft.PowerShell.Utility.psm1:110 \r\nchar:36\r\n+                 $pathsToProcess += Resolve-Path $Path | Foreach-Objec ...\r\n+                                    ~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : ObjectNotFound: (C:\\Program File...ent.config.yaml:String) [Resolve-Path], ItemNotFoundE \r\n   xception\r\n    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand\r\n \r\nYou cannot call a method on a null-valued expression.\r\nAt line:1 char:1\r\n+ (Get-FileHash 'C:\\Program Files\\Velociraptor\\client.config.yaml' -Alg ...\r\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : InvalidOperation: (:) [], RuntimeException\r\n    + FullyQualifiedErrorId : InvokeMethodOnNull",
+  "cliente_vr_exe": "3d20a5a2d272e3eb2bccae4a80ebe469fc1a6f63eb4a8f8a586dbae356437d32",
+  "auditpol_sha": "3e18df8efd982e09d091c0f7b2b4ba895dfa8eaf50cfcb26751b56945e7165ce"
+ }
+}
