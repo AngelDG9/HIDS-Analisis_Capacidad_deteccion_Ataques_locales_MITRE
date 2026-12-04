@@ -1,8 +1,8 @@
 ---
 nombre: orden-final — ordenar la documentación para la memoria y para quien siga esta línea
-version: 1
+version: 2
 fecha: 2026-12-04
-estado: PLAN (pendiente de aprobación del usuario)
+estado: APROBADO 4-dic (el usuario amplía el alcance a todo el repositorio, «con cuidado»)
 ---
 
 # Orden final de la documentación
@@ -18,6 +18,9 @@ El repositorio tiene unos 12 700 ficheros (241 `.md` en `Dataset/`, 255 en `Sopo
 | O3 | **Lo vigente en una página** | arriba de `_fases/INDICE.md`, los 8–10 bloques que sostienen los resultados actuales; el resto queda como historia debajo, sin tocarlo | `_fases/INDICE.md` (índice vivo) |
 | O4 | **Documentos desfasados fuera de lo protegido** | `docs/proyecto.md` (las reglas añadidas ya están decididas: C3 sin C2), `Estudio-Velociraptor/README.md` (dice «vacío, placeholder») y una nota en `Estudio-Wazuh/` (el Excel es del 16-oct, v1); `docs/datos.md`: avisar de que `Hojas/LEEME.md` dice que Velociraptor no tiene tablas (no se edita: es protegido) | esos ficheros |
 | O5 | **Comprobación** | todos los enlaces de los documentos de entrada (`README`, `ESTADO`, `docs/`, los índices nuevos) apuntan a algo que existe; ningún carácter de control; ninguna ruta protegida modificada (`git diff --stat` solo en los ficheros de esta tabla) | registro en §4 |
+
+| O6 | **Documentos de orientación** (ampliación pedida por el usuario el 4-dic) | `README.md`, `ESTADO.md`, `CLAUDE.md`, `docs/*.md`: cada afirmación se comprueba contra datos, programas o la máquina (norma 1); lo desfasado se corrige, lo repetido se deja en un solo sitio con enlace, y se acorta lo que sobra | esos ficheros (no protegidos) |
+| O7 | **Restos sueltos** | ficheros sin seguimiento en el árbol de trabajo, patrones de `.gitignore`, carpetas vacías o de presentación (`Estudio-*`), ficheros grandes en git: se listan y se decide caso a caso (nada protegido se mueve) | registro en §4 |
 
 ## 3. Qué NO se hace
 - No se borra, mueve ni renombra nada; no se toca `_archivo/`.
