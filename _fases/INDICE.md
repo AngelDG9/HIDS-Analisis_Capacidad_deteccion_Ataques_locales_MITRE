@@ -5,6 +5,18 @@ Cada carpeta guarda el plan y el resultado de un bloque **tal como se escribiero
 **Sigue:** ✅ su resultado se usa hoy · 🔧 preparación, ya aprovechada · 🕰️ superado por otro posterior · ⚠️ en revisión · ⏳ abierto.
 Las cifras «de entonces» salen de los documentos de cada bloque.
 
+## Lo vigente en una página
+Los bloques que sostienen los resultados de hoy (el resto, más abajo, es la historia de cómo se llegó):
+| Para… | Bloque |
+|---|---|
+| Qué técnicas y por qué | `fase-01` (catálogo) · cobertura: `Hojas/cobertura_p1_linux.csv` y `analisis-final/datos/cobertura_p1_windows.csv` |
+| Wazuh: ataques y su recuento (v4) | `cierre-wazuh` (ejecución) → `recuento-wazuh` (regla única) → `repetir-windows` (repetición y validez) |
+| Wazuh: 72 h normales | `legitimo-v3` (Linux) · `windows-legit` (Windows) |
+| Velociraptor: ataques | `velociraptor-v1` (Linux) · `velociraptor-windows` (Windows) |
+| Velociraptor: 72 h normales | `velociraptor-v1l` (Linux) · `velociraptor-windows-legit` (Windows) |
+| Reglas externas (C3), los dos HIDS | `reglas-externas` |
+| Tablas y gráficas finales | `analisis-final` |
+
 ## Arranque y laboratorio
 | Bloque | Qué fue / en qué quedó | Sigue |
 |---|---|---|
@@ -70,12 +82,13 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | `velociraptor-v1` | **Ataques Linux** (110 de 110 ventanas) | ✅ |
 | `velociraptor-v1l` | **72 h Linux válidas** (25–28 nov) | ✅ |
 | `velociraptor-v1l-comprobacion` | Comprobación de las 72 h y prueba **provisional** de reglas | ✅ comprobación |
-| `velociraptor-windows` | Mapa previo (29-nov), **plan** (2-dic), montaje y sondas (`RESULTADO_W0_W1.md`) y **campaña de 108 ventanas** (`RESULTADO.md`, 2–3 dic) | ✅ ataques hechos · ⬜ 72 h normales |
-| `velociraptor-windows-legit` | **Plan** (3-dic) de las 72 h normales de Velociraptor en Windows | 🔧 preparación |
+| `velociraptor-windows` | Mapa previo (29-nov), **plan** (2-dic), montaje y sondas (`RESULTADO_W0_W1.md`) y **campaña de 108 ventanas** (`RESULTADO.md`, 2–3 dic) | ✅ |
+| `velociraptor-windows-legit` | 72 h normales de Velociraptor en Windows: plan, mini-ensayo (2 h) y ensayo nocturno (10 h) **válidos** (`plan.md` §8, 3–4 dic); ventana real prevista del 7 al 10-dic | ⏳ |
 | `reglas-externas` | Capa C3: reglas de la comunidad (SigmaHQ, Hayabusa) sobre todo lo grabado, mismo motor y misma regla de pertenencia para los dos HIDS, más el ojo propio de Velociraptor (`RESULTADO.md`, 3-dic) | ✅ (falta el normal de Velociraptor Windows) |
-| `analisis-final` | Tablas comparativas para la memoria: visibilidad Linux, por táctica y caso, volumen, tabla maestra (`plan.md` §4, 3-dic) | 🔧 (faltan VR Windows normal, hoja y gráficas) |
+| `analisis-final` | Tablas y gráficas para la memoria: visibilidad Linux, por táctica y caso, volumen, tabla maestra, origen de los ataques y cobertura de Windows (`plan.md` §4, 3–4 dic) | ⏳ (falta Velociraptor Windows normal y la hoja de cálculo) |
 
 ## Organización
 | Bloque | Qué fue / en qué quedó | Sigue |
 |---|---|---|
 | `limpieza-documentacion` | Documentos nuevos de entrada y archivo de los viejos (1-dic) | ✅ |
+| `orden-final` | Puesta a punto de todo el repositorio sin mover nada protegido: índices nuevos y documentos de orientación revisados (4-dic) | ⏳ |

@@ -1,16 +1,13 @@
-# Estudio-Velociraptor/ — placeholder (se puebla en `V0`/`V1`)
+# Estudio-Velociraptor
 
-> **Estado: PLACEHOLDER declarado.** R2 (`reencuadre-metrica`) deja la **estructura** y la
-> **unidad común** de comparación, pero **no** los números de Velociraptor: la unidad de VR
-> ("fila de artifact") y el mapeo de perfiles `P1..P4` **se fijan al desplegar VR**
-> (`V0`/`V1`). Hasta entonces, este directorio queda **vacío** (nada de humo).
+Carpeta de presentación por herramienta (misma estructura que los trabajos hermanos). Los resultados de Velociraptor **no están aquí** sino en sus bloques (4-dic-2026):
 
-- **HIDS:** Velociraptor (artifacts públicos/nativos; "virgen" = sin artifacts propios).
-- **Export previsto:** `TFG_HIDS_Velociraptor_linux.xlsx` (misma estructura que
-  `Estudio-Wazuh/TFG_HIDS_Wazuh_linux.xlsx`, generado por `_artefactos/scripts/exportar_excel.py`).
-- **Comparación VR↔Wazuh:** **unidad común** = acción de GHOSTS / hora (`FP/acción`, `FP/hora`)
-  + comparación **por técnica** (`ATA<NNN>`); **nunca** por "evento" en crudo (los eventos de
-  Wazuh ≠ las filas de artifact de VR). Ver `Soporte/Metrica/metrica_hids.md` §10.
-- **Windows Wazuh** (`TFG_HIDS_Wazuh_windows.xlsx`): pendiente del bloque `B1`.
+| Qué | Dónde |
+|---|---|
+| Ataques Linux (55 casos × 2; visibilidad) | `Dataset/Ataques/Resultados/Velociraptor/linux_v1/RESULTADO_V1.md` |
+| Ataques Windows (108 ventanas; visibilidad) | [`../_fases/velociraptor-windows/RESULTADO.md`](../_fases/velociraptor-windows/RESULTADO.md) |
+| Detección con reglas externas y falsas alarmas (los dos HIDS) | [`../_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) |
+| Tabla comparativa con Wazuh y gráficas | [`../_fases/analisis-final/`](../_fases/analisis-final/plan.md) |
+| Qué vale y cifras | [`../docs/datos.md`](../docs/datos.md) |
 
-Referencia: `Soporte/Metrica/metrica_hids.md` (§10) y `Soporte/Metrica/boveda_congelacion.md` (B1, B4, B5).
+La hoja de cálculo final (`TFG_HIDS_Velociraptor_*.xlsx`) se generará al cerrar el análisis (pendiente en `_fases/analisis-final/plan.md`, A7). La unidad común con Wazuh sigue siendo la del texto original: acción de GHOSTS u hora en lo normal y caso (técnica) en los ataques; nunca el número bruto de eventos (`Soporte/Metrica/metrica_hids.md` §10).
