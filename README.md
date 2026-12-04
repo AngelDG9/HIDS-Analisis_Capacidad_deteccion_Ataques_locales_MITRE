@@ -2,36 +2,41 @@
 
 Trabajo Fin de Grado · Universidad de Sevilla, Dpto. Ingeniería Telemática.
 
-Mide cuántos ataques locales (Impact, Exfiltration y Collection) detectan **Wazuh** y **Velociraptor**, en **Linux** y **Windows**, y cuántas falsas alarmas dan con actividad normal (72 h por HIDS y sistema). Dos configuraciones: **de fábrica** y con **reglas externas publicadas** (SigmaHQ y Hayabusa, aplicadas con el mismo motor a lo que guardó cada HIDS). Además mide la **visibilidad**: qué huellas de cada ataque quedan en los datos de cada HIDS.
+Mide qué ataques locales (Impact, Exfiltration y Collection; 109 casos) detectan **Wazuh** y **Velociraptor** en **Linux** y **Windows**, y cuántas falsas alarmas dan con 72 h de actividad normal simulada. Tres miradas: lo que avisan **de fábrica**, lo que avisan con las **mismas reglas externas publicadas** (SigmaHQ y Hayabusa) y la **visibilidad** (qué rastro de cada ataque guarda cada uno).
+
+## El resultado en cuatro líneas
+1. **De fábrica**, Wazuh avisa de casi todos los ataques de Linux, pero con avisos genéricos; con avisos serios (nivel 7+), de muy pocos.
+2. **Con las mismas reglas**, Wazuh y Velociraptor detectan **los mismos casos**: la diferencia entre ellos está en qué datos recogen, no en el motor.
+3. **Velociraptor ve más** (ficheros y red con sus sensores propios), a cambio de guardar más datos (en Linux, unas diez veces más; Windows, cuando termine su última ventana).
+4. La **exfiltración** es lo que mejor se detecta con reglas externas; el **impacto** y la **recolección**, lo que menos.
+
+Cifras y fuentes: [`docs/datos.md`](docs/datos.md) · gráficas: [`_fases/analisis-final/graficas/`](_fases/analisis-final/graficas/).
 
 ## Por dónde entrar
-| Quiero saber... | Documento |
+| Quiero… | Documento |
 |---|---|
-| **Cómo va y qué toca** | [`ESTADO.md`](ESTADO.md) |
-| De qué trata y cómo se mide | [`docs/proyecto.md`](docs/proyecto.md) |
-| **Qué resultados valen** y dónde están los datos | [`docs/datos.md`](docs/datos.md) |
-| Cómo se trabaja y qué cuidados hay | [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md) |
-| Qué se ha ido haciendo | [`_fases/INDICE.md`](_fases/INDICE.md) |
-| **Cómo redactar la memoria** (qué contar y de dónde sale cada cosa) | [`docs/guia-memoria.md`](docs/guia-memoria.md) |
+| **Saber cómo va y qué falta** | [`ESTADO.md`](ESTADO.md) |
+| **Ver qué resultados valen** y dónde están los datos | [`docs/datos.md`](docs/datos.md) |
+| Entender de qué trata y cómo se mide | [`docs/proyecto.md`](docs/proyecto.md) |
+| Redactar la memoria | [`docs/guia-memoria.md`](docs/guia-memoria.md) |
+| Trabajar en el repositorio sin romper nada | [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md) |
+| Ver qué se hizo y cuándo | [`_fases/INDICE.md`](_fases/INDICE.md) |
 
-Los agentes (Claude Code) leen [`CLAUDE.md`](CLAUDE.md). `_archivo/` guarda lo retirado: no usarlo.
+Los agentes (Claude Code) leen [`CLAUDE.md`](CLAUDE.md).
 
 ## Carpetas
-```
-Dataset/      ataques (guiones y resultados) y actividad normal
-Hojas/        tablas (ver Hojas/LEEME.md)
-Soporte/      laboratorio, configuración de Wazuh, métrica
-Bitacora/     registro por ataque ATA<NNN>
-_artefactos/  programas, pruebas y matriz MITRE
-_fases/       plan y resultado de cada bloque
-Estudio-*/    material de presentación por herramienta
-_archivo/     histórico retirado
-_recursos/    material del profesor (no está en git)
-```
-La estructura de carpetas imita la de los TFG hermanos del grupo: no reorganizarla sin motivo.
+| Carpeta | Qué hay | Mapa |
+|---|---|---|
+| `Dataset/` | ataques (guiones, fichas y resultados) y actividad normal | [`Dataset/LEEME.md`](Dataset/LEEME.md) |
+| `Hojas/` | tablas T1–T5 de Wazuh y catálogos | [`Hojas/LEEME.md`](Hojas/LEEME.md) |
+| `_fases/` | plan y resultado de cada bloque de trabajo | [`_fases/INDICE.md`](_fases/INDICE.md) |
+| `_artefactos/` | programas (con pruebas) y matriz MITRE | [`_artefactos/scripts/LEEME.md`](_artefactos/scripts/LEEME.md) |
+| `Soporte/` | laboratorio, configuración de Wazuh, métrica congelada | `Soporte/Laboratorio/README.md` |
+| `Bitacora/` | registro por ataque `ATA<NNN>` | — |
+| `Estudio-*/` | carpetas de presentación (estructura de los trabajos hermanos) | — |
+| `_archivo/` | lo retirado: **no usar** | — |
 
-## ⚠️ Antes de tocar nada
-Muchos ficheros están **sellados con huellas** y este repositorio mezcla finales de línea. Leer [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md#huellas-y-finales-de-línea).
+La estructura imita la de los TFG hermanos del grupo. **Antes de tocar nada:** muchos ficheros están sellados con huellas ([normas](docs/normas-y-trampas.md#huellas-y-finales-de-línea)).
 
 ## Licencia
-Código: **MIT** ([`LICENSE`](LICENSE)). Documentos, tablas y gráficas: **CC BY 4.0** ([`LICENSE-docs.md`](LICENSE-docs.md)). El material de terceros (MITRE ATT&CK, Atomic Red Team, GHOSTS, reglas Sigma y Hayabusa) conserva su licencia: [`TERCEROS.md`](TERCEROS.md).
+Código: **MIT** ([`LICENSE`](LICENSE)). Documentos, tablas y gráficas: **CC BY 4.0** ([`LICENSE-docs.md`](LICENSE-docs.md)). Material de terceros (MITRE ATT&CK, Atomic Red Team, GHOSTS, reglas Sigma y Hayabusa): [`TERCEROS.md`](TERCEROS.md).

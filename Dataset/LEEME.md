@@ -1,6 +1,6 @@
 # Dataset: qué carpeta vale
 
-Mapa para no perderse (4-dic-2026). Cifras y estado: [`../docs/datos.md`](../docs/datos.md). Aquí no se borra ni se mueve nada: lo antiguo se conserva para explicar los cambios. El crudo completo (todos los eventos) está fuera de git: [`../docs/datos.md`](../docs/datos.md#datos-crudos-fuera-del-repo-en-dtfg-vms).
+Mapa para no perderse (4-dic-2026). Cifras y estado: [`../docs/datos.md`](../docs/datos.md). Aquí no se borra ni se mueve nada: lo antiguo se conserva para explicar los cambios. El crudo completo (todos los eventos) está fuera de git: [`../docs/datos.md`](../docs/datos.md#datos-crudos).
 
 ## Ataques: guiones y fichas
 `Ataques/Comandos/T<técnica>-<nombre>/` (Linux, ATA001–ATA055) y `Ataques/Comandos/windows/T…/` (Windows, ATA056–ATA109): guion, ficha (`README.md`: qué hace, de dónde sale, qué se espera ver) y material. De dónde sale cada uno (Atomic Red Team o propio): [`../_fases/analisis-final/datos/origen_ataques.csv`](../_fases/analisis-final/datos/origen_ataques.csv).
@@ -25,4 +25,4 @@ Mapa para no perderse (4-dic-2026). Cifras y estado: [`../docs/datos.md`](../doc
 | `legitimo_72h/` | **Wazuh Linux** (2–5 nov) | ✅ |
 | `windows/legitimo_72h/` | **Wazuh Windows** (17–20 nov) | ✅ |
 | `baseline_*`, `windows/baseline_*`, `ruleids_legitimos_v1/_v2`, `resumen_por_origen_v1/_v2` | Línea base y tablas de pruebas anteriores | 🕰️ antiguo |
-| Velociraptor (Linux 25–28 nov; Windows, 7–10 dic) | Sus ventanas están en `Soporte/Laboratorio/` y su análisis en `_fases/` (ver [`../docs/datos.md`](../docs/datos.md#actividad-normal-72-h)) | — |
+| Velociraptor (Linux 25–28 nov; Windows, por grabar) | Sus ventanas están en `Soporte/Laboratorio/` y su análisis en `_fases/` (ver [`../docs/datos.md`](../docs/datos.md#actividad-normal-72-h)) | — |

@@ -42,7 +42,7 @@ Tabla única: [`../_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/ana
 2. Cada fuente tiene su fuerte: líneas de órdenes y texto de PowerShell en los registros del sistema; ficheros y red en los sensores propios de Velociraptor (en Windows, Wazuh también ve casi todos los ficheros).
 3. Ver más **cuesta**: el sensor propio de Velociraptor en Linux guarda unas diez veces más datos por hora que Wazuh.
 4. Las reglas externas **suben la gravedad** de lo detectado; a nivel bajo, la detección de fábrica de Wazuh se apoya en avisos genéricos.
-5. Los totales Linux ↔ Windows dependen de **cómo están escritos los ataques**: dar siempre las tres lecturas ([`datos.md`](datos.md#ataques), «Nunca dar Linux 53 / Windows 24 solo»).
+5. Los totales Linux ↔ Windows dependen de **cómo están escritos los ataques**: dar siempre las tres lecturas ([`datos.md`](datos.md#cómo-leer-las-cifras)).
 
 ## 6. Conclusiones
 Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.md`](proyecto.md#objetivo). Trabajo futuro: ataques disfrazados (evasión), reglas para el ETW/EBPF (no hay un formato estándar), reglas propias (C2, fuera de alcance por decisión).
@@ -53,4 +53,4 @@ Lista completa: [`datos.md`](datos.md#límites-que-hay-que-declarar) y los «Lí
 ## Anexos y obligaciones
 - **Declaración de uso de IA:** [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md) (qué herramientas se usaron: [`proyecto.md`](proyecto.md#memoria)).
 - Tablas del profesor (T1–T5 + Requisitos + Leyenda) y hoja de cálculo final: pendiente (A7 en [`analisis-final/plan.md`](../_fases/analisis-final/plan.md)).
-- Reproducibilidad: programas en `_artefactos/scripts/` (con pruebas) y crudo fuera de git ([`datos.md`](datos.md#datos-crudos-fuera-del-repo-en-dtfg-vms)).
+- Reproducibilidad: programas en `_artefactos/scripts/` (con pruebas) y crudo fuera de git ([`datos.md`](datos.md#datos-crudos)).

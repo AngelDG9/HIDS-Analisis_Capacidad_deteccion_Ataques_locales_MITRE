@@ -61,7 +61,6 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 | Internet | Laboratorio aislado con una «internet local» simulada y declarada |
 | Identificadores | `ATA<NNN>`: Linux ATA001–ATA055, Windows ATA056–ATA109 |
 | Ojo principal de Velociraptor Linux | auditd (mismo origen que Wazuh), guardando también su sensor propio (EBPF) |
-| Base de datos SQLite | Opcional |
 
 ## Requisitos
 Los informes antiguos los citan por su código.
