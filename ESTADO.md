@@ -19,7 +19,7 @@
 4. **Memoria** (aún sin texto): [`docs/guia-memoria.md`](docs/guia-memoria.md).
 
 ## Lo que te toca a ti
-- [ ] **Revisar 10 de los 30 juicios** de los evaluadores automáticos (media hora): [`revision_humana.md`](_fases/repetir-windows/revision_humana.md). Quita el punto débil de que los evaluadores sean una IA.
+- [ ] **Revisar 10 de los 30 juicios** de los evaluadores automáticos (media hora): [`revision_humana.md`](_fases/repetir-windows/revision_humana.md). Lo haces tú con ayuda de la IA para entender cada caso: se te presenta **sin** el veredicto de los evaluadores, decides tú y luego se compara. Quita el punto débil de que los evaluadores sean una IA.
 - [ ] Al terminar la parte técnica, **correo al tutor** con el resumen de lo hecho y los resultados (lo escribes tú). Temas que conviene que salgan: la regla de detección fijada tras ver datos, los ataques repetidos el 1-dic, que no hay C2 y cómo se hizo C3, que el repositorio es público, y confirmar unidad de actividad normal, hitos, umbrales de la poda y fecha de entrega.
 - [ ] **Cambiar la contraseña del laboratorio** (hubo un incidente contenido: [`normas-y-trampas.md`](docs/normas-y-trampas.md#contraseña-y-claves)).
 - [ ] Declaración de uso de IA para la memoria ([`Soporte/Normativa_IA.md`](Soporte/Normativa_IA.md)).
