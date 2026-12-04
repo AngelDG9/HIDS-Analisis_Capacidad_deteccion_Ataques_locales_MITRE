@@ -15,7 +15,7 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 **Ojo al comparar:** los totales de Linux y Windows dependen mucho de cómo están escritos los ataques y no se presentan solos ([autoevaluación](_fases/repetir-windows/autoevaluacion.md)).
 
 ## Qué toca (orden recomendado; **no empezar sin que se pida**)
-1. **Velociraptor Windows, 72 h de actividad normal** (`velociraptor-windows-legit`, [plan](_fases/velociraptor-windows-legit/plan.md), [runbook](Soporte/Laboratorio/velociraptor/windows/legit/RUNBOOK.md)): foto y programas hechos; mini-ensayo de 2 h **válido**; ensayo nocturno 3→4 dic en marcha. **Siguiente:** avisar al usuario y, con su acuerdo (PC 3 días encendido), ventana lun 7-dic 00:00Z → jue 10-dic 00:00Z.
+1. **Velociraptor Windows, 72 h de actividad normal** (`velociraptor-windows-legit`, [plan](_fases/velociraptor-windows-legit/plan.md), [runbook](Soporte/Laboratorio/velociraptor/windows/legit/RUNBOOK.md)): mini-ensayo de 2 h y **ensayo nocturno de 10 h (3→4 dic) VÁLIDOS** (V1–V10). **Siguiente:** con el acuerdo del usuario (PC 3 días encendido), ventana lun 7-dic 00:00Z → jue 10-dic 00:00Z.
 2. **Reglas externas (C3)** — hecho para ataques de los cuatro casos (también con el ojo propio de Velociraptor: ETW/EBPF) y para las 72 h normales ya grabadas ([resultado](_fases/reglas-externas/RESULTADO.md)): sin reglas propias (no hay C2, decisión del usuario). Falta añadir las 72 h normales de Velociraptor Windows cuando se graben (una orden, en el resultado; probada con el mini-ensayo).
 3. **Análisis final** ([plan y avance](_fases/analisis-final/plan.md)): visibilidad de Linux, tablas por táctica y por caso, volumen y tabla maestra **hechos**. Faltan las 72 h de Velociraptor Windows, la hoja de cálculo y las gráficas.
 4. **Memoria** (en el repositorio no hay todavía ningún texto). Con ella: gráficas, Excel de resultados (faltan Windows y Velociraptor, y el programa que exporta usa tablas antiguas) y completar la hoja de requisitos.
@@ -32,5 +32,6 @@ Cifras y qué vale: [`docs/datos.md`](docs/datos.md). Detalle: [`_fases/recuento
 - [ ] Recomendado: cambiar la contraseña del laboratorio (hubo un incidente contenido; ver [`docs/normas-y-trampas.md`](docs/normas-y-trampas.md#contraseña-y-claves)).
 - [ ] Opcional: borrar la copia de la VM Windows `D:\TFG-VMs\revision-vr-windows\` (21 GB) cuando ya no haga falta.
 - [ ] Deudas técnicas: finales de línea y huellas; que el filtro de Wazuh trate las reglas `19010/19011`.
+- [ ] Dos caracteres de control antiguos en carpetas protegidas (no se tocan): una ruta de `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/INVENTARIO_COPIAS.md` (`C:\TFG-copiaelociraptor-v1l\…` perdió su ``) y el patrón `ausente` de `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` (perdió los ``). **Sin efecto en resultados:** comprobado el 4-dic, ninguna de las 236 salidas de ataques contiene «ausente».
 - [ ] Decidir si se quita del PC la política que bloquea las actualizaciones automáticas.
 - [ ] Trabajo futuro: ataques disfrazados (evasión).
