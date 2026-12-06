@@ -13,7 +13,7 @@
 | Análisis final (tablas y gráficas) | ✅ | ✅ salvo Velociraptor Windows; falta la hoja de cálculo |
 
 ## Qué falta (no empezar nada sin que se pida)
-1. **Ventana de 72 h de Velociraptor Windows** ([plan](_fases/velociraptor-windows-legit/plan.md), [runbook](Soporte/Laboratorio/velociraptor/windows/legit/RUNBOOK.md)). **Fecha decidida (4-dic): lun 7-dic 00:00Z → jue 10-dic 00:00Z** (Wazuh Windows fue de martes a viernes: diferencia declarada). El PC queda 3 días encendido; se arma solo cuando el usuario lo diga.
+1. **Ventana de 72 h de Velociraptor Windows** ([plan](_fases/velociraptor-windows-legit/plan.md), [runbook](Soporte/Laboratorio/velociraptor/windows/legit/RUNBOOK.md)). **Fecha decidida (4-dic): lun 7-dic 00:00Z → jue 10-dic 00:00Z** (Wazuh Windows fue de martes a viernes: diferencia declarada). **Armada el dom 6-dic 19:33 local** (cadena desacoplada, servidor de Velociraptor y tarea de rescate en marcha; prep a las 00:15 local del lunes). El PC debe quedar 3 días encendido y sin tocar la VM; la cadena cierra sola el jueves 10-dic a las 01:02 local.
 2. Al terminarla: falsas alarmas con reglas externas, tablas y gráficas con las órdenes de [`analisis-final/plan.md` §5](_fases/analisis-final/plan.md#5-al-terminar-la-ventana-de-velociraptor-windows-órdenes).
 3. Hoja de cálculo final (A7 de `analisis-final`) y hoja de requisitos.
 4. **Memoria** (aún sin texto): [`docs/guia-memoria.md`](docs/guia-memoria.md).
