@@ -277,11 +277,11 @@ p1 = f"""
   <div class="tile"><b>4 × 72 h</b><span>de uso normal sin ataques</span></div>
  </div>
  <h2 style="margin-top:22px">Conclusiones</h2>
- <div class="hallazgo"><i>1</i><div><b>Wazuh, recién instalado, no basta.</b> Si se miran todas sus alarmas, detecta el {pct(t4('linux','TPR',3))} de los ataques en Linux y el {pct(t4('windows','TPR',3))} en Windows, pero entre ellas hay muchísimas falsas. Si se miran solo las graves, se le escapan casi todos.</div></div>
- <div class="hallazgo"><i>2</i><div><b>Con las mismas reglas externas (SigmaHQ y Hayabusa), los dos detectan lo mismo.</b> Además, esas reglas marcan como graves más ataques que las de Wazuh.</div></div>
+ <div class="hallazgo"><i>1</i><div><b>Wazuh, sin añadirle reglas de alarma, no basta.</b> Si se miran todas sus alarmas, detecta el {pct(t4('linux','TPR',3))} de los ataques en Linux y el {pct(t4('windows','TPR',3))} en Windows, pero entre ellas hay muchísimas falsas. Si se miran solo las de nivel alto (7 o más), se le escapan casi todos.</div></div>
+ <div class="hallazgo"><i>2</i><div><b>Con las mismas reglas externas (SigmaHQ y Hayabusa), los dos detectan lo mismo:</b> {det('linux', W, 'c3_bajo+')} de {casos['linux']} ataques en Linux y {det('windows', W, 'c3_bajo+')} de {casos['windows']} en Windows.</div></div>
  <div class="hallazgo"><i>3</i><div><b>Velociraptor guarda muchas más pistas de cada ataque.</b> A cambio, sus datos ocupan mucho más.</div></div>
- <div class="hallazgo"><i>4</i><div><b>Las falsas alarmas graves solo cambian en Windows,</b> donde Wazuh da más.</div></div>
- <div class="caja" style="margin-top:20px"><b>En resumen:</b> Wazuh sirve para avisar, pero necesita mejores reglas. Velociraptor no trae alarmas: sirve sobre todo para investigar qué ha pasado.</div>
+ <div class="hallazgo"><i>4</i><div><b>Con las reglas externas, las falsas alarmas solo cambian en Windows,</b> donde Wazuh da más.</div></div>
+ <div class="caja" style="margin-top:20px"><b>En resumen:</b> Wazuh sirve para avisar, pero necesita mejores reglas. Velociraptor, tal como lo he usado, no da alarmas: sirve sobre todo para investigar qué ha pasado.</div>
  {pie(1)}
 </div>"""
 
@@ -296,7 +296,7 @@ p2 = f"""
   <li><b>Sacarla fuera</b> (exfiltración): {total_tipo['Exfiltration']}, como enviarla por internet o copiarla a un USB.</li>
   <li><b>Hacer daño</b> (impacto): {total_tipo['Impact']}, como cifrar, borrar o apagar el equipo.</li>
  </ul>
- <p>De los {total_casos}, {cnt_orig['ART_tal_cual']} son de Atomic Red Team (una colección pública de ataques de prueba) tal cual, {cnt_orig['ART_adaptado']} están adaptados de ella y {cnt_orig['propio']} se han creado para este trabajo. Cada uno se ejecutó dos veces.</p>
+ <p>De los {total_casos}, {cnt_orig['ART_tal_cual']} son de Atomic Red Team (una colección pública de ataques de prueba) tal cual, {cnt_orig['ART_adaptado']} están adaptados de ella y {cnt_orig['propio']} se han creado para este trabajo. Cada uno se ejecutó dos veces. En Windows apagué el antivirus, para medir los dos programas y no el antivirus.</p>
  <h3>El uso normal</h3>
  <p>Para contar las falsas alarmas, el programa <b>GHOSTS</b> imita a una persona usando el ordenador durante 72 horas: navega, abre documentos y escribe órdenes. Como no hay ningún ataque, <b>toda alarma es falsa</b>.</p>
  <table>
@@ -307,17 +307,17 @@ p2 = f"""
   <tr><td>Velociraptor en Windows</td><td>7 al 10 de diciembre</td><td>{acciones['vr_windows']}</td></tr>
  </table>
  <h3>Cuándo cuenta un ataque como detectado</h3>
- <div class="caja">Solo si la alarma la ha provocado el ataque. Se decide con un criterio fijo, con apoyo de inteligencia artificial en los casos dudosos. Revisé una muestra de esas decisiones y coincidí en {revision['coincide_cuando_ambos']} de {revision['ambos_de_acuerdo']}.</div>
+ <div class="caja">Solo si la alarma la ha provocado el ataque. Se decide con un criterio fijo, con apoyo de inteligencia artificial en los casos dudosos. Revisé una muestra, con ayuda de IA para entender cada caso, y coincidí en {revision['coincide_cuando_ambos']} de {revision['ambos_de_acuerdo']}.</div>
  {pie(2)}
 </div>"""
 
 p3 = f"""
 <div class="page">
  <h2>Wazuh con sus propias reglas</h2>
- <p>He probado Wazuh 4.14.7 sin añadirle reglas. Da a cada alarma un nivel de gravedad, así que se puede mirar todo o solo lo grave.</p>
+ <p>He probado Wazuh 4.14.7 sin añadirle reglas de alarma. Para saber qué pasa, usa registros del sistema: en Linux, la <b>auditoría</b> (apunta qué programas se abren y qué ficheros se tocan), que probé apagada y encendida; en Windows, los registros de siempre más <b>Sysmon</b> (con la configuración pública de SwiftOnSecurity). A cada alarma le pone un nivel: cuanto más alto, más seria.</p>
  <h3>Cuánto detecta y cuánto avisa sin motivo</h3>
  <table>
-  <tr><th></th><th colspan="2">Todas las alarmas</th><th colspan="2">Solo las graves</th></tr>
+  <tr><th></th><th colspan="2">Todas las alarmas</th><th colspan="2">Solo nivel 7 o más</th></tr>
   <tr><th></th><th>Ataques<br>detectados</th><th>Actividad normal<br>con alarma</th><th>Ataques<br>detectados</th><th>Actividad normal<br>con alarma</th></tr>
   {fila_modo('Linux sin auditoría', 'linux', 'C0')}
   {fila_modo('Linux con auditoría', 'linux', 'C1')}
@@ -360,20 +360,20 @@ mas = det('linux', VRS, 'c3_bajo+') - det('linux', VR, 'c3_bajo+')
 p4 = f"""
 <div class="page">
  <h2>Los dos con las mismas reglas externas</h2>
- <p>Velociraptor no trae alarmas. Para compararlos, apliqué a lo que guardó cada uno las mismas reglas públicas: <b>SigmaHQ</b> (sus colecciones principal y de búsqueda de sospechas) y <b>Hayabusa</b> (solo Windows).</p>
+ <p>Velociraptor, tal como lo he usado, no da alarmas. Para compararlos, apliqué a lo que guardó cada uno las mismas reglas públicas: <b>SigmaHQ</b> (sus colecciones principal y de búsqueda de sospechas) y <b>Hayabusa</b> (solo Windows). Estas reglas tienen sus propios niveles (bajo, medio, alto…), que no equivalen a los números de Wazuh.</p>
  {leyenda()}
- <div class="dos"><div><p class="sub">Todas las alarmas</p>{panel('c3_bajo+')}</div><div><p class="sub">Solo las graves</p>{panel('c3_medio+')}</div></div>
+ <div class="dos"><div><p class="sub">Todas las alarmas</p>{panel('c3_bajo+')}</div><div><p class="sub">Nivel medio o más</p>{panel('c3_medio+')}</div></div>
  <div class="caja">Detectan <b>los mismos ataques</b>. Velociraptor tiene además sensores propios; con ellos encuentra {mas} ataques más en Linux.</div>
  <h3>Qué aporta cada colección (ataques detectados)</h3>
  <table>
   <tr><th></th><th colspan="2">Linux</th><th colspan="2">Windows</th></tr>
-  <tr><th></th><th>Todas</th><th>Graves</th><th>Todas</th><th>Graves</th></tr>
+  <tr><th></th><th>Todas</th><th>Medio o más</th><th>Todas</th><th>Medio o más</th></tr>
   {fila_conj('SigmaHQ principal', 'S1_sigma_core')}
   {fila_conj('SigmaHQ búsqueda de sospechas', 'S2_sigma_threat_hunting')}
   {fila_conj('Hayabusa', 'S3_hayabusa')}
   {fila_conj('<b>Las tres juntas</b>', 'TODOS', True)}
  </table>
- <h3>Qué tipo de ataque se detecta mejor (alarmas graves)</h3>
+ <h3>Qué tipo de ataque se detecta mejor (nivel medio o más)</h3>
  <table><tr><th></th><th>Linux</th><th>Windows</th></tr>
  {fila_tipo('Sacar información (exfiltración)', 'Exfiltration')}{fila_tipo('Hacer daño (impacto)', 'Impact')}{fila_tipo('Reunir información (recolección)', 'Collection')}</table>
  {pie(4)}
@@ -395,12 +395,12 @@ p5 = f"""
  <h3>Falsas alarmas y espacio</h3>
  {leyenda()}
  <div class="dos">
-  <div><p class="sub">Falsas alarmas graves por hora<br>(reglas externas)</p>
+  <div><p class="sub">Falsas alarmas por hora<br>(reglas externas, medio o más)</p>
   {barras([(NOMBRE[s], [(fam[(s, 'wazuh')], AZUL, n(fam[(s, 'wazuh')], 1)), (fam[(s, 'vr')], VERDE, n(fam[(s, 'vr')], 1))]) for s in SO], max(fam.values()))}</div>
   <div><p class="sub">Espacio que ocupan<br>(MB por hora)</p>
   {barras([(NOMBRE[s], [(MB[(s, 'w')], AZUL, n(MB[(s, 'w')], 1)), (MB[(s, 'v')], VERDE, n(MB[(s, 'v')]))]) for s in SO], max(MB.values()))}</div>
  </div>
- <p style="margin-top:8px">En Linux las falsas alarmas son casi iguales; en Windows, Wazuh da más. La gran diferencia está en el espacio: Velociraptor ocupa casi {math.ceil(x_lin)} veces más en Linux y más de {n(int(x_win // 10) * 10)} veces más en Windows.</p>
+ <p style="margin-top:8px">En Linux las falsas alarmas son casi iguales; en Windows, Wazuh da más, y la mitad de esa diferencia son avisos sobre su propio programa al funcionar. La gran diferencia está en el espacio: Velociraptor ocupa casi {math.ceil(x_lin)} veces más en Linux y más de {n(int(x_win // 10) * 10)} veces más en Windows.</p>
  {pie(5)}
 </div>"""
 
