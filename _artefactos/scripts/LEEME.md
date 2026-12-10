@@ -163,7 +163,7 @@ Notas para leer las tablas:
 | `inventario_ataques.py` | Origen de cada ataque y cobertura P1 de Windows | vigente | `_fases/analisis-final/plan.md` |
 | `graficas_analisis.py` | Gráficas para la memoria | vigente | `_fases/analisis-final/plan.md` (A7) |
 | `exportar_hoja_final.py` | Hoja de cálculo final (`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`): exporta las tablas vigentes; necesita `openpyxl` | vigente | `_fases/analisis-final/plan.md` (A7) |
-| `resumen_pdf.py` | Resumen visual del TFG (`docs/resumen-tfg.pdf`, 6 páginas): lee las cifras de las tablas y lo imprime con Edge | vigente | `docs/resumen-tfg.pdf` |
+| `resumen_pdf.py` | Resumen visual del TFG (`docs/resumen-tfg.pdf`, 5 páginas, lenguaje llano): lee las cifras de las tablas y lo imprime con Edge | vigente | `docs/resumen-tfg.pdf` |
 | `preparar_envio.py` | Carpeta para el tutor en el Escritorio (`envio`): el PDF y una copia de los resultados (Excel comparativo, Excel T1–T5, gráficas y CSV); necesita `openpyxl` | vigente | pedido del autor (10-dic) |
 | `t4_reglas_externas.py` | Métricas (como T4) de las reglas externas: TPR, precisión, F1 y usabilidad | vigente | `_fases/analisis-final/datos/t4_reglas_externas.csv` |
 
