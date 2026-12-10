@@ -185,7 +185,7 @@ def svg_lab():
             + f'<path d="M180 70 L340 70" stroke="#8a3b0a" stroke-width="2" marker-start="url(#f)" marker-end="url(#f)"/>'
             + '<defs><marker id="f" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 z" fill="#8a3b0a"/></marker></defs>'
             + '<text x="260" y="56" font-size="11.5" fill="#8a3b0a" text-anchor="middle" font-weight="700">Un programa cada vez</text>'
-            + '<text x="260" y="90" font-size="11" fill="#555" text-anchor="middle">máquinas virtuales sin internet</text></svg>')
+            + '<text x="260" y="88" font-size="11" fill="#555" text-anchor="middle">máquinas virtuales en una red</text><text x="260" y="102" font-size="11" fill="#555" text-anchor="middle">privada, sin salida a internet</text></svg>')
 
 
 CSS = f"""
@@ -411,7 +411,7 @@ p6 = f"""
  <ul>
   <li><b>Los ataques no intentan esconderse.</b> Falta ver cómo responden los dos programas ante técnicas de evasión.</li>
   <li><b>El uso normal es simulado.</b> GHOSTS imita a una persona, pero no es actividad de usuarios reales.</li>
-  <li><b>Es un laboratorio,</b> con un ordenador Linux y otro Windows, sin conexión a internet.</li>
+  <li><b>Es un laboratorio,</b> con un ordenador Linux y otro Windows unidos por una red privada, sin salida a internet.</li>
   <li><b>Algunos ataques no se han podido reproducir,</b> como los que necesitan servicios en la nube o equipos especiales.</li>
  </ul>
  <h3>Me gustaría continuarlo en un TFM. Posibles líneas:</h3>
