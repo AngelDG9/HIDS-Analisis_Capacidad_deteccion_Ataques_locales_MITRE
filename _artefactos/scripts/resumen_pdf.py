@@ -82,7 +82,7 @@ for r in leer(os.path.join(AF, "por_tactica.csv")):
     tipo_det[(r["sistema"], t)] += int(r["c3_wazuh_medio+"])
 total_tipo = {t: sum(tipo_casos[(s, t)] for s in SO) for t in TIPOS}
 fa = {(r["fuente"], r["conjunto"], r["umbral"]): r for r in leer(os.path.join(RE, "falsas_alarmas_c3.csv"))}
-fam = {(s, h): float(fa[(f"{h}_{s}", "TODOS", "medium+")]["avisos_por_hora"]) for s in SO for h in ("wazuh", "vr")}
+fam = {(s, h): int(fa[(f"{h}_{s}", "TODOS", "medium+")]["avisos"]) / 72 for s in SO for h in ("wazuh", "vr")}
 coste = leer(os.path.join(AF, "coste.csv"))
 
 
@@ -277,7 +277,7 @@ p1 = f"""
   <div class="tile"><b>4 × 72 h</b><span>de uso normal sin ataques</span></div>
  </div>
  <h2 style="margin-top:22px">Conclusiones</h2>
- <div class="hallazgo"><i>1</i><div><b>Wazuh, sin añadirle reglas de alarma, no basta.</b> Si se miran todas sus alarmas, detecta el {pct(t4('linux','TPR',3))} de los ataques en Linux y el {pct(t4('windows','TPR',3))} en Windows, pero entre ellas hay muchísimas falsas. Si se miran solo las de nivel alto (7 o más), se le escapan casi todos.</div></div>
+ <div class="hallazgo"><i>1</i><div><b>Wazuh, sin añadirle reglas de alarma, no basta.</b> Si se miran todas sus alarmas, detecta el {pct(t4('linux','TPR',3))} de los ataques en Linux y el {pct(t4('windows','TPR',3))} en Windows, pero entre ellas hay muchísimas falsas. Si se miran solo las de nivel 7 o más, se le escapan casi todos.</div></div>
  <div class="hallazgo"><i>2</i><div><b>Con las mismas reglas externas (SigmaHQ y Hayabusa), los dos detectan lo mismo:</b> {det('linux', W, 'c3_bajo+')} de {casos['linux']} ataques en Linux y {det('windows', W, 'c3_bajo+')} de {casos['windows']} en Windows.</div></div>
  <div class="hallazgo"><i>3</i><div><b>Velociraptor guarda muchas más pistas de cada ataque.</b> A cambio, sus datos ocupan mucho más.</div></div>
  <div class="hallazgo"><i>4</i><div><b>Con las reglas externas, las falsas alarmas de nivel medio o más solo cambian en Windows,</b> donde Wazuh da más.</div></div>

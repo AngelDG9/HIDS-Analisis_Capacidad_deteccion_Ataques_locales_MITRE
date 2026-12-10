@@ -120,6 +120,10 @@ def nombre_regla(so, rid):
         TITULOS[so] = {}
         for r in inventario(so).values():
             TITULOS[so].setdefault(r.get("origen") or r["id"], r.get("titulo") or r["id"])
+        veces = collections.Counter(TITULOS[so].values())
+        for rid_, t in TITULOS[so].items():
+            if veces[t] > 1:
+                TITULOS[so][rid_] = "%s [%s]" % (t, str(rid_)[:8])
     return TITULOS[so].get(rid, str(rid))
 
 
@@ -172,8 +176,7 @@ def casos_de(so):
         r["_titulo"] = titulo
         herr = fila_ficha(meta, "Herramienta", "Prueba / mecanismo", "Prueba ART")
         if not herr:
-            m = re.search(r"\(([^()]+)\)\s*$", titulo)
-            herr = m.group(1) if m else ("guion propio (bash)" if so == "linux" else "guion propio (PowerShell)")
+            herr = "guion propio (bash)" if so == "linux" else "guion propio (PowerShell)"
         r["_herramienta"] = herr[:140]
         eventos = 0
         for p in glob.glob(os.path.join(C3, so, "raw_wazuh", "%s_iter1_archives_*.jsonl.gz" % ata)):
@@ -186,11 +189,18 @@ def casos_de(so):
         with open(bit, encoding="utf-8-sig") as f:
             r["_prueba"] = str(json.load(f).get("prueba_de_efecto") or "salida del guion (columna siguiente)")[:300]
         r["_salida"] = ""
+        buscado, mejor = C3L.ep(r["t0_utc"]), 600.0          # la ejecucion que puntua: la de hora mas cercana a la de T2
         for v in ("_v4", "_v3", "_v2"):
             carpeta = os.path.join(base, so + v, "Logs", "%s_%s" % (ata, r["ventana_canonica"]))
-            if os.path.isdir(carpeta):
-                r["_salida"] = os.path.relpath(carpeta, REPO).replace(os.sep, "/")
-                break
+            for fichero in ("times.log", "lanzamiento.json"):
+                ruta_t = os.path.join(carpeta, fichero)
+                if not os.path.isfile(ruta_t):
+                    continue
+                with open(ruta_t, encoding="utf-8-sig", errors="replace") as f:
+                    for m in re.finditer(r'(?:\bT0=|"t0":\s*")(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d)', f.read()):
+                        dif = abs(C3L.ep(m.group(1) + "Z") - buscado)
+                        if dif < mejor:
+                            mejor, r["_salida"] = dif, os.path.relpath(carpeta, REPO).replace(os.sep, "/")
         exigir(r["_salida"], "sin salida guardada de %s" % ata)
     return casos, t2
 
@@ -542,7 +552,8 @@ def hoja_t3(wb, datos):
                    "registro que guarda (RS8-RS11) y, con sensores propios, también los eventos de sensor que las reglas leen (RS12).")
     nota(s, f + 2, "Por eso los porcentajes NO se comparan en crudo entre Wazuh y Velociraptor: para eso, las falsas alarmas por hora.")
     nota(s, f + 3, "Wazuh solo emite alertas de nivel 3 o más: los niveles W>=0 y W>=3 coinciden. Las reglas Sigma «informational» no cuentan.")
-    nota(s, f + 4, "En Linux, a nivel bajo, casi todas las falsas alarmas de las reglas externas las causa el vigilante del propio laboratorio (pgrep).")
+    nota(s, f + 4, "En Linux, a nivel bajo, la mayor parte de las falsas alarmas de las externas juntas (73 % sobre Wazuh, 89 % sobre Velociraptor) "
+                   "la causa el vigilante del propio laboratorio (regla de threat hunting sobre pgrep).")
     anchos(s, [34] + [22] * len(RS))
     s.freeze_panes = "B1"
     return pos
@@ -615,7 +626,7 @@ def hoja_t2(wb, i, casos, datos):
         f = t + 3
     nota(s, f, "%Detection_casos = casos de la técnica con al menos una alerta atribuida al ataque (regla de pertenencia causal) / casos de la técnica.")
     nota(s, f + 1, "#Correlated Alerts = una alerta por regla y caso (en actividad legítima, una por regla y evento). Entre paréntesis, las alertas brutas.")
-    nota(s, f + 2, "#eventos = eventos que registró Wazuh durante la ventana de cada ataque (primera ejecución). Cuenta la ventana canónica de cada caso.")
+    nota(s, f + 2, "#eventos = eventos que registró Wazuh durante la primera ejecución de cada ataque (da idea de su tamaño). Las alertas se cuentan en la ventana canónica.")
     nota(s, f + 3, "En 9 casos de Linux Wazuh usa la ejecución revisada y las reglas externas la primera (la que Velociraptor también ejecutó). "
                    "El único caso de Linux que Wazuh detecta a nivel 7 o más corresponde a la ejecución revisada.")
     anchos(s, [9, 12, 40, 8, 10, 14] + [11] * (len(RS) * ancho))
@@ -682,7 +693,7 @@ def hoja_t4(wb, i, pos2, pos3):
     s.freeze_panes = "B3"
 
 
-TITULOS_PODA = {"No Pruning": "No Prunning", "Pruning 500": "Pruning 500 (sin reglas con #Correlated Alerts FP > 500)",
+TITULOS_PODA = {"No Pruning": "No Pruning", "Pruning 500": "Pruning 500 (sin reglas con #Correlated Alerts FP > 500)",
                 "Pruning 1000": "Pruning 1000 (sin reglas con #Correlated Alerts FP > 1000)",
                 "Conservative": "Conservative Pruning (sin reglas FP que no son TP en ningún caso)",
                 "Generalized Conservative": "Generalized Conservative Pruning (sin todas las reglas FP)",
@@ -802,7 +813,7 @@ def hoja_ataques(wb, casos, datos, otras):
         for ata, r in sorted(casos[so].items()):
             sub_id, tec = r["_sub"], r["_tec"]
             es_sub = "." in sub_id
-            fila = [r["_tactica"], otras.get(sub_id) or "—", ids_tac.get(r["_tactica"], ""), CORPUS.get(tec, {}).get("nombre", ""), tec,
+            fila = [r["_tactica"], otras.get(sub_id) or "—", "; ".join(ids_tac.get(t.strip(), "") for t in r["_tactica"].split(";")), CORPUS.get(tec, {}).get("nombre", ""), tec,
                     CORPUS.get(sub_id, {}).get("nombre", "") if es_sub else "—", sub_id if es_sub else "—", ata, r["_titulo"], NOMBRE_SO[so],
                     r["_herramienta"], origen.get(r["_origen"], r["_origen"]), r["_eventos"], int(float(r["duracion_s"])), r["_ficha"],
                     "Sí (%s)" % PARCIALES[ata] if ata in PARCIALES else "Sí",
@@ -866,13 +877,21 @@ def hoja_legitimo(wb, datos):
                     celda(s, f, c0 + n, v, "#,##0" if n in (0, 2, 5) else None, izq=(n == 0), ajustar=n in (1, 3))
             s.row_dimensions[f].height = 90
             f += 1
+    nota(s, f + 1, "Velociraptor: #Eventos y la columna RS8-RS11 son los registros del sistema; con sensores propios (RS12) las reglas leen %s eventos en Linux "
+                   "y %s en Windows. El tamaño en MB/h de Velociraptor es el de sus sensores." % (
+                       format(datos["linux"][("vr_sen", 0)]["legit"]["M"], ",").replace(",", " "),
+                       format(datos["windows"][("vr_sen", 0)]["legit"]["M"], ",").replace(",", " ")))
     anchos(s, [32, 34, 22, 11, 14, 12, 12] + [11, 40, 13, 34, 8, 12] * len(RS))
     s.freeze_panes = "H4"
 
 
 def contar_reglas_wazuh():
     total = auditd = 0
+    with open(os.path.join(REGLAS_COPIADAS, "..", "..", "etc", "ossec.conf"), encoding="utf-8", errors="replace") as f:
+        excluidas = set(re.findall(r"<rule_exclude>([^<]+)</rule_exclude>", f.read()))
     for p in glob.glob(os.path.join(REGLAS_COPIADAS, "*.xml")):
+        if os.path.basename(p) in excluidas:
+            continue
         with open(p, encoding="utf-8", errors="replace") as f:
             texto = re.sub(r"<!--.*?-->", "", f.read(), flags=re.S)
         n = len(re.findall(r"<rule\s+id=", texto))
@@ -885,8 +904,8 @@ def contar_reglas_wazuh():
 def hoja_reglas(wb):
     s = wb.create_sheet("RuleSets", 0)
     base, auditd = contar_reglas_wazuh()
-    # active_ruleset.txt cuenta 4471 porque incluye 3 reglas comentadas (desactivadas) de dos ficheros
-    exigir((base, auditd) == (4468, 44), "reglas de Wazuh copiadas del servidor: %d y %d" % (base, auditd))
+    # activas: sin las 3 comentadas de dos ficheros ni las 2 de 0215-policy_rules.xml, excluido en ossec.conf
+    exigir((base, auditd) == (4466, 44), "reglas de Wazuh copiadas del servidor: %d y %d" % (base, auditd))
     n_l = collections.Counter(r["conjunto"] for r in INV_L.values())
     n_w = collections.Counter(r["conjunto"] for r in INV_W.values())
     columnas = ["Paquete de Reglas", "Descripción", "Fichero / carpeta", "Nº reglas Linux", "Nº reglas Windows", "Versión", "Fecha"]
@@ -899,14 +918,15 @@ def hoja_reglas(wb):
     marca = lambda claves: ["✔" if k in claves else "" for k in RS]
     wz, uni = ("wz_c0", "wz_c1", "wz_union"), ("wz_c1", "wz_union")
     filas = (
-        ["Wazuh · reglas base", "Reglas que trae Wazuh (todas menos las de auditd)", "/var/ossec/ruleset/rules/*.xml", base, base, "Wazuh 4.14.7",
+        ["Wazuh · reglas base", "Reglas que trae Wazuh y están activas (todas menos las de auditd; 0215-policy_rules.xml va excluido en ossec.conf)", "/var/ossec/ruleset/rules/*.xml", base, base, "Wazuh 4.14.7",
          "2026-09"] + marca(wz) + ["https://github.com/wazuh/wazuh"],
         ["Wazuh · reglas de auditd", "Reglas que trae Wazuh para la auditoría de Linux (en Windows no actúan)", "0365-auditd_rules.xml", auditd, "—",
          "Wazuh 4.14.7", "2026-09"] + marca(uni) + ["https://github.com/wazuh/wazuh"],
-        ["SigmaHQ core", "Reglas Sigma principales. En Windows, las versiones traducidas por Hayabusa a los registros. En Linux, 5 de red solo con sensores",
-         "rules/", n_l[S1], n_w[S1], "commit ddf1d4f", "2026-11-28"] + marca(("wz_core", "wz_ext", "wz_union", "vr_core", "vr_ext", "vr_sen")) +
+        ["SigmaHQ core", "Reglas Sigma principales. En Windows, las versiones traducidas por Hayabusa a los registros (varios ficheros por regla). "
+         "En Linux, 5 de red solo con sensores", "rules/", n_l[S1], n_w[S1], "Linux: SigmaHQ ddf1d4f · Windows: hayabusa-rules c12b721", "2026-11-28"] + marca(("wz_core", "wz_ext", "wz_union", "vr_core", "vr_ext", "vr_sen")) +
         ["https://github.com/SigmaHQ/sigma"],
-        ["SigmaHQ threat hunting", "Reglas Sigma de búsqueda de sospechas", "rules-threat-hunting/", n_l[S2], n_w[S2], "commit ddf1d4f", "2026-11-28"]
+        ["SigmaHQ threat hunting", "Reglas Sigma de búsqueda de sospechas", "rules-threat-hunting/", n_l[S2], n_w[S2],
+         "Linux: SigmaHQ ddf1d4f · Windows: hayabusa-rules c12b721", "2026-11-28"]
         + marca(("wz_th", "wz_ext", "wz_union", "vr_th", "vr_ext", "vr_sen")) + ["https://github.com/SigmaHQ/sigma"],
         ["Hayabusa", "Reglas propias del proyecto Hayabusa (solo Windows)", "hayabusa-rules/hayabusa", "—", n_w[S3], "commit c12b721", "2026-12-02"]
         + marca(("wz_hay", "wz_ext", "wz_union", "vr_hay", "vr_ext", "vr_sen")) + ["https://github.com/Yamato-Security/hayabusa-rules"],
@@ -914,7 +934,12 @@ def hoja_reglas(wb):
     for n, fila in enumerate(filas, 3):
         for c, v in enumerate(fila, 1):
             celda(s, n, c, v, ajustar=c in (2, 3))
+    informativas = [sum(1 for r in inv.values() if r["conjunto"] == c and C3L.NIVEL.get(r.get("nivel"), 0) == 0)
+                    for inv in (INV_L, INV_W) for c in TODOS]
     f = 3 + len(filas) + 1
+    nota(s, f, "El número de reglas es el de ficheros de regla cargados. Incluye reglas «informational», que no avisan: Linux %d (core) y %d (hunting); "
+               "Windows %d (core), %d (hunting) y %d (Hayabusa)." % (informativas[0], informativas[1], informativas[3], informativas[4], informativas[5]))
+    f += 2
     for titulo, cuerpo in (
         ("WAZUH (HIDS con reglas de alarma)", (
             ("Versión del motor", "4.14.7 (servidor y agentes)"), ("Servidor", "Ubuntu Server 24.04 LTS (máquina virtual wazuh-server)"),
@@ -1009,7 +1034,7 @@ def hojas_extra(wb):
     coste = leer(os.path.join(AF, "coste.csv"))
     filas = [["Sistema", "HIDS", "Qué se mide", "Eventos en 72 h", "MB por hora", "Eventos por hora"]]
     for r in coste:
-        filas.append([NOMBRE_SO.get(r["sistema"], r["sistema"]), r["hids"].capitalize(), r["que"], int(r["eventos"]), float(r["MB_por_hora"]),
+        filas.append([NOMBRE_SO.get(r["sistema"], r["sistema"]), r["hids"].capitalize(), r["que"].replace("estadisticas", "estadísticas"), int(r["eventos"]), float(r["MB_por_hora"]),
                       float(r["eventos_por_hora"])])
     hoja_tabla(wb, "Volumen", filas, notas=(
         "Wazuh: lo que el servidor recibe del equipo vigilado. Velociraptor: lo que envían sus sensores (EBPF o ETW); además recoge los "
@@ -1091,6 +1116,9 @@ def tabla1(destino):
         cab(s, 1, c, t)
     usadas = {so: {r["tecnica"] for r in leer(os.path.join(AF, "origen_ataques.csv")) if r["sistema"] == so} for so in SISTEMAS}
     i_plat = titulos.index("plataformas")
+    ataques = {so_: collections.defaultdict(list) for so_ in SISTEMAS}
+    for r in leer(os.path.join(AF, "origen_ataques.csv")):
+        ataques[r["sistema"]][r["tecnica"]].append(r["ata"])
     for f in detalle[1:]:
         if clave(f) in usadas["linux"]:
             f[i_est_l] = "medida"
@@ -1098,6 +1126,15 @@ def tabla1(destino):
             f[i_est_l] = "no aplica (técnica sin Linux)"
         if clave(f) not in usadas["windows"] and "Windows" not in f[i_plat]:
             f[i_est_w] = "no aplica (técnica sin Windows)"
+        for so_, i_est, i_casos in (("linux", i_est_l, titulos.index("casos_Linux")), ("windows", i_est_w, titulos.index("casos_Windows"))):
+            mios = " ".join(ataques[so_].get(clave(f), []))
+            if mios:
+                f[i_est], f[i_casos] = "medida", mios
+            else:
+                if f[i_est] == "medida":
+                    f[i_est] = "cubierta por subtécnicas"
+                if re.match(r"^ATA\d", str(f[i_casos])):
+                    f[i_casos] = "—"
         for j, v in enumerate(f):
             f[j] = re.sub(r"fuera por la decision D14 \([^)]*\):", "fuera del laboratorio:", str(v))
     for n, tac in enumerate(tacticas, 1):
@@ -1126,7 +1163,7 @@ def tabla1(destino):
                            sum(1 for f in detalle[1:] if clave(f) in usadas["windows"])), 3):
         celda(s, fin + 2, c, v, negrita=True, fondo=CLARO)
     s.cell(fin + 4, 1, "MITRE ATT&CK Enterprise v19.1. «Host» = detectable desde el propio equipo. P1 = Collection, Exfiltration e Impact "
-                       "(alcance del trabajo); «con ataque» = ejecutada y medida en ese sistema.")
+                       "(alcance del trabajo; las que salen en otras tácticas son compartidas con ellas); «con ataque» = ejecutada y medida.")
     anchos(s, [5, 36, 13, 16, 22, 15, 20, 24, 16, 22, 24])
     s.freeze_panes = "C2"
     hoja_tabla(wb, "P1 (detalle)", [[llano(c) for c in f] for f in detalle], 45)
