@@ -951,7 +951,7 @@ def hoja_reglas(wb):
             ("Qué recoge en Linux", "audit.log (auditd) y sensor EBPF"), ("Qué recoge en Windows", "registros .evtx (incluido Sysmon) y sensores ETW"),
             ("Motor de las reglas externas", "función sigma() de Velociraptor 0.77.3, fuera de línea, para los datos de los DOS HIDS"))),
         ("RuleSets omitidos", (
-            ("Velociraptor de fábrica", "no genera alertas"), ("Reglas propias", "no se escribieron (decisión del autor)"),
+            ("Velociraptor de fábrica", "no genera alertas"), ("Reglas propias", "ninguna: fuera del alcance del trabajo"),
             ("Reglas Sigma «informational»", "etiquetan eventos, no avisan"), ("Reglas obsoletas, de campañas concretas y plantillas", "fuera"))),
     ):
         cab(s, f, 1, titulo, ancho=3, fondo=AMARILLO)
