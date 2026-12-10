@@ -18,7 +18,6 @@
 La ventana de 72 h de Velociraptor Windows (lun 7 → jue 10-dic; Wazuh Windows fue mar 17 → vie 20 nov: otros días de la semana, declarado) es **válida** (V1–V10 en PASS), con 502 acciones (441 comprobadas, 60 fallos programados, 1 sin prueba del efecto), recogida auditada y segunda copia en el pendrive ([plan §8](_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución)). Ya está analizada: tablas, gráficas y hoja de cálculo ([`analisis-final`](_fases/analisis-final/plan.md)).
 
 ## Pendientes del autor
-- [ ] **Revisar los 30 juicios** de la muestra de los evaluadores automáticos, con la web local ([`_fases/revision-humana/`](_fases/revision-humana/plan.md)). Quita el punto débil de que los evaluadores sean una IA.
 - [ ] **Correo al tutor** con el resumen de lo hecho y los resultados (lo escribe el autor). Temas: la regla de detección fijada tras ver datos, los ataques repetidos el 1-dic, que no hay C2 y cómo se hizo C3, que el repositorio es público, y confirmar unidad de actividad normal, hitos, umbrales de la poda y fecha de entrega.
 - [ ] Declaración de uso de IA para la memoria ([`Soporte/Normativa_IA.md`](Soporte/Normativa_IA.md)).
 

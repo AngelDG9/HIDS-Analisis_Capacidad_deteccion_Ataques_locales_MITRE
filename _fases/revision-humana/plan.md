@@ -2,7 +2,7 @@
 nombre: revision-humana — el autor revisa los 30 juicios de la muestra
 version: 1
 fecha: 2026-12-10
-estado: EN CURSO (pedido por el autor)
+estado: HECHO el 10-dic-2026 (resultado.md, comprobacion_dudas.md)
 depende_de: _fases/repetir-windows (muestra de 30 juicios, `revision_humana.md`), _fases/recuento-wazuh (instrucción B)
 ---
 
@@ -20,4 +20,4 @@ depende_de: _fases/repetir-windows (muestra de 30 juicios, `revision_humana.md`)
 
 **Salidas:** `respuestas.json` (cada respuesta al momento), `resultado.json` y `resultado.md` (al terminar). El PDF resumen recoge la cifra al regenerarlo.
 
-**A declarar:** la recomendación y las explicaciones son de una IA de la misma familia que los evaluadores; la cifra que mejor vale es la de los casos decididos sin abrirla antes. La muestra es de avisos que no consisten en «se ha ejecutado un programa».
+**A declarar:** la recomendación y las explicaciones son de una IA de la misma familia que los evaluadores; la cifra que mejor vale es la de la **primera respuesta** en los casos en que no se había abierto antes la recomendación (después se podía leer y cambiar, y así ocurrió en 10). La muestra es de avisos que no consisten en «se ha ejecutado un programa».

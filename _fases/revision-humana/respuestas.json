@@ -1,0 +1,190 @@
+{
+ "respuestas": {
+  "Cbc5edcc5a3": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T05:37:49Z"
+  },
+  "Cb51d117780": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:39:03Z"
+  },
+  "Cd6e6c06d98": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "DUDA",
+   "hora": "2026-12-10T05:40:32Z",
+   "comentario": "realmente no sabemos que hacia cron_job.sh? o es para la decision? he puesto no lo se pero tengo dudas con el no"
+  },
+  "Cc9d1654cba": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:43:44Z"
+  },
+  "Cc5bc2f011a": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:44:17Z"
+  },
+  "C25a6460aca": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T05:45:19Z"
+  },
+  "Cdd0c5f8d3b": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:46:17Z"
+  },
+  "C6f64df4034": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:46:41Z"
+  },
+  "C74a1ce679c": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "NO",
+   "hora": "2026-12-10T05:49:18Z"
+  },
+  "C55f83a6ab1": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T05:51:18Z"
+  },
+  "C9075d7cb99": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T05:51:30Z"
+  },
+  "Ca7fef9bf02": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T05:52:03Z"
+  },
+  "Cfce41b2f88": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T05:52:19Z"
+  },
+  "C9b80e19648": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T05:52:35Z"
+  },
+  "Cd33dc5d7eb": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "DUDA",
+   "hora": "2026-12-10T05:54:59Z",
+   "comentario": "Claro, si fue por el que hizo la prueba por ssh no cintaria, no se puede ver eso?"
+  },
+  "C086c9883ea": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:56:18Z"
+  },
+  "Cb8a17bf533": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "DUDA",
+   "hora": "2026-12-10T05:56:53Z"
+  },
+  "C0245a3cbc3": {
+   "vio_antes": true,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:58:38Z"
+  },
+  "Ce4196daed9": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "SI",
+   "hora": "2026-12-10T05:58:57Z"
+  },
+  "C7482a30d47": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:59:23Z"
+  },
+  "C2af9143816": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T05:59:37Z"
+  },
+  "C49c3111729": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "SI",
+   "hora": "2026-12-10T06:00:17Z",
+   "comentario": "El arranque yo creo que forma parte del efecto del ataque no?"
+  },
+  "C77ff635e2e": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "DUDA",
+   "hora": "2026-12-10T06:00:55Z"
+  },
+  "C36a8c20446": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T06:01:27Z"
+  },
+  "Caac70b2917": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "SI",
+   "hora": "2026-12-10T06:01:50Z"
+  },
+  "C2a3729bf2b": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "NO",
+   "hora": "2026-12-10T06:02:15Z"
+  },
+  "C7f44a22a0e": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "DUDA",
+   "hora": "2026-12-10T06:03:27Z"
+  },
+  "C1db487b2b3": {
+   "vio_antes": false,
+   "primera_respuesta": "SI",
+   "r": "DUDA",
+   "hora": "2026-12-10T06:06:37Z",
+   "comentario": "iba a poner no, pero he leido en la recomendacion que la instruccion dice que abrir sesion no cuenta, porque eso no es un efecto del ataque? he preferido poner no se por desconocimiento"
+  },
+  "C56ef909089": {
+   "vio_antes": false,
+   "primera_respuesta": "NO",
+   "r": "NO",
+   "hora": "2026-12-10T06:08:02Z"
+  },
+  "Ccc20e60f53": {
+   "vio_antes": false,
+   "primera_respuesta": "DUDA",
+   "r": "DUDA",
+   "hora": "2026-12-10T06:09:29Z",
+   "comentario": "Hombre, yo creo que el hacker estaria interesado en sacar el disco, por lo que me hace dudar"
+  }
+ },
+ "cerrado": "2026-12-10T06:10:10Z"
+}

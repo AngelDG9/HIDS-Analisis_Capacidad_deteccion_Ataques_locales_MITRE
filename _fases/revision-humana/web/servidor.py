@@ -62,7 +62,7 @@ def comparar(e):
     for c in DATOS["casos"]:
         r = e["respuestas"][c["clave"]]
         a, b = j1[c["id"]], j2[c["id"]]
-        filas.append({"num": c["num"], "clave": c["clave"], "id": c["id"], "ata": c["ata"], "tu": r["r"], "recomendacion": c["rec"]["recomendacion"],
+        filas.append({"num": c["num"], "clave": c["clave"], "id": c["id"], "ata": c["ata"], "tu": r["r"], "primera": r.get("primera_respuesta", r["r"]), "recomendacion": c["rec"]["recomendacion"],
                       "vio_antes": bool(r.get("vio_antes")), "comentario": r.get("comentario", ""),
                       "A": a["veredicto"], "motivoA": a.get("motivo", ""), "B": b["veredicto"], "motivoB": b.get("motivo", ""),
                       "que_paso": c["rec"]["que_paso"]})
@@ -78,8 +78,11 @@ def comparar(e):
         "discrepantes_como_B": sum(1 for f in discr if f["tu"] == f["B"]),
         "coincide_con_recomendacion": sum(1 for f in filas if f["tu"] == f["recomendacion"]),
         "vio_la_recomendacion_antes": sum(1 for f in filas if f["vio_antes"]),
-        "sin_ver_antes_y_ambos": sum(1 for f in ambos if not f["vio_antes"]),
-        "sin_ver_antes_y_coincide": sum(1 for f in ambos if not f["vio_antes"] and f["tu"] == f["A"]),
+        # la medida limpia: la PRIMERA respuesta, en los casos en que no habia abierto antes la recomendacion
+        "primera_sin_ayuda_ambos": sum(1 for f in ambos if not f["vio_antes"]),
+        "primera_sin_ayuda_coincide": sum(1 for f in ambos if not f["vio_antes"] and f["primera"] == f["A"]),
+        "cambios_tras_la_primera": sum(1 for f in filas if f["primera"] != f["tu"]),
+        "contraria_final_cuando_ambos": sum(1 for f in ambos if f["tu"] != "DUDA" and f["tu"] != f["A"]),
         "cerrado": e["cerrado"],
     }
     return resumen, filas
@@ -92,15 +95,18 @@ def escribir_resultado(resumen, filas):
          "En cada caso podía abrir la recomendación de otra IA (a ciegas respecto a los evaluadores); se anota si la abrió **antes** de decidir.", "",
          "| Medida | Valor |", "|---|---:|",
          "| Juicios revisados | %d |" % resumen["revisados"],
-         "| Coincide con los evaluadores cuando los dos opinaban igual | %d de %d |" % (resumen["coincide_cuando_ambos"], resumen["ambos_de_acuerdo"]),
-         "| Lo mismo, solo en los que decidió sin abrir antes la recomendación | %d de %d |" % (resumen["sin_ver_antes_y_coincide"], resumen["sin_ver_antes_y_ambos"]),
+         "| **Primera respuesta, sin ayuda:** coincide con los evaluadores cuando los dos opinaban igual | **%d de %d** |" % (resumen["primera_sin_ayuda_coincide"], resumen["primera_sin_ayuda_ambos"]),
+         "| Respuesta final (pudo leer la recomendación y repensar): coincide | %d de %d |" % (resumen["coincide_cuando_ambos"], resumen["ambos_de_acuerdo"]),
+         "| Respuestas finales contrarias a los dos evaluadores (el resto, «no lo sé») | %d |" % resumen["contraria_final_cuando_ambos"],
+         "| Respuestas cambiadas después de la primera | %d de %d |" % (resumen["cambios_tras_la_primera"], resumen["revisados"]),
          "| Casos en que los evaluadores discrepaban: como A / como B | %d / %d de %d |" % (resumen["discrepantes_como_A"], resumen["discrepantes_como_B"], resumen["discrepaban_entre_si"]),
          "| «No lo sé» del autor | %d |" % resumen["dudas_del_autor"],
          "| Abrió la recomendación antes de decidir | %d de %d |" % (resumen["vio_la_recomendacion_antes"], resumen["revisados"]),
-         "| Coincide con la recomendación | %d de %d |" % (resumen["coincide_con_recomendacion"], resumen["revisados"]), "",
-         "## Caso a caso", "", "| N.º | Ataque | Autor | Evaluador A | Evaluador B | Recomendación | ¿La abrió antes? | Comentario |", "|---:|---|---|---|---|---|---|---|"]
+         "| Coincide (final) con la recomendación | %d de %d |" % (resumen["coincide_con_recomendacion"], resumen["revisados"]), "",
+         "Las dudas que anotó el autor se comprobaron después contra los guiones y el crudo: [`comprobacion_dudas.md`](comprobacion_dudas.md).", "",
+         "## Caso a caso", "", "| N.º | Ataque | Autor (primera) | Autor (final) | Evaluador A | Evaluador B | Recomendación | ¿La abrió antes? | Comentario |", "|---:|---|---|---|---|---|---|---|---|"]
     for f in sorted(filas, key=lambda x: x["num"]):
-        t.append("| %d | %s | %s | %s | %s | %s | %s | %s |" % (f["num"], f["ata"], f["tu"], f["A"], f["B"], f["recomendacion"],
+        t.append("| %d | %s | %s | %s | %s | %s | %s | %s | %s |" % (f["num"], f["ata"], f["primera"], f["tu"], f["A"], f["B"], f["recomendacion"],
                  "sí" if f["vio_antes"] else "no", f["comentario"].replace("|", "/").replace("\n", " ")))
     with open(RES_MD, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(t) + "\n")
