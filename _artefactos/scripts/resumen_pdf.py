@@ -281,7 +281,7 @@ p1 = f"""
  <div class="hallazgo"><i>2</i><div><b>Con las mismas reglas externas (SigmaHQ y Hayabusa), los dos detectan lo mismo:</b> {det('linux', W, 'c3_bajo+')} de {casos['linux']} ataques en Linux y {det('windows', W, 'c3_bajo+')} de {casos['windows']} en Windows.</div></div>
  <div class="hallazgo"><i>3</i><div><b>Velociraptor guarda muchas más pistas de cada ataque.</b> A cambio, sus datos ocupan mucho más.</div></div>
  <div class="hallazgo"><i>4</i><div><b>Con las reglas externas, las falsas alarmas solo cambian en Windows,</b> donde Wazuh da más.</div></div>
- <div class="caja" style="margin-top:20px"><b>En resumen:</b> Wazuh sirve para avisar, pero necesita mejores reglas. Velociraptor, tal como lo he usado, no da alarmas: sirve sobre todo para investigar qué ha pasado.</div>
+ <div class="caja" style="margin-top:20px"><b>En resumen:</b> con reglas públicas se escapan más de la mitad de los ataques. Wazuh sirve mejor para avisar y Velociraptor para investigar después, porque guarda muchas más pistas.</div>
  {pie(1)}
 </div>"""
 
@@ -414,10 +414,10 @@ p6 = f"""
   <li><b>Es un laboratorio,</b> con un ordenador Linux y otro Windows, sin conexión a internet.</li>
   <li><b>Algunos ataques no se han podido reproducir,</b> como los que necesitan servicios en la nube o equipos especiales.</li>
  </ul>
- <h3>Cómo me gustaría continuarlo en un TFM</h3>
+ <h3>Me gustaría continuarlo en un TFM. Posibles líneas:</h3>
  <ul>
   <li>Repetir los ataques con técnicas de evasión y ver qué se sigue detectando.</li>
-  <li>Medir las falsas alarmas con actividad real, recogida de usuarios de verdad.</li>
+  <li>Medir las falsas alarmas con una actividad más realista, a ser posible de usuarios reales.</li>
   <li>Escribir reglas propias que aprovechen los sensores de Velociraptor.</li>
  </ul>
  <h3>Junto a este resumen</h3>
