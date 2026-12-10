@@ -11,14 +11,8 @@ En este trabajo se ha usado inteligencia artificial generativa como herramienta 
 En las dos se siguió el mismo método de trabajo: por bloques, con un plan escrito, aprobación del autor, ejecución, comprobación del resultado y registro en el control de versiones.
 
 **Para qué se ha usado**
-- Programación y configuración: laboratorio, guiones de los ataques, automatización de las ejecuciones, programas de análisis, tablas y gráficas.
-- Mantenimiento del repositorio y de su documentación, material de resumen y resolución de consultas técnicas.
-- **Como evaluadores:** dos agentes de IA, por separado y a ciegas, juzgaron con una instrucción escrita qué avisos habían sido causados por cada ataque. El autor revisó una muestra de 30 de esos juicios: en los casos en que ambos opinaban igual, coincidió en 22 de 24.
+- Apoyo técnico en la programación, en la configuración del laboratorio y en el análisis de los datos.
+- Apoyo en el mantenimiento del repositorio y su documentación, y en la resolución de consultas.
+- Apoyo en la clasificación de las alertas: dos evaluadores de IA, independientes y a ciegas, con criterios escritos antes de contar, juzgaron qué avisos habían sido causados por cada ataque. Como control, el autor revisó una muestra.
 
-**Qué corresponde al autor**
-- La dirección del trabajo y las decisiones sobre su alcance y método: ninguna se ha tomado sin su aprobación.
-- La revisión de los resultados.
-- La redacción de esta memoria.
-- La responsabilidad sobre todo su contenido.
-
-Las cifras se generan con programas a partir de los datos originales, que se conservan íntegros, y todo el proceso queda registrado en el repositorio público del trabajo.
+El autor ha dirigido el trabajo, ha aprobado las decisiones sobre su alcance y método, ha revisado los resultados y ha redactado esta memoria, y asume la responsabilidad de todo su contenido.
