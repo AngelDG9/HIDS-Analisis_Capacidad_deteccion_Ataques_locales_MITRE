@@ -51,7 +51,7 @@ gate: |
 12. [Riesgos](#12-riesgos)
 13. [Criterios de aceptación verificables](#13-criterios-de-aceptación-verificables)
 14. [Cómo se verifica (tester)](#14-cómo-se-verifica-tester)
-15. [Gate humano (lenguaje sencillo)](#15-gate-humano-lenguaje-sencillo)
+15. [Decisiones sometidas a aprobación](#15-decisiones-sometidas-a-aprobación)
 16. [Ficheros](#16-ficheros)
 17. [Trazabilidad](#17-trazabilidad)
 18. [Lo que no cuadra](#18-lo-que-no-cuadra)
@@ -61,7 +61,7 @@ gate: |
 
 ## 0. Resumen ejecutivo
 
-**Principio rector (encargo del humano).** *Todo lo que se hizo en Linux se replica en Windows, igual o
+**Principio rector.** *Todo lo que se hizo en Linux se replica en Windows, igual o
 adaptado. Si algo no se puede replicar, se declara y se explica por qué.*
 
 ### 0.1 Lo que **NO** es trasladable (arriba y claro)
@@ -198,7 +198,7 @@ terminar, la ventana se podrá armar en un solo día, con la fecha fijada por re
 
 Coste: **~6-8 h** (incluye la traducción de las ~150 mini-tareas y el validador). Alternativa
 descartada: escribir una receta Windows independiente con su propio jitter (**+2 h y pierde la
-igualdad 1:1**; además el humano pidió espejo).
+igualdad 1:1**; además el requisito es el espejo).
 
 Reglas duras del validador Windows (CA-W3):
 
@@ -257,7 +257,7 @@ Coste: ~1,5 GB de disco (hay 181 GB).
 - **[D]** La ventana Windows **no** espera a B1 (los ataques Windows). Consecuencia declarada: el
   `FPR` de Windows nacerá **sin pareja de `TPR`**; se publica igual (es una medida válida de `M` y de
   FP), y la comparación se hace con `FP/acción` y `FP/hora`.
-  *Alternativa (si el humano prefiere):* hacer B1 primero; cuesta **+2-3 semanas** de reloj y no
+  *Alternativa:* hacer B1 primero; cuesta **+2-3 semanas** de reloj y no
   cambia nada de lo que se construye aquí (§15, Q5).
 - **[D]** `boveda_version = 3` para la ventana Windows (2 = Linux). La bóveda congela la telemetría;
   Sysmon + registro es **otra** telemetría ⇒ otro número. Se aplica en el sello y en la cabecera de
@@ -722,11 +722,11 @@ recalcula nada de Linux** y **no se reescribe** `boveda_congelacion.md` de Linux
 
 ---
 
-## 15. Gate humano (lenguaje sencillo)
+## 15. Decisiones sometidas a aprobación
 
-> **Qué te pido.** Antes de tocar nada quiero dejar por escrito **qué copiamos de Linux a Windows y qué
-> no**, porque hay cuatro cosas que en Windows **no existen** y no voy a disimularlas: el cifrado de un
-> fichero con contraseña, el borrado seguro, el corpus de ataques de Windows (todavía no lo tenemos) y
+> Antes de tocar nada se deja por escrito **qué se copia de Linux a Windows y qué
+> no**, porque hay cuatro cosas que en Windows **no existen** y se declaran: el cifrado de un
+> fichero con contraseña, el borrado seguro, el corpus de ataques de Windows (aún no existe) y
 > el extractor de alertas (el de Linux no lee los campos de Windows).
 >
 > **Lo que se va a construir** (sin encender nada todavía): la misma jornada de oficina, con **los mismos
@@ -736,25 +736,25 @@ recalcula nada de Linux** y **no se reescribe** `boveda_congelacion.md` de Linux
 
 **Preguntas (solo lo que no está decidido):**
 
-- **Q1. ¿Apruebas que el ejecutor sea el cliente de GHOSTS para Windows publicado por la universidad
+- **Q1. ¿Que el ejecutor sea el cliente de GHOSTS para Windows publicado por la universidad
   (CMU) en su versión 8.3.1, en vez de instalar Visual Studio para compilarlo?** Son 55 MB; **no
-  publican la huella**, así que la calculo yo y lo dejo escrito.
-- **Q2. ¿Apruebas que la actividad corra como el usuario `angel` y no como `SYSTEM`?** El ensayo
+  publican la huella**, así que se calcula y se deja escrita.
+- **Q2. ¿Que la actividad corra como el usuario `angel` y no como `SYSTEM`?** El ensayo
   antiguo corría como `SYSTEM`; así cada acción parecía cosa de un administrador. Cuesta media hora y
   hace la comparación con Linux honesta.
-- **Q3. ¿Apruebas crear un snapshot nuevo (`lab-listo-windows-legit`) y dejar los tres actuales
+- **Q3. ¿Crear un snapshot nuevo (`lab-listo-windows-legit`) y dejar los tres actuales
   intactos?** Es el sitio del que arranca la ventana; sin él, el material se borra al revertir.
-- **Q4. ¿Apruebas desactivar las cuatro tareas `TFG-Baseline-*` que siguen vivas?** Las de arranque
+- **Q4. ¿Desactivar las cuatro tareas `TFG-Baseline-*` que siguen vivas?** Las de arranque
   **devuelven la máquina a un estado anterior** y las de parada **la apagan** (una de ellas, también el
   servidor): si se disparan durante la ventana, la destruyen.
-- **Q5. ¿La ventana de Windows va antes o después de los ataques de Windows (`B1`)?** Mi recomendación:
-  **antes** (así cerramos la parte legítima y no esperamos dos semanas), aceptando que hasta que exista
-  `B1` el «error por evento» de Windows estará sin pareja de detección. Si prefieres lo contrario, se
+- **Q5. ¿La ventana de Windows va antes o después de los ataques de Windows (`B1`)?** Recomendación:
+  **antes** (así se cierra la parte legítima sin esperar dos semanas), aceptando que hasta que exista
+  `B1` el «error por evento» de Windows estará sin pareja de detección. En el orden contrario se
   planifica igual, solo cambia el orden.
-- **Q6. ¿Apruebas que la bóveda de Windows sea la versión 3** (Linux será la 2) y que se guarde en un
+- **Q6. ¿Que la bóveda de Windows sea la versión 3** (Linux será la 2) y que se guarde en un
   sello aparte? Es la forma de no mezclar dos telemetrías distintas en el mismo número.
 
-**Lo que NO vas a ver:** ni análisis, ni FPR, ni comparación con Linux todavía. Y **no se enciende
+**Fuera de esta fase:** ni análisis, ni FPR, ni comparación con Linux todavía. Y **no se enciende
 ninguna máquina** hasta que cierre la ventana de Linux (2–5/11).
 
 ---
@@ -903,7 +903,7 @@ Detalle: `Soporte/Laboratorio/windows/recetas/receta_windows_resumen.md` y
 2. **El «espejo» no puede ser completo, y el motivo es de fondo**: en Linux la campaña y las
    herramientas se eligieron **desde el corpus de ataques**; en Windows ese corpus **no existe**. Por
    eso la campaña de Windows es una **predicción** y no una medida, y el «esperado» solo puede
-   fijarse por **umbral** (no por `rule_id` exacto). Si el humano quiere la simetría completa, hay que
+   fijarse por **umbral** (no por `rule_id` exacto). Si se quiere la simetría completa, hay que
    hacer **B1 primero**: eso retrasa el bloque ~2-3 semanas y no cambia nada de lo que se construye
    aquí.
 3. **El ensayo histórico de Windows no sirve como precedente metodológico** (sí como suelo de ruido):
@@ -931,8 +931,8 @@ Detalle: `Soporte/Laboratorio/windows/recetas/receta_windows_resumen.md` y
     tabla de resultados quedará coja hasta `B1`. Es una decisión de orden, no un defecto; se declara
     (D6, Q5).
 11. **Riesgo de sobreingeniería**: este bloque construye **4 scripts nuevos de análisis** y **1
-    generador**. Se justifica porque el espejo exige la misma unidad y los mismos productos; si el
-    humano prefiere recortar, el mínimo defendible es **receta + campaña + extractor de alertas**
+    generador**. Se justifica porque el espejo exige la misma unidad y los mismos productos; si se
+    prefiere recortar, el mínimo defendible es **receta + campaña + extractor de alertas**
     (W1+W2) y dejar la vigilancia en su versión más simple.
 
 ---

@@ -129,7 +129,7 @@ echo '<contraseña del laboratorio>' | sudo -S /var/ossec/bin/agent_control -r -
   *Hibernar tras* = **0 (nunca)**, *Apagar pantalla* = **0 (nunca)**.
 - **Acción:** reafirmado de forma **idempotente** (`standby-timeout-ac 0`, `hibernate-timeout-ac 0`,
   `disk-timeout-ac 0`). **Ya estaba** en "nunca suspender" en CA → **no se cambió ningún valor**.
-- **PC del humano:** encendido y en CA durante las ventanas (aceptado por el humano).
+- **PC anfitrión:** encendido y en CA durante las ventanas.
 
 > **(2026-10-07)** El fallo de la ventana de noche **NO** fue el PC del host (nunca se suspende):
 > fue el **sueño del INVITADO** a los 30 min de inactividad. Corrección y salvaguarda en **§9**.

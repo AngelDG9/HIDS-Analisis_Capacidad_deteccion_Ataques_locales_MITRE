@@ -84,6 +84,5 @@ romper** el determinismo (R-13).
 
 - **Escalar los ataques** a las **10 técnicas restantes** del corpus (bloque `fase-03-escalado`), con las
   mejoras ya aplicadas y la convención de señales.
-- **Tutoría (H1/H2)**: sigue pendiente por parte del humano; **no bloquea** el escalado.
 - Después: **Fase 4** (precio de la detección, con ataques representativos) y **Fase 5** (memoria).
 - **`push`**: los commits son locales; publicar es tarea del humano.

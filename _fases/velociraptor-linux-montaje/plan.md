@@ -2,7 +2,7 @@
 
 > Objetivo: dejar **montado** Velociraptor «virgen» sobre la víctima Linux: servidor en el PC, cliente inscrito en la VM,
 > recogida de un artifact de prueba funcionando y el inventario real de artifacts de Linux. **No** se hacen aún los ataques (V1) ni la ventana (V1-L).
-> Base de diseño: `_fases/velociraptor-linux/plan.md` (decisiones del humano: servidor en el PC, ventanas separadas de Wazuh, lanzador local D8/Q2).
+> Base de diseño: `_fases/velociraptor-linux/plan.md` (decisiones: servidor en el PC, ventanas separadas de Wazuh, lanzador local D8/Q2).
 > **La documentación puede estar desactualizada: cada afirmación de abajo se comprueba contra la máquina real y se anota el resultado.**
 
 ## 0. Hechos comprobados hoy (2026-11-21)
@@ -16,7 +16,7 @@
 | RAM: con manager + VM Windows el PC queda con ~300–500 MB libres → **Velociraptor se monta cuando esas VMs estén apagadas** | medido |
 
 ## 1. Decisiones (con su porqué)
-- **D1 servidor en el PC** (decidido por el humano): datastore en `D:\TFG-VMs\velociraptor-server\` (fuera del repo). Frontend escucha en la IP del PC en VMnet1 (`192.168.65.1`), GUI solo en `127.0.0.1`.
+- **D1 servidor en el PC**: datastore en `D:\TFG-VMs\velociraptor-server\` (fuera del repo). Frontend escucha en la IP del PC en VMnet1 (`192.168.65.1`), GUI solo en `127.0.0.1`.
 - **D2 puerto del frontend**: el firewall de Windows no se puede tocar sin administrador. Se **comprueba** qué reglas `TFG-*` existen y se elige un puerto ya permitido a `192.168.65.0/24` (p. ej. 9090/9092) **o** se pide elevar al humano. Se anota el resultado.
 - **D3 sin secretos en el repo**: las claves/CA del servidor y el `client.config.yaml` viven en `D:\TFG-VMs\velociraptor-server\` y `material-velociraptor\`. En el repo solo irán hashes, versiones y comandos. La contraseña de la GUI (si se crea) se muestra una vez en el terminal y **no se guarda**.
 - **D4 víctima «virgen» Linux**: partir de `lab-listo` (auditd con las mismas reglas que usó Wazuh) y **sin Wazuh**: se comprueba qué trae `lab-listo` (agente, auditd, reglas) y se quita el agente de Wazuh; snapshot nuevo **`lab-listo-vr`**. `lab-listo` no se toca.
@@ -48,9 +48,9 @@
 - V-2. Revertir la VM a `lab-listo-vr`, arrancarla y comprobar que el cliente conecta **sin intervención**.
 - V-3. Comprobar que la VM **no** tiene Wazuh (paquete, servicio, procesos) y que auditd conserva las mismas reglas que `lab-listo` (diff de `/etc/audit/rules.d`).
 - V-4. Comprobar que no queda ninguna clave, contraseña ni `*.config.yaml` dentro del repo (`git grep`); `git status` limpio salvo los ficheros previstos.
-- V-5. Contrarrevisión: un agente independiente repite el inventario sin ver mis conclusiones y se comparan.
+- V-5. Contrarrevisión: un agente independiente repite el inventario sin ver las conclusiones previas y se comparan.
 
 ## 4. Límites declarados
 - No se hacen ataques ni ventana legítima de Velociraptor (V1 / V1-L).
-- El firewall del PC solo se modifica si hay permisos; si no, se documenta y se deja la orden exacta para el humano.
+- El firewall del PC solo se modifica si hay permisos; si no, se documenta y se deja la orden exacta para ejecutarla a mano.
 - La GUI queda solo local; no se expone nada fuera de `192.168.65.0/24`.

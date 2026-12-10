@@ -57,5 +57,4 @@ Lo más importante, **reproducido de forma independiente**:
 - **Cabos de cierre (pequeños):** verificar el `40700` en vivo (VMs encendidas), corregir los **4 textos residuales** y añadir el **`.gitattributes`**.
 - **Arreglo del diseño de las señales** (el bloque pendiente: el ancla H4 y las señales anchas).
 - Después: **escalar** las 7 técnicas restantes.
-- **Tutoría (H1/H2):** el tutor no contesta → **inviable por ahora**; no bloquea.
 - **`push`:** los commits son locales; publicar es tarea del humano.

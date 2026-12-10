@@ -24,7 +24,7 @@ ratificacion_g_ssh_1: >-
 aprobado_v2: f0b99c4
 b1_0: "PASA (2026-11-08): snapshot lab-listo-windows-ataques, C0 de clases, servicios del host y pre-staging verificados. Bloqueante del tester: huella del canal 67022/67023/67028."
 correccion: >-
-  v3 (2026-11-08, enmienda del humano + tutor): el canal del operador pasa a **SSH primero**
+  v3 (2026-11-08, enmienda): el canal del operador pasa a **SSH primero**
   (como Linux) porque `vmrun runProgramInGuest` genera 3 alertas de logon por invocación
   (`67022/67023/67028`, nivel 3) que no están en el catálogo v1 y, con `auto_ruido` vacío,
   contarían como `novel` ⇒ TPR artificial 32/32 a N=3. Si SSH no es viable offline, fallback
@@ -52,8 +52,8 @@ ejecuta_ahora: NADA. Este documento es de diseño; no se arranca ninguna VM ni s
 > 2 Windows-only). **B1.0 está ejecutado y PASA**, pero el tester encontró un **bloqueante**: el
 > canal `vmrun runProgramInGuest` deja **3 alertas de logon por invocación** (`67022/67023/67028`,
 > nivel 3) que **no están en el catálogo v1**; con `auto_ruido` vacío y el `esperado` declarando
-> `67027`, una fila `67022` saldría **`deteccion/novel`** ⇒ **TPR artificial 32/32 a N=3**. Decisión
-> del humano (con su tutor): **probar SSH primero**, como en Linux; si no es viable offline,
+> `67027`, una fila `67022` saldría **`deteccion/novel`** ⇒ **TPR artificial 32/32 a N=3**. Decisión:
+> **probar SSH primero**, como en Linux; si no es viable offline,
 > **fallback** a `vmrun` + **catálogo/predicado de canal** (o WinRM). Este plan diseña la
 > **viabilidad SSH (B1.0-SSH.0)**, la **instalación/configuración (B1.0-SSH.1)**, el **predicado de
 > operador** (nunca detección), la **sensibilidad sin predicado**, la **extensión aditiva del
@@ -110,7 +110,7 @@ ejecuta_ahora: NADA. Este documento es de diseño; no se arranca ninguna VM ni s
 | **B-5** | `Sysmon 3` base = **nivel 0** (`185001`): **H-B1-5 falsada** | Las técnicas de red **no** tienen capa de red; se detectan por **proceso** (`4688`/`Sysmon 1`/`4104`) |
 | **B-6** | Puntos ciegos medidos: `Sysmon 23` (no se genera), `7036` (0 eventos), `4698/106` (no se generan), FIM de registro **no realtime** | Se ajustan las capas esperadas de ATA062/064/079/063 |
 
-### 0.3 Las tres cifras que el humano debe tener claras
+### 0.3 Las tres cifras clave
 
 1. **`N = 32`** (sin cambios): 30/32 técnicas Linux; **55 %** del corpus Linux.
 2. **`C0 ≡ C1`** (RS2 vacía) y **catálogo provisional v1** (4 reglas). El **canal** no entra en el
@@ -246,7 +246,7 @@ ejecuta_ahora: NADA. Este documento es de diseño; no se arranca ninguna VM ni s
 | **D18** | **Casos interactivos**: **S1** autologon + tarea `InteractiveToken` (snapshot `-gui`) o **S2** limitación declarada | SSH no da escritorio; no se inventa | S1: +1 snapshot y ruido de sesión; S2: efecto parcial |
 | **D19** | **Arreglos B-2/B-3 antes de B1.1**: `procedimiento_ventana.md`, `servicios_host.md`, `arrancar_servicios_host.py`, archivar `c0_detalle.csv`/`c0_agregado.csv`, `criterio_ataques.md §D.2` | No dejar cabos del tester | ~0,5 d |
 
-**Decisiones que NO cambian** (requisito del humano): corpus 32, método, métrica v1, `C0≡C1`,
+**Decisiones que NO cambian**: corpus 32, método, métrica v1, `C0≡C1`,
 catálogo provisional v1, `FPR` pendiente, re-juicio posterior, filtro Windows nuevo, `Hojas/ATA_index.csv`
 intacto.
 
@@ -774,7 +774,7 @@ re-juicio posterior, `Hojas/ATA_index.csv` intacto.
 ## 16. Veredicto del planificador
 
 **GO condicionado al gate.** El bloqueante es real y el tester tiene razón: con el canal sin
-catalogar, **T2-W sería un 32/32 de escaparate**. La solución correcta es la que pide el humano:
+catalogar, **T2-W sería un 32/32 de escaparate**. La solución correcta es la acordada:
 **SSH primero** (canal estándar, comparable con Linux, logon **atribuible por IP**) y, si no es
 viable offline, **fallback declarado** con predicado y sensibilidad. La extensión **aditiva** del
 extractor resuelve B-3 sin tocar el congelado de Linux. Los 3 interactivos tienen **solución o

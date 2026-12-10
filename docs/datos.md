@@ -3,7 +3,7 @@
 Comprobado contra los datos el 10-dic-2026. Siglas: [`proyecto.md`](proyecto.md#glosario).
 
 ## Resultados
-**Excel final (formato del profesor, con métricas y poda de los dos HIDS):** [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md). Todo en una tabla: [`tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv). Gráficas: [`graficas/`](../_fases/analisis-final/graficas/).
+**Excel final (formato de la plantilla, con métricas y poda de los dos HIDS):** [`Estudio-Comparativo/`](../Estudio-Comparativo/README.md). Todo en una tabla: [`tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv). Gráficas: [`graficas/`](../_fases/analisis-final/graficas/).
 
 ### Ataques
 | Qué | Linux (55) | Windows (54) |
@@ -25,15 +25,15 @@ Las cuatro ventanas son válidas: Wazuh Linux 2–5 nov, Wazuh Windows 17–20 n
 ## Cómo leer las cifras
 - Los totales de Linux y Windows no se comparan solos: dependen de cómo está escrito cada ataque.
 - Wazuh y Velociraptor se comparan en lo mismo: rastro guardado y las mismas reglas externas (aplicadas después, con un solo motor).
-- El rastro de Wazuh en Windows es sin la vigilancia extra que se puso sobre la carpeta de ataques (con ella, 87 %; las tablas dan esa).
+- El rastro de Wazuh en Windows es sin la vigilancia extra que se puso sobre la carpeta de ataques (con ella, 87 %: es la cifra de `tabla_maestra.csv`; el Excel final da las dos).
 - «Detectado» lo decide la regla de pertenencia causal ([anexo](../Soporte/Metrica/anexo_pertenencia_causal.md)).
 - «De fábrica» = sin reglas de alarma añadidas, con auditd (5 reglas de recogida) o Sysmon activados. En Linux: sin las reglas de Wazuh sobre auditd (C0) 3 de 55; con ellas (C1) 53 de 55. C0 no es una campaña con auditd apagado.
 
 ## Dónde está cada cosa
 | Busco… | Está en |
 |---|---|
-| Excel final y Tabla 1 (lo que se entrega) | [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md) |
-| Tablas de Wazuh T1–T5 en CSV (cuál vale) | [`Hojas/LEEME.md`](../Hojas/LEEME.md) (protegido; dice que Velociraptor no tiene tablas: las suyas están en `_fases/velociraptor-windows/datos/`, `_fases/reglas-externas/datos/` y `_fases/analisis-final/datos/`) |
+| Excel final y Tabla 1 | [`Estudio-Comparativo/`](../Estudio-Comparativo/README.md) |
+| Tablas de Wazuh T1–T5 en CSV (cuál vale) | [`Hojas/LEEME.md`](../Hojas/LEEME.md) |
 | Qué carpeta de resultados de ataques vale | [`Dataset/LEEME.md`](../Dataset/LEEME.md) |
 | De dónde sale cada ataque (Atomic Red Team o propio) · cobertura de técnicas | [`origen_ataques.csv`](../_fases/analisis-final/datos/origen_ataques.csv) · `Hojas/cobertura_p1_linux.csv` y [`cobertura_p1_windows.csv`](../_fases/analisis-final/datos/cobertura_p1_windows.csv) |
 | Qué programa sirve para qué | [`_artefactos/scripts/LEEME.md`](../_artefactos/scripts/LEEME.md) |
@@ -58,12 +58,12 @@ En `D:\TFG-VMs\`; fotos que importan:
 - `wazuh-server`: `lab-listo`.
 - `victima-linux`: `lab-listo`, `lab-listo-legit-v3` (72 h Wazuh), `lab-listo-vr` (ataques VR), `lab-listo-legit-vr` y `post-legit-vr-2026-11-28` (72 h VR).
 - `victima-windows`: `lab-listo-windows-ataques-gui` (ataques), `lab-listo-windows-legit-v2` y `-post72h` (72 h), `lab-listo-vr-windows` (ataques VR), `lab-listo-vr-windows-legit` y `post-vr-windows-legit-2026-12-07` (72 h VR).
-- No usar `fallo-2026-10-19-disco-lleno-NO-USAR`. `revision-vr-windows\` es una copia para mirar dentro (se puede borrar).
+- No usar `fallo-2026-10-19-disco-lleno-NO-USAR`.
 
 ## Copias
-- **Pendrive** `E:\TFG-copia-externa\` (FAT32): todo el crudo que no está en GitHub, verificado fichero a fichero (2-dic: 32 GB; 3-dic: campaña de VR Windows, con el fichero de más de 4 GB partido; 4-dic: base de GHOSTS y ensayos; 10-dic: ventana de Velociraptor Windows, con los ficheros grandes **comprimidos en `.gz`** porque no cabía entera: hay que descomprimirlos para usarlos). Inventario: su `LEEME.md` (copia en `D:\TFG-VMs\LEEME_copia_externa.md`).
-- **Segundo disco** `C:\TFG-copia\` (revisado el 29-nov; **no incluye** la ventana de Velociraptor Windows del 7–10 dic; inventario `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/INVENTARIO_COPIAS.md`). Al restaurar, usar los `*_COMPLETO.zip` / `*_ENTERO.zip` / `*_VERIF.zip`, no los primeros zips del inventario (estaban incompletos).
-- **Sin copia:** las tres máquinas virtuales (unos 107 GB), `ISO\`, `material-ghosts` y los intermedios regenerables (`c3\`, `recuento-v4\`…). El código y los documentos, en GitHub.
+- Del crudo que no está en GitHub hay copias fuera del repositorio (un disco externo y un segundo disco), cada una con su inventario. En el disco externo, los ficheros grandes de la ventana de Velociraptor Windows están **comprimidos en `.gz`**; el segundo disco **no incluye** esa ventana.
+- Al restaurar del segundo disco, usar los `*_COMPLETO.zip` / `*_ENTERO.zip` / `*_VERIF.zip`, no los primeros zips del inventario `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/INVENTARIO_COPIAS.md` (estaban incompletos).
+- **Sin copia:** las tres máquinas virtuales, `ISO\`, `material-ghosts` y los intermedios regenerables (`c3\`, `recuento-v4\`…).
 
 ## Límites que hay que declarar
 1. Los ataques no usan evasión.

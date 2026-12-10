@@ -29,7 +29,7 @@ Huellas que dos evaluadores anotaron leyendo solo el código de cada ataque (467
 | Servicio o tarea | 3/4 | 2/4 | 0/4 |
 | Texto de PowerShell | 85/88 | **88/88** | 0/88 |
 
-- **Por separado:** Wazuh ve 404 de 467 huellas, Velociraptor (uniendo sus dos ojos) 439, y **445 las ve alguno de los tres**; 41 solo las ve Velociraptor, 6 solo Wazuh y **22 no las ve nadie**. El evaluador 2 da proporciones parecidas (220, 160 y 103 de 252 por fuente, en el mismo orden).
+- **Por separado:** Wazuh ve 404 de 467 huellas (incluye la vigilancia en tiempo real añadida sobre `C:\lab-attack`; sin ella, 61 %), Velociraptor (uniendo sus dos ojos) 439, y **445 las ve alguno de los tres**; 41 solo las ve Velociraptor, 6 solo Wazuh y **22 no las ve nadie**. El evaluador 2 da proporciones parecidas (220, 160 y 103 de 252 por fuente, en el mismo orden).
 - **Cada ojo tiene su fuerte.** Ficheros y red: ETW de Velociraptor. Líneas de comandos y texto de PowerShell: los registros de Windows (Wazuh y `.evtx`). Procesos: los tres.
 - Esto es **visibilidad**, no detección: que Wazuh *tenga* el dato no significa que alerte (la detección de Wazuh Windows es 24 de 54 en cualquier alerta; ver `_fases/repetir-windows/RESULTADO.md`). Velociraptor no trae reglas de alerta propias en este montaje; aquí se mide lo que sus sensores **ponen a disposición**.
 
@@ -37,5 +37,5 @@ Huellas que dos evaluadores anotaron leyendo solo el código de cada ataque (467
 1. **ATA067 (reinicio de Windows):** al reiniciar se pierde lo que el sensor de DNS tenía en memoria sin entregar; la marca de INICIO de la 1.ª repetición no llegó a ese sensor (la de FIN sí). Aceptado por D11 y anotado en `lanzamiento.json`; los 4 intentos fallidos se conservan fuera de git.
 2. **ETW de procesos** ve el arranque de muchos procesos sin nombre ni línea de comandos (rastreador de procesos de Velociraptor): por eso las líneas de comandos salen solo de los `.evtx`.
 3. **ETW de registro excluido** (3,4 GB en 1,5 h, «experimental»): las huellas de registro no las ve ningún ojo de Velociraptor aparte de Sysmon dentro de los `.evtx`.
-4. Los dos evaluadores son la misma IA (hay muestra preparada para revisión humana); comprobación de las acciones de las 72 h normales: hecha el 3-dic ([registro](../velociraptor-windows-legit/plan.md#8-registro-de-ejecución)) (entonces: **siguiente bloque**: actividad legítima de Velociraptor en Windows).
+4. Los dos evaluadores son la misma IA (hay muestra preparada para revisión humana). La comprobación de las acciones de las 72 h normales se hizo el 3-dic y la actividad legítima de Velociraptor en Windows fue el bloque siguiente ([registro](../velociraptor-windows-legit/plan.md#8-registro-de-ejecución)).
 5. Todo con una única víctima y una única sesión de ataques por ventana; las diferencias entre repeticiones (4 de 1401) están listadas, no ocultas.

@@ -9,7 +9,7 @@ aprobado_por: humano
 autor: tfg-planner
 depende_de: reencuadre (R0, cerrado) · reencuadre-docs (R1, cerrado)
 gate: |
-  **APROBADO (2026-10-16).** Respuestas del humano al gate (§11): Q1 regla de medida (3 planos + fórmulas del profesor/hermano) → **SÍ** · Q2 unidad = evento + acción/hora; comparación entre HIDS por acción/hora y por técnica → **SÍ** · Q3 doble conteo (siempre 2 cifras) → **SÍ** · Q4 ventana canónica (una por caso) → **SÍ** · Q5 pruning (6 variantes + variante % si hace falta) → **SÍ** · Q6 plantillas (columnas del profesor, CSV+Excel) → **SÍ** · Q7 nada se mide hasta congelar → **SÍ**.
+  **APROBADO (2026-10-16).** Decisiones del gate (§11): Q1 regla de medida (3 planos + fórmulas del profesor/hermano) → **SÍ** · Q2 unidad = evento + acción/hora; comparación entre HIDS por acción/hora y por técnica → **SÍ** · Q3 doble conteo (siempre 2 cifras) → **SÍ** · Q4 ventana canónica (una por caso) → **SÍ** · Q5 pruning (6 variantes + variante % si hace falta) → **SÍ** · Q6 plantillas (columnas del profesor, CSV+Excel) → **SÍ** · Q7 nada se mide hasta congelar → **SÍ**.
 ---
 
 # plan.md — Bloque `reencuadre-metrica` (R2)
@@ -170,8 +170,8 @@ y la decisión se registran** en `L1`; la métrica **no cambia**, solo qué colu
 congela en la bóveda, §3) ⇒ **`FPR`-por-evento NO es comparable entre HIDS** (el evento de Wazuh
 ≠ la fila de VR). Para **comparar** se usa la **unidad común** (§8), no el evento.
 
-> **Decisión humana aprobada** (`R0 §4.2`, gate Q2): unidad = **evento** (titular) + **acción/hora**
-> (comparación). **Se confirma con el tutor antes de congelar** (§9.2, abierta 1).
+> **Decisión aprobada** (`R0 §4.2`, gate Q2): unidad = **evento** (titular) + **acción/hora**
+> (comparación). **Punto a revisar antes de congelar** (§9.2, abierta 1).
 
 ### 2.3 Matriz de confusión (por plano)
 
@@ -259,8 +259,8 @@ usab = round(a_fp / a_tp, 4) if a_tp > 0 else 0.0
 > **Nota metodológica honesta** (`R0 §4.4`, se **declara** en la memoria): `Precisión` vive en el
 > plano **alerta** y `Recall/TPR` en el plano **caso**; `F1` y `GM` **mezclan** ambos. Es
 > **exactamente** la convención del profesor (`GM = √(TPR·TNR)` con TPR por *pcap* y TNR por
-> *flujo*). Se adopta **por comparabilidad** y se **declara la limitación**. Si el tutor lo pide,
-> se añade la variante "todo a casos" y "todo a unidades" (declarada).
+> *flujo*). Se adopta **por comparabilidad** y se **declara la limitación**. Como ampliación
+> posible queda la variante "todo a casos" y "todo a unidades" (declarada).
 
 ### 2.6 Reglas de conteo (anti-sesgo) — congeladas
 
@@ -785,9 +785,9 @@ _artefactos/scripts/
 | **CRLF / cadena de huellas** | Reproducibilidad | Deuda declarada; **no** `checkout/stash` sobre `esperado`/`Audited` |
 | **Fuga de secreto** | Seguridad | La contraseña del laboratorio **nunca** en ficheros del repo |
 
-### 9.2 Decisiones abiertas (se llevan decididas al tutor; el humano confirma)
+### 9.2 Decisiones abiertas
 
-1. **Unidad legítima** (evento titular + acción/hora): **confirmar con el tutor antes de congelar**
+1. **Unidad legítima** (evento titular + acción/hora): **revisar antes de congelar**
    (`R0 §11.2.1`).
 2. **FPR-por-evento vs fallback**: se decide en `L1` según el volumen de `logall_json` (§2.2).
 3. **Umbral de "Pruning N"** (§4.5): ¿500/1000 o escala propia? — **parametrizado**; se confirma.
@@ -833,26 +833,26 @@ _artefactos/scripts/
 
 > Para aprobar R2 **antes** de escribir el documento congelado, las plantillas y los scripts.
 
-1. **La regla de medida.** Voy a medir en **tres planos**: **ataques** (¿detecta el caso? → **TPR**),
+1. **La regla de medida.** Se mide en **tres planos**: **ataques** (¿detecta el caso? → **TPR**),
    **legítimo** (¿cuánta actividad normal genera alerta? → **FPR**) y **alertas** (Precisión, GM,
    Usabilidad). **GM = √(TPR·(1−FPR))** y **Usabilidad = nº alertas falsas / nº alertas buenas** —
    **las fórmulas del profesor y del TFG hermano de Ignacio Merchán**, copiadas literalmente.
-2. **La unidad del legítimo (lo delicado).** Cuento como unidad **cada evento que el HIDS
+2. **La unidad del legítimo (lo delicado).** La unidad es **cada evento que el HIDS
    decodifica** (como el NIDS contaba *flujos*), con `logall_json` para el denominador (no cambia
-   las reglas ⇒ sigue "virgen"). **Además** doy **por acción de GHOSTS** y **por hora**.
+   las reglas ⇒ sigue "virgen"). **Además** se da **por acción de GHOSTS** y **por hora**.
    **En crudo, Wazuh y Velociraptor NO son comparables por evento** (sus "eventos" no son lo mismo):
-   los comparo por **acción/hora** y **por técnica**. ¿De acuerdo?
-3. **El doble conteo.** Reporto **siempre** dos cifras (alertas brutas **y** `rule.id` distintos),
-   como el profesor; nunca una sola.
+   se comparan por **acción/hora** y **por técnica**.
+3. **El doble conteo.** Se reportan **siempre** dos cifras (alertas brutas **y** `rule.id`
+   distintos), como el profesor; nunca una sola.
 4. **La ventana canónica.** Cada ataque cuenta **una vez** (su ventana canónica: la repetición para
    los 9 repetidos, si no la iteración 1); la otra ventana es **control de reproducibilidad**.
-5. **El "pruning" (T5).** Copio las **6 variantes** del profesor (500, 1000, Conservador,
+5. **El "pruning" (T5).** Se copian las **6 variantes** del profesor (500, 1000, Conservador,
    Conservador generalizado, Agresivo por GM). El umbral 500/1000 es la escala del NIDS; **si en
-   nuestra escala no tiene sentido, añado la variante en %** (declarado).
+   esta escala no tiene sentido, se añade la variante en %** (declarado).
 6. **Las plantillas.** Son las **5 tablas del profesor + Requisitos + Leyenda**, con **sus mismas
    columnas**, cambiando `SID→rule.id`, `pcap→ATA`, `flujo→unidad`. Se entregan en **CSV (fuente
    de verdad)** y en **Excel (equivalente)**.
-7. **Nada se mide hasta que esto esté congelado y tú lo apruebes.**
+7. **Nada se mide hasta que esto esté congelado y aprobado.**
 
 ---
 
@@ -910,7 +910,7 @@ _artefactos/scripts/
 4. **`C2`/`C3`** (RS3/RS4) están **vacíos**: sus columnas nacen **vacías** hasta el gate.
 5. **`Pruning N` a escala del NIDS** (500/1000) puede ser **degenerado** en nuestra escala; se
    **parametriza** y se declara la variante relativa.
-6. **El umbral de nivel** `{0,3,7,10,12}` es una **propuesta**; se confirma con el tutor (abierta 5).
+6. **El umbral de nivel** `{0,3,7,10,12}` es una **propuesta** (abierta 5).
 7. **La ventana canónica** (`rev1`/`iter1`) es una **decisión de R2** para cerrar la ambigüedad
    "55 casos vs 128 ventanas"; el criterio v2 las declara `iguales`, así que es consistente.
 8. **La auto-alerta cuenta como FP** (convención del profesor) aunque sea del propio HIDS; se

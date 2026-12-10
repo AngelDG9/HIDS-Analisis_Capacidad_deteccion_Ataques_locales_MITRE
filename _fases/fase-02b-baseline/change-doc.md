@@ -69,7 +69,7 @@ Entregable: un **catálogo por `rule.id`** (2 ventanas + unión) bajo `Dataset/L
 
 1. **🔴 FIM forzado solo en v2.** El plan (Q5) contempla `agent_control -r -u 002` **dentro de cada
    ventana**. **En la noche NO se ejecutó**; **sí en la tarde** (12:11:00Z) → **20 alertas FIM de
-   registro** (`594`×6, `750`×10, `598`×4). **Sorpresa honesta:** el FIM de Windows **también vigila
+   registro** (`594`×6, `750`×10, `598`×4). **Resultado inesperado:** el FIM de Windows **también vigila
    claves de registro** → **no fueron 0** como se esperaba. Es la **única diferencia de contenido**
    entre ventanas y **marca la estabilidad**.
 2. **Arranque ≥ 15 min antes de `t0`** (ruido de arranque **fuera** de la ventana) — **diferencia
@@ -91,8 +91,7 @@ Entregable: un **catálogo por `rule.id`** (2 ventanas + unión) bajo `Dataset/L
   (`STANDBYIDLE=1800s`) → el agente se desconectó (`504` a `01:16Z`) → **ventana INVÁLIDA**.
 - **Arreglado:** `STANDBYIDLE`/`HIBERNATEIDLE`/`HYBRIDSLEEP` = **0** (verificado **dentro** del
   snapshot) + **snapshot `lab-listo-windows-baseline` re-creado**.
-- **Las 2 ventanas se re-armaron para el 08/10** (mismo día; la tarde del 07/10 se canceló por
-  decisión del humano). Las ventanas del 08/10 corrieron **completas** (v1 y v2) ✅.
+- **Las 2 ventanas se re-armaron para el 08/10** (mismo día; la tarde del 07/10 se canceló). Las ventanas del 08/10 corrieron **completas** (v1 y v2) ✅.
 
 ---
 

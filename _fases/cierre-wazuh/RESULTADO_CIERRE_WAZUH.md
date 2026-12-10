@@ -48,7 +48,7 @@ Las tablas **v1 (por SSH)** no se tocan.
 - **563 tests pasan** (558 previos + 5 nuevos de resolver/bitácora/verificador).
 - **Reproducibilidad**: regenerando con los scripts actuales, **T2, T4 y T5 doble uso de la v1 salen idénticos** (cuerpo) y T2 v2 de Linux y Windows se reproducen; T2 Windows v1 (`_b2`) también.
 - **Completitud**: `verificar_completitud_ataques_v2.py` → Linux 128/128 y Windows 108/108 sin fallos; sha256 de la copia cruda recalculados.
-- **Contrarrevisión independiente**: un agente que no vio mis conclusiones recalculó 12 ventanas (6+6, semilla fija) de crudo a Detalle/Audited/T2 — resultado en `CONTRARREVISION.md`.
+- **Contrarrevisión independiente**: un agente que no vio las conclusiones previas recalculó 12 ventanas (6+6, semilla fija) de crudo a Detalle/Audited/T2 — resultado en `CONTRARREVISION.md`.
 
 ## 6. Límites y abierto (declarar en la memoria)
 1. **Dudosas**: 1 708 (Linux) y 2 240 (Windows) sin resolver; solo precedente automático, no revisión humana (§2).

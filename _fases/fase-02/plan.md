@@ -15,7 +15,7 @@ autor: tfg-planner
 > (F-02, `requirements.md` §3). Revisión v2: el **acceso se adelanta al inicio** (ya hecho) y
 > los **agentes corren en el sobremesa**; el resto del diseño no cambia.
 > Este plan no implementa nada: describe qué se hará, con qué salida verificable y cómo se
-> comprueba. KISS: 8/10 hecho > 10/10 sin hacer.
+> comprueba.
 
 ---
 
@@ -63,7 +63,7 @@ legítimo de ~4 h** y es **controlable en remoto** desde el portátil (SSH) y `v
 | `victima-linux` | Ubuntu Server 24.04.5 LTS · `192.168.65.129` · 2 vCPU / 3 GB / 20 GB · `angel` |
 | Snapshot base | `base-limpia` en ambas |
 | Documentación T-04 | `Soporte/Laboratorio/README.md` + `topologia.png` + `topologia.mmd` ✔ |
-| **Acceso (remoto)** | **Portátil Windows 11 (8 GB) → sobremesa por SSH sobre Tailscale** (`100.82.127.119`, usuario `angel`, equipo `desktop-oiolopo`). OpenSSH Server en el sobremesa habilitado + regla de firewall ✔ |
+| **Acceso (remoto)** | **Portátil Windows 11 (8 GB) → sobremesa por SSH sobre Tailscale**. OpenSSH Server en el sobremesa habilitado + regla de firewall ✔ |
 | **Agentes (opencode)** | **Corren en el sobremesa** (Windows 10), junto a las VMs. Sobremesa con **opencode + VSCode + git** ✔ |
 | **Acceso a las VMs** | **Local desde el sobremesa** por la red **host-only** (`VMnet1`); `vmrun` **local** (sin `-h`) |
 | Pendiente | **Clonar el repo** en el sobremesa (`C:\TFG\...`) |
@@ -242,8 +242,7 @@ rango contenga ese `rule.id`.
 - **Ya hecho (por el humano):**
   - **OpenSSH Server** en el sobremesa (Windows 10) habilitado + regla de firewall → se entra por
     SSH desde el portátil.
-  - **Tailscale** operativo: IP del sobremesa `100.82.127.119`, cuenta local `angel`
-    (equipo `desktop-oiolopo`). Desde el portátil: `ssh angel@100.82.127.119` funciona.
+  - **Tailscale** operativo: desde el portátil, el acceso SSH al sobremesa funciona.
 - **`vmrun` en local** (en el sobremesa), **sin `-h`**:
   ```
   vmrun -T ws list
@@ -255,7 +254,7 @@ rango contenga ese `rule.id`.
   OpenSSH + prueba de conexión) y `Soporte/Laboratorio/vmrun_config.md` (rutas reales, sintaxis,
   prueba) y **probar `vmrun`** en el sobremesa. Autenticación por **clave**; las claves privadas
   **no** van a git.
-- **Prueba [MIXTO]:** el humano confirma `ssh angel@100.82.127.119` desde el portátil y un
+- **Prueba [MIXTO]:** se confirma el acceso SSH desde el portátil y un
   `vmrun listSnapshots` ejecutado **en el sobremesa**.
 
 ### 3.10 Seguridad y higiene (evitar fugas al repo)
@@ -274,7 +273,7 @@ rango contenga ese `rule.id`.
 | # | Tarea | Modo | Salida verificable |
 |---|---|---|---|
 | 2.1 | **T-04** — registrar topología y VMs como completadas | **[HUMANO]** (hecho) | `Soporte/Laboratorio/README.md` + `topologia.png` (✔ existen) |
-| 2.2 | **T-08 (acceso)** — **SSH portátil→sobremesa sobre Tailscale** + OpenSSH Server en Windows 10 | **[HUMANO]** (hecho) | acceso `ssh angel@100.82.127.119` operativo (✔) |
+| 2.2 | **T-08 (acceso)** — **SSH portátil→sobremesa sobre Tailscale** + OpenSSH Server en Windows 10 | **[HUMANO]** (hecho) | acceso SSH al sobremesa operativo (✔) |
 | 2.3 | Preparar sobremesa (**clonar repo** en `C:\TFG\...`) + fijar **versión de Wazuh** + añadir **NAT temporal** a ambas VMs + IPs estables | **[MIXTO]** | repo clonado + `version_wazuh.txt` + `ping` OK + IPs fijas |
 | 2.4 | **T-05** — instalar **Wazuh all-in-one** en `wazuh-server` | **[MIXTO]** | dashboard en `https://192.168.65.128` + `runbook_instalacion_wazuh.md` |
 | 2.5 | **T-05** — instalar **agente** en `victima-linux` y registrarlo | **[MIXTO]** | agente `active` + `runbook_agente_linux.md` |
@@ -305,7 +304,7 @@ rango contenga ese `rule.id`.
       `rule.id` → RS sin colisiones (R-09).
 - [x] **Baseline ~4 h** con `Dataset/Legitimo/ruleids_legitimos.csv` y `baseline_meta.md` (R-08).
 - [x] Snapshot **`lab-listo`** en ambas VMs.
-- [x] **Acceso** verificado: `ssh angel@100.82.127.119` (portátil→sobremesa) y **`vmrun`**
+- [x] **Acceso** verificado: SSH (portátil→sobremesa) y **`vmrun`**
       operativo **en local** en el sobremesa (T-08).
 - [x] Runbooks en `Soporte/Wazuh/Configuracion/` y docs en `Soporte/Laboratorio/`.
 - [x] Sin credenciales ni claves en git; `_recursos/` intacto; sin `git push`.
@@ -329,7 +328,7 @@ rango contenga ese `rule.id`.
 5. **Baseline (R-08):** `ruleids_legitimos.csv` con N `rule.id` distintos; `baseline_meta.md`
    demuestra `t1 − t0 ≥ 4 h`; NAT desconectado durante la ventana.
 6. **Snapshots:** `vmrun listSnapshots` muestra `base-limpia` y `lab-listo`.
-7. **Acceso (T-08):** desde el portátil, `ssh angel@100.82.127.119` abre shell en el sobremesa;
+7. **Acceso (T-08):** desde el portátil, la conexión SSH abre shell en el sobremesa;
    **en el sobremesa** `vmrun list` enumera las VMs en marcha.
 8. **Higiene:** `git status` no muestra credenciales/claves; `_recursos/` intacto.
 9. **DoD:** checklist de §5 completo; lo comprueba `tfg-tester`.

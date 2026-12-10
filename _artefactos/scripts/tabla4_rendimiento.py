@@ -10,8 +10,8 @@ Matriz de confusión:
     plano legítimo: FP = #Unidades_FP; TN = M - FP; FPR = FP/M; TNR = 1-FPR
     plano alerta  : A_TP = #Alertas_TP; A_FP = #Alertas_FP; P = A_TP/(A_TP+A_FP)
 
-**Hoy `M` no existe** (L11): `FPR`, `TNR`, `GM` y la `Precisión`/`F1`/`Usabilidad`
-que dependen de legítimo quedan **vacíos** (nada de humo). Salida: `Hojas/T4_rendimiento.csv`
+Si no hay `M` (L11), `FPR`, `TNR`, `GM` y la `Precisión`/`F1`/`Usabilidad`
+que dependen de legítimo quedan **vacíos**. Salida: `Hojas/T4_rendimiento.csv`
 (formato ancho: columnas = HIDS × config × umbral + bloque de fórmulas literales).
 """
 

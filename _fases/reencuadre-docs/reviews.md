@@ -8,7 +8,7 @@
 ## 1. Comprobaciones
 - **Sin secretos** en `plan.md` (0 apariciones) ✅ · **`git status`**: solo `plan.md` (untracked) ✅ · `_recursos/` intacto ✅.
 - **Anclaje correcto** al marco aprobado: cita `_fases/reencuadre/plan.md` §3/§4/§5/§10/§14 y las **11 decisiones** del `change-doc` ✅.
-- **Coherencia con el orden del humano** (Q11): *Linux Wazuh → Windows Wazuh → Velociraptor* y **corridas por separado** ✅ (aparece en §1.2, §3.3, §6, §11).
+- **Coherencia con el orden aprobado** (Q11): *Linux Wazuh → Windows Wazuh → Velociraptor* y **corridas por separado** ✅ (aparece en §1.2, §3.3, §6, §11).
 
 ## 2. Fortalezas
 - **Estructura clara** de los 3 documentos, con **contenido clave + ancla** por sección, marcando **[CONSERVA]/[NUEVO]/[REESCRITO]**.
@@ -20,8 +20,8 @@
 
 ## 3. Notas
 1. **Redacción del gate Q1**: el plan dice reescribir "de cero", pero en §4 deja claro que **se conserva el esqueleto y el tono**. → Al presentarlo, aclarar: **"reescribir conservando lo que vale"** (no borrar y empezar).
-2. **D1–D6**: las propuestas del planificador son sensatas (glosario dentro de los docs; Tabla 1 = diseño en R1 y fichero en R2; roadmap híbrido; hitos H4=Windows+VR **a confirmar con el tutor**; SQLite opcional; README mínimo; tareas plegadas al roadmap).
-3. **Pendiente externo**: la confirmación del **remapeo de hitos** (D3) es del **tutor**, no bloquea el bloque.
+2. **D1–D6**: las propuestas del planificador son sensatas (glosario dentro de los docs; Tabla 1 = diseño en R1 y fichero en R2; roadmap híbrido; hitos H4=Windows+VR **pendientes de confirmar**; SQLite opcional; README mínimo; tareas plegadas al roadmap).
+3. **Pendiente externo**: la confirmación del **remapeo de hitos** (D3), no bloquea el bloque.
 
 ## 4. Recomendación
 **Aprobar** y contestar el gate (§11, 6 preguntas). El ejecutor reescribirá los 3 documentos; después, verificación del *tester* (CA1–CA12) y cierre.

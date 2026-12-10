@@ -1,7 +1,7 @@
 ---
 nombre: Recuento de los ataques de Wazuh con una sola regla (Linux y Windows)
 fecha: 2026-12-01
-estado: APROBADO para planificar, ejecutar y verificar (el usuario lo deja en manos del agente). Sin ejecutar.
+estado: EJECUTADO (ver RESULTADO.md). Planificación, ejecución y verificación delegadas en el agente de IA.
 depende_de: _fases/velociraptor-windows/mapa.md · _fases/limpieza-documentacion/correcciones.md
 ---
 
@@ -34,7 +34,7 @@ Se aplica en este orden. «Guion» = `bash ATAxxx_ataque*.sh` (padre `systemd`) 
 | R4 **Ficheros del laboratorio** | No cuentan los avisos cuyo significado es «se ha creado, cambiado o borrado un fichero» cuando está en una carpeta que creamos para el experimento (`lab-attack`, `lab-legit`), en **los dos** sistemas | Vigilancia FIM, auditd y Sysmon de ficheros |
 | R5 **Resto de avisos** | Antes se quita el **fondo**: el mismo aviso sobre el mismo objeto (quitando el número de caso) en **3 o más casos** distintos de la misma plataforma. Lo demás son **candidatos** que juzgan dos evaluadores | Juicios: instrucción B |
 
-**Sin criterio mío en las decisiones de juicio:** las listas de R3 y los juicios de R5 los hacen **dos evaluadores independientes y a ciegas**. La cifra **principal** cuenta solo lo que **los dos** aprueban; la **alta** cuenta lo que apruebe **cualquiera**. Yo no desempato.
+**Quien escribe la regla no juzga:** las listas de R3 y los juicios de R5 los hacen **dos evaluadores independientes y a ciegas**. La cifra **principal** cuenta solo lo que **los dos** aprueban; la **alta** cuenta lo que apruebe **cualquiera**. No hay desempate.
 
 **Ya no habrá avisos «dudosos» pendientes:** cada aviso queda decidido por la regla (una duda de un evaluador es «no» en la principal y «sí» en la alta). No equivale a una revisión humana y se declara.
 
@@ -67,7 +67,7 @@ Se aplica en este orden. «Guion» = `bash ATAxxx_ataque*.sh` (padre `systemd`) 
 **Control de calibración:** si la instrucción A, aplicada a ciegas, reproduce en Linux las listas que se escribieron antes de atacar, el mismo criterio es fiable para Windows. Se informa del acuerdo (programas y casos).
 
 ## Sesgo, declarado
-La regla se escribe **después** de ver datos (el mapa del 29-nov y el inventario de clases de aviso de hoy). Frenos: texto y criterios fijados y subidos **antes** de contar; evaluadores ciegos; sin desempate mío; variantes fijadas ahora; cifra antigua al lado. **Si tras ver los totales hubiera que cambiar algo, se declara el cambio y se dan las cifras de antes y después.** Conviene contárselo al tutor.
+La regla se escribe **después** de ver datos (el mapa del 29-nov y el inventario de clases de aviso de hoy). Frenos: texto y criterios fijados y subidos **antes** de contar; evaluadores ciegos; sin desempate; variantes fijadas ahora; cifra antigua al lado. **Si tras ver los totales hubiera que cambiar algo, se declara el cambio y se dan las cifras de antes y después.**
 
 ## Pasos (y criterio para seguir)
 | Paso | Qué | Criterio |

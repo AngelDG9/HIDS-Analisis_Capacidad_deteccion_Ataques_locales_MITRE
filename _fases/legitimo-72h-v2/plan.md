@@ -232,7 +232,7 @@ Todo lo de esta tabla se ha **leído** (no se ha tocado nada) al escribir el pla
 ## 4. Preparación (antes de `t0`)
 
 > **Regla de oro (heredada):** si un guardarraíl falla, **no se arma nada**; se arregla y se repite
-> `prep`. Nada de «seguir y ya veremos».
+> `prep`.
 
 ### 4.1 `prep` (`t0−45`, tarea `TFG-Legit-Prep`) — lo que ya hace
 
@@ -587,14 +587,14 @@ cosas a la vez (lo aplica el **humano/orquestador**, no el ejecutor de este bloq
 `exportar_acciones.sh:28` escribe `boveda_version=1` **hardcodeado** en la cabecera. Con la bóveda
 en **2**, la cabecera mentiría. Cambio mínimo: aceptar un **4º argumento opcional** (o
 `TFG_BOVEDA_VERSION`) con defecto **1** y usarlo en la cabecera; **no** cambia consultas ni formato.
-Se actualiza `sha256sums.txt` y se re-ejecuta `pytest -q`. *Alternativa si el humano prefiere
+Se actualiza `sha256sums.txt` y se re-ejecuta `pytest -q`. *Alternativa de
 «cero cambios»: **no** bumpear la bóveda (queda `1` + B10 sellado) y se declara.*
 
 ---
 
 ## 11. Gate humano (lenguaje sencillo)
 
-> **Qué te pido.** Que dejemos el ordenador encendido **tres días** sin tocar la máquina que vigila
+> **Qué se pide.** Dejar el ordenador encendido **tres días** sin tocar la máquina que vigila
 > Wazuh, mientras un programa hace **actividad de oficina** (correo, documentos, copias, web local)
 > y Wazuh graba **todo** lo que pasa. Después contamos: **cuántas alertas** saltaron sin que hubiera
 > ataque (falsos positivos) y **cuántos eventos** hubo (el denominador). Con eso el TFG puede decir
@@ -603,34 +603,34 @@ Se actualiza `sha256sums.txt` y se re-ejecuta `pytest -q`. *Alternativa si el hu
 1. **Qué se va a hacer.** Arrancar el laboratorio desde el snapshot bueno (`lab-listo-legit-v2`),
    dejarlo correr 72 h con arranque y parada automáticos, vigilarlo cada media hora **sin entrar en
    la víctima**, y al final copiar los datos **antes** de apagar la instrumentación.
-2. **Qué necesito de ti.**
-   - **Q1. ¿Firmas la fecha `lunes 26/10 00:00Z → jueves 29/10 00:00Z`?** Son las **01:00 local**.
-     **Ojo:** hoy es 25/10 y quedan ~4 h. Si el gate no está cerrado a las **21:00Z**, propongo
+2. **Decisiones a aprobar.**
+   - **Q1. ¿Se firma la fecha `lunes 26/10 00:00Z → jueves 29/10 00:00Z`?** Son las **01:00 local**.
+     **Ojo:** hoy es 25/10 y quedan ~4 h. Si el gate no está cerrado a las **21:00Z**, se propone
      **`27/10 → 30/10`** (mismas condiciones, un día más de margen). Cambiar la fecha son ~20 min
      (una línea del generador + regenerar + huellas).
-   - **Q2. ¿Te comprometes a los 3 días** con el PC **encendido, enchufado, sin suspensión**, sesión
-     iniciada (puedes bloquear la pantalla) y **sin tocar `victima-linux`**? Un solo acceso
+   - **Q2. ¿Compromiso de los 3 días** con el PC **encendido, enchufado, sin suspensión**, sesión
+     iniciada (se puede bloquear la pantalla) y **sin tocar `victima-linux`**? Un solo acceso
      **invalida** la ventana y hay que repetirla entera.
-   - **Q3. ¿Apruebas que, antes de arrancar, hagamos un ensayo de ~45 min (E0)** que prueba lo único
-     que nunca se ha probado de punta a punta (el "armado" automático)? Sin E0, no arranco.
-   - **Q4. ¿Apruebas el orden de cierre?** A las 72 h **primero** copio los registros de dentro de la
-     víctima (2 minutos después del final, ya fuera de la ventana), **luego** la apago, **después**
-     copio el denominador y **solo al final** apago la instrumentación (apagarla **borra** el
-     fichero del denominador: es la trampa que ya nos costó una ventana).
-   - **Q5. ¿Apruebas `boveda_version` → 2** y que lo aplique el humano/orquestador en los **tres**
-     sitios (bóveda + su huella + constante del módulo de métrica)? Si prefieres no tocar el módulo,
-     dímelo y **no** se bumpea.
-   - **Q6. ¿Apruebas un micro-cambio de 1 línea** (`exportar_acciones.sh`) para que la cabecera del
+   - **Q3. ¿Se aprueba que, antes de arrancar, se haga un ensayo de ~45 min (E0)** que prueba lo único
+     que nunca se ha probado de punta a punta (el "armado" automático)? Sin E0 no se arranca.
+   - **Q4. ¿Se aprueba el orden de cierre?** A las 72 h **primero** se copian los registros de dentro de la
+     víctima (2 minutos después del final, ya fuera de la ventana), **luego** se apaga, **después**
+     se copia el denominador y **solo al final** se apaga la instrumentación (apagarla **borra** el
+     fichero del denominador).
+   - **Q5. ¿Se aprueba `boveda_version` → 2** y que lo aplique el humano/orquestador en los **tres**
+     sitios (bóveda + su huella + constante del módulo de métrica)? Alternativa: no tocar el módulo y
+     **no** bumpear.
+   - **Q6. ¿Se aprueba un micro-cambio de 1 línea** (`exportar_acciones.sh`) para que la cabecera del
      CSV diga la versión de bóveda correcta, con `pytest`?
-   - **Q7. ¿Apruebas que los datos se publiquen en `Dataset/` solo si la ventana es VÁLIDA**, y que
+   - **Q7. ¿Se aprueba que los datos se publiquen en `Dataset/` solo si la ventana es VÁLIDA**, y que
      si es inválida queden como evidencia marcada `INVALIDA` sin sellar B10?
-   - **Q8. ¿Apruebas que el plan se guarde en git al aprobarse** (para no repetir la pérdida del plan
+   - **Q8. ¿Se aprueba que el plan se guarde en git** (para no repetir la pérdida del plan
      de L1)?
-3. **Qué NO vas a ver.** No habrá análisis ni FPR todavía (eso es el bloque siguiente). No habrá dos
+3. **Qué queda fuera.** No habrá análisis ni FPR todavía (eso es el bloque siguiente). No habrá dos
    configuraciones: **una** ventana, **una** actividad, **un** HIDS. Si sale mal, **se repite
    entera** — no se "arregla" a posteriori.
 4. **Qué puede salir mal (y qué haremos).** (a) Windows Update se reactive y reinicie el PC: se
-   re-pausa antes de arrancar, la política está puesta y lo comprobamos a diario; (b) el agente se
+   re-pausa antes de arrancar, la política está puesta y se comprueba a diario; (b) el agente se
    caiga: la vigilancia avisa a los 10 minutos (y a los 30 por actividad), y si el hueco pasa de
    60 min la ventana **no vale**; (c) el disco se llene: el log tiene tope duro de 40 MB y el disco
    del agente se lee **cada 6 min** con valor y tasa; (d) el "armado" falle: por eso E0.

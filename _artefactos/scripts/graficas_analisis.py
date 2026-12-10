@@ -152,7 +152,7 @@ def g3(maestra, sal):
                 v = r[cols[0]]
                 fila.append(float(v) if v not in ("", "pendiente") else "pendiente")
             vals.append(fila)
-        barras(ax, ["Linux", "Windows"], vals, SERIES, fmt="{:.1f}", maximo=None)
+        barras(ax, ["Linux", "Windows"], vals, SERIES, fmt="{:.2f}" if "medio" in titulo else "{:.1f}", maximo=None)
         ax.set_title(titulo, loc="left")
         ax.set_ylim(0, max(v for f in vals for v in f if isinstance(v, float)) * 1.22)
     axs[0].set_ylabel("avisos por hora (72 h normales)")

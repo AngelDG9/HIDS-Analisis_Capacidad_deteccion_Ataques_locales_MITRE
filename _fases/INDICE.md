@@ -48,7 +48,7 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | Bloque | Qué fue / en qué quedó | Sigue |
 |---|---|---|
 | `reencuadre` | Nuevo marco: solo P1, dos HIDS, virgen primero, 72 h | ✅ |
-| `reencuadre-docs` | Documentos base de entonces | 🕰️ por `limpieza-documentacion` |
+| `reencuadre-docs` | Documentos base de entonces | 🕰️ |
 | `reencuadre-metrica` | **Métrica congelada**, plantillas y programas | ✅ |
 
 ## Actividad normal con Wazuh
@@ -89,8 +89,7 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | `tablas-profesor` | Tablas 1–5 con la forma de la plantilla del profesor: herramientas lado a lado, por nivel y por técnica; métricas y poda también para las reglas externas | ✅ (10-dic) |
 | `revision-humana` | El autor revisó los 30 juicios de la muestra con una web local (`resultado.md`, `comprobacion_dudas.md`) | ✅ (10-dic) |
 
-## Organización
+## Correcciones
 | Bloque | Qué fue / en qué quedó | Sigue |
 |---|---|---|
-| `limpieza-documentacion` | Documentos nuevos de entrada y archivo de los viejos (1-dic) | ✅ |
-| `orden-final` | Puesta a punto de todo el repositorio sin mover nada protegido: índices nuevos, documentos de orientación revisados, licencias y copia al día (`plan.md` §4, 4-dic) | ✅ |
+| `limpieza-documentacion` | Correcciones a cifras anteriores halladas el 1-dic (`correcciones.md`) | ✅ |

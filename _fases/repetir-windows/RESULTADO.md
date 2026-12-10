@@ -45,10 +45,10 @@ Los totales de Linux y Windows **siguen sin comparar solos**: 54 de 55 ataques d
 ## Aprendido (para no repetirlo)
 - **«OK» del orquestador no significa que el ataque funcionara.** Ahora cada ventana pasa un control de validez y la campaña falla si el guion se para.
 - **ATA049:** el receptor del puerto 9090 era el equivocado. Un receptor de pruebas puede hacer fallar un ataque sin que el guion lo note.
-- El control de validez tuvo tres fallos míos de lectura (variantes `rev`, texto en UTF-16 de PowerShell y prioridad de «parcial»); los tres detectados con datos reales y corregidos con prueba.
+- El control de validez tuvo tres fallos de lectura del programa (variantes `rev`, texto en UTF-16 de PowerShell y prioridad de «parcial»); los tres detectados con datos reales y corregidos con prueba.
 
 ## Límites que quedan (declarados)
-- Los dos evaluadores son la misma IA y la «revisión a mano» de validez la hice yo; falta que **una persona** revise una muestra de juicios.
+- Los dos evaluadores son la misma IA y la «revisión a mano» de validez la hizo el asistente de IA, no una persona. Una muestra de juicios la revisó después el autor, con apoyo de IA (10-dic, [`../revision-humana/resultado.md`](../revision-humana/resultado.md)).
 - Los 10 casos repetidos son de **otra sesión** (1-dic) que los 44 válidos (20-nov); los testigos demuestran que la sesión reproduce, pero sigue siendo otra sesión. Se declara en la memoria.
 - ATA098–102 no se detectan por cómo se excluye su único rastro; es una decisión de la regla, no un fallo del ataque.
 - ATA091 se detecta por **el texto del código de la herramienta**, no por lo que hace.

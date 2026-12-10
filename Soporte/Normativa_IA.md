@@ -3,7 +3,7 @@
 > Nota de apoyo (no forma parte de la memoria). Recoge el marco vigente sobre el uso de
 > herramientas de IA en Trabajos Fin de Estudios en la Universidad de Sevilla y cómo
 > encaja la arquitectura de agentes de este TFG. **Fecha de la consulta: 2026-09.** Antes
-> de entregar, re-verificar y consultar al tutor.
+> de entregar, re-verificar.
 
 ---
 
@@ -11,8 +11,8 @@
 
 Usar IA **no está prohibido**, pero **sí está regulado**. Lo esencial:
 
-1. **El TFG es tuyo.** La IA es una herramienta, no un autor. Debes entender, revisar
-   críticamente y asumir la responsabilidad de todo lo que produzca.
+1. **El TFG es del alumno.** La IA es una herramienta, no un autor. El alumno debe entender,
+   revisar críticamente y asumir la responsabilidad de todo lo que produzca.
 2. **Hay que declararlo** de forma explícita en la memoria (qué herramienta, para qué
    tareas y en qué medida contribuyó).
 3. **No se pueden delegar los apartados sustantivos** (marco teórico, metodología,
@@ -22,15 +22,14 @@ Usar IA **no está prohibido**, pero **sí está regulado**. Lo esencial:
 
 ---
 
-## 2. ETSI (tu centro)
+## 2. ETSI (centro del TFG)
 
 - **Normativa de TFG de la ETSI (2022)**: no incluye una cláusula específica de IA. Se
   rige por la normativa general de la US. Exige TFG **original e individual**, con
   declaración firmada de originalidad, y evaluación por comisión (contenido técnico,
   presentación, discusión, otros méritos).
   - Fuente: `https://etsi.us.es/sites/default/files/2022-11/Normativa%20TFG%202022.pdf`
-- **Acción**: conviene **preguntar al tutor / coordinación TFG** si existe criterio
-  interno del centro/departamento (puede no estar publicado).
+- Puede existir un criterio interno del centro o del departamento que no esté publicado.
 
 ## 3. Universidad de Sevilla (marco general)
 
@@ -78,8 +77,7 @@ medida contribuyeron.
 2. **Trazabilidad**: commits, `Bitacora/ATA<NNN>.json` y diffs como evidencia del proceso.
 3. **Autoría de las decisiones**: selección de técnicas, análisis y conclusiones son del
    alumno.
-4. **Citas verificadas**: toda afirmación crítica con fuente real y fragmento (N1/N2).
-5. **Consultar al tutor** antes de dar por bueno el encuadre.
+4. **Citas verificadas**: toda afirmación crítica con fuente real y fragmento (N1/N2).
 
 ---
 

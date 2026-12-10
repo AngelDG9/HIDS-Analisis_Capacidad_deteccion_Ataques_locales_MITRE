@@ -7,12 +7,14 @@ depende_de: plan.md
 
 # Resultado de `recuento-wazuh`
 
+> Estado a 1-dic, antes de repetir 10 ataques. Cifras de Windows superadas por `_fases/repetir-windows/RESULTADO.md` (24 de 54).
+
 ## 1. Hallazgo más importante: 10 ataques de Windows no se ejecutaron
 En la repetición de Windows del 20-nov (v2, la vigente), el guion de **10 casos se paró nada más empezar, en las dos repeticiones**: ATA058, 078, 080, 091, 098, 099, 100, 101, 102 y 106.
 
 - **Prueba:** la salida que dejó cada guion: «falta rclone.exe», «git.exe no pre-staged», «sqlite3.exe no pre-staged», «Inveigh.ps1 no pre-staged», «VHD ausente», «DLL ausente».
 - **Causa:** en la primera versión (9-nov) esos programas y ficheros **se copiaban antes de cada ataque** (lo anotan sus registros); la repetición partió de otra foto de la máquina y ese paso no se hizo. Comprobado en los 10 y sus dos repeticiones: en la primera versión **ningún guion se paró** (091 y 106, con efecto parcial).
-- **Por qué no se vio:** el programa de la campaña daba la ventana por buena si se recogían los datos; la comprobación de completitud miraba los datos, no el efecto; ni la contrarrevisión, ni mi auditoría del 24-nov, ni el mapa del 29-nov leyeron la salida de los guiones. La cifra publicada **54 de 54 incluía ataques que no ocurrieron**.
+- **Por qué no se vio:** el programa de la campaña daba la ventana por buena si se recogían los datos; la comprobación de completitud miraba los datos, no el efecto; ni la contrarrevisión, ni la auditoría del 24-nov, ni el mapa del 29-nov leyeron la salida de los guiones. La cifra publicada **54 de 54 incluía ataques que no ocurrieron**.
 - **Corrige lo dicho antes:** «se puede recontar sin repetir ningún ataque» valía para el recuento, **no** para tener la medida completa de Windows: **hay que repetir esos 10.**
 - **Linux:** ningún guion se paró (128 ventanas). En ATA049 el ataque se ejecutó pero el envío fue **rechazado** por el servidor de pruebas (error 501); pasó igual en Velociraptor Linux. En Velociraptor Linux (110 ventanas) ningún guion se paró.
 - En ATA105 (Windows), en una repetición hubo además un error de conexión, aunque la captura se produjo.
@@ -71,7 +73,7 @@ Casos detectados, ventana canónica, Wazuh virgen (C1).
 ## 5. Cambios sobre el plan (todos declarados)
 **Antes de ver cualquier cifra:** se añadió la lectura de las partes aleatorias de los nombres en el filtro de fondo; los sucesos de procesos del sistema no se descartan solo por el proceso (un servicio puede actuar por encargo del ataque): pasan por hora, fondo y evaluadores; en los avisos de texto se muestra a los evaluadores la línea que dispara la regla; lo ejecutado por otro servicio cuenta si nombra la carpeta del ataque; y el mismo segundo del arranque se mantiene.
 
-**Después de ver los primeros totales: tres fallos de mi programa**, detectados porque ATA097 daba distinto en sus dos repeticiones:
+**Después de ver los primeros totales: tres fallos del programa de recuento**, detectados porque ATA097 daba distinto en sus dos repeticiones:
 1. La agrupación para juzgar juntaba avisos con **causas distintas** (ficheros de la víctima de juguete y del ataque; `useradd` y `userdel`): un juicio se aplicaba a avisos que nadie había visto.
 2. Los nombres al azar sin cifras no se limpiaban.
 3. En parte de los sucesos de Linux faltaba la carpeta de trabajo, aunque venía en la línea original.
@@ -89,9 +91,9 @@ Después se afinó la agrupación una vez más (número de suceso de Windows y e
 | # | Control | Resultado |
 |---|---|---|
 | 1 | Invariantes | **0 fallos** en 168 913 alertas; las mismas que en v2, una a una |
-| 2 | **Segunda implementación independiente**, sin ver mi programa | **1 090 de 1 090 celdas iguales** (casos × niveles × principal y alta). Alerta a alerta: Windows idéntico (91 y 169); Linux 4 419 en común, 10 solo mías y 14 suyas (rutas relativas e intentos de arranque), sin efecto en ningún caso. Es quien descubrió los 10 ataques no ejecutados |
+| 2 | **Segunda implementación independiente**, sin ver el programa principal | **1 090 de 1 090 celdas iguales** (casos × niveles × principal y alta). Alerta a alerta: Windows idéntico (91 y 169); Linux 4 419 en común, 10 solo del programa principal y 14 solo de la segunda (rutas relativas e intentos de arranque), sin efecto en ningún caso. Es quien descubrió los 10 ataques no ejecutados |
 | 3 | Muestra al azar contra el crudo | 20 contados y 20 descartados por sistema: sin incumplimientos de la regla (`datos/muestra_a_mano.txt`; el verificador revisó además 18 y 18) |
-| 4 | Lista de fondo | Actividad del sistema; no vi cuentas, servicios ni objetivos propios de un ataque. Con umbral 4 no cambia ningún caso; con umbral 2 se perderían ATA073 y ATA097 |
+| 4 | Lista de fondo | Actividad del sistema; no se vieron cuentas, servicios ni objetivos propios de un ataque. Con umbral 4 no cambia ningún caso; con umbral 2 se perderían ATA073 y ATA097 |
 | 5 | Casos delicados | Revisados (reinicios, `cron`/tarea programada, cuentas). Reservas: punto 3.4 |
 | 6 | Repeticiones | Coinciden todos los casos |
 | 7 | Nada original cambia | Ver el final de este documento |
@@ -103,7 +105,7 @@ Las **10 tablas v2** se rehicieron **idénticas** con las mismas órdenes (y la 
 1. **Repetir los 10 ataques de Windows** copiando antes su material, **comprobando el efecto de cada uno**, y recontar con esta misma regla (los juicios y listas ya valen; solo habrá candidatos nuevos que juzgar). Necesita máquinas: bloque aparte.
 2. Decidir si se repite ATA049 (Linux) con un servidor que acepte el envío.
 3. Antes de Velociraptor Windows: **que la campaña falle si el guion se para**, no solo si faltan datos.
-4. Contárselo al tutor: cambio de la regla de pertenencia (`Soporte/Metrica/anexo_pertenencia_causal.md`).
+4. Declarar el cambio de la regla de pertenencia (`Soporte/Metrica/anexo_pertenencia_causal.md`).
 
 ## 8. Dónde está todo
 - Programas (solo leen el crudo): `_artefactos/scripts/recuento_{preparar_ciego,procedencia,regla,extraer,contar,informe,tablas,comparacion}.py` y `tests/test_recuento.py`.
@@ -113,7 +115,7 @@ Las **10 tablas v2** se rehicieron **idénticas** con las mismas órdenes (y la 
 - Fuera del repositorio, en `D:\TFG-VMs\recuento-wazuh\`: rastro de cada alerta (`extraccion/rastro.jsonl.gz`, huella en `datos/rastro.sha256`), carpetas ciegas y la implementación del verificador (`verif_indep/`).
 - Punto de partida en git: marca `antes-recuento`.
 
-## 9. VerificaciÃ³n final (tras escribir los documentos)
+## 9. Verificación final (tras escribir los documentos)
 - **613 pruebas** en verde (las 575 de antes y 38 nuevas).
-- Cadena de huellas del proyecto: coherente. MÃ©trica congelada: huella igual a la anotada.
-- Foto de huellas antes/despuÃ©s: **472 ficheros de datos crudos sin cambios**; **0 ficheros borrados**; solo cambian 7 documentos (`CLAUDE.md`, `ESTADO.md`, `Hojas/LEEME.md`, `_fases/INDICE.md`, el mapa del 29-nov con su correcciÃ³n marcada, `docs/datos.md` y `docs/normas-y-trampas.md`). Auditados, tablas y hojas anteriores, idÃ©nticos; todo lo demÃ¡s son ficheros nuevos.
+- Cadena de huellas del proyecto: coherente. Métrica congelada: huella igual a la anotada.
+- Foto de huellas antes/después: **472 ficheros de datos crudos sin cambios**; **0 ficheros borrados**; solo cambian 7 documentos (`CLAUDE.md`, `ESTADO.md`, `Hojas/LEEME.md`, `_fases/INDICE.md`, el mapa del 29-nov con su corrección marcada, `docs/datos.md` y `docs/normas-y-trampas.md`). Auditados, tablas y hojas anteriores, idénticos; todo lo demás son ficheros nuevos.

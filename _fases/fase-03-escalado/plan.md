@@ -346,22 +346,22 @@ D5; memoria; `BBDD/`; `xlsx`; tocar `_recursos/`; commits/push.
 
 ---
 
-## 8. Gate humano (decisiones en lenguaje sencillo)
+## 8. Gate humano (decisiones)
 
 > **Contexto en una frase:** ya tenemos **6 ataques** medidos con una regla de contar **congelada**
 > y limpia; ahora **ejecutamos los 7 que faltan** para cerrar el corpus de 13, **sin cambiar cómo
-> contamos**. Tu trabajo de validación se reparte en **dos ratos** (uno por tanda), no en siete.
+> contamos**. La validación humana se reparte en **dos momentos** (uno por tanda), no en siete.
 
 - **D1 — Estructura (recomendado: 1 bloque, 2 tandas).**
-  ¿Hacemos los 7 de una vez agrupados en 2 tandas (4 Impact + 3 Collection/Exfiltración) con un
+  ¿Se hacen los 7 de una vez agrupados en 2 tandas (4 Impact + 3 Collection/Exfiltración) con un
   punto de parada segura, o en bloques separados?
   - **A (rec.):** 1 bloque, 2 tandas. Menos ceremonia, una puesta en marcha de VMs, cierre limpio.
   - B: 2 bloques separados (más cierres, más arranques).
   - C: 7 mini-bloques (descartado: 7 gobernanzas para el mismo trabajo).
 
-- **D2 — Tu validación de los `esperado` (recomendado: por tanda).**
-  Te llevo los **4 `esperado` de la tanda A** en una tabla sencilla (qué comando hace el ataque y
-  qué señal esperamos) y me dices sí/no; luego los **3 de la tanda B**. Así son **2 ratos**.
+- **D2 — Validación humana de los `esperado` (recomendado: por tanda).**
+  Los **4 `esperado` de la tanda A** se presentan en una tabla (qué comando hace el ataque y
+  qué señal se espera) para aprobarlos o no; luego los **3 de la tanda B**. Son **2 momentos**.
 
 - **D3 — Dónde escribe cada ataque (recomendado: artefacto en `lab-attack`, efecto en `lab-legit`).**
   Mantener el ataque en su carpeta (`lab-attack` → detección por `execve`) y solo el **efecto** en la
@@ -377,7 +377,7 @@ D5; memoria; `BBDD/`; `xlsx`; tocar `_recursos/`; commits/push.
 - **D5 — ¿Escribimos reglas propias (RS3)? (recomendado: NO, salvo silenciador de fábrica).**
   Por defecto **no** se escribe ninguna regla nueva: se mide con lo de fábrica y, si el **C0**
   descubre un punto ciego (como `92600`), se **documenta** y se declara la detección por el
-  `execve`. Solo si tú lo apruebas se escribe RS3 (con su pre-flight anti-enmascaramiento).
+  `execve`. Solo con aprobación humana se escribe RS3 (con su pre-flight anti-enmascaramiento).
 
 - **D6 — Orden propuesto (recomendado: aceptar).**
   Tanda A: ATA001 → ATA006 → ATA005 → ATA003. Tanda B: ATA011 → ATA009 → ATA010.

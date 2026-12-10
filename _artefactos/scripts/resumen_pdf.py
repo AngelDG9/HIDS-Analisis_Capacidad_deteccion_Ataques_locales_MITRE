@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""resumen_pdf.py - resumen del TFG para el tutor (docs/resumen-tfg.pdf, 6 paginas, lenguaje llano).
+"""resumen_pdf.py - resumen del TFG (docs/resumen-tfg.pdf, 6 paginas, lenguaje llano).
 
 Las cifras se leen de las tablas vigentes (Hojas/ T4 y T5 v4, el recuento v4, _fases/analisis-final/datos,
 _fases/reglas-externas/datos, visibilidad de Linux y Windows, revision del autor y resumenes de acciones de las cuatro

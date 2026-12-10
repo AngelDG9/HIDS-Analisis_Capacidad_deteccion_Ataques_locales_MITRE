@@ -14,8 +14,8 @@ Dos problemas detectados al escalar la Fase 3:
    cuántas reglas vigilan lo mismo. No es comparable entre técnicas.
 2. **La huella del propio ataque caía en "ruido"**: todo lo que no estaba declarado como señal acababa en
    `ruido_conocido/baseline`, **aunque fuera del ataque** (el propio `collected.tar.gz` que creó el ataque,
-   sus procesos). Eso **violaba la condición dura** del humano: *"nada que pueda ser del ataque se descarta;
-   si no se demuestra ajeno, va a revisión"*.
+   sus procesos). Eso **violaba la condición dura** del método: nada que pueda ser del ataque se descarta;
+   si no se demuestra ajeno, va a revisión.
 
 **Alcance medido (verificado por el orquestador y por el tester):** **84 filas** del ataque estaban mal
 etiquetadas (**82 detectadas por la regla de carpeta + 2 `mkdir` atribuidas por veredicto humano**).
@@ -141,5 +141,4 @@ pero conviene saberlo: **un fallo de reporte no implica que no se haya actuado**
 ## 8. Siguiente
 
 - **Escalar las 7 técnicas que faltan** — ya con la **métrica congelada** y el **recuento limpio**.
-- **Tutoría (H1/H2):** pendiente; no bloquea.
 - **`push`:** commits locales; publicar es del humano.

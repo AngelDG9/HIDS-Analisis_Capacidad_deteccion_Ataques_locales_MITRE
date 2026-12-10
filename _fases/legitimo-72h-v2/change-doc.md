@@ -30,8 +30,7 @@
 **Decisión humana**, registrada antes de analizar: rehacer la ventana con **actividad legítima más
 realista** (errores humanos, ritmo irregular pero fijo, más programas/ofimática, GUI ligera) y añadir una
 **campaña dirigida de falsos positivos** (acciones benignas que *parecen* ataque, al estilo del TFM
-hermano de Velociraptor). El fundamento y las alternativas están en `state.md` y en la conversación del
-27/10; la regla aplicada es: *cualquier decisión de repetir una ventana se toma antes de analizar los
+hermano de Velociraptor). La regla aplicada es: *cualquier decisión de repetir una ventana se toma antes de analizar los
 resultados*.
 
 ## 4. Qué se preserva y qué se descarta

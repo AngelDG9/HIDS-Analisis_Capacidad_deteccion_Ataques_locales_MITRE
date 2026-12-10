@@ -13,7 +13,7 @@ gate: **APROBADO (2026-10-02)**. Decisiones: **D1** bloque + Tanda A ✔ · **D2
 
 # Plan — Cierre de P1 en Linux (Fase 3) · **v3 (cierre con verificación automática de TODO P1)**
 
-> **Cambios de esta v3 (petición del humano tras la revisión fina).** Se añaden **2
+> **Cambios de esta v3 (tras la revisión fina).** Se añaden **2
 > comprobaciones AUTOMÁTICAS** (por script, **no a mano**) y se **amplía el alcance de la
 > verificación a las 72 filas P1-Linux**, no solo a las 30 nuevas:
 > - **C1 — Cuadre de la tabla:** `Hojas/cobertura_p1_linux.csv` **suma 72** y **cuadra por
@@ -28,11 +28,11 @@ gate: **APROBADO (2026-10-02)**. Decisiones: **D1** bloque + Tanda A ✔ · **D2
 > - **Motivo honesto:** la lupa de la v2 se pasó **solo por las 30 nuevas**; esta v3 la pasa por
 >   las **72** y **reporta cualquier inconsistencia adicional** (y su corrección).
 >
-> **No cambia nada del fondo de la v2:** inventario revisado, 3 tandas, criterios del humano,
+> **No cambia nada del fondo de la v2:** inventario revisado, 3 tandas, criterios,
 > etiqueta `cubierta_parcial`, métrica/filtro congelados, 2 iteraciones, C0 y guardarraíles
 > siguen **vigentes tal cual**.
 
-> **Cambios de esta v2 (revisión fina pedida por el humano).** Se aplican los 5 criterios:
+> **Cambios de esta v2 (revisión fina).** Se aplican los 5 criterios:
 > (1) verificación **fila a fila** de las "cubiertas" con la **precisión madres/hijas** y su
 > **comprobación inversa**; (2) medir **todas** las factibles (técnica distinta = fila distinta);
 > (3) **intentar las 3 dudosas de GUI** (Xvfb); (4) revisar las **14 no factibles una a una**
@@ -41,7 +41,7 @@ gate: **APROBADO (2026-10-02)**. Decisiones: **D1** bloque + Tanda A ✔ · **D2
 > (5) ajustar listas, **tandas**, orden y cierre (CSV de **72** filas que **suma 72**).
 >
 > **Pendiente derivada:** la norma `criterio_ataques.md` §C.2.3 ("nada de nubes/emuladores") se
-> **matiza** aquí por instrucción del humano: el "servicio" de nube se **monta como servicio local
+> **matiza** aquí: el "servicio" de nube se **monta como servicio local
 > del laboratorio** (sin API ni autenticación reales). Se propone un **addendum** a §C en un bloque
 > posterior; **no** se toca el fichero en esta fase.
 
@@ -65,7 +65,7 @@ gate: **APROBADO (2026-10-02)**. Decisiones: **D1** bloque + Tanda A ✔ · **D2
   - **6 cubiertas por una medición existente** (misma técnica, con cita; incluye **T1491.002**).
   - **2 madres cubiertas** por sus formas P1-Linux (T1496, T1557).
   - **2 madres "cubierta parcial"** (T1498, T1499): sus formas medibles se miden, pero una forma es
-    no factible → **no se dan por "cubiertas"** (regla del humano). *Propuesta de 4.º estado: ver §7.*
+    no factible → **no se dan por "cubiertas"** (regla de precisión). *Propuesta de 4.º estado: ver §7.*
   - **8 no factibles** (revisadas una a una: **solo "otra plataforma"**).
   - *Suma: 12 + 6 + 2 + 2 + 8 = **30** ✔.*
 - **Cambios respecto a la v1:**
@@ -76,8 +76,8 @@ gate: **APROBADO (2026-10-02)**. Decisiones: **D1** bloque + Tanda A ✔ · **D2
     factible → **no** pueden darse por "todas sus formas medidas").
   - **T1496** se acota a sus **formas P1-Linux** (.001/.002); sus formas .003/.004 son **SaaS** y
     quedan fuera del alcance P1-Linux (se declara).
-  - **GUI (T1113, T1115, T1056.002):** las 3 se **intentan** con Xvfb (ya no son "decide el humano en
-    bloque"; si alguna no sale, se declara no factible **con evidencia**).
+  - **GUI (T1113, T1115, T1056.002):** las 3 se **intentan** con Xvfb (ya no se deciden en
+    bloque; si alguna no sale, se declara no factible **con evidencia**).
 - **Cambios respecto a la v2 (esta v3):**
   - Se añaden **C1** (cuadre de la tabla, por script) y **C2** (test padre/hijo) — **§6.3**.
   - **Alcance de la verificación = las 72 filas P1-Linux** (43 ya medidas + 30 nuevas + lo que
@@ -88,7 +88,7 @@ gate: **APROBADO (2026-10-02)**. Decisiones: **D1** bloque + Tanda A ✔ · **D2
   **suma 72** (verificado por **C1**): `medida` / `cubierta por ATA<NNN>` / `cubierta (madre)` /
   `cubierta parcial` / `no factible (motivo)`, y **sin violaciones padre/hijo** (verificado por **C2**).
 
-**Criterio de factibilidad (fijado por el humano):** *factible* = se puede hacer **en el laboratorio,
+**Criterio de factibilidad:** *factible* = se puede hacer **en el laboratorio,
 sin internet** (con **pre-staging §C** si hace falta); *no factible* = **otra plataforma** sin
 equivalente local, o dependencia de la **API/autenticación real de un tercero**. **Toda técnica
 distinta = una fila distinta**; solo si dos variantes son **literalmente la misma acción** se
@@ -224,7 +224,7 @@ Aplicando las reglas 1–5 de §3.1 a **todas** las madres tocadas:
 
 ### 3.4 GUI (T1113, T1115, T1056.002) — **se intentan las 3**
 
-El humano quiere **intentarlas todas**; por tanto **dejan de ser "borderline"** y pasan a
+Se decide **intentarlas todas**; por tanto **dejan de ser "borderline"** y pasan a
 **intentar** (2 iteraciones). Servidor headless → **pre-staging Xvfb** (servidor X sintético, display
 `:99`), declarado como **pantalla/entrada sintética sin usuario** en el README.
 
@@ -500,9 +500,9 @@ ata_o_cubierta_por, motivo_codigo, motivo_detalle, cita`.
   | `no_factible` | **8** | T1011, T1011.001, T1052, T1052.001, T1123, T1125, T1495, T1499.004 |
   | **Total** | **72** | ✔ |
 
-  > **Nota `cubierta_parcial`:** el humano pidió 3 estados. Si prefiere **3**, T1498/T1499 se
+  > **Nota `cubierta_parcial`:** el requisito inicial eran 3 estados. Con **3**, T1498/T1499 se
   > pliegan a **`no_factible` (motivo: paraguas; su forma .002/.004 no factible; las demás medidas)**.
-  > Si acepta el 4.º estado, quedan como **`cubierta_parcial`**. **Se decide en el gate (D3).**
+  > Con el 4.º estado, quedan como **`cubierta_parcial`**. **Se decide en el gate (D3).**
 
 ---
 
@@ -537,13 +537,13 @@ ata_o_cubierta_por, motivo_codigo, motivo_detalle, cita`.
 
 ---
 
-## 10. Gate humano (en lenguaje sencillo)
+## 10. Gate humano
 
-**Qué propongo (v2):** cerrar **P1 en Linux**. De los **30 nodos restantes**: **6 ya están medidos**
+**Propuesta (v2):** cerrar **P1 en Linux**. De los **30 nodos restantes**: **6 ya están medidos**
 con otro nombre (con cita), **2 madres** quedan cubiertas por sus formas Linux, **12 sí se pueden
 hacer** (5 de siempre + **2 nubes montadas en local** + **3 GUI con Xvfb** + **2 de red
-condicionales**) y **8 no se pueden** (USB/Bluetooth/audio/cámara/firmware/exploit). Además, corregí
-**2 madres** que la v1 daba por cubiertas de más (**T1498** y **T1499**) y reatribuí la **página
+condicionales**) y **8 no se pueden** (USB/Bluetooth/audio/cámara/firmware/exploit). Además, se corrigen
+**2 madres** que la v1 daba por cubiertas de más (**T1498** y **T1499**) y se reatribuye la **página
 "pública"** de ATA007 a **T1491.002**.
 
 **Añadido en v3 (sin decisión nueva):** la revisión fina de la v2 se pasó **solo por las 30 nuevas**;
@@ -552,22 +552,22 @@ padre/hijo**, §6.3) y la aplica a **las 72 filas P1-Linux** (43 ya medidas + 30
 encuentran **cualquier inconsistencia** en lo ya medido, se **reporta y corrige** antes de cerrar.
 Esto **no cambia** D1–D5; solo refuerza la comprobación.
 
-**Necesito que decidas:**
+**Decisiones a tomar:**
 
-- **D1 — ¿Apruebas el bloque y la Tanda A** (T1025 + 4 DoS **acotados**)? *Recomendado: sí.*
+- **D1 — ¿Se aprueba el bloque y la Tanda A** (T1025 + 4 DoS **acotados**)? *Recomendado: sí.*
 - **D2 — GUI y nubes locales (Tanda B):** las **3 GUI** con Xvfb (T1113, T1115, T1056.002) y las
   **2 nubes locales** (T1567.002 WebDAV local, T1567.003 paste local). *Recomendado: sí (medir/intentar
   todas).* Si T1056.002 no logra captura fiel, se declara no factible con evidencia.
-- **D3 — Madres "cubierta parcial":** ¿aceptas un **4.º estado `cubierta_parcial`** para **T1498** y
-  **T1499** (o prefieres que se plieguen a `no_factible (paraguas)`)? *Recomendado: `cubierta_parcial`.*
+- **D3 — Madres "cubierta parcial":** ¿se acepta un **4.º estado `cubierta_parcial`** para **T1498** y
+  **T1499** (o se prefiere que se plieguen a `no_factible (paraguas)`)? *Recomendado: `cubierta_parcial`.*
 - **D4 — Tanda C (red condicional):** **T1498.002** (reflector local + spoofing) y **T1557.003**
   (DHCP señuelo + cliente). Son las de **mayor complejidad/riesgo**. ¿Las medimos o las declaramos
   no factibles por coste/riesgo? *Recomendado: medir si hay tiempo; si no, no factible.*
-- **D5 — ¿Alguna "no factible" que yo deba reconsiderar?** Concretamente: ¿intentamos **T1123/T1125**
+- **D5 — ¿Se reconsidera alguna "no factible"?** Concretamente: ¿se intentan **T1123/T1125**
   con **dispositivo sintético** (`snd-aloop`/`v4l2loopback`) y **T1499.004** con un **binario
-  vulnerable propio pre-staged + PoC**? *Recomendado: no (dejarlas no factibles) salvo tu criterio.*
+  vulnerable propio pre-staged + PoC**? *Recomendado: no (dejarlas no factibles).*
 
-**Con tu OK** (`status: approved_by_human`) arrancan las tandas (A y B siempre; C si D4=sí), cada una
+**Con la aprobación** (`status: approved_by_human`) arrancan las tandas (A y B siempre; C si D4=sí), cada una
 con su C0, su `esperado` firmado y **2 iteraciones**; al cerrar, la **tabla de cierre de P1** quedará
 en `Hojas/cobertura_p1_linux.csv` con **72 filas que suman 72 y cuadran por categoría** (verificado
 por **C1**), **sin violaciones padre/hijo** (verificado por **C2**) y con **≥5 filas al azar**

@@ -1,6 +1,6 @@
-# Correcciones a cifras y datos anteriores (halladas al revisar la limpieza, 2026-12-01)
+# Correcciones a cifras y datos anteriores (halladas en una revisión de la documentación, 2026-12-01)
 
-No se ha modificado ninguna tabla. Al cerrar la limpieza tampoco se tocó ningún informe antiguo; **después, ese mismo día y a petición del usuario, se corrigieron en el mapa del 29-nov las frases erróneas**, marcadas como «corregido el 1-dic». Lo encontró un revisor independiente y se ha **comprobado de nuevo en los datos originales**.
+No se ha modificado ninguna tabla. **Ese mismo día se corrigieron en el mapa del 29-nov las frases erróneas**, marcadas como «corregido el 1-dic». Lo encontró un revisor independiente y se ha **comprobado de nuevo en los datos originales**.
 
 ## 1. Wazuh Linux a nivel 7+: el «2 de 55» no se sostiene
 Afecta a la cifra publicada y a lo que dice el apartado 3 de `_fases/velociraptor-windows/mapa.md` («en nivel alto siguen los 2 de 55, avisos de cambios reales»): **esa frase era errónea**; se dio por buena sin mirar el aviso original. El **53 de 55** a niveles 0 y 3 no cambia con esto.

@@ -1,7 +1,7 @@
 # Windows Defender OFF — procedimiento y checklist (control ambiental)
 
-> **Entregable E4 del bloque `fase-02b-diseno`.** **No se ha desactivado nada**: es el
-> procedimiento que ejecutará el humano en `fase-02b-construccion`. Fuente: `plan.md` D3.
+> Procedimiento para desactivar Microsoft Defender en la víctima Windows. Se aplicó al construir la máquina (estado conseguido:
+> servicio WinDefend detenido; tiempo real, comportamiento, IOAV y análisis de guiones desactivados; Tamper Protection = 0).
 
 ---
 
@@ -16,7 +16,7 @@ Con Defender **activo**, la medición **no mide a Wazuh**:
 3. **Aislamiento/corrección a mitad de ventana** → contamina `[t0,t1]` y la doble iteración.
 
 Se trata como **control ambiental declarado** (igual que "NAT desconectado" y
-"detección-only"): queda escrito **qué se apagó, cómo y que se verificó antes de cada ventana**.
+"detección-only"): queda escrito **qué se apagó y cómo**.
 
 > **Objeto de medida = Wazuh.** Un ensayo con Defender **ON** es **trabajo futuro opcional**
 > (comparar "Wazuh vs. antivirus nativo"), fuera del alcance de este laboratorio.
@@ -26,7 +26,7 @@ Se trata como **control ambiental declarado** (igual que "NAT desconectado" y
 ## 2. Procedimiento de desactivación (orden)
 
 > El **orden importa**: primero **Tamper Protection**, si no, el sistema vuelve a encender
-> sola la protección en tiempo real.
+> solo la protección en tiempo real.
 
 1. **Tamper Protection → OFF** (Seguridad de Windows → Protección antivirus y contra
    amenazas → Administrar la configuración → *Protección contra alteraciones*).
@@ -54,7 +54,7 @@ Resultado esperado: `RealTimeProtectionEnabled = False`, `BehaviorMonitorEnabled
 
 ---
 
-## 4. Checklist antes de **cada** ventana de ataque
+## 4. Lista de comprobación prevista antes de cada ventana de ataque
 
 - [ ] `Get-MpComputerStatus` muestra real-time **off**.
 - [ ] **Tamper** off (`IsTamperProtected = False`).
@@ -69,7 +69,7 @@ Resultado esperado: `RealTimeProtectionEnabled = False`, `BehaviorMonitorEnabled
 
 ## 5. Referencias
 
-- Plan D3: `plan.md`.
+- En el repositorio: `_fases/fase-02b-diseno/plan.md` (D3) y `Soporte/Laboratorio/windows/construccion_resultado.md`.
 - Reglas Windows de Defender activas: `Soporte/Wazuh/Configuracion/active_ruleset.txt`
   (`0600-win-wdefender`, 62100–62212; `0430-ms_wdefender`, 83000–83002).
-- Pasos de montaje: `pasos_montaje.md`.
+- Pasos de montaje (repositorio): `Soporte/Laboratorio/windows/pasos_montaje.md`.

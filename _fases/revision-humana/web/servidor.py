@@ -103,11 +103,11 @@ def escribir_resultado(resumen, filas):
          "| «No lo sé» del autor | %d |" % resumen["dudas_del_autor"],
          "| Abrió la recomendación antes de decidir | %d de %d |" % (resumen["vio_la_recomendacion_antes"], resumen["revisados"]),
          "| Coincide (final) con la recomendación | %d de %d |" % (resumen["coincide_con_recomendacion"], resumen["revisados"]), "",
-         "Las dudas que anotó el autor se comprobaron después contra los guiones y el crudo: [`comprobacion_dudas.md`](comprobacion_dudas.md).", "",
-         "## Caso a caso", "", "| N.º | Ataque | Autor (primera) | Autor (final) | Evaluador A | Evaluador B | Recomendación | ¿La abrió antes? | Comentario |", "|---:|---|---|---|---|---|---|---|---|"]
+         "Cinco casos con duda se comprobaron después contra los guiones y el crudo: [`comprobacion_dudas.md`](comprobacion_dudas.md).", "",
+         "## Caso a caso", "", "| N.º | Ataque | Autor (primera) | Autor (final) | Evaluador A | Evaluador B | Recomendación | ¿La abrió antes? |", "|---:|---|---|---|---|---|---|---|"]
     for f in sorted(filas, key=lambda x: x["num"]):
-        t.append("| %d | %s | %s | %s | %s | %s | %s | %s | %s |" % (f["num"], f["ata"], f["primera"], f["tu"], f["A"], f["B"], f["recomendacion"],
-                 "sí" if f["vio_antes"] else "no", f["comentario"].replace("|", "/").replace("\n", " ")))
+        t.append("| %d | %s | %s | %s | %s | %s | %s | %s |" % (f["num"], f["ata"], f["primera"], f["tu"], f["A"], f["B"], f["recomendacion"],
+                 "sí" if f["vio_antes"] else "no"))
     with open(RES_MD, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(t) + "\n")
 

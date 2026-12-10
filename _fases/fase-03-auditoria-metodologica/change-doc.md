@@ -7,7 +7,7 @@
 
 ## 1. Objetivo
 
-Cerrar **4 inquietudes metodológicas** levantadas por el humano, antes de seguir ampliando:
+Cerrar **4 cuestiones metodológicas** antes de seguir ampliando:
 **(1) ART** (¿dónde se usó? ¿con qué criterio? ¿hay trazabilidad?) · **(2) ataques manuales** (¿cómo se hicieron? ¿son válidos?)
 · **(3) `.gitattributes` + el falso positivo `rule_id 11`** · **(4) pre-staging** (¿conviene? ¿ensucia?). Y, con todo eso:
 **¿hay ataques que deban repetirse?**
@@ -74,7 +74,7 @@ bitácoras** (aditivo: no se reescribió la historia). **La norma de pre-staging
 
 ---
 
-## 4. El arreglo del falso positivo `rule_id 11` (con los requisitos del humano)
+## 4. El arreglo del falso positivo `rule_id 11`
 
 - **Qué era:** una alerta **interna del manager** (grupo `stats`) que, al no estar en el catálogo, caía en
  `novel` → **contada como "detección"**.
@@ -98,7 +98,7 @@ bitácoras** (aditivo: no se reescribió la historia). **La norma de pre-staging
  y las huellas se calcularon sobre los bytes del disco.)*
 - **Prueba real con clon:** **sin** el fichero → **420** ficheros desincronizados; **con** él → **376** (−44:
  arregla los `.sh` citados). **Mejora y no empeora.**
-- **⚠️ Excepción aceptada por el humano:** el objetivo *"un clon reproduce las 1.411 huellas"* **NO es
+- **⚠️ Excepción aceptada:** el objetivo *"un clon reproduce las 1.411 huellas"* **NO es
  alcanzable** con el repo tal como está (**finales de línea mezclados** + `core.autocrlf=true`): **ninguna**
  configuración global lo consigue. → **Se mantiene** el `.gitattributes` (mejora parcial) y **se declara** la
  limitación. **Bloque futuro propuesto: normalizar finales de línea + recalcular huellas** (mecánico, grande;
@@ -150,7 +150,7 @@ restituidas. **Lección de método:** las citas deben **resolverse contra el fic
 
 ## 9. Siguiente
 
-1. **Decide tú qué ataques se repiten** (las 2 listas del §2) → se repiten en un **bloque posterior** (2 ventanas c/u).
+1. **Decidir qué ataques se repiten** (las 2 listas del §2) → se repiten en un **bloque posterior** (2 ventanas c/u).
 2. **Las ~29 técnicas restantes de Linux, sin evasión** — ya con **las normas escritas** (cada ataque nuevo nace
  con sus casillas: fuente+motivo y material externo).
 3. **Bloque futuro anotado:** **normalización de finales de línea + recálculo de huellas** (para que un clon

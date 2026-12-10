@@ -7,7 +7,7 @@
 > La VM Windows **no se enciende a la vez** que `victima-linux` (el host tiene **16 GB**).
 >
 > Este documento **no se ejecuta** en el bloque de diseño; es la **guía** para
-> `fase-02b-construccion`. Cuando algo dependa de la elección **W10/W11** (aún abierta),
+> `fase-02b-construccion`. Cuando algo dependa de la elección **W10/W11** (se usó W10),
 > se marca con **«[según SO]»**.
 
 ---
@@ -18,8 +18,7 @@
 - `vmrun`: `C:\Program Files\VMware\VMware Workstation\vmrun.exe` (`vmrun_config.md`).
 - Red del laboratorio: **VMnet1 = `192.168.65.0/24`** (host-only). El manager está en
   **`192.168.65.128`**; la IP libre para Windows es **`192.168.65.130`**.
-- **Decisión pendiente:** **Windows 10 Pro 22H2 x64** (recomendado) **o Windows 11 Pro
-  25H2**. Ver `estudio_w10_vs_w11.md`. **No empieces la descarga hasta decidirlo.**
+- **Sistema elegido:** **Windows 10 Pro 22H2 x64**. Ver `estudio_w10_vs_w11.md`.
 
 ---
 

@@ -7,7 +7,7 @@ depende_de: _fases/recuento-wazuh/RESULTADO.md · _fases/repetir-windows/autoeva
 
 # Plan: `repetir-windows`
 
-## Decisiones del 1-dic (el usuario delega: «hazlo tú todo»)
+## Decisiones del 1-dic (delegadas en el agente de IA)
 - **Lista a repetir** (validez.md): los 10 de Windows y **ATA049** (Linux, en Wazuh; en Velociraptor Linux solo si el servidor se puede levantar sin tocar su configuracion). ATA063 queda parcial y declarado.
 - **Por que ATA049 se repite y otros parciales no:** su fallo es del laboratorio (receptor equivocado), no de la tecnica. Se repite con el MISMO guion; solo cambia el receptor a `sink_webdav.py` en el puerto 9090.
 - **Orden:** primero los 3 testigos (ATA070, 061, 069) en Windows; si reproducen el 20-nov, los 10. Despues ATA049 en Linux.
@@ -29,8 +29,8 @@ Tener la medida de Windows **completa y válida**, y que **ningún ataque, de ni
 | # | Decisión | Por qué |
 |---|---|---|
 | 1 | **Primero el control de validez, sin máquinas, a los 109 casos de los dos sistemas** con las salidas ya guardadas | No repetir 10 y descubrir después que fallaba otro. Mismo control en Linux y Windows |
-| 2 | El criterio de «el ataque funcionó» se escribe **por caso** a partir **solo del código del guion**: dos evaluadores que no ven salidas ni resultados dicen qué debe aparecer en su salida. Tres resultados: **válido**, **parcial** (la técnica se ejecutó pero no logró todo; se declara) y **no ejecutado** | Fijado antes de mirar. *(Yo ya he leído salidas: por eso no escribo los criterios.)* |
-| 3 | Se repiten **todos** los «no ejecutado» (al menos los 10). Los «parcial» se declaran, no se repiten, salvo que la causa sea del laboratorio (como el envío rechazado de ATA049): esos se **listan y se decide contigo** | No elegir según convenga |
+| 2 | El criterio de «el ataque funcionó» se escribe **por caso** a partir **solo del código del guion**: dos evaluadores que no ven salidas ni resultados dicen qué debe aparecer en su salida. Tres resultados: **válido**, **parcial** (la técnica se ejecutó pero no logró todo; se declara) y **no ejecutado** | Fijado antes de mirar. *(Quien dirige el bloque ya había leído salidas: por eso no escribe los criterios.)* |
+| 3 | Se repiten **todos** los «no ejecutado» (al menos los 10). Los «parcial» se declaran, no se repiten, salvo que la causa sea del laboratorio (como el envío rechazado de ATA049): esos se **listan y se deciden aparte** | No elegir según convenga |
 | 4 | Copia del material **antes de cada ataque** y solo el de ese caso; se vuelve a la foto limpia después | Igual que la v1 de Windows y que la preparación de Linux. La foto no se modifica |
 | 5 | Todo lo demás **idéntico** al 20-nov: foto `lab-listo-windows-ataques-gui`, mismo lanzador, 2 repeticiones, mismo cierre con vigilancia de ficheros forzada, todos los eventos guardados | Comparabilidad con los otros 44 |
 | 6 | **3 casos testigo** ya válidos se repiten en la misma sesión, elegidos ahora: **ATA070** (se detecta por un programa), **ATA061** (por el texto del guion), **ATA069** (no se detecta) | Demuestra que la sesión nueva reproduce la del 20-nov. Si un testigo cambia, **se para** y se averigua por qué |
@@ -48,7 +48,7 @@ Reglas del servidor de Wazuh (contra la copia guardada el 20-nov) · versión y 
 | 0 | Marca en git y foto de huellas (repositorio y crudo) | Anotado |
 | 1 | Criterios de validez por caso (instrucción escrita y subida antes) | Los dos evaluadores responden los 118 guiones; discrepancias: gana el más exigente |
 | 2 | Aplicarlos a las ejecuciones guardadas (Linux y Windows) | Lista de válidos, parciales y no ejecutados, con su prueba |
-| 3 | **Parada: enseñarte la lista** de lo que hay que repetir | Tu visto bueno |
+| 3 | **Parada: revisar la lista** de lo que hay que repetir | Aprobación |
 | 4 | Programa de copia de material y control en el lanzador; pruebas sin máquinas | Pruebas en verde |
 | 5 | Encender; comprobaciones de «misma máquina» | Todas iguales |
 | 6 | Piloto: 1 testigo + 1 caso a repetir, sin que cuente | Ejecuta, cumple su criterio y el testigo coincide |
@@ -62,7 +62,7 @@ Reglas del servidor de Wazuh (contra la copia guardada el 20-nov) · versión y 
 3. Dos repeticiones coincidentes en cada caso repetido; si no, «review».
 4. Completitud del crudo (eventos y alertas) con huellas y copia en el segundo disco.
 5. Invariantes del recuento y segunda implementación sobre los casos nuevos.
-6. Una **muestra de juicios para que la revises tú** (unos 30, en lenguaje llano). Recomendado; no bloquea.
+6. Una **muestra de juicios para revisión humana** (unos 30, en lenguaje llano). Recomendado; no bloquea.
 7. Nada anterior modificado.
 
 ## Qué hace falta

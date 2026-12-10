@@ -116,7 +116,7 @@ curl -k -L -o /dev/null -s -w '%{http_code}\n' https://192.168.65.128/ # -> 200
 > `wazuh-execd` queda **`inactive`** tras la instalación, **pero vuelve a arrancar** al reiniciar el
 > `wazuh-manager` (o la VM) — y es **inerte** mientras no exista ningún `<active-response>`. El paso
 > explícito de **modo detección-only** (R-06) se formaliza y verifica en la tarea **2.6 (T-07)**
-> (ver `deteccion_only.md` §1.2 y `rulesets_diseno.md` §5.1).
+> (ver en el repositorio `Soporte/Wazuh/Configuracion/deteccion_only.md` §1.2 y `rulesets_diseno.md` §5.1).
 
 ---
 
@@ -170,7 +170,7 @@ deb  [signed-by=/usr/share/keyrings/wazuh.gpg] https://packages.wazuh.com/4.x/ap
 
 **Nota:** `unattended-upgrades` está `enabled` en el sistema. El plan (`_fases/fase-02/plan.md` §7) contempla
 deshabilitarlo como mitigación de reproducibilidad; **no** se ha tocado en esta tarea
-(pendiente de decisión del orquestador).
+(con el NAT desconectado la máquina no tiene internet y no puede actualizarse).
 
 ---
 

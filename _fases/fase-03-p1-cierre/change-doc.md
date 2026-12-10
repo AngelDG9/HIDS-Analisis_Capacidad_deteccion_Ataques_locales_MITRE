@@ -8,7 +8,7 @@
 ## 1. Objetivo
 
 **Cerrar la prioridad alta (P1) en Linux**: inventariar **todas** las técnicas P1 que citan Linux,
-**medir las factibles** y **declarar con motivo** las que no lo son. Criterio del humano:
+**medir las factibles** y **declarar con motivo** las que no lo son. Criterio:
 **factible = se puede en el laboratorio sin internet** (con pre-staging si hace falta); **no factible =
 necesita nube/API real/otra plataforma**. **Una técnica distinta = una fila distinta**, aunque el mecanismo se parezca.
 
@@ -62,7 +62,7 @@ necesita nube/API real/otra plataforma**. **Una técnica distinta = una fila dis
 | `no_factible` (con motivo: otra plataforma / exploit necesario) | 8 |
 | **Total** | **72** ✔ |
 
-### Dos comprobaciones automáticas (lo que pediste)
+### Dos comprobaciones automáticas
 
 - **C1 — Cuadre:** las 72 filas y los subtotales por categoría → **coherentes**.
 - **C2 — Test padre/hijo:** falla si una **madre** figura `cubierta` **teniendo una forma factible sin medir**;
@@ -82,7 +82,7 @@ necesita nube/API real/otra plataforma**. **Una técnica distinta = una fila dis
  revisiones y objetos → **0**).
 - **Saneados** (línea eliminada) · huellas actualizadas **con evento `correccion`** · **la herramienta de captura
  se corrigió** (autenticación previa + `sudo -n`) · **0 apariciones** en el repo y en `%TEMP%`.
-- **Recomendación al humano: rotar la contraseña del laboratorio** (por precaución).
+- **Recomendación: rotar la contraseña del laboratorio** (por precaución).
 
 ---
 

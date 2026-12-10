@@ -22,5 +22,5 @@
 - Ocho guiones no prueban su efecto en su salida (026, 042, 048 en Linux; 075, 077, 085, 086, 088 en Windows): se comprobaron con el **registro del receptor** (bytes y huellas coinciden) o con las cifras de su propia evidencia.
 
 ## Límites
-- Los dos evaluadores son la misma IA; la revisión a mano la hago yo, que ya había leído salidas. No afecta a detecciones (solo decide qué se repite).
+- Los dos evaluadores son la misma IA; la revisión a mano la hizo el asistente de IA, que ya había leído salidas. No afecta a detecciones (solo decide qué se repite).
 - «Válido» significa que el guion escribió el efecto que se esperaba de su código o que lo prueba un receptor; no es una prueba independiente del sistema atacado.

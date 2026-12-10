@@ -26,7 +26,7 @@ gate: **APROBADO (2026-10-02)**: **ISO virgen** (descartada la plantilla del pro
 > `VMnet1` (`Soporte/Laboratorio/README.md:26`); NAT desconectado (`state.md:67`).
 >
 > **Relación con la v1 de este plan.** La v1 recomendaba **importar la plantilla del profesor**
-> (`Windows10-DIT-MV.7z`). El humano ha decidido lo contrario (ver D2). Esta v2 **sustituye** a la
+> (`Windows10-DIT-MV.7z`). Se ha decidido lo contrario (ver D2). Esta v2 **sustituye** a la
 > v1 y deja constancia del descarte y de su motivo.
 
 ---
@@ -116,7 +116,7 @@ La convención **"un dueño por cosa, sin duplicar"** ya está fijada y **aplica
 
 ### D1 — Estructura de fases: `fase-02b` (laboratorio Windows) y `fase-03b` (ataques Windows)
 
-**Decidido (propuesta del humano).** Se adoptan las fases **`fase-02b`** y **`fase-03b`**; cada
+**Decidido.** Se adoptan las fases **`fase-02b`** y **`fase-03b`**; cada
 bloque se archiva como `_fases/fase-02b-<nombre>/` / `_fases/fase-03b-<nombre>/`. **Este bloque =
 `fase-02b-diseno`**.
 
@@ -150,7 +150,7 @@ bloque se archiva como `_fases/fase-02b-<nombre>/` / `_fases/fase-03b-<nombre>/`
 
 ### D2 — Sistema operativo: **ISO virgen** (no plantilla) y elección W10/W11
 
-**Decidido por el humano: ISO VIRGEN.**
+**Decidido: ISO VIRGEN.**
 
 - **Motivo (rigor metodológico):** una VM con software preinstalado variado (plantilla del profesor
   `Windows10-DIT-MV.7z`, `http://ait08.us.es/MVs/Alumnos/`, `context.md:150`) **ensucia la línea
@@ -164,12 +164,11 @@ bloque se archiva como `_fases/fase-02b-<nombre>/` / `_fases/fase-03b-<nombre>/`
   laboratorio Linux (SO limpio + snapshot `base-limpia`).
 
 **⏳ Abierto: Windows 10 vs Windows 11 → se decide con el estudio T-W1 (§3).**
-Resumen del estado asumido por el humano: **W10 EOL → limitación a declarar**; la decisión final la
-toma el humano. Recomendación preliminar en §3.4.
+Estado asumido: **W10 EOL → limitación a declarar**. Recomendación preliminar en §3.4.
 
 ### D3 — Windows Defender: **DESACTIVAR** (control ambiental declarado)
 
-**Decidido por el humano: Defender OFF** (Tamper Protection → protección en tiempo real →
+**Decidido: Defender OFF** (Tamper Protection → protección en tiempo real →
 nube/comportamiento). Motivo: **bloquearía/aislaría** los ataques (falso "no detectado" por Wazuh)
 y las **113 reglas** de `0600-win-wdefender` (RS1) **inflarían "detecciones"** midiendo al antivirus,
 no al HIDS.
@@ -188,7 +187,7 @@ con:
 
 ### D4 — Telemetría de Windows (sustituto de `auditd`)
 
-**Decidido por el humano:** **Sysmon (config curada) + Registro de Seguridad (4688) + PowerShell
+**Decidido:** **Sysmon (config curada) + Registro de Seguridad (4688) + PowerShell
 (4104) + FIM (ficheros y claves)**, como equivalente de `auditd`.
 
 | Capa | Aporta | Cómo se recoge | Cobertura en el corpus |
@@ -222,7 +221,7 @@ con:
 
 ### D6 — Recogida y filtro: **parametrizar por perfil de plataforma** (no bifurcar)
 
-**Decidido por el humano.** No se crea una lógica paralela.
+**Decidido.** No se crea una lógica paralela.
 
 1. **`extraer_alertas.py`** gana un **perfil Windows**: además de `data.audit.*`/`syscheck.path`,
    emite un **esquema normalizado** `data.win.*` (p. ej. `win_image`, `win_parent_image`,
@@ -263,7 +262,7 @@ con:
 > `Soporte/Laboratorio/windows/estudio_w10_vs_w11.md` con **criterios, evidencias y recomendación
 > razonada**. **La decisión final la toma el humano.**
 
-### 3.1 Criterios (los 5 del humano)
+### 3.1 Criterios
 
 | # | Criterio | Qué se mide |
 |---|---|---|
@@ -306,7 +305,7 @@ más fácil de domar**. **Coste:** hay que **declarar la EOL** de Windows 10 (20
 **limitación acotada del laboratorio** (aislado, sin internet, sin datos reales, con las medidas de
 Defender/NAT/documentación ya previstas).
 
-**Alternativa si el tutor exige un SO vigente: Windows 11 Pro 25H2**, asumiendo (i) la **pérdida de
+**Alternativa si se exige un SO vigente: Windows 11 Pro 25H2**, asumiendo (i) la **pérdida de
 tests ART que usan `wmic`** (o su pre-staging como FoD en versiones donde aún exista — no en 26H1),
 (ii) **más ruido de base** y (iii) **Defender/Tamper más duro**. El estudio T-W1 debe **cuantificar
 (i)** con datos del clon antes de decidir.
@@ -402,7 +401,7 @@ T1561.001 · T1561.002 · T1565 · T1565.001 · T1565.002 · T1565.003 · T1567.
 
 ## 5. Diseño de pilotos Windows (2-3 acotados primero)
 
-**Decidido por el humano:** antes de escalar a las 36 híbridas con ART + Windows-only factibles, se
+**Decidido:** antes de escalar a las 36 híbridas con ART + Windows-only factibles, se
 ejecutan **2-3 pilotos acotados** (como en Linux), uno de cada tipo, para **validar la tubería y el
 filtro** en Windows:
 
@@ -572,7 +571,7 @@ las cifras**, no capturas. Método:
 
 1. **¿Qué Windows usamos?** → **ABIERTA**. Primero T-W1 produce el estudio. Recomendación preliminar:
    **Windows 10 Pro 22H2 por ISO virgen** (máxima compatibilidad ART); **alternativa Windows 11 Pro
-   25H2** (vigente, pero pierde tests que usan `wmic` y mete más ruido). **Tú decides.**
+   25H2** (vigente, pero pierde tests que usan `wmic` y mete más ruido).
 2. **¿ISO virgen en vez de la plantilla del profesor?** → **Confirmar**: sí, ISO virgen; la plantilla
    **se descartó** porque ensucia la línea base y rompe la atribuibilidad.
 3. **¿Defender OFF durante las medidas?** → Recomendado **sí**, declarado como control ambiental.
@@ -582,8 +581,8 @@ las cifras**, no capturas. Método:
    filtro con Linux (un solo dueño por documento).
 6. **¿Qué técnicas atacamos y con qué alcance?** → Recomendado: **1 bloque de pilotos con ~5 técnicas** (NO 1 por piloto) que cubra **las tres vías**: **2 con ART Windows** + **2 escritas por nosotros** (sin ART) + **1-2 ya medidas en Linux** (validar la **comparación Linux↔Windows**). Y **después** escalar a las **36 híbridas con ART Windows** + **Windows-only factibles** (T1114.001, T1557.001). Las 12 nube/red → **no factibles**. *(Razón del tamaño: 1 sola técnica no distingue si falla **el método** o **esa técnica**; con 5 quedan validadas las tres vías y **sigue siendo un piloto** — en Linux fueron 3).*
 
-> **Actualización (2026-10-02, decisión del humano):** el **piloto = ~5 técnicas** (2 ART + 2 propias + 1-2 de comparación), **no 2-3 pilotos de 1 técnica**. La decisión previa de "2-3 pilotos (W1/W2/W3)" queda **sustituida** por este diseño.
-7. **¿Aceptas los pasos y el material de §6?** → Confirmar la lista y el material a pre-descargar.
+> **Actualización (2026-10-02):** el **piloto = ~5 técnicas** (2 ART + 2 propias + 1-2 de comparación), **no 2-3 pilotos de 1 técnica**. La decisión previa de "2-3 pilotos (W1/W2/W3)" queda **sustituida** por este diseño.
+7. **¿Se aceptan los pasos y el material de §6?** → Confirmar la lista y el material a pre-descargar.
 
 ---
 

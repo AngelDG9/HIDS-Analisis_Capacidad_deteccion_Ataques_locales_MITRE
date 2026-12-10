@@ -3,7 +3,7 @@
 > reutiliza para el plan del bloque siguiente (`legitimo-fix`) — el flujo dice que el plan vive en la
 > raíz mientras el bloque corre — y **L1 nunca llegó a archivarse** (falló antes de cerrar), así que
 > esa era su única copia. Se conserva aquí, junto al diagnóstico del fallo, **sin cambios de
-> contenido**. Si el orquestador conserva una copia original, esta debe sustituirse por ella.
+> contenido**.
 
 ---
 bloque: legitimo-72h
@@ -468,18 +468,18 @@ desactivada** (host y, si aplica, invitado) · snapshot `lab-listo-legit` intact
    "de oficina" de **GHOSTS** (ya montada y probada), mientras **Wazuh** (en su configuración de fábrica)
    registra todo. Al final, recojo: las **alertas**, el **número total de eventos** (el denominador) y
    el **número de acciones** que hizo GHOSTS.
-2. **⚠️ Lo que necesito de ti.** El **PC encendido y sin suspensión 3 días**, y **no tocar la máquina
+2. **⚠️ Requisitos.** El **PC encendido y sin suspensión 3 días**, y **no tocar la máquina
    víctima** en ese tiempo (ni entrar por remoto ni abrir su ventana). Si el PC se apaga/se suspende o
-   entro en la víctima, la ventana **no vale** y **se repite entera**.
-3. **Cuándo.** La **fecha la eliges tú** (propongo una plantilla: 3 días completos, de `00:00` a `00:00` UTC).
+   se entra en la víctima, la ventana **no vale** y **se repite entera**.
+3. **Cuándo.** La **fecha la elige el humano** (se propone una plantilla: 3 días completos, de `00:00` a `00:00` UTC).
 4. **Arranque/parada automáticos.** Se enciende/apaga solo con **tareas programadas** (como en el baseline):
-   tú no tienes que hacer nada durante los 3 días.
+   no requiere intervención durante los 3 días.
 5. **Conteo de eventos (`M`).** Para el % de falsas alarmas necesito el **total de eventos**; activo el
    contador de Wazuh **solo** en la ventana y lo **apago** al terminar. **Detalle delicado:** el apagado
    **borra** el fichero del contador, así que **lo copio antes** de apagarlo (ya contemplado).
 6. **Sellado de la bóveda.** Dejo escritas (con huellas) las versiones exactas de GHOSTS y la "internet
-   local". El cambio en el documento congelado lo aplicas tú/el orquestador (ese fichero está protegido).
-7. **¿Todo de acuerdo?** ¿Y si la ventana sale inválida, la repito **entera** (no parcheo)?
+   local". El cambio en el documento congelado lo aplica el humano/orquestador (ese fichero está protegido).
+7. **Si la ventana sale inválida**, se repite **entera** (no se parchea).
 
 ---
 

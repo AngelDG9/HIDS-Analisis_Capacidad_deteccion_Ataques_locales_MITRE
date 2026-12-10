@@ -111,7 +111,7 @@ Cruce de las **13 técnicas** (`ATA_index.csv`) con el índice ART de **Linux** 
 **Conclusión (insumo directo para T-09):** en **Linux quedan cubiertas 7/13**; **6/13 requieren
 script custom** — **T1561 y T1565 no existen en ART** (custom obligatorio) y **T1490, T1491, T1041,
 T1119 solo tienen atómicas de Windows** (custom en Linux, o replantear víctima Windows, decisión
-**pendiente de tutoría**). Afina el riesgo ya previsto en `roadmap.md`.
+**pendiente**). Afina el riesgo ya previsto en `roadmap.md`.
 
 ## 5. Decisión 5 — NAT: **corrección de premisa**
 

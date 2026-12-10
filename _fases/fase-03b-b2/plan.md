@@ -82,7 +82,7 @@ ejecuta_ahora: NADA. Este documento es de diseño; no se arranca ninguna VM ni s
 | 8 | `sin_67027` / `sin_operador` / `catalogo_v2` | regeneradas sobre N=54 |
 | 9 | Comparación Linux↔Windows | **20/22 con pareja** |
 
-### 0.2 Las tres cifras que el humano debe tener claras
+### 0.2 Las tres cifras clave
 
 1. **22 casos, N=54.** No se miden las 75: se cierran las **5 deudas**, se cubren las **capas
    nuevas** y se dejan **21 factibles no medidas** con motivo (padres, hardware sin dispositivo,
@@ -157,7 +157,7 @@ ejecuta_ahora: NADA. Este documento es de diseño; no se arranca ninguna VM ni s
 | Canal: **SSH** + `OPERADOR_WIN` (`60106/60137` por `angel`+tipo 3; `67028` por `angel`; `sshd.exe` `auto_ruido`) + **candado** | `change-doc.md:42-46` |
 | `C0 ≡ C1` (RS2 vacía); bóveda v3; extractor **27 columnas**; snapshots `-ssh` y `-gui` | ídem |
 | Puntos ciegos: Sysmon 3 (nivel 0), Sysmon 23, 7036, 4698/106, FIM registro no realtime | `B1.0_infra.md:100-101` |
-| **Deuda FIM**: B1 clasificó FIM como `artefacto_ataque`; no se midió como detección | `change-doc.md:54`; contexto del humano |
+| **Deuda FIM**: B1 clasificó FIM como `artefacto_ataque`; no se midió como detección | `change-doc.md:54` |
 | **`FPR`/`TNR`/`GM`/`Precisión`/`F1`/`Usabilidad` = n/a** (sin `M`) | `T4_rendimiento_windows.csv` |
 | `review` B1: ATA071 y ATA078 (recuento, no TPR) | `change-doc.md:58-59` |
 
@@ -480,7 +480,7 @@ se declara.
 | B1 cerrado y resultados | `state.md`; `_fases/fase-03b-b1/change-doc.md:21-38` |
 | Canal `OPERADOR_WIN` y candado | `change-doc.md:42-46` |
 | Extractor 27 cols y bóveda v3 | `change-doc.md:48-50` |
-| Deuda FIM | `change-doc.md:54`; contexto del humano |
+| Deuda FIM | `change-doc.md:54` |
 | Puntos ciegos | `Soporte/Laboratorio/windows/ataques/B1.0_infra.md:100-101` |
 | Inventario 89/77/75/13 | `Hojas/inventario_p1_windows.csv` |
 | Corpus Linux 55 | `Hojas/ATA_index.csv` |

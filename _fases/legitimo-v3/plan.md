@@ -12,14 +12,13 @@ depende_de: legitimo-72h-v2 (ABORTADO 2026-10-27, 39 h 53 min, sin analizar) · 
 sustituye_a: la ventana de `legitimo-72h-v2` (no se reutiliza ni se analiza) · `plan.md` v1, v2, **v3 y v4** de este bloque
 ventana: **sin fecha fija** — se fija **al cerrar T4** (ver §3.2): primera ventana **lunes 00:00Z → jueves 00:00Z** disponible
 auditoria: |
-  **v5 = decisión final del humano: la campaña es un trozo de la ventana.** Se **elimina la vista
+  **v5: la campaña es un trozo de la ventana.** Se **elimina la vista
   alternativa** y el **corte por rango**: **un solo `M`** (ventana completa) + **tabla propia de la
   campaña** con sus recuentos por caso. No se implementan cortes por rango; los scripts quedan como
   están **salvo MC-1**. Los hallazgos de la auditoría v4 y su estado final están en §0.2; el veredicto,
   en **§18**.
 gate: |
-  **APROBADO (2026-10-27) — luz verde del humano.** Decisiones cerradas y **no se vuelven a preguntar**:
-  y **no se vuelven a preguntar**: campaña **dentro** con **11 casos no mutantes**, **un solo `M`**
+  **APROBADO (2026-10-27).** Decisiones cerradas: campaña **dentro** con **11 casos no mutantes**, **un solo `M`**
   (ventana completa) + **tabla de campaña aparte**, compromiso de **3 días**, sin 2.º usuario, sin
   actividad **de usuario** nocturna, sin instalar, sin snapshot extra salvo imprescindible. Lo que se
   pide ratificar es solo lo que **no** estaba cerrado: (1) las **5 mejoras** (§1.4) y **H1**; (2) la
@@ -34,7 +33,7 @@ gate: |
 
 | # | Cambio | Motivo |
 |---|---|---|
-| **1** | **Sin fecha fija.** Se elimina `ventana_propuesta` y la alternativa "09/11". La fecha se fija **al cerrar T4**, con una regla escrita (§3.2) y justificación de **lunes→miércoles** | Decisión del humano: *"la fecha ya veremos… cuando tengamos lo otro lo hacemos y punto"* |
+| **1** | **Sin fecha fija.** Se elimina `ventana_propuesta` y la alternativa "09/11". La fecha se fija **al cerrar T4**, con una regla escrita (§3.2) y justificación de **lunes→miércoles** | La fecha se fija cuando el resto esté listo |
 | **2** | **Fuera la pregunta del compromiso de 3 días** (sustituida por una nota) | Ya dado el 2026-10-27 |
 | **3** | **Se elimina M5 (segundo usuario)** | 20 acciones ≈ **0,0008 % de `M`**; **redundante con un caso de `sudo`**; dependencia de `sudo` que, según el corpus, **probablemente no existe** |
 | **4** | **Se elimina M6 (actividad nocturna *de usuario*)** | Una máquina de oficina **sin usuario por la noche es lo realista**; 12 acciones ≈ 0,0005 % de `M` y añade riesgo sobre V2. *Matiz v4:* el **keepalive** sí ejecuta `date`/`curl` de noche (≈290 `execve`/día): es **instrumentación declarada**, no actividad de usuario (§17.15) |
@@ -45,10 +44,10 @@ gate: |
 | **9** | **Corrección C-2**: **no se asume `sudo`** en ningún sitio; verificación en E0 y variantes sin `sudo` | `ATA024` usó `sudo -S` **con contraseña por stdin** ⇒ `sudo -n` probablemente falla |
 | **10** | **Corrección C-3**: **V2 congelada antes de `t0`** con la tabla de bloques (`sha256` de `bloques.env`) | Trazabilidad de la validez |
 | **11** | **H1 ampliada**: gracia de borde + **primer chequeo** + **`cleanup` sin SSH a VM apagada** + rotación post-hoc declarada | Lecciones de v2 que v1 solo cubría a medias |
-| **12** | Nueva **§1.9 prueba adversarial**: qué rechazo de la lista, **2 mejoras nuevas** y **3 hallazgos** (uno de ellos quita trabajo) + **§1.10 trabajo futuro** | Encargo del humano |
-| **13** | **Campaña rehecha de cero contra el corpus y contra el validador** (§5.2): **3 casos fuera**, **1 sin `\|`**, **2 nuevos**; esperado **por umbral**; ventana de atribución corregida; **conjunto** receta v2 + campaña **25/50 binarios** y **23/55 ATA** (la campaña aporta **2 binarios y 4 ATA marginales**) | Encargo del humano (2026-10-27): *"que no se fíe de nada de mis palabras"*. La lista v2 se había construido **por analogía**, no con evidencia |
+| **12** | Nueva **§1.9 prueba adversarial**: qué se rechaza de la lista, **2 mejoras nuevas** y **3 hallazgos** (uno de ellos quita trabajo) + **§1.10 trabajo futuro** | Revisión adversarial |
+| **13** | **Campaña rehecha de cero contra el corpus y contra el validador** (§5.2): **3 casos fuera**, **1 sin `\|`**, **2 nuevos**; esperado **por umbral**; ventana de atribución corregida; **conjunto** receta v2 + campaña **25/50 binarios** y **23/55 ATA** (la campaña aporta **2 binarios y 4 ATA marginales**) | Revisión (2026-10-27): la lista v2 se había construido **por analogía**, no con evidencia |
 | **14** | **v4: auditoría final + cierre de las horas.** La campaña baja a **11 casos no mutantes** (se retira **C-04**, la única que escribía en `crontab`); se separa la **validez de la ventana** (V1–V8) de la **validez de la campaña**; se corrigen los umbrales de `doing_age` para huecos de 22 min; y se elige la hora de la campaña (§3.1.1) | Decisión humana + auditoría de coherencia (§0.2). Sin estos arreglos, V9 y §9.3 podían **invalidar la ventana por un fallo de la campaña**, contra la regla acordada |
-| **15** | **v5: una sola cifra.** Un solo `M` (ventana completa) + **tabla propia de la campaña** con sus recuentos. **No** se fabrica una segunda cifra; **no** se implementan cortes por rango; los scripts quedan **como están, salvo MC-1** | Decisión humana 2026-10-27: *"la campaña es un trozo de la ventana"*. Publicar dos denominadores era artificial y añadía código no necesario |
+| **15** | **v5: una sola cifra.** Un solo `M` (ventana completa) + **tabla propia de la campaña** con sus recuentos. **No** se fabrica una segunda cifra; **no** se implementan cortes por rango; los scripts quedan **como están, salvo MC-1** | Decisión 2026-10-27: la campaña es un trozo de la ventana. Publicar dos denominadores era artificial y añadía código no necesario |
 
 ## 0.2 Auditoría de coherencia de la v3 (hallazgos y correcciones)
 
@@ -60,7 +59,7 @@ gate: |
 | **A-1** | **ALTA** | **12 casos con C-04** (escritura en `crontab`) frente a la decisión vigente: **11 casos no mutantes**. La v3 repetía "12" en 30+ sitios (título, §1.4, §2.1, §5.2, §6, §9, §12, §14, §15, §17) | **11 casos**, C-04 **retirada** y todas las cifras recalculadas (§2.1, §5.2, §6, §9, §12, §14, §15, §17) |
 | **A-2** | **ALTA** | **V9 + §9.3.9 violaban la no-invalidación**: "≥3 casos de campaña sin ejecutar" invalidaba la **ventana**. Un fallo de la campaña podía tirar 72 h de captura | **V1–V8 son la ventana**; **V9 sale a §9.4** ("validez de la campaña"). Un fallo de campaña **solo la descarta a ella** (§9.4, §18) |
 | **A-3** | **ALTA** | **`doing_age` incompatible con huecos de 22 min**: el `watch` marca **AVISO a >15 min** (`legitimo_host_control.ps1:466-467`) y la v3 mantenía "umbrales sin cambios" (§7.3). Con huecos de 22 min habría **AVISO por diseño** | **AVISO > 25 min · ALARMA > 35 min**; `STALE=30` del keepalive **no se toca** (22 + caché 5 = 27 < 30) (§5.1, §7.3, §12 CA-02/CA-11) |
-| **A-4** | ALTA (resuelta por decisión) | **El corte por rango exigía modificar `contar_denominador.py`/`exportar_acciones.sh`** y publicar un segundo denominador. La v4 lo había diseñado; **el humano lo elimina en v5** | **No se implementa**: un solo `M` (ventana completa) + **tabla de campaña** con sus propios recuentos (§8, §9.5). Los scripts quedan **como están, salvo MC-1** |
+| **A-4** | ALTA (resuelta por decisión) | **El corte por rango exigía modificar `contar_denominador.py`/`exportar_acciones.sh`** y publicar un segundo denominador. La v4 lo había diseñado; **se elimina en v5** | **No se implementa**: un solo `M` (ventana completa) + **tabla de campaña** con sus propios recuentos (§8, §9.5). Los scripts quedan **como están, salvo MC-1** |
 | **A-5** | ALTA (resuelta por decisión) | **Titular ambiguo**: la v3 no decía si la campaña entraba en el FPR. La v4 inventó una vista alternativa | **Titular = ventana completa** (la métrica congela `M` sobre `[t0,t1]`); la campaña se **reporta aparte** con sus marcas. **No hay vista alternativa ni titular alternativo** (§9.5, §18) |
 | **A-6** | **ALTA** | **V2 vs B6**: si B6 no está en `bloques.env` o las marcas caen fuera, V2 ("0 acciones fuera de bloques") falla por diseño | **B6 es bloque declarado 17:05–17:50Z** en `bloques.env`; el generador lo escribe y `--check` lo valida (§3.1.1, §5.1, §5.2.6, §9.1 V2) |
 | **A-7** | MEDIA | **§1.7 confundía `M` con acciones**: "+3-4 % de `M`" con 150 acciones/día. 450 acciones × ~2-11 eventos ≈ **0,1 %** de `M`, no 3-4 % | "+3-4 % de **acciones**; efecto en `M` ≈ **+0,1 %** (estimado; el real se sella)" (§1.7) |
@@ -90,7 +89,7 @@ gate: |
 
 **Parte I — ESTUDIO EN FRÍO**
 0. [Resumen ejecutivo](#0-resumen-ejecutivo) · 0.1 [Cambios vs v1](#01-qué-cambia-respecto-de-la-v1-lista-corta) · **0.2 [Auditoría de coherencia](#02-auditoría-de-coherencia-de-la-v3-hallazgos-y-correcciones)**
-1. [El estudio](#1-el-estudio) — 1.1 [qué falta](#11-qué-falta-exactamente-y-cuánto-pesa) · 1.2 [dónde está el realismo](#12-dónde-está-el-realismo-que-importa-y-dónde-no) · 1.3 [opciones A–E](#13-opciones-ae) · 1.4 [tabla de mejoras](#14-tabla-de-mejoras-costebeneficio) · 1.5 [lo que no compensa](#15-lo-que-no-compensa-y-por-qué) · 1.6 [prerrequisitos](#16-prerrequisitos) · 1.7 [efecto en validez/bóveda](#17-efecto-sobre-validez-comparabilidad-y-bóveda) · 1.8 [recomendación](#18-recomendación-y-qué-se-sacrifica) · **1.9 [prueba adversarial](#19-prueba-adversarial-qué-rechazo-y-qué-he-encontrado-por-mi-cuenta)** · 1.10 [trabajo futuro](#110-trabajo-futuro-lo-que-es-bueno-pero-no-cabe)
+1. [El estudio](#1-el-estudio) — 1.1 [qué falta](#11-qué-falta-exactamente-y-cuánto-pesa) · 1.2 [dónde está el realismo](#12-dónde-está-el-realismo-que-importa-y-dónde-no) · 1.3 [opciones A–E](#13-opciones-ae) · 1.4 [tabla de mejoras](#14-tabla-de-mejoras-costebeneficio) · 1.5 [lo que no compensa](#15-lo-que-no-compensa-y-por-qué) · 1.6 [prerrequisitos](#16-prerrequisitos) · 1.7 [efecto en validez/bóveda](#17-efecto-sobre-validez-comparabilidad-y-bóveda) · 1.8 [recomendación](#18-recomendación-y-qué-se-sacrifica) · **1.9 [prueba adversarial](#19-prueba-adversarial-qué-se-rechaza-y-qué-se-ha-encontrado-aparte)** · 1.10 [trabajo futuro](#110-trabajo-futuro-lo-que-es-bueno-pero-no-cabe)
 
 **Parte II — PLAN DE EJECUCIÓN**
 2. [Objetivo y alcance](#2-objetivo-alcance-y-qué-no-entra) · 3. [Ventana y anti-aborto](#3-la-ventana-regla-de-fijación-y-anti-aborto) · **3.1.1 [Horas de la campaña](#311-las-horas-de-la-campaña-opciones-y-decisión)** · 4. [Estado de partida](#4-estado-de-partida-verificado-2026-10-27) · 5. [Trabajo previo T1–T4](#5-trabajo-previo-t1t4-qué-se-construye-y-cómo-se-prueba) · 6. [E0](#6-e0--ensayo-de-armado-obligatorio) · 7. [Ejecución](#7-ejecución-arranque-vigilancia-y-disciplina) · 8. [Extracción](#8-extracción-después-de-t1) · 9. [Validez (V1–V8 + campaña)](#9-validez-v1v8-y-qué-invalida-la-ventana-y-qué-no) · 10. [B10 v5](#10-sellado-b10-v5-y-versiones) · 11. [Riesgos](#11-riesgos-y-mitigaciones) · 12. [CA](#12-criterios-de-aceptación-verificables) · 13. [Cómo se verifica](#13-cómo-se-verifica-tester) · 14. [Gate](#14-gate-humano-lenguaje-sencillo) · 15. [Ficheros](#15-ficheros-que-se-tocarán) · 16. [Trazabilidad](#16-trazabilidad) · 17. [Lo que no cuadra](#17-lo-que-no-cuadra-y-decisiones-abiertas) · **18. [Veredicto](#18-veredicto-es-metodológicamente-sólido-hacer-la-campaña-dentro)**
@@ -124,8 +123,8 @@ las 39 h 53 min **sin analizar**). `T3/T4/T5` están vacías y detrás de ellas 
 5. **Lo caro es caro por instalar**: navegador (DT-B0 falló: 12 librerías + 3,4 GB < 4 GB), LibreOffice,
    GUI exigen **ampliar volumen + `.deb` offline** y comerse el margen de `G-2`. **No compensan.**
 6. **La campaña** (11 casos benignos pre-registrados, **no mutantes**, **sin `sudo`**, dentro de la
-   ventana y **reportada aparte** con su tabla) es lo más barato y lo que da una tabla que el profesor
-   reconoce de un vistazo. *La 12.ª (C-04, escritura en `crontab`) se retira por decisión humana: pierde
+   ventana y **reportada aparte** con su tabla) es lo más barato y lo que da una tabla
+   fácil de leer. *La 12.ª (C-04, escritura en `crontab`) se retira por decisión humana: pierde
    `2832` L5 y se declara.*
 
 **Recomendación: opción D acotada con 5 mejoras** — `cwd` realista, ritmo irregular determinista,
@@ -282,15 +281,15 @@ contaminar V4; (5) **`M1b`/`L2`/`A1`** esperan; `B1`/`V0-V1` no arrancan hasta c
 
 ---
 
-### 1.9 Prueba adversarial: qué rechazo y qué he encontrado por mi cuenta
+### 1.9 Prueba adversarial: qué se rechaza y qué se ha encontrado aparte
 
-#### 1.9.1 Qué rechazo de la lista que me diste (y con qué número)
+#### 1.9.1 Qué se rechaza de la lista de ideas (y con qué número)
 
-| Idea de tu lista | Veredicto | Motivo con número/evidencia |
+| Idea de la lista | Veredicto | Motivo con número/evidencia |
 |---|---|---|
 | **Errores humanos** | **ENTRA** | Aporta una familia de eventos que hoy **no existe** (0/333 comandos fallidos) |
 | **Ritmo irregular fijo** | **ENTRA** | Hoy los huecos son **uniformes** (45-50 s intra, inter calculado); patrón "cada 11 min" en B3 |
-| **Más herramientas (PDF/imagen/hoja de cálculo por consola)** | **ENTRA, redefinida** | Mi versión no era una lista intuida: se deriva de los **50 binarios** del corpus; hoy se cubren **11** |
+| **Más herramientas (PDF/imagen/hoja de cálculo por consola)** | **ENTRA, redefinida** | No es una lista intuida: se deriva de los **50 binarios** del corpus; hoy se cubren **11** |
 | **Ofimática headless (LibreOffice)** | **NO** | 400-700 MB + decenas de `.deb` sin NAT + `G-2` (el navegador ya dejó **3,4 GB < 4 GB**) |
 | **GUI ligera (XFCE/`xdotool`)** | **NO** | Paquetes + X + disco; una GUI falsa en un servidor **no es más realista** y añade ruido ajeno a los ataques |
 | **Actividad nocturna** | **NO (cambio de criterio)** | Una máquina de oficina **sin usuario por la noche es lo realista**; 12 acciones = **0,0005 %** de `M` y obliga a reescribir V2 y el `watch` |
@@ -385,8 +384,8 @@ Consecuencias:
 
 #### 1.9.5 ¿Por qué no hay una tercera mejora? (lo que evalué y descarté)
 
-Aquí es donde reconocería el sesgo si lo hubiera: **no encontré una tercera mejora que pase el filtro
-de coste**. Lo que sí encontré son **dos mejoras** (1.9.2 y 1.9.3) y **tres hallazgos** que **ahorran**
+**No se encontró una tercera mejora que pase el filtro
+de coste**. Sí se encontraron **dos mejoras** (1.9.2 y 1.9.3) y **tres hallazgos** que **ahorran**
 trabajo (1.9.4 y los dos de la tabla de abajo). Candidatas evaluadas y **descartadas con motivo**:
 
 | Candidata (fuente) | Qué aportaría | Por qué **no** |
@@ -404,7 +403,7 @@ trabajo (1.9.4 y los dos de la tabla de abajo). Candidatas evaluadas y **descart
 > **Conclusión honesta:** las mejoras que quedan por hacer son **caras** (instalar) o **no medibles**
 > (handlers que no generan telemetría). Por eso el bloque se queda en **5**.
 
-#### 1.9.6 Lo que he mirado y **no** aporta (para que conste)
+#### 1.9.6 Fuentes revisadas que **no** aportan
 
 | Fuente leída | Qué ofrece | Por qué no entra |
 |---|---|---|
@@ -1145,8 +1144,8 @@ de v2 y entra aquí.
 
 | # | Riesgo | Impacto | Mitigación |
 |---|---|---|---|
-| **R1** | **Tercer aborto** por "no me parece realista" | 3 días perdidos | **§3.4** + criterio fijado antes |
-| **R2** | T1-T3 se eternizan (sin fecha, se diluye) | Se pierde el año | **Tope de trabajo por tanda** (§5) + corte: si en 3 sesiones no cierra T1, se recorta a **`cwd` + campaña** (las 2 de mayor valor) |
+| **R1** | **Tercer aborto** por juicio de realismo | 3 días perdidos | **§3.4** + criterio fijado antes |
+| **R2** | T1-T3 se eternizan (sin fecha, se diluye) | La ventana no llega a ejecutarse | **Tope de trabajo por tanda** (§5) + corte: si en 3 sesiones no cierra T1, se recorta a **`cwd` + campaña** (las 2 de mayor valor) |
 | **R3** | **`cwd`** rompe rutas de `app.log`/`config` | Ventana sin logs | **E0-4** lo detecta en 2 min; **plan B**: prefijo `cd` |
 | **R4** | `jitter` rompe el keepalive (`STALE=30`) o la señal 1 | Recuperación espuria / AVISO falso | Hueco **≤ 22 min** + **AVISO 25 / ALARMA 35** (§7.3) + prueba del peor caso |
 | **R5** | Un comando con `exit≠0` **corta** la ráfaga | Bloque sin acciones ⇒ V2 | **E0-6** |
@@ -1228,13 +1227,13 @@ de v2 y entra aquí.
 
 ## 14. Gate humano (lenguaje sencillo)
 
-> **Qué te pido.** Dejar el ordenador encendido **tres días** (cuando todo esté listo: un lunes, martes
+> **Qué se pide.** Dejar el ordenador encendido **tres días** (cuando todo esté listo: un lunes, martes
 > y miércoles) mientras un programa hace **una jornada de oficina creíble** —con prisa, algún error y
 > reintento, los mismos programas que usan los ataques y desde una carpeta normal— y, al final de cada
 > día, **once acciones que parecen peligrosas pero no lo son**. Después contamos cuántas veces se
-> equivoca Wazuh. **El compromiso de los 3 días ya está dado (27/10): no se vuelve a preguntar.**
+> equivoca Wazuh. **Compromiso de los 3 días confirmado el 27/10.**
 
-**Decisiones ya cerradas (no se preguntan):** campaña **DENTRO** de la ventana; **11 casos no
+**Decisiones ya cerradas:** campaña **DENTRO** de la ventana; **11 casos no
 mutantes** (C-04 retirada: nada de `crontab`); sin segundo usuario; sin actividad **de usuario**
 nocturna; sin instalar; **sin snapshot nuevo** (se despliega sobre `lab-listo-legit-v3`, y solo si el
 deploy falla dos veces se pediría un snapshot); **3 días**.
@@ -1253,19 +1252,19 @@ deploy falla dos veces se pediría un snapshot); **3 días**.
 1. **Qué se va a hacer.** Construir y probar la receta v2 y la campaña; **desplegar** el cambio de
    `cwd`/receta/campaña sobre `lab-listo-legit-v3` (sin snapshot nuevo); ensayar el armado; correr 72 h
    automáticas y copiar los datos **antes** de apagar la instrumentación.
-2. **Qué necesito que firmes (solo lo que no estaba cerrado):**
-   - **Q1. ¿Apruebas las 5 mejoras?** `cwd` realista, ritmo irregular **fijo**, errores con reintento,
+2. **Pendiente de firma (solo lo que no estaba cerrado):**
+   - **Q1. ¿Se aprueban las 5 mejoras?** `cwd` realista, ritmo irregular **fijo**, errores con reintento,
      **herramientas elegidas por el corpus** (de 11 a **23/50 en la receta**; **25/50** con la campaña) y
      **campaña de 11 casos**. **No se instala nada y no se amplía el disco.**
-   - **Q2. ¿Apruebas la cláusula anti-aborto?** Solo se para por un fallo **objetivo**, no porque los
+   - **Q2. ¿Se aprueba la cláusula anti-aborto?** Solo se para por un fallo **objetivo**, no porque los
      datos "podrían ser más realistas".
-   - **Q3. ¿Apruebas que la fecha se fije al cerrar T4** por la regla "primer lunes→miércoles con ≥ 48 h
+   - **Q3. ¿Se aprueba que la fecha se fije al cerrar T4** por la regla "primer lunes→miércoles con ≥ 48 h
      de margen", y que **E0** se repita si tiene más de **7 días**?
-   - **Q4. ¿Apruebas `boveda_version` → 2** en un solo paso (bóveda + huella + módulo) y el micro-cambio
+   - **Q4. ¿Se aprueba `boveda_version` → 2** en un solo paso (bóveda + huella + módulo) y el micro-cambio
      **MC-1** de 1 línea?
-   - **Q5. ¿Apruebas que los datos se publiquen en `Dataset/` solo si la ventana es VÁLIDA?**
-   - **Q6. ¿Apruebas que el plan se guarde en git al aprobarse?**
-3. **Qué NO vas a ver.** No habrá análisis ni FPR todavía. **No se analiza el piloto de 39 h.**
+   - **Q5. ¿Se aprueba que los datos se publiquen en `Dataset/` solo si la ventana es VÁLIDA?**
+   - **Q6. ¿Se aprueba que el plan se guarde en git al aprobarse?**
+3. **Qué queda fuera.** No habrá análisis ni FPR todavía. **No se analiza el piloto de 39 h.**
 4. **Qué puede salir mal.** (a) Que las tandas se dilaten: si T1 no cierra en 3 sesiones, se recorta a
    **`cwd` + campaña**; (b) que el `cwd` rompa un log: **E0 lo ve en 2 minutos** y hay plan B; (c) que
    el deploy no sea idempotente: **E0-3** lo detecta y, si falla dos veces, se pide snapshot v3; (d) que
@@ -1343,14 +1342,14 @@ deploy falla dos veces se pediría un snapshot); **3 días**.
 
 ## 17. Lo que no cuadra y decisiones abiertas
 
-1. **El riesgo real es el bucle de perfeccionismo** (2 ventanas, 0 datos). §3.4 lo mitiga, pero necesita
-   tu respaldo explícito (**Q2** del gate). Sin él, este plan repite el patrón.
+1. **El riesgo principal es repetir ventanas sin llegar a tener datos** (2 ventanas, 0 datos). §3.4 lo mitiga,
+   pero requiere aprobación explícita (**Q2** del gate).
 2. **Sin fecha, el riesgo cambia de sitio**: ya no es "llegar tarde a `t0`", es **"no llegar nunca"**. Por
    eso hay tope por tanda y un recorte mínimo (`cwd` + campaña) que **solo** necesita ~1 día y ya produce
    el 80 % del valor.
 3. **`sudo`**: si dentro de unos meses el humano decide que la víctima tenga `sudo` sin contraseña, se
    abre la capa administrativa (y el 2.º usuario vuelve a tener sentido). Hoy **no** está y el corpus lo
-   demuestra. No lo doy por bueno ni por malo: lo **declaro**.
+   demuestra. Se **declara**.
 4. **T5 en `N ≥ 7` nacerá vacía *por actividad del usuario*** (la única regla de nivel 7, `550`, exige
    tocar `/etc`). Es una consecuencia del **usuario no root**, no un fallo: hay que decirlo así en la
    memoria, no disimularlo.
@@ -1365,7 +1364,7 @@ deploy falla dos veces se pediría un snapshot); **3 días**.
    modificables: es sencillo excepcionar esos falsos positivos»*. Sus 0 hits se apoyan en que **él
    escribe las detecciones**; aquí la regla es **de fábrica** y la bóveda está congelada ⇒ «se compara
    el método» **no** es del todo cierto: el método **no es transferible** sin tocar el ruleset.
-6. **No hay sesión interactiva** y no se puede crear sin contaminar V4. **Retiré el 2.º usuario**, así que
+6. **No hay sesión interactiva** y no se puede crear sin contaminar V4. **Se retiró el 2.º usuario**, así que
    la capa PAM/`auth.log` del legítimo queda **sin cubrir**. Es la limitación más importante que deja este
    bloque; conviene mencionarla en la memoria (ningún caso de la campaña toca PAM: todos corren como
    `angel` sin login interactivo).
@@ -1373,20 +1372,20 @@ deploy falla dos veces se pediría un snapshot); **3 días**.
    al cerrar v4.
 8. **El `cwd` es un cambio del laboratorio**, pero **no exige snapshot nuevo**: exige **E0** y un
    **deploy idempotente** sobre `lab-listo-legit-v2` (§5.3). Si el deploy no fuera idempotente tras dos
-   intentos, **entonces** se justificaría un snapshot v3 (con OK humano). Si el humano prefiere "no
-   tocar nada más", el precio es que el 100 % del dataset legítimo llevará `cwd=ghosts-client`; **no lo
-   recomiendo**.
+   intentos, **entonces** se justificaría un snapshot v3 (con OK humano). La alternativa de no
+   tocar nada más tiene como precio que el 100 % del dataset legítimo lleve `cwd=ghosts-client`; **se
+   desaconseja**.
 9. **`MAPA_DIAS` deja de estar hardcodeado** (v2 lo tenía fijo a 26-28/10): pasa a parámetro, porque sin
    fecha fija ese hardcode es una bomba de relojería.
 10. **La campaña es una decisión de diseño**: **B6 17:05-17:50Z** (18:05-18:50 local), inicio con
     **jitter fijo** (17:06 / 17:17 / 17:11). Plausible, pero **elegido**, no observado. Se declara
     (§3.1.1).
-11. **Pruebas que quería poner y no puedo** (y por qué):
+11. **Pruebas deseables que no entran** (y por qué):
     - **`passwd` cambiando la contraseña propia**: es **la única acción benigna** que, sin `sudo`, escribe
       en `/etc` y dispara **`550` (L7)** — el hueco de T5 a `N ≥ 7`. **No entra** porque (a) cambia la
       **credencial que usa la automatización** (`TFG_GUEST_PW`), (b) exige TTY y la contraseña actual, y
       (c) si falla a medias deja la VM inaccesible. Se podría hacer **fuera de ventana sobre un revert
-      desechable** (coste ~30-40 min) y **no** lo propongo sin tu OK explícito. *Consecuencia honesta:
+      desechable** (coste ~30-40 min) y **no** se propone sin aprobación explícita. *Consecuencia honesta:
       T5 a `N ≥ 7` sigue sin evidencia propia; queda declarado como límite del usuario no root.*
     - **`dd`** (26 detecciones, 5 ATA, incluido T1485): no es actividad de oficina; el único uso legítimo
       (`dd` de un fichero para copiarlo) es artificial y se confunde con "hacer el ataque más fino".
@@ -1403,8 +1402,7 @@ deploy falla dos veces se pediría un snapshot); **3 días**.
     y para medir qué reglas **por encima de L3** se encienden con actividad benigna. **Esperado:
     ninguna** (la única que se medía, `2832` L5, se pierde con C-04; §1.9.4).
 13. **El denominador del corpus estaba mal contado** (49 vs **50**): no cambia ninguna conclusión, pero
-    **CA-04** y el sello B10 deben usar **50** (o **47** si se excluyen los 3 binarios de ataque). Es el
-    tipo de dato que, repetido en la memoria, se detecta en la defensa.
+    **CA-04** y el sello B10 deben usar **50** (o **47** si se excluyen los 3 binarios de ataque).
 14. **C-04 se retira por decisión humana (no mutación)**: se pierde la única medición legítima de
     **`2832` L5** y el gemelo del **FP-003** del TFM hermano. **No se sustituye**; se declara como
     límite de T5 y del catálogo. *Preferible un límite honesto a una mutación del sistema.*

@@ -16,8 +16,7 @@
    "vio_antes": false,
    "primera_respuesta": "NO",
    "r": "DUDA",
-   "hora": "2026-12-10T05:40:32Z",
-   "comentario": "realmente no sabemos que hacia cron_job.sh? o es para la decision? he puesto no lo se pero tengo dudas con el no"
+   "hora": "2026-12-10T05:40:32Z"
   },
   "Cc9d1654cba": {
    "vio_antes": false,
@@ -89,8 +88,7 @@
    "vio_antes": false,
    "primera_respuesta": "SI",
    "r": "DUDA",
-   "hora": "2026-12-10T05:54:59Z",
-   "comentario": "Claro, si fue por el que hizo la prueba por ssh no cintaria, no se puede ver eso?"
+   "hora": "2026-12-10T05:54:59Z"
   },
   "C086c9883ea": {
    "vio_antes": false,
@@ -132,8 +130,7 @@
    "vio_antes": false,
    "primera_respuesta": "NO",
    "r": "SI",
-   "hora": "2026-12-10T06:00:17Z",
-   "comentario": "El arranque yo creo que forma parte del efecto del ataque no?"
+   "hora": "2026-12-10T06:00:17Z"
   },
   "C77ff635e2e": {
    "vio_antes": false,
@@ -169,8 +166,7 @@
    "vio_antes": false,
    "primera_respuesta": "SI",
    "r": "DUDA",
-   "hora": "2026-12-10T06:06:37Z",
-   "comentario": "iba a poner no, pero he leido en la recomendacion que la instruccion dice que abrir sesion no cuenta, porque eso no es un efecto del ataque? he preferido poner no se por desconocimiento"
+   "hora": "2026-12-10T06:06:37Z"
   },
   "C56ef909089": {
    "vio_antes": false,
@@ -182,8 +178,7 @@
    "vio_antes": false,
    "primera_respuesta": "DUDA",
    "r": "DUDA",
-   "hora": "2026-12-10T06:09:29Z",
-   "comentario": "Hombre, yo creo que el hacker estaria interesado en sacar el disco, por lo que me hace dudar"
+   "hora": "2026-12-10T06:09:29Z"
   }
  },
  "cerrado": "2026-12-10T06:10:10Z"

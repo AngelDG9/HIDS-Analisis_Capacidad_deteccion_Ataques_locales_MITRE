@@ -171,11 +171,10 @@ las **IPs estáticas se mantuvieron**, el NAT volvió por DHCP, el **ping a inte
 
 ## 5. Acceso SSH no interactivo (soporte)
 
-No había clave SSH configurada en el sobremesa (`~/.ssh` no existía) y el cliente `ssh.exe`
-de Windows no estaba instalado (solo el servidor). Se generó una clave **ed25519 sin
+Para el acceso no interactivo se generó una clave **ed25519 sin
 passphrase** y se instaló su parte pública en `~/.ssh/authorized_keys` de `angel` en ambas VMs:
 
-- Clave privada: `C:\Users\angel\.ssh\id_ed25519_tfg_lab` (**fuera del repo**, nunca a git)
+- Clave privada: en el PC anfitrión, **fuera del repositorio** (no se entrega).
 - Cliente usado: `C:\Program Files\Git\usr\bin\ssh.exe`
 - La instalación inicial de la clave se hizo con *guest operations* de `vmrun`
   (`-gu angel -gp <password>`), no versionada.
@@ -188,7 +187,7 @@ passphrase** y se instaló su parte pública en `~/.ssh/authorized_keys` de `ang
 > (`ethernet1.startConnected = "FALSE"` en ambos `.vmx`, con backup `*.vmx.bak-20260923-010654-nat-off`).
 > `ens37` aparece **DOWN** y no hay ruta por defecto: las VMs **no tienen internet**; solo VMnet1.
 > Para reactivarlo (p. ej. Fase 3) y volver a desconectarlo, ver
-> `../Laboratorio/README.md` **§3.1**.
+> `Soporte/Laboratorio/README.md` **§3.1** (repositorio).
 
 - **NAT temporal:** `ens37` queda **presente** pero debe quedar **desconectado** en operación
   normal (baseline/ataques). Ver §3.6 del `_fases/fase-02/plan.md`: regla de oro = **solo VMnet1 activa**.

@@ -110,9 +110,9 @@ contra `cwd + "/"`, de modo que el patrón existente `…/ATA<NNN>/*` **casa** e
 `…/ATA<NNN>` (el `*` casa la cadena vacía). La convención **nueva** (`plantilla_esperado.md`) usa el
 `cwd` **sin `/*`** (o `…/ATA<NNN>*`); **no se editan** los `esperado` congelados.
 
-### 2.3 Destino de lo que **no** ancla (condición del humano — **obligatoria**)
+### 2.3 Destino de lo que **no** ancla (condición **obligatoria**)
 
-> **"Si no puedes demostrar que es tuyo, no lo descartes: mándalo a revisión."**
+> **Lo que no se pueda demostrar como propio del ataque no se descarta: va a revisión.**
 
 - Una fila que **casa una señal `audit_exe` `deteccion`** pero **falla el ancla o el evento de
   ejecución** → **`dudosa`** (motivo **`sin_ancla:<senal_id>`**, `revision=pendiente`), **nunca**
@@ -300,7 +300,7 @@ fichas, bitácoras), `ATA001_esperado.csv`, los `-Detalle.csv` y `-Detalle_raw.c
    el ancla que el `esperado` **ya** declara, **sin** cambiar el esquema ni editar los `esperado`
    congelados (§2.2). *(Alternativas 1/2b/3 descartadas y justificadas en §2.4.)*
 3. **El destino de lo que no ancla (b):** **`dudosa`** (`sin_ancla:*` / `ambigua:*`), **nunca**
-   `ruido_conocido` (§2.3) — cumple la condición *"si no puedes demostrarlo, a revisión"*.
+   `ruido_conocido` (§2.3) — cumple la condición de §2.3 (lo no demostrado va a revisión).
 4. **El trato a los artefactos cerrados (c):** **regenerar los 3 piloto-custom** (ATA007/012/004) +
    actualizar ficha/bitácora, **dejando intactos los 3 del piloto**, *o* la **alternativa** de no
    tocarlos y aplicar solo al escalado (§4).

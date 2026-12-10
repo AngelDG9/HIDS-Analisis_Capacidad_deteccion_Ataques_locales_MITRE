@@ -36,7 +36,7 @@ gate: humano — **(a) plan APROBADO ✔ (2026-09-26)** con las recomendaciones 
 
 ---
 
-## 1. Decisión 1 — Las 3 técnicas: verificación de la propuesta del humano
+## 1. Decisión 1 — Las 3 técnicas: verificación de la propuesta
 
 Se **verifica** la propuesta contra `Hojas/cobertura_atomic.csv` y se **confirma** con matices.
 
@@ -48,7 +48,7 @@ Se **verifica** la propuesta contra `Hojas/cobertura_atomic.csv` y se **confirma
 
 **Por qué estas (declarado, para la memoria):**
 
-- **Son 2 manuales + 1 de ART** exactamente como se pidió: los 2 manuales validan el **camino
+- **Son 2 manuales + 1 de ART**: los 2 manuales validan el **camino
   nuevo**; el de ART es el **control** que confirma que la maquinaria sigue midiendo igual.
 - **ATA007 (T1491) y ATA012 (T1119)** son **manuales obligados**: no existen pruebas de Linux en
   ART (verificado: `tests_linux=0`). Al ser manuales, **los diseña y escribe el TFG**.
@@ -56,7 +56,7 @@ Se **verifica** la propuesta contra `Hojas/cobertura_atomic.csv` y se **confirma
   que además **añade una superficie de telemetría nueva** (ver §2.1): `systemctl` (execve) +
   **journald/systemd** + elevación/PAM — patrones todavía no vistos en el piloto (que solo vio
   `execve` + watch de `lab-legit`).
-  - **Alternativa DESCARTADA (decisión del humano, 2026-09-26):** **ATA001 (T1486, `openssl`)** —
+  - **Alternativa DESCARTADA (2026-09-26):** **ATA001 (T1486, `openssl`)** —
     misma familia *Impact*, **sin `sudo`** y sin NAT (prueba *Encrypt files using openssl*, GUID
     `142752dc-ca71-443b-9359-cf6f497315f1`). **Se descarta**: repetir el perfil "cifrado/`openssl`"
     (`execve` → `80792`, como `dd`) **aporta menos** que `Service Stop`, que añade **telemetría

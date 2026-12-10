@@ -2,7 +2,7 @@
 bloque: velociraptor-linux
 nombre: Velociraptor "virgen" sobre Linux — diseño de V0 (laboratorio) y V1 (medida)
 version: 1
-status: pending_human
+status: aprobado (decisiones del §7, 15-nov) y ejecutado en los bloques velociraptor-* posteriores
 fecha: 2026-11-15
 autor: claude
 rama: bloque/velociraptor-linux-diseno
@@ -38,7 +38,7 @@ ejecuta_ahora: NADA. Documento de diseño.
    listo para usar). El TFM hermano ya lo concluye para Windows.
 5. **Sorpresa importante:** el TFM hermano es **solo de Windows**. No hay ninguna referencia suya
    para Linux: los artifacts de Linux hay que descubrirlos nosotros en V0.
-6. **Montaje propuesto:** servidor en tu PC (ligero), cliente en `victima-linux`, **sin Wazuh
+6. **Montaje propuesto:** servidor en el PC anfitrión (ligero), cliente en `victima-linux`, **sin Wazuh
    instalado** en esa víctima durante las medidas de Velociraptor, y **el mismo auditd** que usó
    Wazuh para que la telemetría de partida sea idéntica.
 7. **Se guarda todo** (cada fila que devuelva cualquier artifact, con hash), para poder reevaluar
@@ -84,13 +84,13 @@ ejecuta_ahora: NADA. Documento de diseño.
 |---|---|---|---|
 | **D1** | **Servidor en el PC anfitrión (Windows)**, **cliente en `victima-linux`** | Evita una VM más (el PC tiene 16 GB y Wazuh ya usa 2 VMs); el servidor es un ejecutable ligero | Servidor en una VM Linux nueva (más fiel a producción, más RAM) |
 | **D2** | **Versión fijada en el pre-staging** (hoy la documentación oficial anuncia la **0.77.3**, 2026-10-05, y pide actualizar «para corregir varias vulnerabilidades (CVE)»; la 0.77.2 ya corregía fallos de autorización; el TFM hermano usó 0.75.6) | Reproducibilidad (B1) y seguridad. Se confirma en la página de *releases* al descargar | 0.75.6 para coincidir con el hermano (menos seguro; no recomendado) |
-| **D3** | **Sin Wazuh en la víctima durante las corridas de VR** (snapshot nuevo `lab-listo-vr` desde `base-limpia`) | Decisión ya tomada («corridas por separado») y respaldada por el hermano (p. 121) | Ambos a la vez (ahorra 72 h, pero se ensucian mutuamente: requiere OK del tutor) |
+| **D3** | **Sin Wazuh en la víctima durante las corridas de VR** (snapshot nuevo `lab-listo-vr` desde `base-limpia`) | Decisión ya tomada («corridas por separado») y respaldada por el hermano (p. 121) | Ambos a la vez (ahorra 72 h, pero se ensucian mutuamente) |
 | **D4** | **Misma telemetría de partida: el mismo auditd** (`auditd_tfg.rules`, B3) | «Virgen» = reglas de fábrica; **auditd es fuente, no regla** (B6). Así la diferencia entre HIDS es la **lógica de detección**, no los datos | Dejar auditd por defecto (menos comparable) |
 | **D5** | **Tres niveles de resultado** (visibilidad · detección · FP), iguales que el TFM hermano | Evita el absurdo «100 % de TPR» y es comparable con Wazuh (ver §3) | Solo «detección» (hundiría a VR sin justicia) |
 | **D6** | **Detección continua en el cliente** (artifacts `CLIENT_EVENT`), no hunts a posteriori | Es lo equivalente a un HIDS que vigila; es lo que hizo el hermano | Añadir hunts como segunda vía (se declara aparte) |
 | **D7** | **Los 55 casos de Linux, con doble iteración** (iter1 canónica, iter2 control), **la misma «ventana de ataque»** que en Wazuh | Misma unidad por técnica ⇒ comparable | Subconjunto piloto (solo para el piloto) |
-| **D8** | **Un único modo de lanzar los ataques para todos los HIDS** (decisión del humano, ver Q2) | Evita el efecto «envoltorio SSH» que ya vimos en Windows (plan de la ventana, M-22/M-23) | Mantener SSH como en Wazuh (comparable, con el artefacto declarado) |
-| **D9** | **Se guarda todo**: cada fila de **cada** artifact (también los de telemetría), logs del cliente y definiciones exactas, con `sha256` y fuera del repo | Prioridad del humano; permite reevaluar sin repetir | — |
+| **D8** | **Un único modo de lanzar los ataques para todos los HIDS** (decisión, ver Q2) | Evita el efecto «envoltorio SSH» que ya vimos en Windows (plan de la ventana, M-22/M-23) | Mantener SSH como en Wazuh (comparable, con el artefacto declarado) |
+| **D9** | **Se guarda todo**: cada fila de **cada** artifact (también los de telemetría), logs del cliente y definiciones exactas, con `sha256` y fuera del repo | Prioridad del estudio; permite reevaluar sin repetir | — |
 | **D10** | **Diseñar custom (V2) con validación ciega**: un subconjunto para **crear** artifacts y el resto para **evaluarlos** | Es la **limitación que el propio hermano reconoce** (ajustó y midió sobre lo mismo) | Todo sobre todo (resultado inflado) |
 
 ---
@@ -182,9 +182,9 @@ un artifact público cuenta como «de detección» si su definición (descripci�
 
 | # | Pregunta | Recomendación |
 |---|---|---|
-| **Q1** | ¿Servidor en el PC (D1) o en una VM? | **En el PC** — **DECIDIDO por el humano (15-nov)** |
-| **Q2** **DECIDIDO por el humano (15-nov): se aprueba la recomendación.** Las repeticiones de ataques (Wazuh con `logall_json=yes`, Velociraptor y, más adelante, Windows) se hacen **todas de forma homogénea**: misma orden local disparada por `systemd-run` (Windows: equivalente sin SSH como padre), mismos casos y misma doble iteración; lo antiguo se conserva como «versión 1 (por SSH)». *(antes abierta; NO invalida nada de lo ya medido: solo afecta a los ataques NUEVOS. Lo antiguo se conserva como «versión 1 (por SSH)» y sirve de experimento: cuánto cambia el resultado según cómo se lanza)* | **¿Cómo se lanzan los ataques** en las repeticiones (Wazuh con `logall` y Velociraptor)? Una sola forma para todos | Una orden local en la víctima disparada por `systemd-run` (el SSH solo la inicia), para que el «padre» sea el mismo en todos los HIDS |
-| **Q3** | ¿Ventanas legítimas separadas (Wazuh / VR) o **una sola con ambos**? | **Separadas** — **DECIDIDO por el humano (15-nov)**; preguntar al tutor si bastaría una |
+| **Q1** | ¿Servidor en el PC (D1) o en una VM? | **En el PC** — **DECIDIDO (15-nov)** |
+| **Q2** **DECIDIDO (15-nov): se aprueba la recomendación.** Las repeticiones de ataques (Wazuh con `logall_json=yes`, Velociraptor y, más adelante, Windows) se hacen **todas de forma homogénea**: misma orden local disparada por `systemd-run` (Windows: equivalente sin SSH como padre), mismos casos y misma doble iteración; lo antiguo se conserva como «versión 1 (por SSH)». *(antes abierta; NO invalida nada de lo ya medido: solo afecta a los ataques NUEVOS. Lo antiguo se conserva como «versión 1 (por SSH)» y sirve de experimento: cuánto cambia el resultado según cómo se lanza)* | **¿Cómo se lanzan los ataques** en las repeticiones (Wazuh con `logall` y Velociraptor)? Una sola forma para todos | Una orden local en la víctima disparada por `systemd-run` (el SSH solo la inicia), para que el «padre» sea el mismo en todos los HIDS |
+| **Q3** | ¿Ventanas legítimas separadas (Wazuh / VR) o **una sola con ambos**? | **Separadas** — **DECIDIDO (15-nov)** |
 | **Q4** | ¿Se aprueba medir **tres niveles** (visibilidad / detección / FP)? | **Sí** |
 | **Q5** | ¿Se aprueba la versión **más reciente** (0.77.x) en vez de la del hermano? | **Sí** (seguridad) |
 

@@ -22,7 +22,7 @@
 1. **⭐ E0 (obligatorio, ~45 min)**: el **`arm` nunca se ha ejecutado de punta a punta** (0 líneas `[arm]` en el log; el `prep` sí, 3× EXIT=0). **Sin E0 no se arranca.**
 2. **📅 La fecha**: hoy es **25/10 ~20:00Z** y el `prep` sería a las **00:15 local** ⇒ **~2 h** para aprobar + E0 + prep. **Muy justo.**
    - **Opción A**: **26/10** (hoy/esta noche) → solo si el E0 sale **inmediato y perfecto**.
-   - **Opción B (recomendada)**: **27/10 → 30/10** → 1 línea de `MAPA_DIAS` + regenerar + huellas (~20 min). **Sin prisa, sin repetir el error de las prisas.**
+   - **Opción B (recomendada)**: **27/10 → 30/10** → 1 línea de `MAPA_DIAS` + regenerar + huellas (~20 min). **Más margen.**
 
 ## 4. Notas
 1. **Windows Update se ha auto-reparado** (`wuauserv` Manual/Running): hay que **re-pausar** antes de `prep` (G-10 aborta si no).
@@ -31,4 +31,4 @@
 4. Estado sano verificado: **53/53 huellas**, 0 VMs, **5 snapshots** (con `lab-listo-legit-v2`), `D:` 183 GB.
 
 ## 5. Recomendación
-**Aprobar** el plan con la **fecha del 27/10 → 30/10** (opción B) y ejecutar **E0** antes de armar. Si el humano prefiere el 26, **E0 primero** y, si algo no sale perfecto, **mover al 27**.
+**Aprobar** el plan con la **fecha del 27/10 → 30/10** (opción B) y ejecutar **E0** antes de armar. Si se mantiene el 26, **E0 primero** y, si algo no sale perfecto, **mover al 27**.

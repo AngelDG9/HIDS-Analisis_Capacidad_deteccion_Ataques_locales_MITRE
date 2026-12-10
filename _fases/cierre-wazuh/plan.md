@@ -54,8 +54,8 @@
 ### F-E · Verificación y testeo (ronda final)
 - E1. Tests nuevos para: `filtrar_ataques_*_v2`, `verificar_completitud_ataques_v2`, bitácora v2, script de dudosas, M1b-W, T5 Windows.
 - E2. `pytest _artefactos/scripts/tests` completo (Git Bash: `/c/Windows/System32` primero en el PATH, TMP escribible).
-- E3. Reproducibilidad: regenerar T2/T4/T5 **v1** con los scripts parametrizados y comprobar que coinciden con las cabeceras actuales (prueba de que no rompí nada).
-- E4. Contrarrevisión independiente (un agente que no ve mis conclusiones) de 10 ventanas al azar: de crudo → Detalle → Audited → tabla.
+- E3. Reproducibilidad: regenerar T2/T4/T5 **v1** con los scripts parametrizados y comprobar que coinciden con las cabeceras actuales (prueba de que no se ha roto nada).
+- E4. Contrarrevisión independiente (un agente que no ve las conclusiones previas) de 10 ventanas al azar: de crudo → Detalle → Audited → tabla.
 - **Puerta E:** todo verde; limitaciones declaradas en `RESULTADO_CIERRE_WAZUH.md`.
 
 ## 3. Lo que NO se hace en este cierre (declarado)

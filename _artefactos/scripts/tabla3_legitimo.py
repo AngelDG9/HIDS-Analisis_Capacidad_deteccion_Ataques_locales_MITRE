@@ -6,9 +6,8 @@ Unidad = **evento/registro decodificado** por el HIDS; denominador `M` **instrum
 con `<logall_json>` (Wazuh) — `archives.json` (R2 §2.2). Complementos: **acción de
 GHOSTS** y **hora**.
 
-**Hoy `M` no existe** (`L0`/`L1` pendientes): sin `--detalle`/`--unidades` el script
-escribe solo la **plantilla** (cabecera + comentario) y **declara** el fallback `L11`
-(`#Unidades = n/a`; FPR-por-evento **no** se publica). El número llega en `L1`.
+Sin `--detalle`/`--unidades` el script escribe solo la **plantilla** (cabecera + comentario) y declara el
+caso `L11` (`#Unidades = n/a`; no se publica FPR por evento).
 
 Clasificación de la ventana: se **reutiliza** `filtrar_ruido.py --modo baseline`
 (no se reimplementa el filtro, R2 §7); aquí se reciben filas ya con `categoria`.

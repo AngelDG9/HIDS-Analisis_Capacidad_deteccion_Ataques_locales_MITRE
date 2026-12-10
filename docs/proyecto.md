@@ -22,12 +22,12 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 | O7 | Homogeneidad con los trabajos hermanos | Hojas «Requisitos de estudios» y «Leyenda» |
 | O8 | Redactar la memoria | Memoria |
 
-**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**. El Excel que se entrega, con los dos HIDS lado a lado, está en `Estudio-Comparativo/`; las de Wazuh en CSV, en `Hojas/`; la comparativa (rastro, coste), en `Estudio-Velociraptor/`.
+**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**. El Excel de resultados, con los dos HIDS lado a lado, está en `Estudio-Comparativo/`; las tablas de Wazuh en CSV, en `Hojas/`.
 
 ## Alcance
 - **Técnicas:** solo P1. Aplicables a un equipo: **89** (72 de Linux y 17 que no son de Linux). Catálogo: `Hojas/corpus_host.csv` (697 técnicas, 625 aplicables a un equipo).
 - **Criterio de selección:** se excluyen las técnicas cuya **única** fuente de datos es de red pura. Se compara con la Tabla 1 del profesor (MITRE **v17**) contra nuestro catálogo (**v19.1**), declarando las discrepancias (`T1029`, `T1602.001/.002`, `T1567.003`).
-- **Fuera:** un tercer HIDS, Snort y análisis de red pura, coste computacional (solo experimento opcional), InfoStealer (a decidir), técnicas P2/P3, modo bloqueo (**solo detección**), comparación con cifras de los TFG hermanos (solo cualitativa).
+- **Fuera:** un tercer HIDS, Snort y análisis de red pura, coste computacional (solo experimento opcional), InfoStealer, técnicas P2/P3, modo bloqueo (**solo detección**), comparación con cifras de los TFG hermanos (solo cualitativa).
 
 ## Método
 1. **Clasificar** las técnicas.
@@ -51,7 +51,7 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 ## Configuraciones
 - **Virgen:** de fábrica, sin reglas propias ni de terceros. La telemetría estándar (auditd en Linux; Sysmon y registros en Windows) **sí** se activa: es la fuente, no una regla.
 - **Wazuh:** `C0` = RS1 (de fábrica) · `C1` = RS1+RS2 (auditd) = **virgen** · `C2` = +RS3 · `C3` = +RS4. En Windows C0 = C1. Umbral: nivel de regla ≥ N.
-- **Reglas añadidas** (decidido el 3-dic): **sin C2** (sin reglas propias, decisión del autor). **C3** = reglas publicadas (SigmaHQ core y threat hunting, Hayabusa) aplicadas **fuera de línea** a lo que guardó cada HIDS, con el mismo motor y la misma regla de pertenencia: [`../_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). No se despliega nada en Wazuh.
+- **Reglas añadidas** (3-dic): **sin C2** (no se escriben reglas propias). **C3** = reglas publicadas (SigmaHQ core y threat hunting, Hayabusa) aplicadas **fuera de línea** a lo que guardó cada HIDS, con el mismo motor y la misma regla de pertenencia: [`../_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). No se despliega nada en Wazuh.
 
 ## Decisiones fijadas
 | Tema | Decisión |
@@ -88,16 +88,16 @@ No son los «Requisitos de estudios» de la hoja de cálculo. Los informes antig
 | RNF-07 | Sencillez, homogeneidad y reutilización |
 | RNF-08 | Todo en git (commit y push por hito); `_recursos/` solo lectura. |
 
-## Tutor
-**Guía del profesor** (`guia_profesor.txt`): rige en lo esencial (filtro de técnicas y prioridad ransomware/exfiltración/sabotaje). **Desfasada** en: tercer HIDS, Snort o convertir registros en pcap, actividad sintética de pocas horas (ahora GHOSTS 72 h). FortiEDR y `ait-aecid`/`kyoushi` solo como cita.
+## Guía inicial e hitos
+**Guía del profesor** (`guia_profesor.txt`): de ella salen el filtro de técnicas y la prioridad ransomware/exfiltración/sabotaje. Respecto a ella, el trabajo no incluye tercer HIDS, Snort ni conversión de registros a pcap, y la actividad normal son 72 h de GHOSTS. FortiEDR y `ait-aecid`/`kyoushi` solo como cita.
 
-**Hitos planteados:** H0 planificación · H1 clasificación · H2 laboratorio · H3 Wazuh Linux · H4 Wazuh Windows, Velociraptor y comparativa (**hechos**) · H5 memoria (fechas por confirmar con el tutor).
+**Hitos:** H0 planificación · H1 clasificación · H2 laboratorio · H3 Wazuh Linux · H4 Wazuh Windows, Velociraptor y comparativa (**hechos**) · H5 memoria.
 
-**Prioridad del tutor:** si algo no se reaprovecha, dejar ficheros equivalentes en la misma línea que los trabajos hermanos.
+**Requisito de homogeneidad:** lo que no se pueda reaprovechar de los trabajos hermanos tiene su fichero equivalente en la misma línea.
 
 ## Memoria
 - **Esqueleto:** Introducción y estado del arte → Base teórica → Ataques → Análisis → Resultados → Conclusiones → Anexos.
-- **Uso de IA:** hay que declararlo ([`declaracion-uso-ia.md`](declaracion-uso-ia.md); normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)). Dato para la declaración: primero se trabajó con agentes de **opencode** (guardados en `../_archivo/opencode/`) y desde mediados de noviembre de 2026 con **Claude Code**.
+- **Uso de IA:** hay que declararlo ([`declaracion-uso-ia.md`](declaracion-uso-ia.md); normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)). Primero se trabajó con agentes de **opencode** (sus definiciones quedan en el historial de git) y desde mediados de noviembre de 2026 con **Claude Code**.
 - **Qué declarar sobre las medidas:** [`datos.md`](datos.md#límites-que-hay-que-declarar).
 
 ## Material de referencia
@@ -107,7 +107,7 @@ No son los «Requisitos de estudios» de la hoja de cálculo. Los informes antig
 
 **Trabajos hermanos:** repositorio de red [ignmercam/mitre-attack-ids-detection-optimization](https://github.com/ignmercam/mitre-attack-ids-detection-optimization) (métricas y *pruning*; `TOTAL_LEG_FLOWS = 78.694.206`), [javgarbor10/Snort-FG-PA](https://github.com/javgarbor10/Snort-FG-PA-Analisis_Capacidad_deteccion_Ataques_red); TFM de Linares (umbral y falsos positivos), Peña (control benigno y doble conteo) y de Velociraptor como HIDS (perfiles P1–P4, correspondencia con Wazuh).
 
-**Enlaces:** [ATT&CK](https://attack.mitre.org/matrices/enterprise/) · [versiones](https://attack.mitre.org/resources/versions/) · [STIX](https://github.com/mitre/cti) · [Wazuh](https://documentation.wazuh.com/) · [Velociraptor](https://docs.velociraptor.app/) · [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) · [GHOSTS](https://github.com/cmu-sei/GHOSTS/) · VMs del profesor: http://ait08.us.es/MVs/Alumnos/
+**Enlaces:** [ATT&CK](https://attack.mitre.org/matrices/enterprise/) · [versiones](https://attack.mitre.org/resources/versions/) · [STIX](https://github.com/mitre/cti) · [Wazuh](https://documentation.wazuh.com/) · [Velociraptor](https://docs.velociraptor.app/) · [Atomic Red Team](https://github.com/redcanaryco/atomic-red-team) · [GHOSTS](https://github.com/cmu-sei/GHOSTS/)
 
 ## Glosario
 - **HIDS / NIDS:** detector en el equipo / en la red.

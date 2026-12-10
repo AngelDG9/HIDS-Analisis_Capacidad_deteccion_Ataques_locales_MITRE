@@ -100,5 +100,4 @@ commit y los artefactos cerrados (piloto/afinado) **intactos**. Confirmó y **ag
   la detección por el `rule_id` del `execve`** (`80792`) en lugar de por `audit_exe` genérico. **Decisión de
   diseño** → va en el plan del escalado (o en un bloque corto previo).
 - **Corregir los cabos §5** (ficheros ausentes, cabeceras de los `esperado`, el texto del README de H3).
-- **Tutoría (H1/H2):** pendiente, no bloquea.
 - **`push`:** los commits son locales; publicar es del humano.

@@ -12,7 +12,7 @@
 | `M` (líneas de `archives` del endpoint, unidad canónica) | **21 589** (total del manager 73 667) |
 | Alertas (= unidades con alerta; 1 línea → 1 alerta) | **6 344** (coincide con las 6 344 del fichero `alerts` del manager) |
 | Reglas distintas | 24 |
-| Acciones GHOSTS | 504 (d1 163, d2 178, d3 163; jornada 147/153/141 + campaña 16/25/22) |
+| Acciones GHOSTS | 504 previstas, 502 lanzadas según la comprobación posterior (receta: d1 163, d2 178, d3 163; jornada 147/153/141 + campaña 16/25/22) |
 | Alertas por día (17/18/19) | 2 109 / 2 159 / 2 076 (estable) |
 | Alertas del operador (SSH, tareas del laboratorio) | 6 (0,09 %) → FPR sin operador 0,293575 frente a 0,293853 |
 | Alertas del propio HIDS (agente Wazuh / Sysmon) | 60 (sensibilidad «auto-ruido», no entra en el canónico) |

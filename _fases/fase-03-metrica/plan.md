@@ -296,28 +296,28 @@ Escalar técnicas; Windows; η; RS3/RS4; memoria; `BBDD`; `xlsx`; re-medir / re-
 
 ---
 
-## 7. Gate humano (decisiones, en lenguaje sencillo)
+## 7. Gate humano (decisiones)
 
 > **Contexto en una frase:** Wazuh **sí** detecta los 5 ataques; el problema es que hoy **la huella
 > del propio ataque** (los comandos que ejecutó él mismo, y el fichero que creó) aparece contada como
 > "ruido", y eso **no** es defendible ante un tribunal. Son **82 filas** (≈4,5 % de las 1.836 filas
 > de `ruido_conocido`, pero **100 % evitables**: todas están dentro de la carpeta del ataque).
 
-**D1 — La métrica (mi recomendación: opción A).**
+**D1 — La métrica (recomendado: opción A).**
 ¿Cómo contamos "detectado"?
 - **A (recomendada):** **Sí/No** + **qué regla** lo vio + **cuántas acciones** del ataque se
   cubrieron (`k/m`). Simple y comparable.
 - B: solo `rule_id` distintos (lo actual). Infla (una acción = hasta 3 reglas).
 - C: solo por el `rule_id` del `execve`. Ata el TFG a auditd.
 
-**D2 — El arreglo (mi recomendación: opción B).**
+**D2 — El arreglo (recomendado: opción B).**
 ¿Qué hacemos con la huella del ataque que hoy cae en "ruido"?
 - **B (recomendada):** nueva etiqueta **`artefacto_ataque`** ("es del ataque, pero no es la detección
   de la técnica"), automática. Y **prohibir** que algo del ataque se llame "ruido".
 - A: solo impedir el mal plegado (arregla 4 filas, deja 78).
 - D: no tocar nada ahora y aplicarlo solo a las 7 técnicas que faltan (el repo queda "sucio").
 
-**D3 — ¿Regeneramos las 6 ventanas ya cerradas? (mi recomendación: SÍ).**
+**D3 — ¿Regeneramos las 6 ventanas ya cerradas? (recomendado: SÍ).**
 - **Sí:** volver a pasar el filtro sobre los mismos CSV (offline, ~minutos) y actualizar fichas,
   bitácoras y huellas. El resultado (5 detectados / 1 no) **no cambia**.
 - No: dejarlas como están y aplicar el arreglo solo al escalado (más barato, pero el "ruido" del
@@ -328,7 +328,7 @@ Escalar técnicas; Windows; η; RS3/RS4; memoria; `BBDD`; `xlsx`; re-medir / re-
   `esperado`; documentar que su señal es "de nombre" (legado).
 - Alternativa: dejarlos como están.
 
-**D5 — El tercer veredicto humano `artefacto` (mi recomendación: SÍ).**
+**D5 — El tercer veredicto humano `artefacto` (recomendado: SÍ).**
 Además de `deteccion`/`ruido`, permitir **`artefacto`** ("es el ataque, no cuenta como detección").
 Evita que vuelva a pasar lo del `.tar.gz`.
 

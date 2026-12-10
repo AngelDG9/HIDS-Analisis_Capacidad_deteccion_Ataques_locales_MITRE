@@ -22,7 +22,7 @@ gate: |
 # plan.md — Bloque `legitimo-fix` (v3)
 
 > **Qué es.** El bloque que **arregla la causa** del fallo de L1 (stdout sin tope → disco al 100 %), **rediseña
-> la actividad legítima** para que sea una **jornada de oficina real y determinista** (decisión del humano,
+> la actividad legítima** para que sea una **jornada de oficina real y determinista** (decisión del
 > 2026-10-20), **evalúa y descarta el navegador headless** con evidencia de código y una prueba en seco
 > acotada (§4.4–§4.8), **blinda** la vigilancia para que un fallo así no vuelva a desapercibido, **conserva la
 > evidencia**, **prueba en seco** (incluida la **doble ejecución** de la actividad) y deja un **snapshot limpio
@@ -74,7 +74,7 @@ Este bloque hace **ocho cosas**:
 
 1. **Corta la causa por dos vías independientes**: consola NLog a **`Warn`** **y** tope duro del fichero
    (**20 MB × 2 = 40 MB**) puesto **donde se crea** (lanzador + keepalive). **No** se manda a `/dev/null`.
-2. **Rediseña la actividad legítima** (decisión del humano): de un bucle de **209 acciones/180 s** a una
+2. **Rediseña la actividad legítima**: de un bucle de **209 acciones/180 s** a una
    **jornada de oficina** de **9 h** (09:00–18:00 local) con **ráfagas y pausas reales** (café, comida,
    reuniones, cierre) y **3 días distintos** (lun/mar/mié). **111 / 117 / 105 acciones/día ≈ 333 en la
    ventana** (frente a las ~5,9 k del intento fallido). Ver §5.
@@ -82,7 +82,7 @@ Este bloque hace **ocho cosas**:
    solo **arranca y para** el cliente; la semilla (`AnimatorRandom.Seed`) solo afecta a la **generación de
    identidades**, no a la actividad; y **la actividad es aleatoria no sembrada** (`new Random()` en varios
    puntos). **Decisión: receta determinista** (§4).
-4. **Evalúa el navegador headless y lo descarta** (encargo nuevo del humano, 2026-10-21) con evidencia de
+4. **Evalúa el navegador headless y lo descarta** (añadido el 2026-10-21) con evidencia de
    código y criterios objetivos: es **reproducible en la secuencia de acciones** (solo con `browse` + URL
    fijas + `Loop:false` + `jitter 0`), pero **no en su huella de eventos** (cientos de escrituras por sesión,
    no acotables), **infla `M`** (bajaría el FPR de forma mecánica), cuesta **300–400 MB de disco y 300–600 MB
@@ -172,7 +172,7 @@ agente**; (e) extracción corregida; (f) evidencia del fallo preservada; (g) **s
 - **Añadir un `df` a la timeline**: no hace falta (§7.2).
 
 > **Cambio de alcance declarado (v2).** v1 decía «no ampliar la actividad ni cambiar la timeline de
-> régimen». El humano ha decidido (2026-10-20) **rediseñarla** por realismo. Esto **sustituye** aquella
+> régimen». Se decide (2026-10-20) **rediseñarla** por realismo. Esto **sustituye** aquella
 > restricción y se declara aquí y en §3 (punto 9). Sigue **prohibido** tocar la timeline **por telemetría**
 > (el `df` de v1 **desaparece**).
 
@@ -235,7 +235,7 @@ red, ni configuración de Wazuh, ni actualizaciones, ni OOM, ni reinicio de VM.
 | 6. **Reinicio robusto del manager** | §6.7 |
 | 7. **Extracción con rotación** | §8 |
 | 8. **Re-verificar el presupuesto de `M`** | §8.4 (nuevo presupuesto, medido en DT11) |
-| 9. **Timeline** | **CAMBIA (decisión del humano)**: se **rediseña** como jornada de oficina (§5). **Desviación declarada**: el diagnóstico decía «no tocarla» porque el problema no era ella; el humano pide ahora **realismo**. **Lo que sí se respeta**: no se toca **por telemetría** (el `df` de v1 se elimina) y las ventanas **no cruzan medianoche** (limitación de `WorkingHours`) |
+| 9. **Timeline** | **CAMBIA**: se **rediseña** como jornada de oficina (§5). **Desviación declarada**: el diagnóstico decía «no tocarla» porque el problema no era ella; ahora se busca **realismo**. **Lo que sí se respeta**: no se toca **por telemetría** (el `df` de v1 se elimina) y las ventanas **no cruzan medianoche** (limitación de `WorkingHours`) |
 
 ---
 
@@ -262,7 +262,7 @@ red, ni configuración de Wazuh, ni actualizaciones, ni OOM, ni reinicio de VM.
 
 ### 4.3 **DECISIÓN: receta determinista** (no NPC+semilla)
 
-Aplicando el criterio del humano (*si existe, es fácil y es más realista → NPC; si no → receta*):
+Aplicando el criterio de decisión (*si existe, es fácil y es más realista → NPC; si no → receta*):
 
 | Criterio | NPC+semilla | Veredicto |
 |---|---|---|
@@ -280,20 +280,20 @@ demostración empírica de que **no hay semilla** y de que la variabilidad nativ
 criterio de reproducibilidad. (Si por algún motivo salieran iguales, se repetiría con más eventos; el
 resultado esperado —y el que decide— es que **difieran**.)
 
-**Una sola opción en la ventana, como pide el humano:** no hay A/B. Se mide con la receta; si algo falla,
+**Una sola opción en la ventana:** no hay A/B. Se mide con la receta; si algo falla,
 **se repite** (§11.4).
 
 ---
 
 ### 4.4 Navegador headless: qué permite GHOSTS v8.3.1 (fuentes)
 
-**Encargo del humano (2026-10-21):** evaluar meter un navegador headless en el bloque de "navegar" porque
-"sería más realista" (procesos hijos, caché, DNS, TLS). Criterio **literal** que se respeta:
+**Objetivo (2026-10-21):** evaluar un navegador headless en el bloque de "navegar" por realismo
+(procesos hijos, caché, DNS, TLS). Criterio de decisión, fijado de antemano:
 
-> *Si es **reproducible** (misma secuencia en dos ejecuciones, como la receta) **y mejora de verdad** los
+> Si es **reproducible** (misma secuencia en dos ejecuciones, como la receta) **y mejora de verdad** los
 > resultados (más realismo sin romper la comparación) → **se usa**. Si da **problemas** (fragilidad,
 > RAM/CPU, no determinista, complicación) → **se descarta** y se sigue con `curl`. **No** se hacen dos
-> mediciones "por si acaso": se decide **en el laboratorio** y a la ventana entra **una sola opción**.*
+> mediciones: se decide **en el laboratorio** y a la ventana entra **una sola opción**.
 
 Lo primero: **sí hay navegador en el cliente**, y no es un `curl` disfrazado. Es **Selenium**.
 
@@ -370,12 +370,12 @@ auto-actualización, sin `snap`, sin `Xvfb`). **Firefox queda descartado de entr
 - Si pasa todo: se **integra en B3** (solo esa sesión), se regeneran `d1/d2/d3` (**+1 h**) y `v2` lleva el
   navegador. Si falla algo: **`v2` no lleva nada de navegador** y el revert lo garantiza.
 
-### 4.8 **DECISIÓN v3: se descarta el navegador** (con el criterio del humano)
+### 4.8 **DECISIÓN v3: se descarta el navegador** (con el criterio de decisión)
 
 > Esta es la **decisión pre-registrada**. **DT-B (§4.7) es su test de falsación**: si pasa completo, esta
 > tabla se marca «superada por DT-B» y el navegador entra en B3. Mientras no pase, **no entra**.
 
-| Criterio del humano | Navegador (Chrome for Testing, B3) | Veredicto |
+| Criterio | Navegador (Chrome for Testing, B3) | Veredicto |
 |---|---|---|
 | **¿Reproducible?** (secuencia) | **Sí, pero solo desactivando casi todo** (`Loop:false`, sin `random`, sin `stickiness`, sin jitter, sin placeholders) ⇒ **6 páginas/día**, no una sesión de navegación | **Empate técnico**: lo que se gana en realismo se pierde en configuración |
 | **¿Reproducible?** (huella de eventos) | **No**: cientos de `creat/unlink` por sesión, dependientes del *scheduler* y de SQLite; **no acotable** | **No** |
@@ -385,10 +385,10 @@ auto-actualización, sin `snap`, sin `Xvfb`). **Firefox queda descartado de entr
 | **¿Complicación?** | **Sí**: +300–400 MB de disco (margen G-2 a 400 MB), pre-staging con `sha256`, integración +1 h, y un modo de fallo nuevo en **la única ventana** que tenemos | **Sí** |
 | **¿Fecha?** | 26/10 con 15 h ya planificadas; esto añade **3–4 h** | **No cabe con holgura** |
 
-⇒ **Se descarta.** No es "no me gusta": es que **falla cinco de los seis criterios** que fijó el humano y,
+⇒ **Se descarta**: **falla cinco de los seis criterios** de decisión y,
 en el único que aprueba (la secuencia), solo aprueba **vaciándolo de lo que lo hacía interesante**.
 
-**Qué revertiría la decisión** (declarado, para que no parezca terquedad):
+**Qué revertiría la decisión** (declarado):
 
 1. que **DT-B pase completo** (entonces se usa en B3, y este apartado se marca «superado por DT-B»);
 2. que exista **infraestructura local con HTTPS+CA y DNS** (hoy no la hay: §4.6);
@@ -540,7 +540,7 @@ su `sha256` sigue citado en B10 v1). **No se oculta nada** (§12.3).
 
 ### 5.7 La sesión web *browser-like* con `curl` (lo que se adopta del encargo del navegador)
 
-El navegador **se descarta** (§4.8), pero **no se ignora lo que pedía**: que "navegar" parezca navegar.
+El navegador **se descarta** (§4.8), pero **se mantiene su objetivo**: que "navegar" parezca navegar.
 Se consigue **reformulando 8 acciones que ya existen** (mismo recuento: **111/117/105**), no añadiendo
 ninguna. Diferencias con v2: **sesión con cookies**, **`Referer`**, **`Accept`/`Accept-Encoding`**,
 **descarga de los requisitos de página** (CSS/JS/SVG) y **descarga real de un PDF**, todo con **UA fija**.
@@ -977,7 +977,7 @@ t1+60         logall_json off  (restaura ossec.conf + diff + reinicio robusto)
   con `browser_eval.md` como anexo), hora UTC y veredicto. **Si algún DT falla**: se corrige y se repite
   **el DT completo**; **no** se crea `v2` hasta que pasen todos. (Un fallo de **DT-B no bloquea**: solo
   descarta el navegador.)
-- **DT9 es la salvaguarda que pidió el humano**: dos ejecuciones, **misma secuencia**. Si fallara (no debería:
+- **DT9 es la salvaguarda de reproducibilidad**: dos ejecuciones, **misma secuencia**. Si fallara (no debería:
   no hay azar en la receta), se revisaría la receta **antes** de la ventana.
 - **DT4/DT7 necesitan el calendario**: se usan overrides **solo de prueba** (`TFG_FORZAR_BLOQUE`,
   `TFG_LOGALL_TEST`) que **no** viajan a la ventana (lo comprueba `verificar_arreglos.sh` en DT1: el script
@@ -1014,8 +1014,8 @@ t1+60         logall_json off  (restaura ossec.conf + diff + reinicio robusto)
 
 ### 11.3 **Fecha propuesta: `t0 = 2026-10-26T00:00:00Z` → `t1 = 2026-10-29T00:00:00Z`** (abierta)
 
-> **Estado (v3): propuesta, NO ratificada.** El humano dijo "el 26 ya veremos". Este bloque **no la cambia**
-> y **no la ejecuta**: la firma él en el gate (Q5) la víspera. Si elige otra, deben cumplirse las mismas
+> **Estado (v3): propuesta, NO ratificada.** Este bloque **no la cambia**
+> y **no la ejecuta**: se firma en el gate (Q5) la víspera. Si se elige otra, deben cumplirse las mismas
 > condiciones de la tabla (días laborables, sin cambio de hora dentro, `t0`/`t1` a medianoche UTC).
 
 | Motivo | Detalle |
@@ -1027,7 +1027,7 @@ t1+60         logall_json off  (restaura ossec.conf + diff + reinicio robusto)
 
 - **`21/10 queda descartado (y se dice por qué)**: hoy es 20/10; entre el gate, 8 tandas, **3 recetas**, la
   **doble ejecución** y el snapshot `v2` hay **> 1 día** de trabajo real. Armar a las 23:15Z del 20/10 sería
-  exactamente lo contrario de «nada a lo loco».
+  precipitado.
 - **Alternativas** (si la fecha no encaja): `27/10` o `28/10` (mismo esquema). **Nunca** con el 25/10 dentro.
 - **Hora local equivalente**: `t0` = 26/10 **01:00** local · `prep` = 26/10 **00:15** local · primera acción
   = 26/10 **09:00** local · `stop` = 29/10 **01:05** local.
@@ -1088,7 +1088,7 @@ t1+60         logall_json off  (restaura ossec.conf + diff + reinicio robusto)
 - **El diagnóstico no se reescribe**: `diagnostico_fallo.md` queda **congelado**.
 - **La interpretación no se toca**: la ventana fallida **no se «arregla»**; se repite.
 - **Toda desviación del plan de L1 y del diagnóstico se declara** (§1.3, §3 punto 9, §6.1, §7.2).
-- **El cambio de actividad se declara como decisión del humano**, no como ocurrencia del planificador.
+- **El cambio de actividad se declara como decisión del autor**, no del agente planificador.
 - **El descarte del navegador se declara con su evidencia** (§4.4–§4.8), incluida la parte incómoda: **no se
   puede afirmar** que un navegador "mejore" la medida; se **mide** (DT-B4) y se razona por qué **no** se usa.
   Si DT-B pasara, el apartado se marcaría «superado» y se usaría en B3; **no se oculta** ni el intento ni el
@@ -1163,7 +1163,7 @@ t1+60         logall_json off  (restaura ossec.conf + diff + reinicio robusto)
 
 ## 15. Gate humano (lenguaje sencillo)
 
-> **Qué te pido aprobar.** No vamos a medir nada todavía: vamos a **arreglar** lo que rompió la ventana,
+> **Qué se aprueba.** No se mide nada todavía: se va a **arreglar** lo que rompió la ventana,
 > **cambiar la actividad para que parezca la de una persona**, **probarlo** y **dejar el laboratorio listo**
 > para repetir.
 
@@ -1173,21 +1173,21 @@ t1+60         logall_json off  (restaura ossec.conf + diff + reinicio robusto)
    abierto», no si «estaba haciendo algo» — y porque **el aviso del disco ya llegaba** (el agente lo manda
    cada 6 minutos) pero **no había nadie leyéndolo**.
 2. **Qué cambia respecto a la versión anterior del plan.**
-   - **La actividad se rediseña** (lo pediste): una **jornada de oficina** de 09:00 a 18:00 (hora local),
+   - **La actividad se rediseña**: una **jornada de oficina** de 09:00 a 18:00 (hora local),
      con **café**, **comida** y **reuniones**, y **tres días distintos**. Se pasa de **209 acciones en 3
      minutos** a **111 / 117 / 105 acciones al día** (~15 por hora mientras trabaja; 0 de noche). **De noche
      no hay actividad de usuario** (solo el ruido normal del sistema).
-   - **Se descarta el «modo NPC con semilla»** (lo pediste investigar): ese modo **no genera actividad**
+   - **Se descarta el «modo NPC con semilla»**: ese modo **no genera actividad**
      (solo enciende y apaga el cliente), la semilla solo sirve para inventar **identidades**, y la actividad
-     **no es repetible** (usa azar sin semilla). Lo he comprobado en el código y lo pruebo en el laboratorio
+     **no es repetible** (usa azar sin semilla). Comprobado en el código; se prueba en el laboratorio
      (dos ejecuciones y se comparan). **Conclusión: receta.**
    - **El `df` de la timeline desaparece**: no hace falta. **El propio agente de Wazuh ya manda el disco**
-     cada 6 minutos (lo he verificado en los datos del intento fallido: 220 muestras en un día, y el 100 %
+     cada 6 minutos (verificado en los datos del intento fallido: 220 muestras en un día, y el 100 %
      a las 14:03Z, ocho horas antes de que muriera el agente). **No se toca ni Wazuh ni la timeline.**
    - **El keepalive es más restrictivo que antes**: antes 6 reinicios posibles; ahora **2**, solo dentro de
      la jornada, con **dos comprobaciones separadas** y nunca con el disco bajo. Y hace **una rotación diaria**
      de la receta (2 reinicios en la ventana, antes de empezar la jornada).
-   - **El navegador headless (lo pediste evaluar): se descarta.** GhostS **sí** tiene navegador (Firefox y
+   - **El navegador headless: se descarta.** GhostS **sí** tiene navegador (Firefox y
      Chrome con Selenium), pero: su **secuencia** solo es repetible si se le quita casi todo (sin `random`,
      sin *stickiness*, sin jitter, sin variables de URL), su **huella de eventos** (cientos de escrituras de
      caché por sesión) **no es repetible ni acotable**, y **hincha el denominador `M`**, con lo que el FPR
@@ -1196,36 +1196,36 @@ t1+60         logall_json off  (restaura ossec.conf + diff + reinicio robusto)
      fallo (Firefox entra en **bucle caliente** si falla el driver; Chrome muere en silencio y deja procesos
      huérfanos). Y **ningún ataque del corpus usa navegador**. **En su lugar** las acciones web se hacen
      "como un navegador" con `curl` (cookies, `Referer`, CSS/JS/SVG, PDF), **sin cambiar el número de
-     acciones**. Aun así, **lo pruebo en seco (90 min, tope duro)**: si el navegador pasa las 6 pruebas, se
+     acciones**. Aun así, **se prueba en seco (90 min, tope duro)**: si el navegador pasa las 6 pruebas, se
      usa en **ese** bloque; si falla una, se descarta. **A la ventana entra una sola opción.**
-3. **Lo que NO cambia.** **No** toco Wazuh (ni reglas ni configuración), ni la métrica, ni el corpus, ni las
-   hojas, ni los datos de los ataques. **La evidencia no se tira**: congelo el estado roto en un snapshot
-   *NO USAR* y guardo copias con huellas; `lab-listo-legit` **se conserva**.
-4. **Prueba en seco.** **21 pruebas** (DT0–DT13 + DT-B0…DT-B5 + la negativa de G-12): provoco el fallo a
-   propósito, compruebo que la vigilancia lo canta y que el reinicio lo arregla, **ejecuto la receta dos
-   veces y comparo que la secuencia es idéntica**, compruebo la rotación de días, mido el ritmo real y pruebo
+3. **Lo que NO cambia.** **No** se toca Wazuh (ni reglas ni configuración), ni la métrica, ni el corpus, ni las
+   hojas, ni los datos de los ataques. **La evidencia no se tira**: se congela el estado roto en un snapshot
+   *NO USAR* y se guardan copias con huellas; `lab-listo-legit` **se conserva**.
+4. **Prueba en seco.** **21 pruebas** (DT0–DT13 + DT-B0…DT-B5 + la negativa de G-12): se provoca el fallo a
+   propósito, se comprueba que la vigilancia lo detecta y que el reinicio lo arregla, **se ejecuta la receta dos
+   veces y se comprueba que la secuencia es idéntica**, se comprueba la rotación de días, se mide el ritmo real y se prueba
    la extracción con los ficheros reales del intento fallido. **Si una falla, no se crea el snapshot nuevo.**
    (Las DT-B solo deciden el navegador; si fallan, se descarta y se sigue.)
-5. **Qué necesito de ti ahora.**
-   - **Q1.** ¿**Apruebas la receta** (§5): jornada 09:00–18:00 local, café 20 min, comida 60 min, 3 días
+5. **Decisiones a aprobar.**
+   - **Q1.** ¿**Se aprueba la receta** (§5): jornada 09:00–18:00 local, café 20 min, comida 60 min, 3 días
      distintos, ~15 acciones/hora mientras trabaja y **noche sin actividad**?
-   - **Q2.** ¿**Apruebas descartar el NPC+semilla** con la evidencia de §4 (y la prueba DT0)?
-   - **Q3.** ¿**Apruebas el `df` sin tocar nada** (leerlo del agente, §7.2) y **quitar** la sonda `df` de la
+   - **Q2.** ¿**Se aprueba descartar el NPC+semilla** con la evidencia de §4 (y la prueba DT0)?
+   - **Q3.** ¿**Se aprueba el `df` sin tocar nada** (leerlo del agente, §7.2) y **quitar** la sonda `df` de la
      timeline que proponía la v1?
-   - **Q4.** ¿**Apruebas el keepalive** con **2 recuperaciones** + **2 rotaciones** (máx. 3 arranques)?
-   - **Q5.** ¿**Apruebas la fecha `lunes 26/10 00:00Z → jueves 29/10 00:00Z`** (01:00 local → 01:00 local)?
-     El **21/10 queda descartado**: no da tiempo a hacerlo bien (§11.3). **La fecha sigue abierta**: si
-     prefieres otra, debe respetar las condiciones de §11.3 (laborables, sin cambio de hora dentro, cortes a
+   - **Q4.** ¿**Se aprueba el keepalive** con **2 recuperaciones** + **2 rotaciones** (máx. 3 arranques)?
+   - **Q5.** ¿**Se aprueba la fecha `lunes 26/10 00:00Z → jueves 29/10 00:00Z`** (01:00 local → 01:00 local)?
+     El **21/10 queda descartado**: no da tiempo a hacerlo bien (§11.3). **La fecha sigue abierta**: si se
+     elige otra, debe respetar las condiciones de §11.3 (laborables, sin cambio de hora dentro, cortes a
      medianoche UTC).
-   - **Q6.** ¿Te comprometes al **PC encendido sin suspensión 3 días** y a **no tocar la máquina víctima**?
-   - **Q7.** ¿**Apruebas que este plan se guarde en git** al aprobarse (para no repetir la pérdida del plan
+   - **Q6.** ¿Compromiso de **PC encendido sin suspensión 3 días** y de **no tocar la máquina víctima**?
+   - **Q7.** ¿**Se aprueba que este plan se guarde en git** al aprobarse (para no repetir la pérdida del plan
      de L1)?
    - **Q8.** ¿`boveda_version` **bump a 2** al aplicar B10? (recomiendo **sí**: cambia la config del legítimo).
-   - **Q9.** ¿**Apruebas descartar el navegador** (§4.8) con esta evidencia, **y** que la prueba DT-B (90 min,
+   - **Q9.** ¿**Se aprueba descartar el navegador** (§4.8) con esta evidencia, **y** que la prueba DT-B (90 min,
      tope duro) pueda revertir la decisión **solo si pasa las 6 pruebas** —usándose entonces únicamente en el
      bloque de la sesión web—? **No** habrá dos opciones en la ventana: la que quede, queda **congelada en
      `v2`** y verificada por `verificar_arreglos.sh`.
-6. **Qué NO vas a ver.** No habrá números nuevos de ataques ni de falsas alarmas: la ventana anterior **no
+6. **Qué queda fuera.** No habrá números nuevos de ataques ni de falsas alarmas: la ventana anterior **no
    vale** y no se «recicla». Los números salen de la **repetición**. Y como la actividad es ahora realista
    (mucho menor), **el número total de eventos medidos bajará** y el FPR se calculará sobre esa base: se
    dirá explícitamente en el TFG (§18.3-1).
@@ -1341,7 +1341,7 @@ que T8 esté cerrado.
 
 ## 18. Lo que no cuadra y decisiones abiertas
 
-### 18.1 Decisiones que **tomo yo** (y el humano ratifica en el gate)
+### 18.1 Decisiones del plan (a ratificar en el gate)
 
 1. **Log**: `Warn` + tope **40 MB** + `app.log` a 21 MB. **No** `/dev/null`, **no** `Info`.
 2. **Actividad**: **receta determinista** de 3 días (111/117/105), jornada 08:00–17:00Z, pausas café/comida,
@@ -1365,8 +1365,8 @@ que T8 esté cerrado.
 2. **`boveda_version`**: ¿bump a 2? (recomiendo sí; lo decide el humano/orquestador).
 3. **La ficha inválida** en `Dataset/Legitimo/legitimo_72h/ventana_meta.md`: este bloque **no la toca**;
    **debe** archivarse al empezar `legitimo-72h-v2`, **antes** de escribir la nueva.
-4. **Horario local**: he elegido **09:00–18:00** (España, jornada partida con comida a las 14:00). Si el
-   humano prefiere **08:00–15:00** (intensiva), se regenera la receta (1 h de trabajo) **antes** del dry test.
+4. **Horario local**: se elige **09:00–18:00** (España, jornada partida con comida a las 14:00). Si se
+   prefiere **08:00–15:00** (intensiva), se regenera la receta (1 h de trabajo) **antes** del dry test.
 
 ### 18.3 Lo que **no cuadra** (declarado, sin adornos)
 
@@ -1377,7 +1377,7 @@ que T8 esté cerrado.
    debe informar **siempre** de `acciones/hora` y `M` junto al FPR. **No se oculta**: es efecto directo de la
    decisión de realismo.
 2. **La variedad de días depende de un reinicio diario** (rotación). Es actividad del banco, declarada y
-   acotada (2 en la ventana), pero es **intrusión**. Si el humano prefiere **cero reinicios**, la alternativa
+   acotada (2 en la ventana), pero es **intrusión**. Si se quisieran **cero reinicios**, la alternativa
    es **un solo día repetido 3 veces** (peor realismo) o **ampliar el bloque** para que el cliente reciba la
    timeline por el API (riesgo de recarga en caliente, descartado).
 3. **`history_timeline.result` acumula** (H-C): con 333 acciones la BD crecerá ~55 MB (estimación

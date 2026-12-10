@@ -176,9 +176,9 @@ async function resultado(){
     <p><span class="num">${s.coincide_cuando_ambos} de ${s.ambos_de_acuerdo}</span><br>coincides con los evaluadores cuando los dos decían lo mismo.</p>
     <p>En los ${s.discrepaban_entre_si} en que discrepaban entre ellos: coincides con el A en ${s.discrepantes_como_A} y con el B en ${s.discrepantes_como_B}.</p>
     <p>Coincides con la recomendación en ${s.coincide_con_recomendacion} de ${s.revisados}. La abriste antes de decidir en ${s.vio_la_recomendacion_antes}.</p>
-    <p style="background:#e8f2ff;border-radius:10px;padding:10px 14px"><b>Ya está guardado.</b> Dile a Claude «he terminado».</p>
+    <p style="background:#e8f2ff;border-radius:10px;padding:10px 14px"><b>Ya está guardado.</b></p>
   </div>
-  <div class="tarjeta"><h3>Para comentar juntos (${distintos.length})</h3>
+  <div class="tarjeta"><h3>Casos que no coinciden (${distintos.length})</h3>
     <table><tr><th>N.º</th><th>Aviso</th><th>Tú</th><th>Evaluador A</th><th>Evaluador B</th></tr>
     ${distintos.map(f => `<tr><td>${f.num}<br><small>${esc(f.ata)}</small></td><td>${esc(f.que_paso)}</td><td><b>${esc(NOMBRE[f.tu])}</b></td><td><b>${esc(NOMBRE[f.A])}</b><br><small>${esc(f.motivoA)}</small></td><td><b>${esc(NOMBRE[f.B])}</b><br><small>${esc(f.motivoB)}</small></td></tr>`).join("")}
     </table></div>`;

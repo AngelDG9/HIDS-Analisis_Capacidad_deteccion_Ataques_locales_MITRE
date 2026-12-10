@@ -8,7 +8,7 @@ fecha: 2026-09-28
 fecha_aprobacion: 2026-09-28
 aprobado_por: humano
 autor: tfg-orchestrator
-gate: aprobado por instrucción explícita del humano (2026-09-28) — «Hazlo»
+gate: aprobado por instrucción explícita del humano (2026-09-28)
 ---
 
 # Micro-plan — Ratificación de los veredictos de ATA007
@@ -17,7 +17,7 @@ gate: aprobado por instrucción explícita del humano (2026-09-28) — «Hazlo»
 > del bloque `fase-03-senales` (`_fases/fase-03-senales/change-doc.md` §4).
 > **No** entra: ningún otro cambio del filtro, ni escalar, ni Windows, ni la memoria.
 
-## 0. Decisión del humano (2026-09-28)
+## 0. Decisión (2026-09-28)
 
 De las **17** filas `dudosa` resueltas, se **ratifican como `ruido` las 13** que son **procesos ajenos**
 (nuestro login: `systemctl --user`, `find` de `update-motd.d`, un `tar` watch, PAM).

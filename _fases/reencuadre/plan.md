@@ -8,7 +8,7 @@ fecha_aprobacion: 2026-10-16
 aprobado_por: humano
 autor: tfg-planner
 gate: |
-  **APROBADO (2026-10-16).** Respuestas del humano al gate:
+  **APROBADO (2026-10-16).** Decisiones del gate:
   · Q1 marco → **SÍ**. · Q2 unidad → **evento** (titular) + **acción/hora** (comparación entre HIDS). · Q3 reglas/artifacts propios → **virgen primero; decidir después**.
   · Q4 GHOSTS + 72 h → **SÍ** (+ plan B). · Q5 internet → **lab aislado + internet local**. · Q6 Windows → **después de Linux, paso a paso**.
   · Q7 InfoStealer → **fuera** ("a decidir"). · Q8 Tabla 1 (v17) + 3 discrepancias → **SÍ**. · Q9 orden (legítimo 72 h primero; M1b re-recorte) → **SÍ**.
@@ -31,17 +31,15 @@ gate: |
 > ## ⚠️ v2 — qué cambia respecto a v1 (resumen para el revisor)
 >
 > Material nuevo y encargos nuevos desde v1:
-> 1. **Rutas movidas:** el material de la reunión ya **no** está en
->    `C:\Users\angel\Desktop\reunion tfg 2\` sino en **`_recursos/reuniones/03/`** (solo lectura).
->    Corregidas todas las citas de v1.
-> 2. **Nueva `Tabla 1 - Matriz MITRE Enterprise v17.xlsx`** (la pidió el humano al profesor).
+> 1. **Rutas:** el material de la reunión está en **`_recursos/reuniones/03/`** (solo lectura).
+> 2. **Nueva `Tabla 1 - Matriz MITRE Enterprise v17.xlsx`**.
 >    Estudiada **hoja a hoja** e incorporada: es **“la clasificación”** (**Tabla 1 del modelo**).
 >    Se **declara su equivalencia** con nuestro corpus v19.1 y **3 discrepancias** (§1.3).
 > 3. **Repo hermano NIDS** (`ignmercam/mitre-attack-ids-detection-optimization`, TFG de
 >    **Ignacio Merchán**, **mismo tutor**, 2026): estudiado a fondo; su **pipeline de *pruning*
 >    con G-Mean = nuestra Tabla 5** (§1.4, §5.5).
 > 4. **Los 7 flecos** de las notas: resueltos uno a uno (§2.3).
-> 5. **Nota metodológica del humano** sobre el **orden** (¿recalcular ataques antes del nuevo
+> 5. **Cuestión metodológica** sobre el **orden** (¿recalcular ataques antes del nuevo
 >    legítimo?): **resuelta** (§10.4).
 > 6. **Guía del profesor desactualizada**: reflejada en una tabla “antes/ahora” (§3.4 y §14).
 > 7. **Lecciones de los 2 TFMs hermanos** (Jorge Linares — malware Windows con escenario de
@@ -56,7 +54,7 @@ gate: |
 2. [Objetivo del bloque, alcance y los 7 flecos](#2-objetivo-del-bloque-alcance-y-los-7-flecos)
 3. [Objetivos redefinidos del TFG](#3-objetivos-redefinidos-del-tfg)
 4. [La métrica nueva, definida con precisión](#4-la-métrica-nueva-definida-con-precisión)
-5. [Estructura de las tablas (adaptación de T1–T5)](#5-estructura-de-las-tablas-adaptación-de-t15)
+5. [Estructura de las tablas (adaptación de T1–T5)](#5-estructura-de-las-tablas-adaptación-de-t1t5)
 6. [Dimensiones a medir](#6-dimensiones-a-medir)
 7. [Plan del legítimo (GHOSTS + 72 h + internet local)](#7-plan-del-legítimo-ghosts--72-h--internet-local)
 8. [Plan de Velociraptor](#8-plan-de-velociraptor)
@@ -114,9 +112,8 @@ re-atacar), y reservar la **re-ejecución** solo para las configuraciones `+prop
 
 ### 1.1 Fuentes estudiadas (todas verificadas)
 
-**Material de la 2ª/3ª reunión** — **`_recursos/reuniones/03/`** (solo lectura; **corregida** la
-ruta de v1, que apuntaba a `C:\Users\angel\Desktop\reunion tfg 2\`, ya inexistente):
-- `notas reunion TFG.txt` (notas del humano — 50 líneas) · `ghost.txt` · `tfg interesante.txt`.
+**Material de la 2ª/3ª reunión** — **`_recursos/reuniones/03/`** (solo lectura):
+- `notas reunion TFG.txt` (notas de la reunión — 50 líneas) · `ghost.txt` · `tfg interesante.txt`.
 - **`Tabla 1 - Matriz MITRE Enterprise v17.xlsx`** *(nueva)* — la clasificación de red de v17
   (10 hojas; ver §1.3).
 - `Tablas 2, 3, 4, 5 (con FG-PA).xlsx` — **el modelo de presentación del profesor**. Volcado a
@@ -130,12 +127,12 @@ ruta de v1, que apuntaba a `C:\Users\angel\Desktop\reunion tfg 2\`, ya inexisten
   `TFM_Jose_Manuel_Peña_Ramírez.pdf` (ransomware + Velociraptor). Lecciones en §1.5.
 - `Detección_de_Ataques_en_Red_v7.pdf` (246 pág., trabajo NIDS de referencia).
 
-> **Volcados a texto** (válidos, en `C:\Users\angel\AppData\Local\Temp\opencode\`):
+> **Volcados a texto** (temporales, fuera del repositorio):
 > `xlsx_dump.txt`, `tabla1_dump.txt` (nuevo, generado en esta revisión), `ref_dump.txt`, y los
 > `.txt` de los PDFs. **No** son artefactos del repo.
 
 **Repo hermano NIDS (GitHub, público)** — **`ignmercam/mitre-attack-ids-detection-optimization`**
-(*la URL de las notas, `ignmerca`, da 404; la correcta la trajo el humano*). Es el **TFG de
+(*la URL de las notas, `ignmerca`, da 404; la correcta es `ignmercam`*). Es el **TFG de
 Ignacio Merchán Cámara**, **mismo tutor** (F. J. Muñoz Calle), **2026**. Estudiado por su README,
 su **árbol completo de ficheros** (API de GitHub, 1.223 blobs) y sus **scripts Python** (§1.4).
 
@@ -364,8 +361,8 @@ nada (empieza tras `reencuadre-metrica`).
 |---|---|---|
 | 1 | **`Tabla 1 - Matriz MITRE v17.xlsx`** | **Disponible** ahora; estudiada **hoja a hoja** (§1.3) e **incorporada como Tabla 1 del modelo** (§5.1), con **equivalencia** al corpus host y **3 discrepancias declaradas**. |
 | 2 | **Repo "pináculo de NIDS"** | **URL correcta** `ignmercam/…` (la de las notas, `ignmerca`, da 404). Estudiado a fondo (§1.4); su *pipeline* de *pruning* = **nuestra Tabla 5**; su G-Mean = la del profesor. |
-| 3 | **"Tamaño ~ nº acciones, TIEMPOS…"** | El profesor dijo **"algo equivalente"**, no esa columna exacta. **Decisión:** en T2 añadimos **`nº de acciones (k/m)`** (ya existe: `acciones cubiertas`) **y** una dimensión nueva de **TIEMPOS** (`duración de la ventana` + **`t hasta la 1ª detección`**) (§5.2, §6). |
-| 4 | **Coste computacional** | **Fuera** del alcance, pero **anotado como experimento opcional** (§14): el profesor añadió *"sería interesante ver por qué al medir afecta a la detección y cómo, con hechos; se podría usar para TP/FP"*. |
+| 3 | **"Tamaño ~ nº acciones, TIEMPOS…"** | El requisito es **"algo equivalente"**, no esa columna exacta. **Decisión:** en T2 añadimos **`nº de acciones (k/m)`** (ya existe: `acciones cubiertas`) **y** una dimensión nueva de **TIEMPOS** (`duración de la ventana` + **`t hasta la 1ª detección`**) (§5.2, §6). |
+| 4 | **Coste computacional** | **Fuera** del alcance, pero **anotado como experimento opcional** (§14): estudiar, con datos, si medir el coste afecta a la detección y cómo, y si sirve para TP/FP. |
 | 5 | **Leer A FONDO los 2 TFMs hermanos** | **Hecho** (§1.5): extraídas sus **lecciones de FP/TP** (Linares: umbral ↔ FP; Peña: control benigno + doble conteo). |
 | 6 | **Criterio de ART ↔ "equivalente a pcap"** | **Declarado**: el "paquete" sigue el **criterio de ART** (plataforma + **inputs/contexto** + **comandos/acciones** + limpieza) **+ nuestra telemetría**. Ya tenemos `ataque.sh` + `esperado.csv` + `README` + bitácora + evidencias; **falta consolidarlo homogéneo** por ataque (§5.2). |
 | 7 | **`ait-aecid` (guía del profesor)** | Es **AECID** del **AIT austríaco**: HIDS **basado en anomalías** (aprende lo normal; motor libre = **AMiner**). **Fuera de alcance** (solo Wazuh + VR) pero **se cita en el estado del arte** como **otro paradigma** (junto a `kyoushi-environment`, que la guía también cita). No confundir con el **AECID español** (cooperación). |
@@ -462,8 +459,7 @@ Replicamos esa estructura **explícitamente**, porque es lo comparable con los h
 - **Si la instrumentación del denominador no fuese viable** (volumen de 72 h), el **fallback
   declarado** es: FPR por **acción GHOSTS** + **FP/hora**, y se documenta como limitación.
 
-> ⚠️ **Punto #1 de confirmación con el tutor**: la unidad legítima. Se lleva **esta propuesta
-> decidida** (evento, con complementos), no una pregunta abierta.
+> ⚠️ **Punto crítico**: la unidad legítima. Propuesta **decidida**: evento, con complementos.
 
 ### 4.3 Matriz de confusión (por plano)
 
@@ -513,7 +509,7 @@ Replicamos esa estructura **explícitamente**, porque es lo comparable con los h
 > **planos distintos** (alertas vs casos); F1 y GM **mezclan** esas resoluciones. **Es
 > exactamente** la convención del profesor (su `GM = √(TPR·(1−FPR))` con TPR por pcap y FPR por
 > flujo; verificado en el Excel). Se **adopta para ser comparable** y se **declara** la limitación
-> en la memoria. Si el tutor lo pide, se añade una variante todo-a-casos y todo-a-unidades.
+> en la memoria. Como ampliación posible queda una variante todo-a-casos y todo-a-unidades.
 
 ### 4.5 Reglas de conteo (anti-sesgo)
 
@@ -663,7 +659,7 @@ Rejilla = **producto cartesiano** de los ejes; se reporta en T2/T3/T4/T5.
 severo); **Snort sí** lo invierte (`N=1` = máximo). El profesor lo advierte en su hoja `RuleSets`.
 Al puentear VR↔Wazuh, **respetar el orden** (Tabla 60 del TFM).
 
-**Definición de "virgen" (declarada):** **teléfono de detección de fábrica** = ruleset por defecto
+**Definición de "virgen" (declarada):** **configuración de detección de fábrica** = ruleset por defecto
 del HIDS **sin reglas propias ni de terceros**; **la telemetría estándar SÍ se activa** (auditd en
 Linux, Sysmon en Windows son **fuentes de telemetría**, no "reglas"). Para VR: **artifacts
 públicos/nativos**, sin artifacts propios. Se declara para que la comparación sea justa.
@@ -721,8 +717,8 @@ repite la medida si algo cambia.
 - **9 técnicas**, perfil **P1–P4**, **artifacts públicos vs custom**, **Hayabusa**, y
   **comparación con Wazuh** ya hecha (base 3/9, custom 4/9; VR custom 9/9; Hayabusa 3/9).
 - **Puente de umbrales:** mapeo **VR P1–P4 ↔ niveles Wazuh** (Tabla 60 del TFM).
-- **Importante (nota del humano en las notas):** el TFM evaluó **con y sin plugins** y **hay
-  cambios**; el humano propone **evaluar todo VIRGEN primero** (Wazuh y VR) ⇒ coincide con el
+- **Importante:** el TFM evaluó **con y sin plugins** y **hay
+  cambios**; se decide **evaluar todo VIRGEN primero** (Wazuh y VR) ⇒ coincide con el
   eje de configuración.
 - **Se reutiliza** la **metodología**; **no** se copian resultados ajenos.
 
@@ -748,13 +744,13 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
 - **Decisión (recomendada):** **laboratorio aislado + "internet local" simulada + declarada**.
   Se levantan servicios locales que representan navegación/descarga/nube/C2 (los mismos que ya usa
   el corpus para T1567.002/.003/.004, T1102, T1071, T1090…).
-- **Argumento (para el tutor):** un **HIDS mira el host**; detectar un C2 = detectar el
+- **Argumento:** un **HIDS mira el host**; detectar un C2 = detectar el
   **proceso/conexión**, y eso **funciona igual** con un C2 local que con uno real. Además, el
   **trabajo NIDS de referencia usó datasets, no internet en vivo**; y el hermano **Jorge Linares**
   aisló la red con **INetSim** (§1.5).
 - **Alternativa híbrida (documentada, no descartada):** añadir NAT temporal **solo** para una
   prueba representativa de C2 real (declarando IPs/dominios y fechas), como sub-experimento
-  acotado si el tutor lo exige.
+  acotado si se requiere.
 - **Sin secretos en el repo** (regla vigente).
 
 ---
@@ -827,7 +823,7 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
   confirma** que no ensucian el legítimo (VMs distintas / la corrida en la VM "legit" aislada).
 - **Ventaja clave:** M1a/M1b son **recorte** (días → horas) porque el corpus ya está medido y
   etiquetado con `rule_level` + `rs_origen`.
-- **(v2 · decisión del humano, 2026-10-16)** **No se mezclan HIDS**: orden = **Linux Wazuh →
+- **(v2 · decisión, 2026-10-16)** **No se mezclan HIDS**: orden = **Linux Wazuh →
   Windows Wazuh → Velociraptor (Linux y Windows)**. Y las **corridas de legítimo son POR SEPARADO**
   (un HIDS a la vez, **sin el otro instalado**), como en los TFGs hermanos. Sustituye a la opción
   de "corrida simultánea de los 2 HIDS" (§11.2, decisión abierta 4 → **resuelta: por separado**).
@@ -835,8 +831,7 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
 
 ### 10.4 ⚠️ (v2) Nota de orden — ¿se recalculan los ataques antes del nuevo legítimo?
 
-> **Pregunta del humano:** *"¿se recalculan los ataques ANTES del nuevo legítimo? ¿no habría que
-> medirlo sobre el nuevo legítimo?"* → **Tiene razón.** Resolución (congelada así):
+> **Cuestión:** ¿hay que juzgar los ataques con el nuevo legítimo? **Sí, en parte.** Resolución (congelada así):
 
 1. El **recorte de ataques** (T2: **qué se detecta**, con qué `rule.id`, a qué `rule.level`)
    **NO depende del legítimo** ⇒ puede ir **pronto** (`M1a`, histórico).
@@ -858,7 +853,7 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
 
 | Riesgo | Impacto | Mitigación |
 |---|---|---|
-| **Unidad legítima mal definida** | Métrica no defendible | **Decidida** (§4.2) con complementos; **validar con el tutor** antes de congelar |
+| **Unidad legítima mal definida** | Métrica no defendible | **Decidida** (§4.2) con complementos; **revisar** antes de congelar |
 | **Comparación entre HIDS** (unidades no homogéneas) | Comparativa injusta | **Unidad común** (acción GHOSTS / hora) + **comparación por técnica** (§4.6) |
 | **GHOSTS no viable en el tiempo** | Bloque L1 se cae | Go/no-go en `L0`; **plan B**: acciones reales (navegador/apps) por guion, declarado |
 | **72 h de reloj** | Bloquea el cierre | Arrancar pronto; paralelizar; 72 h **ampliable**, no reducible |
@@ -870,7 +865,7 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
 | **CRLF / cadena de huellas** | Reproducibilidad | Deuda existente declarada; **no** `checkout/stash` sobre `esperado`/`Audited` |
 | **Fuga de secreto** | Seguridad | **Regla dura**: nunca escribir la contraseña del lab en ficheros del repo |
 
-### 11.2 Decisiones abiertas (para el humano / tutor)
+### 11.2 Decisiones abiertas
 
 1. **Unidad legítima** (evento vs acción vs hora) → se propone **evento** con complementos (§4.2).
 2. **¿Se añaden reglas/artifacts propios?** → **gate tras virgen**.
@@ -879,11 +874,11 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
 5. **Denominador legítimo**: ¿`logall_json` los 72 h, o conteo en origen, o fallback?
 6. **GHOSTS go/no-go** y plan B.
 7. **InfoStealer**: **fuera por ahora** ("a decidir" a futuro).
-8. **Internet**: híbrido (C2 real acotado) → ¿lo pide el tutor?
+8. **Internet**: híbrido (C2 real acotado) → ¿es necesario?
 9. **(v2) Umbral de "Pruning N"**: ¿500/1000 (escala del NIDS) o adaptado al volumen de nuestro
    legítimo? (§5.5).
 10. **(v2) Fleco 3 — "tamaño/tiempos"**: confirmar que `nº acciones (k/m)` + `tiempo de ventana`
-    + `t hasta 1ª detección` es el "algo equivalente" que quería el profesor.
+    + `t hasta 1ª detección` cubre el requisito de "algo equivalente".
 
 ### 11.3 Casos límite declarados
 
@@ -937,28 +932,28 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
 
 ## 13. Gate humano (lenguaje sencillo)
 
-> Preguntas claras para aprobar el reencuadre **antes** de tocar nada.
+> Cuestiones sometidas a aprobación **antes** de tocar nada.
 
-1. **¿Te vale este marco?** Solo P1, solo Wazuh + Velociraptor, virgen primero, estructura
+1. **Marco**: solo P1, solo Wazuh + Velociraptor, virgen primero, estructura
    Clasificación → Ataques → Análisis, y las **5 tablas del profesor** adaptadas **según su Excel
    real**.
-2. **La unidad del legítimo** (lo más delicado): propongo **contar eventos legítimos** (como el
+2. **La unidad del legítimo** (lo más delicado): contar **eventos legítimos** (como el
    NIDS contaba *flujos*) y usar **FP = % de eventos que disparan alerta**, **más** dos
    complementos (acciones de GHOSTS y FP/hora). Para **comparar Wazuh y Velociraptor**, la unidad
-   **común** es la **acción de GHOSTS / la hora** (sus "eventos" no son homogéneos). ¿De acuerdo?
-3. **¿Añadimos reglas/artifacts propios** (Wazuh RS3/RS4, VR custom) o **nos quedamos solo en
-   virgen**? (Mi propuesta: medir **virgen** completo y **decidir después**.)
-4. **GHOSTS + 72 h**: ¿ok invertir en montar GHOSTS (infraestructura) y 3 días de reloj? Si GHOSTS
-   no sale, ¿aceptas el **plan B** (acciones reales por guion, declarado)?
-5. **Internet**: ¿te vale **lab aislado + internet local** (argumento: el HIDS ve el host), con la
-   **alternativa híbrida** documentada, o quieres el sub-experimento de C2 real?
-6. **Windows**: ¿lo hacemos en paralelo con Linux o después? (recomiendo: **después de la virgen
-   de Linux**).
-7. **InfoStealer**: ¿lo dejamos fuera y "a decidir"?
-8. **(v2) Tabla 1**: ¿te vale usar la **Tabla 1 (v17)** como clasificación y **declarar** las 3
-   diferencias con nuestro corpus v19.1 (`T1029`, `T1602`, `T1567.003`)?
-9. **(v2) Orden**: confirmo que **lanzo el legítimo de 72 h cuanto antes** y que el **recorte de
-   ataques se re-ejecuta** sobre el legítimo nuevo antes de las métricas finales (§10.4). ¿OK?
+   **común** es la **acción de GHOSTS / la hora** (sus "eventos" no son homogéneos).
+3. **Reglas/artifacts propios** (Wazuh RS3/RS4, VR custom) o **solo virgen**. Propuesta: medir
+   **virgen** completo y **decidir después**.
+4. **GHOSTS + 72 h**: montar GHOSTS (infraestructura) y 3 días de reloj. Si GHOSTS no sale,
+   **plan B** (acciones reales por guion, declarado).
+5. **Internet**: **lab aislado + internet local** (argumento: el HIDS ve el host), con la
+   **alternativa híbrida** documentada, o sub-experimento de C2 real.
+6. **Windows**: en paralelo con Linux o después (recomendado: **después de la virgen de
+   Linux**).
+7. **InfoStealer**: fuera y "a decidir".
+8. **(v2) Tabla 1**: usar la **Tabla 1 (v17)** como clasificación y **declarar** las 3
+   diferencias con el corpus v19.1 (`T1029`, `T1602`, `T1567.003`).
+9. **(v2) Orden**: lanzar el **legítimo de 72 h cuanto antes** y **re-ejecutar el recorte de
+   ataques** sobre el legítimo nuevo antes de las métricas finales (§10.4).
 
 ---
 
@@ -975,9 +970,6 @@ paradigmas distintos (alarmas vs recolección), y con la **unidad común** (acci
 - **(v2) FortiEDR** (comercial de la guía): fuera.
 
 ### 14.1 (v2) Experimento opcional declarado — coste computacional
-
-> El profesor: *"sería interesante ver por qué al medir afecta a la detección y cómo, con hechos;
-> se podría usar para TP/FP"*.
 
 **Declarado como opcional, "si sobra tiempo"** (NO entra en el camino crítico): medir
 CPU/memoria/IO mientras corre el HIDS y **ver si (y cómo) la propia medición afecta a la

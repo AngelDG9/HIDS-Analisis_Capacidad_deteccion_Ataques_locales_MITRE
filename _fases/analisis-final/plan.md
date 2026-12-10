@@ -40,7 +40,7 @@ Seguido: A1 (lo único que necesitaba código nuevo de lectura) → A5 → A6 �
 | A6 | **volumen hecho** (MB y eventos por hora de las 72 h normales, las cuatro ventanas); ruido propio del HIDS en `falsas_alarmas_c3.csv` (columna `hids`); CPU/RAM no se midió de forma comparable (declarado) | `datos/coste.csv` (`--coste`) |
 | A7 | tabla maestra **hecha** (CSV); **4 gráficas** para la memoria (detección C3, visibilidad por tipo de huella, falsas alarmas por hora, volumen), se regeneran con una orden; paleta validada (daltonismo) y valor escrito en cada barra. **Hoja de cálculo hecha el 10-dic** (`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`, `exportar_hoja_final.py`; incluye Requisitos y Leyenda; `datos/requisitos_estudio_v2.csv`) | `datos/tabla_maestra.csv`, [`graficas/`](graficas/) (`graficas_analisis.py`, necesita matplotlib) |
 
-**3-dic (noche), a petición del autor:** dos tablas para la memoria (`inventario_ataques.py`, lee las fichas y los índices; no toca nada):
+**3-dic (noche):** dos tablas para la memoria (`inventario_ataques.py`, lee las fichas y los índices; no toca nada):
 - [`datos/origen_ataques.csv`](datos/origen_ataques.csv): de dónde sale cada ataque. Linux (copia de la auditoría de la fase 3, `Hojas/auditoria_origen.csv`, tras ver que la lectura automática de las fichas difería en ATA002/008/013/018): 5 Atomic Red Team tal cual, 4 adaptados, 46 propios (casi siempre porque Atomic Red Team no trae prueba para Linux). Windows: 2 tal cual, 22 adaptados, 30 propios. Cada fila cita lo que dice la ficha.
 - [`datos/cobertura_p1_windows.csv`](datos/cobertura_p1_windows.csv): las 89 técnicas P1 del catálogo frente a Windows (77 tienen Windows como plataforma: 54 medidas, 14 cubiertas por sus subtécnicas y 9 no factibles; las otras 12 no son de Windows). No factibles en total, 21 con su motivo (nube/SaaS, dispositivos de red, hardware y la decisión D14 de `_fases/fase-03b-b2/plan.md`); ninguna sin justificar. **Asimetría a declarar:** T1491.002 (desfiguración externa) cuenta como cubierta en Linux por ATA007 (web local) y en Windows quedó fuera por D14 (sin web pública).
 
@@ -50,7 +50,7 @@ Seguido: A1 (lo único que necesitaba código nuevo de lectura) → A5 → A6 �
 - Volumen: Velociraptor Windows 69,9 MB por hora (solo ETW) frente a 1,25 de Wazuh Windows (unas 55 veces más); en Linux, 99,1 frente a 10,05 (casi diez veces). Las cifras de Wazuh se corrigieron ese mismo día: antes sumaban los registros del propio manager (1,7 y 10,5).
 - Tabla maestra, gráficas (el título de la de falsas alarmas decía «pendiente») y hoja de cálculo final regeneradas.
 
-**10-dic, auditoría final antes de enviar al tutor** (tres revisiones independientes de solo lectura: cifras desde el origen, cosas escapadas y lectura del resumen sin contexto). Las cifras de detección, falsas alarmas y visibilidad se reprodujeron. Corregido:
+**10-dic, auditoría final** (tres revisiones independientes de solo lectura: cifras desde el origen, omisiones y lectura del resumen sin contexto). Las cifras de detección, falsas alarmas y visibilidad se reprodujeron. Corregido:
 - Volumen de Wazuh: sumaba los registros del propio manager; ahora solo lo del equipo vigilado (coincide con las unidades de T3).
 - Visibilidad en Windows: se declara la vigilancia de ficheros añadida sobre la carpeta de ataques (sin ella, 61 % en vez de 87 %).
 - Excel T1–T5: la exportación descartaba las filas de T4 que empiezan por `#` (casos, aciertos, fallos); T1 gana la cobertura de Windows.

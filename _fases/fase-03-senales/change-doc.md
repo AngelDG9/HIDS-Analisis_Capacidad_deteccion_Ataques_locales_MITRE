@@ -91,5 +91,4 @@ runbook) reproduce el `Audited`.
 
 - **Ratificar los 17 veredictos** (§4).
 - **Escalar** las 7 técnicas restantes del corpus — **ahora con el recuento limpio**.
-- **Tutoría (H1/H2):** el profesor no contesta → pendiente; no bloquea.
 - **`push`:** los commits son locales; publicar es del humano.

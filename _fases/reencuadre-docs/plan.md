@@ -8,7 +8,7 @@ fecha_aprobacion: 2026-10-16
 aprobado_por: humano
 autor: tfg-planner
 gate: |
-  **APROBADO (2026-10-16).** Respuestas: Q1 reescribir conservando lo que vale → **SÍ** · Q2 glosario dentro de los docs → **SÍ** · Q3 Tabla 1 = diseño en R1, fichero en R2 → **SÍ** · Q4 roadmap = programa de bloques (híbrido) → **SÍ** · Q5 hitos H4 agrupa Windows+VR → **se confirma con el profesor** · Q6 README mínimo → **SÍ**.
+  **APROBADO (2026-10-16).** Decisiones: Q1 reescribir conservando lo que vale → **SÍ** · Q2 glosario dentro de los docs → **SÍ** · Q3 Tabla 1 = diseño en R1, fichero en R2 → **SÍ** · Q4 roadmap = programa de bloques (híbrido) → **SÍ** · Q5 hitos H4 agrupa Windows+VR → **pendiente de confirmar** · Q6 README mínimo → **SÍ**.
 ---
 
 # plan.md — Bloque `reencuadre-docs` (R1)
@@ -62,7 +62,7 @@ Requisitos + Leyenda**.
 **Regla dura del marco (heredada de R0):** **nadie mide nada** hasta que la métrica y las tablas
 estén **congeladas** (bloque `reencuadre-metrica`, R2). R1 **documenta**; R2 **congela**.
 
-**Orden de trabajo que fija el humano (aprobado en R0, Q11):**
+**Orden de trabajo aprobado (R0, Q11):**
 **Linux Wazuh → Windows Wazuh → Velociraptor (Linux y Windows)**; **sin mezclar HIDS**.
 
 **Producto de R1:** los 3 documentos base reescritos (y, si se confirma, `README.md`). El ejecutor
@@ -291,14 +291,14 @@ de "6 fases" a "programa de bloques"** (decisión abierta D2, §8).
 
 ## 5. Homogeneidad con los trabajos hermanos (y qué NO se copia)
 
-**Objetivo:** "si no se reaprovecha, dejar ficheros equivalentes en la misma línea" (nota del humano).
+**Objetivo:** reaprovechar y, si no se puede, dejar ficheros equivalentes en la misma línea.
 Lo que se **imita** (de `_recursos/reuniones/03/` y `recursos_profesor/`):
 
 | Elemento | Se imita | Fuente |
 |---|---|---|
 | **Plantillas de resultados** | **T1–T5 + "Requisitos de estudios" + "Leyenda"** (misma cabecera y semántica; `SID`→`rule.id`, `pcapng`→`ATA<NNN>`) | Excel del profesor (§5) |
 | **Estructura de carpetas** | `Hojas/` (BD) · `Dataset/{Ataques,Legitimo}` · `Soporte/` · `Estudio-<HIDS>/` · `BBDD/` | Repo Snort-FG-PA (§1.1) |
-| **Nomenclatura** | `ATA<NNN>`, "paquete equivalente a pcap", TP/FP, "análisis manual" | notas del humano, §5.2 |
+| **Nomenclatura** | `ATA<NNN>`, "paquete equivalente a pcap", TP/FP, "análisis manual" | notas de la reunión, §5.2 |
 | **Método de métricas** | `GM = √(TPR·TNR)`, `Usabilidad = #Alertas_FP / #Alertas_TP`, doble conteo (*Raw* vs *Diff-Alerts/Flow*) | Repo NIDS hermano (§1.4) |
 | **Referencias** | Citar **repo NIDS** (Ignacio Merchán, mismo tutor) y TFMs (**Linares**, **Peña**, **VR**) | §1.4, §1.5 |
 | **Esqueleto de la memoria** | Introducción/Estado del arte → Base teórica → Ataques → Análisis → Resultados → Conclusiones → Anexos | §3.2 O8, roadmap actual |
@@ -314,7 +314,7 @@ Lo que se **imita** (de `_recursos/reuniones/03/` y `recursos_profesor/`):
 ## 6. Hitos del tutor (H0–H5) actualizados
 
 > Propuesta de **remapeo** al marco nuevo (los hitos actuales son de las fases viejas). **[DECISIÓN
-> ABIERTA D3, §8]** — se confirma con el tutor.
+> ABIERTA D3, §8]** — pendiente de confirmar.
 
 | Hito | Cuándo | Qué se le enseña |
 |---|---|---|
@@ -325,8 +325,8 @@ Lo que se **imita** (de `_recursos/reuniones/03/` y `recursos_profesor/`):
 | **H4** | nuevo | **Windows Wazuh** + **Velociraptor virgen** + **comparativa por técnica**. |
 | **H5** | nuevo | **Memoria** y anexos (esqueleto de los hermanos). |
 
-> **Relación con el orden aprobado:** H4 agrupa Windows y Velociraptor porque el humano fijó **Linux
-> Wazuh → Windows Wazuh → Velociraptor**; si el tutor prefiere separarlos, se parte en H4/H5 y la
+> **Relación con el orden aprobado:** H4 agrupa Windows y Velociraptor porque el orden aprobado es **Linux
+> Wazuh → Windows Wazuh → Velociraptor**; si se separan, se parte en H4/H5 y la
 > memoria pasa a H6.
 
 ---
@@ -371,7 +371,7 @@ resumirla; donde la **cambia**, debe **decirlo** (no dejar la versión vieja imp
 |---|---|---|
 | **D1** | La línea de R1 en el plan R0 dice "…(+ glosario, nomenclatura, **Tabla 1**)". ¿R1 **produce** un glosario/nomenclatura aparte y el **fichero Tabla 1**, o solo los **referencia**? | **Glosario y nomenclatura DENTRO de los 3 documentos**; el **fichero Tabla 1 se hace en R2** (junto con T2–T5). R1 solo **documenta su diseño**. Confirmar. |
 | **D2** | El `roadmap.md` nuevo, ¿mantiene la numeración "**Fase 0..5**" o pasa a "**programa de bloques**"? | **Híbrido**: conservar "Fase 0/1/2/2b" como **histórico** y usar **nombre de bloque** para lo nuevo (R1/R2/M…/L…/V…/B1/A…). |
-| **D3** | ¿El remapeo de **hitos H0–H5** (§6) es el correcto, o se prefiere separar Windows y VR? | La §6 (H4 agrupa Windows+VR). Confirmar con el tutor. |
+| **D3** | ¿El remapeo de **hitos H0–H5** (§6) es el correcto, o se prefiere separar Windows y VR? | La §6 (H4 agrupa Windows+VR). Pendiente de confirmar. |
 | **D4** | ¿Se **conserva la BBDD SQLite** (requisito antiguo R-T12) o se deja como **alternativa** a las hojas? | **Alternativa opcional** (como el `BBDD/` del hermano, "alternativo a Hojas"), no requisito del núcleo. |
 | **D5** | ¿Se actualiza también **`README.md`**? | **Sí, mínimo** (objetivo y punteros a los 3 docs). Se lista en §13 como "candidato". |
 | **D6** | Las **tareas** (antiguo Bloque A–D), ¿se mantienen en `requirements.md`? | **No**: se pliegan al `roadmap.md` como bloques (KISS, "la unidad es el plan"). |
@@ -395,7 +395,7 @@ resumirla; donde la **cambia**, debe **decirlo** (no dejar la versión vieja imp
 | **CA1** | Los 3 documentos están **reescritos** con las secciones de §3, `status`/versión/fecha y son **coherentes con §3 del plan R0** | Revisión del fichero + coherencia cruzada |
 | **CA2** | `context.md` declara el **objetivo nuevo** (solo P1 · Wazuh + VR · virgen · TPR + FP · Linux y Windows · tablas homogéneas) | Cita a §3.1 + lectura |
 | **CA3** | `requirements.md` incluye **RF** y **RNF** + el **estudio de recursos** (hermanos, repos, guía) | §3.2 + listas RF/RNF |
-| **CA4** | `roadmap.md` contiene la **secuencia de bloques aprobada** (§10.2) con **dependencias**, **cuello de botella** (L1 72 h) y el **orden del humano** (Linux Wazuh → Windows Wazuh → VR) | §3.3.1 + §10.3 |
+| **CA4** | `roadmap.md` contiene la **secuencia de bloques aprobada** (§10.2) con **dependencias**, **cuello de botella** (L1 72 h) y el **orden aprobado** (Linux Wazuh → Windows Wazuh → VR) | §3.3.1 + §10.3 |
 | **CA5** | **No queda** ninguna afirmación del marco viejo sin cualificar ("12-15 técnicas", "tercer HIDS", "Snort", "η = √(CD·(1−FP))", "baseline 2×4 h" sin matiz) | `grep` dirigido sobre los 3 docs |
 | **CA6** | **Homogeneidad**: se referencian **T1–T5 + Requisitos + Leyenda** y la nomenclatura; se declara **qué NO se copia** | §5 |
 | **CA7** | **Trazabilidad**: cada afirmación nueva tiene ancla (§ del plan R0 o fuente) | §7 + muestreo |
@@ -423,18 +423,17 @@ resumirla; donde la **cambia**, debe **decirlo** (no dejar la versión vieja imp
 
 > Preguntas para aprobar **este plan** antes de reescribir los documentos.
 
-1. **¿Te vale que los 3 documentos se reescriban "de cero" con el marco nuevo** (solo P1, Wazuh +
-   Velociraptor, virgen primero, legítimo = FP con GHOSTS 72 h, T1–T5), **sin dejarme nada del marco
-   viejo sin marcar como obsoleto**?
-2. **El glosario y la nomenclatura**, ¿los meto **dentro** de los 3 documentos (mi propuesta) o
-   quieres un **fichero aparte**?
-3. **La Tabla 1 (clasificación)**: ¿te vale que en **R1 solo documente su diseño** y que el **fichero
-   de la tabla se haga en R2** junto con T2–T5 (mi propuesta), o la quieres ya en R1?
-4. **El `roadmap.md`**: ¿te vale pasar de "Fase 0..5" a un **programa de bloques** (R/M/L/V/B/A),
-   conservando las fases viejas como **histórico**?
-5. **Los hitos H0–H5**: ¿te vale la propuesta de §6 (H4 agrupa Windows + Velociraptor), o prefieres
-   separarlos?
-6. **¿Actualizo también el `README.md`** (mínimo) o lo dejo fuera de este bloque?
+1. **Reescribir los 3 documentos "de cero" con el marco nuevo** (solo P1, Wazuh +
+   Velociraptor, virgen primero, legítimo = FP con GHOSTS 72 h, T1–T5), **sin dejar nada del marco
+   viejo sin marcar como obsoleto**.
+2. **Glosario y nomenclatura**: **dentro** de los 3 documentos (propuesta) o en un **fichero
+   aparte**.
+3. **Tabla 1 (clasificación)**: en **R1 solo se documenta su diseño** y el **fichero de la tabla
+   se hace en R2** junto con T2–T5 (propuesta), o se hace ya en R1.
+4. **`roadmap.md`**: pasar de "Fase 0..5" a un **programa de bloques** (R/M/L/V/B/A),
+   conservando las fases viejas como **histórico**.
+5. **Hitos H0–H5**: la propuesta de §6 (H4 agrupa Windows + Velociraptor) o separarlos.
+6. **`README.md`**: actualizarlo (mínimo) o dejarlo fuera de este bloque.
 
 ---
 

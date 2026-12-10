@@ -73,8 +73,7 @@ $wazuh   = "D:\TFG-VMs\wazuh-server\wazuh-server.vmx"
 & $vmrun -T ws revertToSnapshot "D:\TFG-VMs\victima-linux\victima-linux.vmx" "lab-listo-legit"
 ```
 
-> **Inventario verificado (2026-10-21, bloque `legitimo-fix`):** `victima-linux` = `base-limpia`, `lab-listo`, `lab-listo-legit`, `fallo-2026-10-19-disco-lleno-NO-USAR`, **`lab-listo-legit-v2`**; `wazuh-server` = `base-limpia`, `lab-listo` (**originales intactos**). `victima-linux` = `base-limpia`, `lab-listo`,
-> `lab-listo-legit`; `wazuh-server` = `base-limpia`, `lab-listo` (**originales intactos**).
+> **Inventario verificado (2026-10-21, bloque `legitimo-fix`):** `victima-linux` = `base-limpia`, `lab-listo`, `lab-listo-legit`, `fallo-2026-10-19-disco-lleno-NO-USAR`, **`lab-listo-legit-v2`**; `wazuh-server` = `base-limpia`, `lab-listo` (**originales intactos**).
 
 - **`wazuh-server` NO se revierte** durante los ataques: conserva las **alertas** en el indexer
   (si se revirtiera, se perderían las alertas capturadas). Solo se usaría `base-limpia`/`lab-listo`
@@ -128,6 +127,5 @@ el **Programador de tareas de Windows**), nunca un proceso en segundo plano que 
 
 ## 8. Referencias
 
-- Acceso SSH: `ssh_setup.md`.
 - Snapshot `lab-listo` (contenido y verificación): `README.md` §4.1.
 - Plan: `_fases/fase-02/plan.md` §3.7 (snapshots) y §3.9 (acceso remoto).

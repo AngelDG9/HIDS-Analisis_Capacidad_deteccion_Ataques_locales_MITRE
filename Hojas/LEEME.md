@@ -1,4 +1,6 @@
-# Tablas: cuál es la buena
+# Tablas de Wazuh en CSV: cuál es la buena
+
+**El Excel de resultados del trabajo está en [`../Estudio-Comparativo/`](../Estudio-Comparativo/README.md).** Aquí están las tablas T1–T5 de Wazuh en CSV y los catálogos.
 
 Estado y cifras: [`../docs/datos.md`](../docs/datos.md). No renombrar ni editar: hay huellas y programas que las usan.
 
@@ -16,7 +18,7 @@ Estado y cifras: [`../docs/datos.md`](../docs/datos.md). No renombrar ni editar:
 - La columna `doble_uso` de las dos T3 viene de tablas antiguas: para el doble uso vigente usar `T5_doble_uso*_v4.csv`.
 - En `T4_rendimiento_windows_*` la fila del número de casos arrastra un «N = 55» delante de los 54.
 
-Velociraptor no tiene tablas aquí todavía: sus resultados están en `Dataset/Ataques/Resultados/Velociraptor/`.
+Las tablas de Velociraptor no están aquí: ver `_fases/velociraptor-windows/datos/`, `_fases/reglas-externas/datos/` y `_fases/analisis-final/datos/`.
 
 ## 🕰️ Versiones antiguas (no usar como resultado)
 Los ataques «v1» se lanzaban por conexión remota; los de la repetición («v2», que son los datos vigentes) desde dentro de la máquina. Los sufijos «v3» y «v4» son **recuentos** nuevos (la v4 incluye los casos repetidos el 1-dic).
@@ -34,7 +36,6 @@ Los ataques «v1» se lanzaban por conexión remota; los de la repetición («v2
 | `T1_clasificacion.csv` | Tabla 1 |
 | `ATA_index.csv` | Casos de Linux. `ATA_index_windows_b2.csv`: casos de Windows (los 54); los demás `ATA_index_windows*` son de tandas anteriores |
 | `cobertura_p1_linux.csv`, `cobertura_atomic.csv`, `inventario_p1_windows.csv` | Cobertura |
-| `repeticiones.csv`, `auditoria_origen.csv` | Qué ventana vale en los casos repetidos y origen de cada ataque |
+| `repeticiones.csv` | Qué ventana vale en los casos repetidos |
+| `auditoria_origen.csv` | Auditoría del origen de los ataques de Linux; el dato vigente de los 109 casos es `../_fases/analisis-final/datos/origen_ataques.csv` (difiere en ATA001) |
 | `requisitos_estudio.csv`, `leyenda.csv` | Hojas «Requisitos» y «Leyenda» |
-
-`../Estudio-Wazuh/TFG_HIDS_Wazuh_linux.xlsx` es una exportación **antigua** (16-oct). **Ojo:** `exportar_excel.py` tiene fijadas las tablas **v1**; hay que adaptarlo antes de volver a generarla.

@@ -33,8 +33,37 @@ import c3_linux as CLX             # noqa: E402
 import c3_windows as CW            # noqa: E402
 import metrica_hids as M           # noqa: E402
 import tabla5_pruning as T5P       # noqa: E402
-from exportar_hoja_final import llano          # noqa: E402
-from preparar_envio import con_windows         # noqa: E402
+
+
+# nombres internos -> nombres que se entienden, solo en lo que se presenta (los datos de origen no cambian)
+LLANO = (("con su ojo propio", "con sus sensores propios"), ("con el ojo propio de Velociraptor", "con los sensores propios de Velociraptor"),
+         ("c3_vr_ojo_propio_", "c3_vr_sensor_propio_"), ("c3_vr_ojo_", "c3_vr_sensor_propio_"), ("vr_ojo_propio", "vr_sensor_propio"),
+         ("vr_windows_ojo", "vr_windows_con_sensor_propio"), ("vr_linux_ojo", "vr_linux_con_sensor_propio"), ("ojo propio", "sensor propio"),
+         ("en virgen", "de fábrica"), ("VIRGEN", "DE FÁBRICA"), ("Virgen", "De fábrica"), ("virgen", "de fábrica"))
+
+
+def llano(texto):
+    for a, b in LLANO:
+        texto = texto.replace(a, b)
+    return texto
+
+
+def con_windows(filas):
+    """T1 solo marca la cobertura de Linux: se le añaden dos columnas con la de Windows (no se toca el original)."""
+    with open(os.path.join(AF, "cobertura_p1_windows.csv"), encoding="utf-8-sig", newline="") as f:
+        win = {r["tecnica"]: r for r in csv.DictReader(f)}
+    cab = filas[0]
+    i_t, i_s = cab.index("id_tecnica"), cab.index("id_subtecnica")
+    i_cub, i_est = cab.index("cubierta_en_corpus"), cab.index("estado_cobertura")
+    cab = [("casos_Linux" if c == "cubierta_en_corpus" else "estado_Linux" if c == "estado_cobertura" else c) for c in cab]
+    out = [cab[:i_est + 1] + ["estado_Windows", "casos_Windows"] + cab[i_est + 1:]]
+    for f_ in filas[1:]:
+        clave = f_[i_s] if f_[i_s] not in ("", "—") else f_[i_t]
+        if clave.startswith("."):
+            clave = f_[i_t] + clave
+        w = win.get(clave, {})
+        out.append(f_[:i_est + 1] + [w.get("estado_en_windows", ""), w.get("detalle", "")] + f_[i_est + 1:])
+    return out
 
 REPO = os.path.dirname(os.path.dirname(AQUI))
 HOJAS = os.path.join(REPO, "Hojas")
@@ -177,7 +206,7 @@ def casos_de(so):
         herr = fila_ficha(meta, "Herramienta", "Prueba / mecanismo", "Prueba ART")
         if not herr:
             herr = "guion propio (bash)" if so == "linux" else "guion propio (PowerShell)"
-        r["_herramienta"] = herr[:140]
+        r["_herramienta"] = herr if len(herr) <= 160 else herr[:160].rsplit(" ", 1)[0] + "…"
         eventos = 0
         for p in glob.glob(os.path.join(C3, so, "raw_wazuh", "%s_iter1_archives_*.jsonl.gz" % ata)):
             with gzip.open(p, "rt", encoding="utf-8", errors="replace") as f:
@@ -1169,11 +1198,44 @@ def tabla1(destino):
     hoja_tabla(wb, "P1 (detalle)", [[llano(c) for c in f] for f in detalle], 45)
     cols = ["tecnica_id", "nombre", "es_subtecnica", "tacticas", "plataformas", "data_components", "dc_host", "dc_red", "host_eligible", "priority"]
     hoja_tabla(wb, "Techniques", [cols] + [[r.get(c, "") for c in cols] for r in CORPUS.values()], 50)
+    presentar(wb)
     apaisado(wb)
     wb.save(destino)
     for so in SISTEMAS:
         print("  P1 con ataque en %s: %d" % (so, sum(1 for f in detalle[1:] if clave(f) in usadas[so])))
     return len(t_u) + len(s_u), sum(r["host_eligible"] == "YES" for r in unicos), len(detalle) - 1
+
+
+PRESENTACION = (("*mock*", "simulados"), ("*", ""), ("control de ART", "prueba de Atomic Red Team"), ("captura de entrada, custom contenido", "captura de entrada acotada, propio"),
+                ("(co-locado)", "(atacante y víctima en la misma máquina)"), ("arnes ", "arnés "), ("linea de comandos", "línea de comandos"),
+                ("de los DOS HIDS", "de los dos HIDS"), ("la columna RS8-RS11 son", "las columnas RS8-RS11 son"),
+                ("502 acciones de la receta", "502 de las 504 acciones simuladas previstas"),
+                ("8 técnicas P1 no factibles en Linux", "8 técnicas P1 (Collection, Exfiltration e Impact) no factibles en Linux"),
+                ("sin audio/video/web publica/aplicacion vulnerable; simularlas seria inventar", "no hay audio, vídeo, web pública ni aplicación vulnerable"),
+                ("ninguna subtecnica factible", "ninguna subtécnica factible"), ("Windows-only", "solo Windows"), ("dejaria", "dejaría"))
+EXACTOS = {"p1_res": "Prioridad", "only_network_detection_v17": "Solo detectable por red (v17)", "network_detection_v17": "Detectable por red (v17)",
+           "host_eligible_v191": "Detectable desde el equipo (v19.1)", "dc_host": "Fuentes de datos del equipo (n.º)",
+           "dc_red": "Fuentes de datos de red (n.º)", "casos_Linux": "Casos Linux", "estado_Linux": "Estado Linux", "estado_Windows": "Estado Windows",
+           "casos_Windows": "Casos o motivo (Windows)", "nota_desfase": "Nota (diferencias v17 / v19.1)", "no_factible": "no factible",
+           "cubierta_parcial": "cubierta en parte", "cubierta_por_subtecnicas": "cubierta por subtécnicas"}
+
+
+def presentar(wb):
+    """Ultimo retoque de los textos que se leen: sin jerga interna ni marcas de formato."""
+    for s in wb.worksheets:
+        for fila in s.iter_rows():
+            for c in fila:
+                v = c.value
+                if not isinstance(v, str) or v.startswith("="):
+                    continue
+                if s.title == "P1 (detalle)" and v in EXACTOS:
+                    c.value = EXACTOS[v]
+                    continue
+                for a, b in PRESENTACION:
+                    if a in v:
+                        v = v.replace(a, b)
+                if v != c.value:
+                    c.value = v
 
 
 def apaisado(wb):
@@ -1232,6 +1294,7 @@ def main():
     hojas_texto(wb)
     hoja_reglas(wb)
     leeme(wb)
+    presentar(wb)
     apaisado(wb)
     ruta = os.path.join(SALIDA, LIBRO)
     wb.save(ruta)

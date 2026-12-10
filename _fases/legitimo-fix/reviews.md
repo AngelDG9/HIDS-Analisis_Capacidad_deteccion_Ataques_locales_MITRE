@@ -22,7 +22,7 @@
 5. **No hay DNS ni TLS** en el lab (HTTP + `/etc/hosts`) → **no ejercitaría** lo que se buscaba.
 6. **⭐ Contra la métrica**: las reglas de `auditd` capturan **todo `execve` y toda escritura sin filtro de ruta** → el **churn de caché del navegador infla `M`** → **baja el FPR mecánicamente** → **degradaría la medida**, no la mejoraría.
 
-⇒ **Decisión correcta: descartar el navegador** en esta ventana (falla **5 de 6** criterios del humano) y, **en su lugar**, una **sesión web "browser-like" con `curl`** (UA fija, cookies, `Referer`, `Accept-Encoding`, CSS/JS/SVG, PDF) **sin cambiar el recuento**. DT-B queda como **falsación**: si pasara completo, entraría **solo en B3** y se regeneraría la receta.
+⇒ **Decisión correcta: descartar el navegador** en esta ventana (falla **5 de 6** criterios de decisión) y, **en su lugar**, una **sesión web "browser-like" con `curl`** (UA fija, cookies, `Referer`, `Accept-Encoding`, CSS/JS/SVG, PDF) **sin cambiar el recuento**. DT-B queda como **falsación**: si pasara completo, entraría **solo en B3** y se regeneraría la receta.
 
 ---
 
@@ -30,7 +30,7 @@
 - **Regla pre-registrada** (DT-B, 6 criterios, tope 90 min) → **no se decide a posteriori** ✅.
 - **Umbrales objetivos**: `M_nav/M_curl ≤ 1,4`/día, ≤1.500 eventos/sesión, RAM ≥512 MB, perfil ≤50 MB, 0 huérfanos ✅.
 - **Chrome for Testing, nunca Firefox** (por el bug del bucle caliente) ✅.
-- **La fecha sigue ABIERTA** (el humano dijo "el 26 ya veremos") ✅.
+- **La fecha sigue ABIERTA** (el 26/10 es solo una propuesta) ✅.
 
 ## 4. Notas
 1. La **premisa del encargo** (TLS/DNS) **no se puede cumplir** en el lab actual; si se quisiera, sería **otro bloque** con infraestructura propia. Declarado.

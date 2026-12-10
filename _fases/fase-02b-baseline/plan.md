@@ -9,16 +9,6 @@ fecha_aprobacion: 2026-10-07
 aprobado_por: humano
 autor: tfg-planner
 gate: **APROBADO (2026-10-07)**. Decisiones: ventanas **idénticas a Linux** (`00:45–04:45Z` y `12:00–16:00Z`, **mismo día**) · **arranque ≥15 min antes de `t0`** (diferencia con Linux, **declarada**) · **script de actividad legítima** Windows + **tarea programada** · **FIM forzado desde el manager** · **PC encendido sin suspensión** · **no tocar el extractor** + helper aparte · **catálogo completo + estabilidad medida** · **ventana inválida → se repite** · **las 6 diferencias con Linux, declaradas**.
-gate: |
-  **PENDIENTE de aprobación humana.** Diseño propuesto: **2 ventanas × 4 h en UTC**
-  (`00:45:00–04:45:00Z` noche · `12:00:00–16:00:00Z` tarde), **mismas franjas que Linux y el
-  mismo día** por comparabilidad · **actividad legítima programada** (script Windows + **Programador
-  de tareas**, lanzado **antes de `t0`**; equivalente a `baseline_actividad.sh`) · **disciplina de no
-  acceso** a la VM durante la ventana · **arranque ≥ 15 min antes de `t0`** (ruido de arranque fuera;
-  **diferencia con Linux, declarada**) · **catálogo completo por `rule.id`** (no top-N) + **resumen por
-  origen** · **aislamiento por agente `victima-windows` (id 002)** · extracción del **fichero diario** del
-  manager · **sin tocar** `extraer_alertas.py`/`filtrar_ruido.py` · **FIM forzado** desde el manager.
-  **v2:** añade la actividad legítima (que faltaba) y la **comparación punto por punto con Linux** (§1.6).
 ---
 
 # Bloque `fase-02b-baseline` — Línea base de Windows
@@ -30,7 +20,7 @@ gate: |
 > **No se ataca nada.** **No se toca Linux.** **No se modifican** `extraer_alertas.py` ni
 > `filtrar_ruido.py`. Los **commits** los hace el orquestador.
 >
-> **Corrección v2 (decidida por el humano, 2026-10-07):** (1) la v1 describía **observación pasiva**
+> **Corrección v2 (2026-10-07):** (1) la v1 describía **observación pasiva**
 > (máquina en reposo) → **no era equivalente a Linux** y dejaba el baseline **incompleto**; se añade
 > un **script de actividad legítima para Windows** + el modo de lanzarlo **sin tocar la VM** (§1.5).
 > (2) Se **confirma** el arranque **≥ 15 min antes de `t0`** y se **declara** como **diferencia con
@@ -87,7 +77,7 @@ ataques (`fase-03b`), la calibración/perfil Windows del filtro, y todo lo de Li
 
 ### 1.1 Las dos ventanas (UTC, idénticas a Linux; el mismo día)
 
-Decisión humana: **coherencia/comparabilidad** con el baseline Linux (`_fases/fase-02/change-doc.md`
+Decisión: **coherencia/comparabilidad** con el baseline Linux (`_fases/fase-02/change-doc.md`
 §3.2). Mismas franjas, mismo tamaño y **el mismo día**:
 
 | Ventana | `t0` (UTC) | `t1` (UTC) | Duración | Hora local Madrid (CEST, +02:00) |
@@ -131,7 +121,7 @@ Decisión humana: **coherencia/comparabilidad** con el baseline Linux (`_fases/f
   v2 (`t0` **tras** el asentamiento) → el arranque queda **FUERA**. Es una **mejora declarada**: la
   ventana Windows mide **régimen**, no arranque. Se documenta como divergencia metodológica en
   `baseline_meta.md`.
-- **PC del humano:** encendido y **sin suspensión** durante las ventanas (aceptado por el humano).
+- **PC anfitrión:** encendido y **sin suspensión** durante las ventanas.
 
 ### 1.4 Cómo se sella el inicio/fin de cada ventana
 
@@ -154,7 +144,7 @@ es la del manager** (UTC).
 
 ### 1.5 Actividad legítima en Windows (**equivalente a Linux** — lo que faltaba)
 
-> **Motivo (decidido por el humano).** La v1 dejaba la máquina **en reposo**: eso **no reproduce** el
+> **Motivo.** La v1 dejaba la máquina **en reposo**: eso **no reproduce** el
 > baseline de Linux (`baseline_actividad.sh`) y el catálogo quedaría **incompleto** (el ruido lo
 > generaría solo el sistema, no un "uso legítimo" variado). Se añade un **script de actividad
 > legítima para Windows** homólogo al de Linux.
@@ -202,7 +192,7 @@ igual que Linux)** repite, sobre una carpeta "legítima" del laboratorio:
 
 #### 1.5.4 Cómo se lanza **SIN tocar la VM** (Programador de tareas)
 
-> El mecanismo elegido por el humano: una **tarea programada** que **arranca antes de `t0`** y corre
+> Mecanismo elegido: una **tarea programada** que **arranca antes de `t0`** y corre
 > **sola** durante la ventana → **no accedemos al invitado durante `[t0,t1]`**.
 
 1. **Durante el asentamiento (antes de `t0`, con la VM ya encendida** y el agente `Active`), el
@@ -558,29 +548,29 @@ exigencia de ventana completa de Linux, `state.md:212`). Las **incidencias se re
 
 1. **Q1 — Actividad legítima (script Windows).** Se añade `baseline_actividad_windows.ps1` (ciclo
    ~5 min en `C:\lab-legit\`, mismas tareas que el script de Linux: crear/leer/escribir, comprimir,
-   copiar/mover/borrar, buscar, hashear, listar programas). ¿De acuerdo con **la lista de tareas y
-   cmdlets** (sin utilidades del ataque)?
+   copiar/mover/borrar, buscar, hashear, listar programas), con **la lista de tareas y cmdlets**
+   sin utilidades del ataque.
 2. **Q2 — Lanzamiento sin tocar la VM.** Se arma **antes de `t0`** una **tarea programada** (como
-   `SYSTEM`) que arranca en `t0 − 5 min` y corre 260 min. ¿De acuerdo?
+   `SYSTEM`) que arranca en `t0 − 5 min` y corre 260 min.
 3. **Q3 — Arranque ≥ 15 min antes de `t0`.** Se enciende la víctima ≥ 15 min antes de cada `t0` para
    que el **ruido de arranque quede fuera** (criterio v2 de los ataques). Es **una diferencia con
-   Linux** (que lo tuvo dentro) — **declarada**. ¿De acuerdo?
-4. **Q4 — PC encendido.** Confirmas que el **sobremesa queda encendido y sin suspensión** durante las
-   dos ventanas (8 h + asentamientos). **No se toca la VM** en ese tiempo.
+   Linux** (que lo tuvo dentro) — **declarada**.
+4. **Q4 — PC encendido.** El **sobremesa queda encendido y sin suspensión** durante las dos
+   ventanas (8 h + asentamientos). **No se toca la VM** en ese tiempo.
 5. **Q5 — FIM forzado.** Se fuerza un scan FIM dentro de cada ventana **desde el manager**
-   (`agent_control -r -u 002`, igual que Linux; **no toca la VM**). ¿De acuerdo? (Alternativa: no
-   forzarlo y declararlo.)
+   (`agent_control -r -u 002`, igual que Linux; **no toca la VM**). Alternativa: no forzarlo y
+   declararlo.
 6. **Q6 — Programación.** Las ventanas son **en tiempo real**; un proceso en segundo plano **no** es
-   fiable (`vmrun_config.md` §7). Se gobierna con el **Programador de tareas**. ¿De acuerdo?
+   fiable (`vmrun_config.md` §7). Se gobierna con el **Programador de tareas**.
 7. **Q7 — Herramienta.** **No** tocar `extraer_alertas.py`; aislar al agente `002` con el **snippet**
-   ya usado en Linux y añadir **un helper mínimo** (`unir_catalogo_ruido.py`) para la unión. ¿De acuerdo?
-8. **Q8 — Catálogo.** Confirmas el catálogo **completo por `rule.id`** (no top-N) + **resumen por
-   origen**, y que la **estabilidad** se **mide y se declara** (sin forzar "estable").
-9. **Q9 — Ventana inválida.** ¿De acuerdo en que una ventana **parcial o contaminada** se **descarta y
-   se repite entera**?
-10. **Q10 — Diferencias declaradas.** Confirmas las **6 diferencias reales** con Linux (§1.6:
-    mecanismo de la actividad · ubicación · fuente diaria · aislamiento por agente · RS2 vacía ·
-    arranque fuera de ventana), todas **justificadas y declaradas**.
+   ya usado en Linux y añadir **un helper mínimo** (`unir_catalogo_ruido.py`) para la unión.
+8. **Q8 — Catálogo.** Catálogo **completo por `rule.id`** (no top-N) + **resumen por origen**, y la
+   **estabilidad** se **mide y se declara** (sin forzar "estable").
+9. **Q9 — Ventana inválida.** Una ventana **parcial o contaminada** se **descarta y se repite
+   entera**.
+10. **Q10 — Diferencias declaradas.** Las **6 diferencias reales** con Linux (§1.6: mecanismo de la
+    actividad · ubicación · fuente diaria · aislamiento por agente · RS2 vacía · arranque fuera de
+    ventana), todas **justificadas y declaradas**.
 
 ---
 

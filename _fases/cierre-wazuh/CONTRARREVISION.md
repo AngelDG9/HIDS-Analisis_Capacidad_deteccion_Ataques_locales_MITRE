@@ -1,6 +1,6 @@
 # Contrarrevisión independiente (2026-11-21)
 
-Un agente que **no vio mis conclusiones** recalculó la cadena **crudo → Detalle → Audited → T2** con su propio código (solo lectura).
+Un agente que **no vio las conclusiones previas** recalculó la cadena **crudo → Detalle → Audited → T2** con su propio código (solo lectura).
 
 | Comprobación | Resultado |
 |---|---|

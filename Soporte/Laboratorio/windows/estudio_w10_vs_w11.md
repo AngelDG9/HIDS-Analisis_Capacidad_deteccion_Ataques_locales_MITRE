@@ -14,7 +14,7 @@ autor: tfg-executor
 > instalado ni descargado nada). Por cada criterio: **dato → fuente/cita → consecuencia
 > para el laboratorio**. Cierra con una **tabla comparativa** y una **recomendación
 > razonada**. **La decisión final la toma el humano** tras leer este estudio (es la
-> única cuestión abierta del bloque, `plan.md` D2).
+> se resolvió: Windows 10).
 >
 > **Dato de partida:** la fecha de evaluación es **2026-10-02**. Todos los hechos
 > externos se citan con su fuente; lo que no se ha podido verificar se marca
@@ -230,7 +230,7 @@ reales**, **sin defender activo** y **documentado**. La EOL **no afecta a lo que
 (la capacidad de detección de Wazuh sobre ataques locales), pero **debe constar** en el
 README del laboratorio, en la memoria y en la declaración de limitaciones.
 
-**Alternativa si el tutor exige un SO vigente: Windows 11 Pro 25H2.**
+**Alternativa si se exigiera un SO vigente: Windows 11 Pro 25H2.**
 Coste de la alternativa:
 1. **Pérdida acotada de ART**: los tests que usan `wmic` (T1119, T1490) fallan o hay que
    adaptarlos; el resto de las **36 híbridas con prueba ART** siguen disponibles.

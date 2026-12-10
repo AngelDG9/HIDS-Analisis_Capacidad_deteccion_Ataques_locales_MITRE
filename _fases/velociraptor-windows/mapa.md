@@ -75,7 +75,7 @@ Casi todos quedaron en «dudoso». Así que el **0 de 54 en nivel alto tampoco e
 3. El 21-nov se movió el inicio de cada ventana al momento del lanzamiento para incluir el lanzador. Wazuh sella los avisos **1-2 s tarde**, así que se colaron las órdenes anteriores.
 4. El 15-nov ya se había escrito (`plan.md`, M-23) que el lanzador no debía contar, pensando en la versión antigua. En la versión nueva **no se aplicó** ni se recalcularon las comparaciones.
 5. La contrarrevisión del 21-nov comprobó las sumas y dijo expresamente que **no podía comprobar si la clasificación era correcta**.
-6. Mi auditoría del 24-nov no lo detectó. El 29-nov, antes de revisarlo, dije que Wazuh ya filtraba el ruido y que Velociraptor debía contarse igual: **para Windows era falso**.
+6. La auditoría del 24-nov no lo detectó. El 29-nov, antes de revisarlo, se dio por hecho que Wazuh ya filtraba el ruido y que Velociraptor debía contarse igual: **para Windows era falso**.
 
 ### 2.5 A qué afecta
 - **Sí:** tablas de ataques de Windows (detección, precisión, F1, GM y las que salen de ellas), la comparación Linux-Windows, y las columnas de «primer aviso» y «tiempo hasta detectar» (en 52 de 54 el primer aviso es de nuestra preparación).
@@ -89,7 +89,7 @@ Casi todos quedaron en «dudoso». Así que el **0 de 54 en nivel alto tampoco e
 
 ## 4. Acciones de las 72 h
 - **Linux: 504 de 504** encontradas con su texto exacto.
-- **Windows: 501 de 504** encontradas, y no sobra ninguna orden del simulador. Las 3 que faltan (dos el 17-nov y una el 19-nov) son la primera o la última de un tramo horario. **No sé** si el simulador no las lanzó o no quedaron grabadas.
+- **Windows: 501 de 504** encontradas, y no sobra ninguna orden del simulador. Las 3 que faltan (dos el 17-nov y una el 19-nov) son la primera o la última de un tramo horario. **No se sabe** si el simulador no las lanzó o no quedaron grabadas.
 - Cierra la duda de la auditoría del 24-nov (en Windows no se guardó la lista de acciones).
 
 ## 5. Velociraptor Linux: cómo se hizo y comprobación
@@ -132,7 +132,7 @@ Las dos fotos que importan: `lab-listo-windows-ataques-gui` (ataques) y `lab-lis
 
 **Trampa:** la pieza ya hecha de Velociraptor para leer Sysmon (`Windows.Sysinternals.SysmonLogForward`) **puede desinstalar y reinstalar Sysmon** con una configuración bajada de internet si no coincide la huella. No usarla tal cual: cambiaría la máquina.
 
-## 8. Orden que recomiendo
+## 8. Orden recomendado
 1. **Bloque nuevo: recontar Wazuh Windows.** Sin máquinas ni ataques. La regla se escribe y se aprueba **antes** de recontar, parecida a la de Linux: solo cuenta lo que provoca el propio ataque. Las cifras antiguas se conservan y se enseñan al lado. Hay que declarar que la regla se escribe **después** de haber visto los datos.
 2. **Después, `velociraptor-windows`** (plan, montaje, ojos, piloto, ataques, 72 h).
 

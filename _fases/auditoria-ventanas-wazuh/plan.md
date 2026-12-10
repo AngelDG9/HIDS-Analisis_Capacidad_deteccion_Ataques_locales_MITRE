@@ -8,7 +8,7 @@ depende_de: _fases/velociraptor-v1l/plan.md (propuesto) - _fases/legitimo-v3, le
 # Auditoria de las ventanas de Wazuh
 
 ## 1. Para que
-El humano pide asegurarse, **antes de gastar 3 dias de PC en V1-L**, de que: (a) se replica lo hecho con Wazuh de forma **lo mas comparable posible**; (b) **se guarda todo**; (c) **no se ensucia la maquina** (idealmente cero rastro nuevo en la victima, y lo que haya, declarado); (d) no repetimos errores de las ventanas fallidas o con incidencias. Linux es lo prioritario; Windows tambien se audita.
+Asegurarse, **antes de gastar 3 dias de PC en V1-L**, de que: (a) se replica lo hecho con Wazuh de forma **lo mas comparable posible**; (b) **se guarda todo**; (c) **no se ensucia la maquina** (idealmente cero rastro nuevo en la victima, y lo que haya, declarado); (d) no repetimos errores de las ventanas fallidas o con incidencias. Linux es lo prioritario; Windows tambien se audita.
 
 ## 2. Preguntas (cada hallazgo debe citar `fichero:linea` o fichero exacto)
 **P1 - Dependencias de Wazuh.** Lista completa, por fichero y linea, de todo paso, script, tarea, comprobacion, fichero o dato del procedimiento de la ventana Linux que dependa de Wazuh (agente, manager, `logall_json`, `archives`, `agent_control`, `ossec`, `rule_id`...) y que haya que sustituir o descartar en V1-L; y lo que **no** depende y se reutiliza tal cual.
@@ -21,7 +21,7 @@ El humano pide asegurarse, **antes de gastar 3 dias de PC en V1-L**, de que: (a)
 ## 3. Metodo
 1. **Tres revisores en paralelo, solo lectura** (Linux-procedimiento/rastro, Linux-datos/validez/lecciones, Windows). Cada uno escribe un borrador en `_fases/auditoria-ventanas-wazuh/borradores/` y devuelve un resumen.
 2. **Verificacion**: el coordinador **comprueba por muestreo** (>= 12 afirmaciones repartidas, elegidas por impacto) leyendo el fichero citado; las que no se sostienen se descartan o se corrigen; lo no verificado se marca como tal.
-3. **Sintesis** en `AUDITORIA.md`: hallazgos por gravedad, que cambia en el plan V1-L (version 2) y que preguntas quedan para el humano.
+3. **Sintesis** en `AUDITORIA.md`: hallazgos por gravedad, que cambia en el plan V1-L (version 2) y que decisiones quedan pendientes.
 
 ## 4. Criterios de aceptacion
 - Cada hallazgo cita fuente; ninguno sin fuente entra como «hecho».

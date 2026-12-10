@@ -53,7 +53,7 @@ T1041, T1074, T1119, T1560.
 
 ---
 
-## 4. Decisiones humanas (2026-09-19)
+## 4. Decisiones (2026-09-19)
 
 1. **Interpretación amplia** del filtro inverso: un DC de red (pura o descartada) no otorga
    elegibilidad pero **no anula** una técnica con telemetría host. Fundamento: T1039 (DET0410).
@@ -76,9 +76,9 @@ STIX (sha256), `.gitignore` correcto, `_recursos/` intacto, sin commits.
 
 ## 6. Deudas y siguientes pasos
 
-- **Deuda de diseño (menor):** el corpus se concentra en 3 tácticas (foco R/E/S); el profesor
-  pidió "1 técnica por táctica" en ciclos. **Se le plantea en el hito H1** como ciclo siguiente.
-- **Hito H1** para el tutor: lista de técnicas + criterio del filtro inverso + esta selección.
+- **Deuda de diseño (menor):** el corpus se concentra en 3 tácticas (foco R/E/S); el requisito
+  de "1 técnica por táctica" en ciclos queda para un ciclo siguiente.
+- **Hito H1**: lista de técnicas + criterio del filtro inverso + esta selección.
 - **Commit local** de la Fase 1 (el `push` lo hace el humano).
 - **Fase 2 — Laboratorio Wazuh** (arranca con el humano: topología + importar VMs).
 

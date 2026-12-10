@@ -64,7 +64,7 @@ Notas para leer las tablas:
 | `prueba_b6_comprimida.py` | Prueba en seco de la campaña B6 | histórico | `Soporte/Laboratorio/legitimo_72h/prueba_en_seco_v3.md` (prueba) |
 | `unir_catalogo_ruido.py` | Une el ruido de las 2 ventanas de 4 h de Windows | histórico | `_fases/fase-02b-baseline/plan.md` (superado por las 72 h, `_fases/INDICE.md`) |
 | `mapa_acciones_wazuh_linux.py` | Revisión del 29-nov: acciones de la receta frente a lo guardado por Wazuh Linux | histórico | `_fases/velociraptor-windows/mapa.md`; sustituido por `resultado_acciones_linux.py` |
-| `mapa_acciones_wazuh_windows.py` | Lo mismo en Windows | histórico | `_fases/velociraptor-windows/mapa.md`; `docs/datos.md` dice que aquella búsqueda falló en una acción; sustituido por `resultado_acciones_windows.py` |
+| `mapa_acciones_wazuh_windows.py` | Lo mismo en Windows | histórico | `_fases/velociraptor-windows/mapa.md`; sustituido por `resultado_acciones_windows.py` |
 
 ## Recuento de Wazuh y tablas T1–T5
 
@@ -92,11 +92,10 @@ Notas para leer las tablas:
 | `tabla4_rendimiento.py` | Tabla 4: métricas (TPR, FPR…) | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T4_rendimiento*_v4.csv` |
 | `tabla5_pruning.py` | Tabla 5: poda de reglas | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T5_pruning*_v4.csv`, `T5_steps*_v4.csv` |
 | `cruzar_doble_uso.py` | Reglas que saltan en ataques y en actividad normal (doble uso) | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T5_doble_uso*_v4.csv` |
-| `requisitos_leyenda.py` | Hojas «Requisitos» y «Leyenda» | vigente | `Hojas/requisitos_estudio.csv`, `Hojas/leyenda.csv` (en `Hojas/LEEME.md`); la hoja de cálculo final lleva su propia pestaña de requisitos (`exportar_hoja_final.py`) |
-| `exportar_excel.py` | Exporta las tablas v1 de Wazuh a un `.xlsx` | histórico | tiene fijadas las tablas v1; lo sustituye `exportar_hoja_final.py` (no se tocó) |
+| `requisitos_leyenda.py` | Hojas «Requisitos» y «Leyenda» | vigente | `Hojas/requisitos_estudio.csv`, `Hojas/leyenda.csv` (en `Hojas/LEEME.md`); el Excel final lleva su propia pestaña de requisitos (`excel_global.py`) |
 | `sensibilidades_tpr.py` | Variantes del TPR (sin entrega, sin doble uso…) | histórico | `Hojas/T2_sensibilidades_comparadas.csv`, antigua según `Hojas/LEEME.md` |
 | `comparar_t2_m1b.py` | Compara la T2 M1b con la M1a | histórico | `Dataset/Ataques/Resultados/Wazuh/linux/M1b/README.md` (`T2_M1b_vs_M1a.csv`, antigua) |
-| `mapa_origen_detecciones_linux.py` | Revisión del 29-nov: qué provoca cada detección v2 en Linux | histórico | `_fases/velociraptor-windows/mapa.md` (cifras v2, «no usar» según `docs/datos.md`); sustituido por `recuento_procedencia.py` |
+| `mapa_origen_detecciones_linux.py` | Revisión del 29-nov: qué provoca cada detección v2 en Linux | histórico | `_fases/velociraptor-windows/mapa.md` (cifras v2, antiguas); sustituido por `recuento_procedencia.py` |
 | `mapa_origen_detecciones_windows.py` | Lo mismo en Windows | histórico | ídem |
 
 ## Velociraptor
@@ -162,9 +161,7 @@ Notas para leer las tablas:
 | `visibilidad_comun.py` | Criterio común de visibilidad (biblioteca) | vigente | lo importan los dos `analisis_visibilidad_*.py` |
 | `inventario_ataques.py` | Origen de cada ataque y cobertura P1 de Windows | vigente | `_fases/analisis-final/plan.md` |
 | `graficas_analisis.py` | Gráficas para la memoria | vigente | `_fases/analisis-final/plan.md` (A7) |
-| `exportar_hoja_final.py` | Hoja de cálculo final comparativa (`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`): exporta las tablas vigentes; necesita `openpyxl` | vigente | `_fases/analisis-final/plan.md` (A7) |
 | `resumen_pdf.py` | Resumen visual del TFG (`docs/resumen-tfg.pdf`, 6 páginas, lenguaje llano): lee las cifras de las tablas y lo imprime con Edge | vigente | `docs/resumen-tfg.pdf` |
-| `preparar_envio.py` | Carpeta para el tutor en el Escritorio (`envio`): el PDF, el Excel final, la Tabla 1 y las gráficas (parte `1_Resultados` de la entrega); necesita `openpyxl` | vigente | pedido del autor (10-dic) |
 | `excel_global.py` | **Excel final** con la forma de la plantilla del profesor (`Estudio-Comparativo/`): 12 conjuntos de reglas, Linux y Windows, y la Tabla 1; se para si no reproduce las cifras validadas; necesita `openpyxl`, `pyyaml` y LibreOffice | vigente | `_fases/tablas-profesor/plan.md` |
 | `c3_sin_dobles.py` | Quita los avisos repetidos en los ataques de las reglas externas (copia en `D:\TFG-VMs\c3_sin_dobles`; los casos detectados no cambian) | vigente | auditoría del 10-dic |
 | `t4_reglas_externas.py` | Métricas (como T4) de las reglas externas: TPR, precisión, F1 y usabilidad | vigente | `_fases/analisis-final/datos/t4_reglas_externas.csv` |
@@ -178,4 +175,4 @@ Notas para leer las tablas:
 
 ## Dudosos
 
-Los marcados **dudoso** en las tablas de arriba no entran en ningún resultado vigente. Decidir si se archivan queda para el nivel 2 de la limpieza (mover lo viejo), aplazado: no se mueve ni se borra nada sellado.
+Los marcados **dudoso** en las tablas de arriba no entran en ningún resultado vigente; se conservan.

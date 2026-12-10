@@ -18,7 +18,7 @@
 - Y el **problema de fondo**: el repo tiene **finales de línea MEZCLADOS** y **las huellas se calcularon
   sobre los bytes del disco** → **ninguna regla única** los protege a todos: **siempre** cambia alguno.
 
-**Decisión del humano (2026-09-28): OPCIÓN A — revertir y documentar la limitación.**
+**Decisión (2026-09-28): OPCIÓN A — revertir y documentar la limitación.**
 
 ---
 
@@ -84,4 +84,3 @@ El plan decía *"15 huellas (3 esperado + 6 audited + 3 scripts)"*: **subrecuent
 - **Decidir** si se amplía la nota (§5.1/§5.2) — **2 líneas**.
 - **Arreglo del diseño de las señales** (el bloque que sigue pendiente: el ancla H4 y las señales anchas).
 - **Escalar** las 7 técnicas restantes del corpus.
-- **Tutoría (H1/H2):** el profesor no contesta → **inviable por ahora**; no bloquea.

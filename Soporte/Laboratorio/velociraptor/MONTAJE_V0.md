@@ -31,7 +31,7 @@
 - Snapshot nuevo **`lab-listo-vr`** (no se tocó `lab-listo`). Probado: revertir a `lab-listo-vr` y arrancar deja el cliente y auditd activos y 0 paquetes de Wazuh.
 
 ## 4. Cortafuegos del PC y puesta en marcha (resuelto)
-Desde la VM, el puerto 8000 del PC no era alcanzable porque el cortafuegos de Windows tiene reglas **por programa**. Hizo falta, con administrador (lo hizo el humano / autorizó):
+Desde la VM, el puerto 8000 del PC no era alcanzable porque el cortafuegos de Windows tiene reglas **por programa**. Hizo falta, con permisos de administrador (autorizado):
 1. Regla de entrada `TFG-velociraptor-8000` (TCP 8000, solo desde `192.168.65.0/24`, programa `velociraptor.exe`).
 2. **Quitar dos reglas de BLOQUEO automáticas** de Windows para ese mismo programa («Velociraptor: Digging Deeper!»): un bloqueo gana a un permiso, así que la regla de permiso por sí sola no bastaba.
 (No se usó ningún reenvío para saltarse el cortafuegos: un intento con `python.exe` se descartó.) Tras esto, `curl -k https://192.168.65.1:8000/server.pem` desde la VM → 200.

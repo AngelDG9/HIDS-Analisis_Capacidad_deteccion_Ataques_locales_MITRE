@@ -16,4 +16,4 @@ Las unidades, las fórmulas (§5), las reglas de conteo (§6), la ventana canón
 El orden anterior admitía como detección, en Windows, alertas provocadas por la preparación y el lanzador (hojas que aceptaban cualquier consola o PowerShell que nombrara la carpeta del ataque) y, en los dos sistemas, cualquier alerta que no hubiera salido en las 72 h normales, sin mirar quién la causó.
 
 ## A declarar
-La regla se escribió **después** de ver datos. Frenos usados: texto fijado y subido antes de contar, dos evaluadores a ciegas sin desempate del autor, variantes fijadas de antemano y cifras antiguas al lado. Conviene validarlo con el tutor.
+La regla se escribió **después** de ver datos. Frenos usados: texto fijado y subido antes de contar, dos evaluadores a ciegas sin desempate del autor, variantes fijadas de antemano y cifras antiguas al lado.

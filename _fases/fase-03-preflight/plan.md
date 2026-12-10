@@ -53,7 +53,7 @@ No se inventa ni el comportamiento de `wazuh-logtest` ni el formato real de las 
 4. **Forma real de `<if_sid>`** en el ruleset base: ids múltiples, separadores, `<if_matched_sid>`,
    `<if_group>` (muestras a `preflight_*`).
 
-> **⛔ Pido explícitamente la contraseña de root del manager** (o que el humano ejecute el paso 0).
+> **⛔ El paso 0 requiere root en el manager** (o que lo ejecute el humano).
 > Sin ese dato, el chequeo **C2** y la demostración hermana quedan **bloqueados**; el chequeo **C1**
 > (el que causó el bug real) es **offline** y no necesita root.
 

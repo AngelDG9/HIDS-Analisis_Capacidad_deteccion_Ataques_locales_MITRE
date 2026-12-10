@@ -133,4 +133,4 @@ cabecera = reales, **`dudosa=0`** en las 6, **determinismo** (3 ventanas regener
 - **Comprobar en el escalado** el **solapamiento de rangos** del manifiesto (cabo de A2.2).
 - **`push`**: los commits son locales; publicar es tarea del humano.
 - **Siguiente:** el **escalado** de los ataques (las 10 técnicas restantes del corpus, con los
-  artefactos y las señales ya afinadas) y, en paralelo, la **tutoría (H1/H2)**.
+  artefactos y las señales ya afinadas).

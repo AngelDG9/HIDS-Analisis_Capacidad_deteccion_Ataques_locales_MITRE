@@ -9,7 +9,7 @@ aprobado_por: humano
 autor: tfg-planner
 depende_de: reencuadre (R0, cerrado) · reencuadre-docs (R1, cerrado) · reencuadre-metrica (R2, métrica congelada)
 gate: |
-  **APROBADO (2026-10-18).** Respuestas del humano al gate (§11): Q1 montar GHOSTS + internet local → **SÍ** · Q2 dónde corre cada cosa (host + víctima; Wazuh intacto salvo la prueba) → **SÍ** · Q3 contador `logall_json` solo en la prueba y apagado después → **SÍ** · Q4 plan B (actividad real con navegador/apps) → **SÍ** · Q5 sin Docker (host-native o VM pequeña) → **SÍ** · Q6 en L0 solo se monta y se prueba (las 72 h son L1) → **SÍ**.
+  **APROBADO (2026-10-18).** Decisiones del gate (§11): Q1 montar GHOSTS + internet local → **SÍ** · Q2 dónde corre cada cosa (host + víctima; Wazuh intacto salvo la prueba) → **SÍ** · Q3 contador `logall_json` solo en la prueba y apagado después → **SÍ** · Q4 plan B (actividad real con navegador/apps) → **SÍ** · Q5 sin Docker (host-native o VM pequeña) → **SÍ** · Q6 en L0 solo se monta y se prueba (las 72 h son L1) → **SÍ**.
 ---
 
 # plan.md — Bloque `legitimo-infra` (L0)
@@ -432,7 +432,7 @@ Todo el material se fija con **URL + tamaño + `sha256`** en
 4. **¿Y si GHOSTS no sale?** Tengo un **plan B**: la misma actividad pero con un **guion que usa
    navegador y programas reales** (no un guion plano). Declarado.
 5. **Riesgo técnico.** El ordenador tiene **Windows 10 Home** y **no** puede llevar Docker sin
-   tocar la virtualización que usa VMware. Por eso **no** uso Docker: instalo el servidor "a pelo"
+   tocar la virtualización que usa VMware. Por eso **no** uso Docker: instalo el servidor directamente en el equipo
    (o, si no cabe, en una máquina virtual pequeña aparte). Lo **mido** antes de seguir.
 6. **Nada se mide en este paso**: solo se **monta y se prueba**. Las **72 horas** son el bloque
    siguiente.

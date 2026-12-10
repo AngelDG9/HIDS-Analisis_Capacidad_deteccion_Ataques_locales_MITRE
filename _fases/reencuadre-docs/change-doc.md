@@ -52,7 +52,7 @@ Los 3 documentos llevan cabecera `Versión: v2 (reencuadre R1) · Estado: vigent
 | CA6 (homogeneidad + qué NO se copia) | ✅ |
 | CA7 (trazabilidad) | ✅ *(anclas a nivel de sección)* |
 | CA8 (sin secretos) | ✅ 0 reales |
-| CA9 (hitos H0–H5; H4 = Windows+VR, a confirmar con el profesor) | ✅ |
+| CA9 (hitos H0–H5; H4 = Windows+VR, pendiente de confirmar) | ✅ |
 | CA10 (`_recursos/` intacto; sin commit) | ✅ |
 | CA11 (informe del tester) | ✅ |
 | CA12 (cifras 55/128/53) | ✅ |

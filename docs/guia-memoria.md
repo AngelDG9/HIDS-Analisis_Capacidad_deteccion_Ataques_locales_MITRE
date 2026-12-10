@@ -45,13 +45,13 @@ Tabla única: [`../_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/ana
 5. Los totales Linux ↔ Windows dependen de **cómo están escritos los ataques**: dar siempre las tres lecturas ([`datos.md`](datos.md#cómo-leer-las-cifras)).
 
 ## 6. Conclusiones
-Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.md`](proyecto.md#objetivo). Trabajo futuro (posible TFM): ataques con evasión, actividad normal de usuarios reales y reglas propias para los sensores de Velociraptor.
+Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.md`](proyecto.md#objetivo). Trabajo futuro: ataques con evasión, actividad normal de usuarios reales y reglas propias para los sensores de Velociraptor.
 
 ## 7. Límites
 Los de [`datos.md`](datos.md#límites-que-hay-que-declarar), y basta.
 
 ## Anexos y obligaciones
 - **Declaración de uso de IA:** redactada en [`declaracion-uso-ia.md`](declaracion-uso-ia.md) (normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)).
-- **Excel final y Tabla 1** (anexo de la memoria): [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md) (`excel_global.py`).
-- Comparativa (rastro y coste, con Requisitos y Leyenda): [`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`](../Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx) (se regenera con `exportar_hoja_final.py`). Los CSV de T1–T5 de Wazuh están en `Hojas/`.
+- **Excel final y Tabla 1** (anexo de la memoria): [`Estudio-Comparativo/`](../Estudio-Comparativo/README.md) (`excel_global.py`).
+- Los CSV de T1–T5 de Wazuh están en `Hojas/`.
 - Reproducibilidad: programas en `_artefactos/scripts/` (con pruebas) y crudo fuera de git ([`datos.md`](datos.md#datos-crudos)).

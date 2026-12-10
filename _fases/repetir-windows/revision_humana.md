@@ -1,6 +1,8 @@
 # Revisión humana de una muestra de juicios
 
-Los dos evaluadores automáticos decidieron, sin ver resultados, si **lo que cuenta cada aviso lo causó el ataque** (SI) o no (NO). Aquí tienes 30 casos al azar (12 con SI de los dos, 12 con NO de los dos y 6 con desacuerdo). **Para cada uno marca si estás de acuerdo.** Con que revises unos 10 ya sirve; si varios te parecen mal, dímelo y se repasa ese tipo de aviso.
+> Formulario original, sin rellenar. La revisión se hizo el 10-dic en una web local; resultado en el repositorio, `_fases/revision-humana/resultado.md`: en los 24 casos en que los dos evaluadores coincidían, 22 de acuerdo y 2 «no lo sé» (19 de 23 antes de leer ayuda).
+
+Los dos evaluadores automáticos decidieron, sin ver resultados, si **lo que cuenta cada aviso lo causó el ataque** (SI) o no (NO). Son 30 casos al azar (12 con SI de los dos, 12 con NO de los dos y 6 con desacuerdo) para que una persona marque si está de acuerdo.
 
 Cómo leerlo: *Quién* = el programa que, según el registro, lo provocó. *Qué* = el objeto del aviso (fichero, registro, texto…).
 

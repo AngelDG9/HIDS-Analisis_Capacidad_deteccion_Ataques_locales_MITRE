@@ -1,5 +1,7 @@
 # F3 — ataques Windows, VERSION 2 (lanzador local + `logall_json=yes`)
 
+> SUPERADO: las cifras de detección de este documento (54/54) no valen. 10 ataques no llegaron a ejecutarse y el criterio de recuento cambió. Vigente: 24 de 54 (`_fases/repetir-windows/RESULTADO.md`).
+
 > Ejecutado el 2026-11-20/21. La ronda original (por SSH) queda como **«versión 1 (por SSH)»** en `../windows/` y no se ha tocado.
 > `windows_index.csv` es el índice de esta campaña (última fila por `tag` manda; las filas `t0 corregido…` sustituyen a las originales).
 

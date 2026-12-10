@@ -11,7 +11,7 @@
 
 ## 2. Fortalezas
 - **Go/no-go con 5 criterios objetivos** (G1 offline · G2 presupuesto RAM · G3 el cliente deja rastro visible por Wazuh · G4 control/timelines/contador · G5 ≤2 sesiones) + **plan B declarado** (acciones reales con navegador/apps, mismas unidades) → **el plan B no desperdicia L0** ✅.
-- **⭐ Hallazgo importante**: en tu PC (**Windows 10 Home**) **Docker Desktop rompería VMware** (Hyper-V/WSL2) → el plan **prohíbe Docker** y va *host-native* (o una VM Linux pequeña) + **verifica** que las VMs siguen arrancando (G2) ✅.
+- **⭐ Hallazgo importante**: en el PC anfitrión (**Windows 10 Home**) **Docker Desktop rompería VMware** (Hyper-V/WSL2) → el plan **prohíbe Docker** y va *host-native* (o una VM Linux pequeña) + **verifica** que las VMs siguen arrancando (G2) ✅.
 - **Reaprovecha** lo ya montado (sink HTTP, nube WebDAV, paste) y **añade** solo un servidor web estático (stdlib, sin dependencias) ✅.
 - **Higiene de medida**: montaje y pruebas **fuera** de ventana; snapshot nuevo **`lab-listo-legit`**; **`logall_json` OFF por defecto** (se prueba y se apaga); el **manager no se revierte** ✅.
 - **Prueba de `logall_json`**: mide la **tasa real** y **estima las 72 h** → resuelve la incógnita que dejó R2, con **disparador numérico del fallback** (>~5 GB) ✅.

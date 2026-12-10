@@ -10,7 +10,7 @@
 Escalar de **6 a 13** ataques: ejecutar las **7 técnicas restantes** del corpus Linux con el **mismo ciclo**
 (snapshot → `t0` → ataque → `t1` → extraer → filtrar → ficha), **sin tocar la métrica ni el filtro**.
 
-**Estructura aprobada:** **1 bloque, 2 tandas**; **tu validación, en 2 ratos** (no 7).
+**Estructura aprobada:** **1 bloque, 2 tandas**; **validación humana en 2 momentos** (no 7).
 
 ---
 
@@ -135,7 +135,6 @@ es `artefacto_ataque`*):
 ## 8. Siguiente
 
 - **Cerrar la cola de la Fase 3** (los 3 cabos de registro del §5.6) y **actualizar el `roadmap.md`**.
-- **Tutoría H1/H2:** sigue sin contestar; **no bloquea**.
 - **Fase 4 — el "precio de la detección"**: ataques **representativos** + medida de **recursos**; decidir
   **cuántos y cuáles** al empezar la fase. *(El corpus de 13 está cerrado: **12/13 detectados**.)*
 - **`push`:** los commits son locales; publicar es del humano.

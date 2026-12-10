@@ -77,8 +77,7 @@ Contenido verificado del estado congelado:
 - `vmrun listSnapshots` muestra `base-limpia` y `lab-listo` en ambas VMs.
 
 ## 5. Plano de control
-- Portátil Windows 11 (8 GB) → **SSH al sobremesa** (vía Tailscale); los **agentes (opencode) corren en el sobremesa** y acceden a las VMs por la red host-only.
-- Detalle del acceso: **`ssh_setup.md`** (Nivel 1 portátil→sobremesa por Tailscale; Nivel 2 sobremesa→VMs por host-only, con clave).
+- Los **agentes (opencode) corren en el PC anfitrión** y acceden a las VMs por la red host-only (SSH con clave).
 - Control de las VMs: **`vmrun_config.md`** (`vmrun` local, rutas, snapshots y reactivación del NAT).
 
 ## 6. Pendientes
@@ -86,12 +85,11 @@ Contenido verificado del estado congelado:
 - [x] Documentar los RuleSets — `../Wazuh/Configuracion/rulesets_diseno.md` + `active_ruleset.txt`.
 - [x] Baseline legítimo **2 ventanas × 4 h** (**tarea 2.10**) — 13.574 alertas, catálogo agregado
   (`Dataset/Legitimo/`).
-- [ ] Hito H2 — presentar la Fase 2 al tutor (pendiente).
-- [x] Documentación de acceso cerrada — `ssh_setup.md` + `vmrun_config.md` (tarea 2.11).
+- [x] Documentación de acceso cerrada — `vmrun_config.md` (tarea 2.11).
 
 ## 7. Actualizaciones automáticas deshabilitadas (decisión de laboratorio)
 
-**Decisión (aprobada por el humano):** deshabilitar las actualizaciones automáticas del S.O. en
+**Decisión de laboratorio:** deshabilitar las actualizaciones automáticas del S.O. en
 **ambas** VMs para garantizar la **reproducibilidad** del laboratorio: que ningún parche se
 aplique solo y cambie versiones o binarios a mitad de la baseline o de los ataques.
 
@@ -171,5 +169,5 @@ System clock synchronized: yes
 > convertir) para que el filtro `timestamp ∈ [t0, t1]` de `extraer_alertas.py` cuadre.
 
 ## 9. Referencias
-- Contexto del TFG: `context.md`
+- Contexto del TFG: [`docs/proyecto.md`](../../docs/proyecto.md)
 - Modo detección-only: `../Wazuh/Configuracion/deteccion_only.md`

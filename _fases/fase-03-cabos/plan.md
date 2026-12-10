@@ -17,7 +17,7 @@ gate: humano — **APROBADO ✔ (2026-09-28)**: (1) cabo 1 = corregir la cita (*
 > **Objetivo:** dejar el **registro** coherente con la realidad. Son los **4 cabos** que anotó el
 > tester en `_fases/fase-03-piloto-custom/change-doc.md` **§5**: (1) un fichero de evidencia citado
 > que no existe; (2) las cabeceras de los 3 `esperado` diciendo *"PENDIENTE"* cuando el humano **sí**
-> validó; (3) un texto del filtro que **miente** sobre las PAM; (4) una **hipótesis de journald sin
+> validó; (3) un texto del filtro que **describe mal** las PAM; (4) una **hipótesis de journald sin
 > comprobar**.
 >
 > **Principio del bloque (KISS):** son **arreglos de registro/documentación**. **No** cambian cifras,
@@ -140,7 +140,7 @@ El `sha256` del `esperado` **está incrustado** en la cabecera `#` de cada `-Aud
 
 ---
 
-## 3. Cabo 3 — Texto que miente sobre las PAM (`politica_filtrado_ruido.md` §3.bis)
+## 3. Cabo 3 — Texto incorrecto sobre las PAM (`politica_filtrado_ruido.md` §3.bis)
 
 **Hecho real (verificado en los audited):**
 

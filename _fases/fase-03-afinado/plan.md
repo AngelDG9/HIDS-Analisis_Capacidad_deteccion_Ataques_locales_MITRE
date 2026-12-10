@@ -103,7 +103,7 @@ gate: humano — **APROBADO ✔ (2026-09-26)**: (a) este plan; (b) **H2** (la de
 > (`estado=review`). **DECISIÓN CERRADA (aprobada por el humano): NO se recalculan.** Se **aplica la
 > regla nueva solo al escalado**; los 3 ataques del piloto conservan su `review`.
 
-**📌 Coherencia para la memoria (decisión del humano — dejar por escrito, sin tocar el bloque cerrado):**
+**📌 Coherencia para la memoria (dejar por escrito, sin tocar el bloque cerrado):**
 en `Soporte/Ataques/criterio_doble_iteracion.md` quedará una **nota de trazabilidad** que diga, literalmente:
 > *Los 3 ataques del piloto (ATA002, ATA008, ATA013) se **evaluaron con el criterio v1** (3 criterios
 > formales + 2 sanidades bloqueantes) y quedaron `review` por el **ruido de arranque**. Con el
@@ -123,9 +123,9 @@ piloto **no** se tocan.
 
 ## 4. H3 — Excluir sesiones del operador y SCA (LO MÁS DELICADO)
 
-### 4.0 Evaluación de las propuestas del humano (regla **+ origen**) — **incorporada, con matices**
+### 4.0 Evaluación de la propuesta «regla **+ origen**» — **incorporada, con matices**
 
-**La preocupación es legítima y la propuesta va en la dirección correcta.** Un `5715` *"sshd: authentication success"* puede ser **nuestra** sesión o la de **un atacante**; excluirlo solo por regla sería un **falso negativo silencioso**. Verificado con datos reales (`Dataset/Muestras/baseline_muestra.jsonl`):
+**La propuesta va en la dirección correcta.** Un `5715` *"sshd: authentication success"* puede ser **nuestra** sesión o la de **un atacante**; excluirlo solo por regla sería un **falso negativo silencioso**. Verificado con datos reales (`Dataset/Muestras/baseline_muestra.jsonl`):
 
 | `rule_id` | ¿Trae **origen** en el JSON? | Qué campo | ¿Discrimina operador vs atacante? |
 |---|---|---|---|
@@ -136,11 +136,11 @@ piloto **no** se tocan.
 
 > ⚠️ **Hallazgo que matiza la propuesta:** "de dónde viene la conexión" **solo es discriminable en `5715`** (tiene `srcip`). En **`5501`/`5502`** el `full_log` **no trae IP** (solo PAM con usuario) y **`19004`** no tiene origen alguno.
 
-### 4.0.bis Segunda duda del humano (la que cierra el agujero) — **tiene razón: `dstuser==angel` no demuestra nada**
+### 4.0.bis `dstuser==angel` **no demuestra nada**
 
-Mi primera redacción excluía `5501`/`5502` si `dstuser == angel`. **Es un falso negativo silencioso del mismo tipo que corregimos en `5715`:** `angel` es el usuario **de la víctima**, así que el predicado **no distingue** *"ha entrado el operador"* de *"ha entrado un atacante **con ese mismo usuario**"* (credenciales válidas / cuentas válidas, T1078). Y como PAM **no lleva `srcip` ni id. de sesión**, **no existe forma local de demostrar la atribución**.
+La primera redacción excluía `5501`/`5502` si `dstuser == angel`. **Es un falso negativo silencioso del mismo tipo que corregimos en `5715`:** `angel` es el usuario **de la víctima**, así que el predicado **no distingue** *"ha entrado el operador"* de *"ha entrado un atacante **con ese mismo usuario**"* (credenciales válidas / cuentas válidas, T1078). Y como PAM **no lleva `srcip` ni id. de sesión**, **no existe forma local de demostrar la atribución**.
 
-- **Aclaración pedida por el humano (confirmada):** da **igual** que su usuario de **Windows** se llame `angel`. El predicado mira `data.srcuser`/`data.dstuser`, que son los usuarios **de dentro de la víctima** (Linux `angel`), **no** el nombre de la cuenta de Windows del operador. No es un dato relevante para la decisión.
+- **Aclaración:** el predicado mira `data.srcuser`/`data.dstuser`, que son los usuarios **de dentro de la víctima** (Linux `angel`), **no** el nombre de la cuenta de Windows del operador, que es irrelevante para la decisión.
 
 **Opciones evaluadas:**
 
@@ -165,7 +165,7 @@ Predicado de exclusión explícito por regla:
 - **Principio rector declarado (explícito en la política):** *solo se auto-excluye lo que se puede **demostrar** como propio; lo que no, se **revisa** (`dudosa`).* `5501`/`5502` **no cumplen** → no se excluyen.
 - **Regla general:** *nunca* se excluye una alerta de estas reglas si **no se cumple su condición**; si falta el campo de origen (`srcip`), la condición **no** se satisface → `dudosa` (**lado seguro**).
 - **Dónde entra (cambio MÍNIMO):** **PASO 1.5**, **después** de `auto_ruido` (1) y de las señales de **detección** (2), **antes** de `dudosa`/`sin_campos` (3). Si una **señal de detección** casa la alerta → **gana `deteccion`** (garantía dura); si no y se cumple el predicado → `ruido_conocido`, `motivo=operador:<rule_id>`, `revision=""`.
-- **Garantía estructural anti-frágil (nueva, por la preocupación del humano):** si el `esperado` del ataque **declara una señal** cuyo `campo=rule_id` (o `rule_group`) **casara una regla del predicado H3**, la herramienta emite **`CONFLICTO` por `stderr`** y **prevalece la detección** — así una señal declarada **nunca** se excluye en silencio y queda aviso trazable. Esto convierte el "depende de acordarse" en "si te olvidas, la detección declarada sigue ganando; si no la declaras, el riesgo es el de un `sin_campos` normal (queda dudosa, no ruido)".
+- **Garantía estructural anti-frágil (nueva):** si el `esperado` del ataque **declara una señal** cuyo `campo=rule_id` (o `rule_group`) **casara una regla del predicado H3**, la herramienta emite **`CONFLICTO` por `stderr`** y **prevalece la detección** — así una señal declarada **nunca** se excluye en silencio y queda aviso trazable. Esto convierte el "depende de acordarse" en "si te olvidas, la detección declarada sigue ganando; si no la declaras, el riesgo es el de un `sin_campos` normal (queda dudosa, no ruido)".
 
 ### 4.2 Cambio de esquema declarado: campos de origen en el detalle
 

@@ -1,5 +1,5 @@
 ---
-nombre: ¿Estamos haciendo las cosas bien? (parada y autoevaluacion antes de repetir ataques)
+nombre: Parada y autoevaluacion antes de repetir ataques
 fecha: 2026-12-01
 estado: HECHA. Solo lectura de datos; no se ha cambiado ningun resultado.
 depende_de: _fases/recuento-wazuh/RESULTADO.md
@@ -9,10 +9,10 @@ depende_de: _fases/recuento-wazuh/RESULTADO.md
 
 # Autoevaluación
 
-Pedida por el usuario antes de planificar la repetición. Cifras: `comprobadores/comparabilidad.py` (salida en `comparabilidad_salida.txt`), sobre el recuento principal.
+Hecha antes de planificar la repetición. Cifras: `comprobadores/comparabilidad.py` (salida en `comparabilidad_salida.txt`), sobre el recuento principal.
 
 ## Respuesta corta
-- **No se está perdiendo el tiempo:** se guardó todo el crudo, y por eso cada error se ha podido encontrar y arreglar sin rehacer lo anterior.
+- **Lo anterior se aprovecha:** se guardó todo el crudo, y por eso cada error se ha podido encontrar y arreglar sin rehacer lo anterior.
 - **La regla es comparable. La cifra «Linux 53 frente a Windows 19» no lo es**, y presentarla sola llevaría a una conclusión falsa.
 - **Rigor:** el recuento está verificado, pero faltan controles de validez.
 
@@ -44,7 +44,7 @@ Reserva: es una medida gruesa. Basta que una regla saltara una vez en 72 h para 
 ### Consecuencia
 - **No concluir que «Wazuh detecta mejor en Linux».** Los datos no lo sostienen.
 - Dar **siempre las tres lecturas juntas** (tabla de 1.2), con 1.1 al lado.
-- La métrica congelada mantiene su titular (cualquier nivel); lo que cambia es que **nunca se presenta solo**. Qué lectura destacar conviene decidirlo con el tutor.
+- La métrica congelada mantiene su titular (cualquier nivel); lo que cambia es que **nunca se presenta solo**. Qué lectura destacar queda por decidir.
 - **No reescribir los ataques de Windows para que abran programas:** sería ajustar el experimento al resultado. Se declara.
 
 ## 2. Velociraptor
@@ -57,7 +57,7 @@ Las cifras actuales de Velociraptor (54 de 54 casos con rastro) miden **visibili
 | 2 | **72 h normales:** se comprobó que las acciones se **lanzaron** (504 / 501 / 504), no que **funcionaran**. El simulador no guardó el resultado (columna vacía) | Pendiente. Hay pruebas indirectas (registros de la web de pruebas, ficheros creados) |
 | 3 | Los dos «evaluadores independientes» son **la misma IA**: sus errores pueden coincidir y su acuerdo vale menos que el de dos personas | Que **una persona** revise una muestra de juicios |
 | 4 | Ceguera no total (les llegan notas y títulos de commits) | En adelante: sin cifras en los títulos ni en las notas hasta que juzguen |
-| 5 | Regla fijada después de ver datos | Declararlo y validarlo con el tutor |
+| 5 | Regla fijada después de ver datos | Declararlo |
 | 6 | La segunda implementación comprobó el **cálculo**, usando las mismas listas y juicios: no valida los juicios | Lo cubre el punto 3 |
 
 ## 4. Qué está sólido

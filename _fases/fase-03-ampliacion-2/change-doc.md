@@ -1,6 +1,6 @@
 # change-doc — Bloque `fase-03-ampliacion-2` (ronda 2): 15 técnicas Linux nuevas
 
-> Cierre. Fecha: **2026-09-29** (con validación humana; revisión posterior). Estado: **CERRADO** —
+> Cierre. Fecha: **2026-09-29** (validación delegada, con revisión posterior). Estado: **CERRADO** —
 > verificación `tfg-tester`: **PASA** en las **3 tandas**.
 > Plan de referencia: `plan.md` (v1, `approved_by_human`). **Métrica congelada** (`fase-03-metrica`).
 
@@ -53,9 +53,9 @@ capas del HIDS → factibilidad sin NAT → dificultad).
 
 ---
 
-## 3. ⭐ Hallazgos de esta ronda (material de primera para la memoria)
+## 3. ⭐ Hallazgos de esta ronda
 
-1. **"¿Qué decide la detección?" — el trío del archivado** (¡es el hallazgo del TFG!):
+1. **"¿Qué decide la detección?" — el trío del archivado**:
    | Cómo se archiva | ¿Detectado? | Por qué |
    |---|---|---|
    | **Utilidad** (`tar`/`gzip`) — ATA030 | **SÍ** | `execve` de la herramienta |

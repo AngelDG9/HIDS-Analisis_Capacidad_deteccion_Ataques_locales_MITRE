@@ -29,7 +29,7 @@ gate: **APROBADO (2026-10-01)** con las 4 confirmaciones del humano: **(a) lista
 
 ---
 
-## A. Evaluación fría (crítica honesta, sin adornos)
+## A. Revisión crítica previa
 
 1. **`.gitattributes` con `*.csv text eol=lf` ROMPE las 1.411 huellas.** Evidencia medida
    (2026-10-01): `DataSet/.../ATA001_iter1-Detalle.csv` está en **CRLF** en el working tree
@@ -67,7 +67,7 @@ gate: **APROBADO (2026-10-01)** con las 4 confirmaciones del humano: **(a) lista
 
 ---
 
-## 1. Decisiones ya fijadas por el humano (este plan diseña el CÓMO, no las rediscute)
+## 1. Decisiones de partida (este plan diseña el CÓMO, no las rediscute)
 
 | # | Decisión | Diseño de este plan |
 |---|---|---|
@@ -294,7 +294,7 @@ se propone pasar su `estado` a `cerrado` en `Hojas/ATA_index.csv` y en su bitác
 
 ### T7 — `.gitattributes` mínimo (E7) + verificación de huellas
 
-> **Contenido corregido tras la evaluación fría (§A.1).**
+> **Contenido corregido tras la revisión crítica (§A.1).**
 
 ```gitattributes
 *.b64 binary
@@ -308,13 +308,13 @@ se propone pasar su `estado` a `cerrado` en `Hojas/ATA_index.csv` y en su bitác
 - **PROHIBIDO tocar `.csv` en este fichero.** Evidencia: 97 CSV citadas están en **CRLF** en el
   working tree y su `sha256` **citado** es el de CRLF, mientras el **blob** de git es LF. Añadir
   `*.csv text eol=lf` (o `-text`) cambiaría los bytes materializados → **rompería las 1.411
-  huellas**. Si el humano insistiera en tocar `.csv`, sería **incompatible** con la cadena de
+  huellas**. Tocar `.csv` sería **incompatible** con la cadena de
   huellas actual y quedaría **fuera de alcance**.
 - **Plan B:** si al aplicar este fichero **cualquier** huella deja de cuadrar → **revertir**
   `.gitattributes` y documentar la limitación (la fragilidad de la cadena por `core.autocrlf`
   queda **declarada**, no oculta).
 
-**Verificación (prueba fuerte, pedida por el humano):**
+**Verificación (prueba fuerte):**
 1. `git add -A` + **commit local** (nunca `push`) para que el clon materialice el estado final.
 2. `git clone` del repo local a un **directorio temporal**.
 3. En el clon: `python _artefactos/scripts/auditar_cadena_huellas.py --repo <tmp>` → **0
@@ -392,7 +392,7 @@ se propone pasar su `estado` a `cerrado` en `Hojas/ATA_index.csv` y en su bitác
 
 ---
 
-## 9. Gate humano (lenguaje sencillo)
+## 9. Gate humano
 
 > **En una frase:** hemos medido 43 ataques; ahora **auditamos cómo** los hicimos, dejamos
 > **una norma con 3 apartados**, **rellenamos el "por qué"**, **arreglamos un falso positivo**
@@ -408,7 +408,7 @@ se propone pasar su `estado` a `cerrado` en `Hojas/ATA_index.csv` y en su bitác
 4. **T7.** Aplicar el `.gitattributes` mínimo (`.b64`/`.png`/`.sh`, **sin `.csv`**) y verificar
    las 1.411 huellas con un clon real.
 
-**Pendiente de tu decisión (posterior a la auditoría, no se ejecuta aquí):** leer las **2 listas**
+**Pendiente de decisión (posterior a la auditoría, no se ejecuta aquí):** leer las **2 listas**
 y elegir qué ataques repetir en el **bloque siguiente**.
 
 **A confirmar en el gate:**

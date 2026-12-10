@@ -3,7 +3,7 @@
 Plan: [`_fases/velociraptor-windows-legit/plan.md`](../../../../../_fases/velociraptor-windows-legit/plan.md). **No hace falta ninguna contraseña.**
 Rutas: programas en esta carpeta; crudo en `D:\TFG-VMs\legitimo-vr-windows-<fecha>\`; registro de la cadena en `D:\TFG-VMs\lab-logs\ventana_vr_windows_<fecha>.txt`.
 
-## Antes (con el usuario avisado y de acuerdo: el PC queda 3 días encendido, sin suspender y sin programas pesados)
+## Antes (el PC queda 3 días encendido, sin suspender y sin programas pesados)
 1. Servidor de Velociraptor en marcha: `powershell -File ..\..\arrancar_servidor.ps1` (con la herramienta PowerShell, no desde Git Bash).
 2. Tarea de rescate del servidor: `powershell -File registrar_tareas_vr_windows.ps1 -T0 <t0> -T1 <t1>` y `-Verificar`.
 3. `python _artefactos\scripts\legit_vr_windows.py tabla check` → `RESULT=PASS`.

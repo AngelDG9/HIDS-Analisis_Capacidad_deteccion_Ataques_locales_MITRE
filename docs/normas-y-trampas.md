@@ -12,7 +12,7 @@ Las normas básicas para agentes están en [`../CLAUDE.md`](../CLAUDE.md). Aquí
 7. Comprobar que no se ha modificado el crudo, lo sellado ni ficheros previos.
 8. Actualizar `ESTADO.md`, `_fases/INDICE.md` y, si toca, `docs/datos.md`. Commit y push.
 
-**Commits sin firmas de herramientas:** nada de líneas `Co-Authored-By` ni enlaces de sesión (decisión del autor, 1-dic).
+**Commits sin firmas de herramientas:** nada de líneas `Co-Authored-By` ni enlaces de sesión.
 
 **Criterios de calidad:** el resultado manda sobre el plan; lo sencillo antes; **un fallo es un fallo**; nunca se cambia un programa para que pase una prueba; las capturas de pantalla como prueba de un ataque las valida una persona; no se firman conclusiones sin revisar los datos; ninguna cita sin fuente consultada. La decisión de repetir una ventana se toma **antes** de mirar sus resultados.
 
@@ -40,9 +40,8 @@ Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuer
 
 ## Contraseña y claves
 - La contraseña de las VMs **no se escribe nunca** en ficheros, git, registros, argumentos, tareas programadas ni memorias. Solo en la variable `TFG_MANAGER_PW` del proceso. No usar opciones que la guarden.
-- Hubo un incidente contenido: cuatro `*_logtest.txt` la guardaron en claro (nunca llegó al historial de git; se limpiaron y se corrigió la captura). El autor decidió no cambiarla (10-dic-2026): las máquinas solo viven en una red aislada del PC. Cuidado con todo lo que capture entrada de programas.
+- Cuidado con todo lo que capture la entrada de programas (por ejemplo, las capturas `*_logtest.txt`): puede guardarla en claro. Revisarlo antes de añadirlo a git.
 - `D:\TFG-VMs\velociraptor-server\` y sus zips **contienen claves**.
-- Rutas, nombre del equipo y direcciones privadas del laboratorio (por ejemplo, la IP de Tailscale) aparecen en documentos antiguos: no son secretos y no hay claves en git.
 
 ## Datos
 - **Guardar el crudo completo** (en Wazuh, `archives` y `alerts`; en Velociraptor, todo lo que suben los dos sensores), con `sha256`, en `D:\TFG-VMs`. Sin él hay que repetir.
@@ -63,8 +62,8 @@ Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuer
 | Trampa | Qué hacer |
 |---|---|
 | **Un total de detecciones no compara sistemas** si los ataques están hechos de forma distinta o la regla salta también sin ataque | Dar las tres lecturas (cualquier alerta · regla que no salta en lo normal · nivel 7+) y comparar por técnica |
-| **Una ventana «OK» no significa que el ataque ocurriera:** 10 guiones de Windows se pararon y se dieron por buenos porque había datos | La campaña debe **leer la salida de cada guion y fallar** si se paró o no logró su efecto. Comprobador: `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` (ojo: su patrón «ausente» está dañado, ver `ESTADO.md`; para campañas nuevas, el control de validez de `repetir-windows`, `validez_ataques.py`) |
-| **El «OK» del orquestador no es el veredicto de validez** (en la repetición, 3 casos salieron «NO_VALIDO» por fallos de mi control, no del ataque) | Mirar `_fases/repetir-windows/datos/validez_automatica_*` y `validez.md`; si el control y la salida discrepan, leer la salida |
+| **Una ventana «OK» no significa que el ataque ocurriera:** 10 guiones de Windows se pararon y se dieron por buenos porque había datos | La campaña debe **leer la salida de cada guion y fallar** si se paró o no logró su efecto. Comprobador: `_fases/recuento-wazuh/comprobadores/ejecucion_de_los_ataques.py` (ojo: su patrón «ausente» está dañado; para campañas nuevas, el control de validez de `repetir-windows`, `validez_ataques.py`) |
+| **El «OK» del orquestador no es el veredicto de validez** (en la repetición, 3 casos salieron «NO_VALIDO» por fallos del propio control, no del ataque) | Mirar `_fases/repetir-windows/datos/validez_automatica_*` y `validez.md`; si el control y la salida discrepan, leer la salida |
 | **PowerShell 5.1 guarda en UTF-16** lo que redirige con `*>>` (p. ej. `rclone.out`): un lector UTF-8 no encuentra nada | Leer con detección de BOM (`validez_ataques.leer_texto`) |
 | **Un receptor de pruebas equivocado hace fallar un ataque sin que el guion lo note** (ATA049: `sink_http` en vez de WebDAV) | Comprobar que el receptor admite lo que el guion usa (rclone/WebDAV necesita `MKCOL`) y mirar su registro |
 | Al repetir una campaña se perdió el **paso de copiar programas y ficheros** de cada ataque | Comparar los pasos de preparación con la campaña anterior |
@@ -91,7 +90,7 @@ Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuer
 | Notas del montaje de Wazuh: los avisos de ataques se sacan del **fichero diario** del servidor (no de `alerts.json`), las horas van en **UTC** y el extractor del servidor debe ser el del repositorio | Comprobarlo antes de medir |
 | La receta de actividad normal de un día depende de los anteriores | No volver a una foto **entre días** |
 | Registros de Windows pequeños (20 MB) que se pisan | Ampliarlos al empezar una ventana larga y comprobarlo |
-| `test_ejecucion_windows.py` falla si se lanza desde Git Bash: su `tar` (GNU) toma una ruta con letra de unidad por un equipo remoto | Lanzar las pruebas desde PowerShell (653 en verde el 10-dic) |
+| `test_ejecucion_windows.py` falla si se lanza desde Git Bash: su `tar` (GNU) toma una ruta con letra de unidad por un equipo remoto | Lanzar las pruebas desde PowerShell |
 | `logall_json=yes` a veces **no escribe** tras reiniciar el servidor de Wazuh; apagarlo borra `archives.json` | Comprobar con un evento de prueba antes de cada ventana y copiar antes de apagar |
 | Un log sin tope **llenó el disco** y mató el agente; el vigilante solo miraba que el proceso siguiera vivo | Poner topes y vigilar **que haga cosas**, además del disco |
 | La Windows invitada **se suspendía** a los 30 min | Suspensión desactivada y comprobada dentro de la foto |

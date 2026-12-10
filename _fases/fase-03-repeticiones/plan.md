@@ -7,7 +7,7 @@ fecha: 2026-10-01
 fecha_aprobacion: 2026-10-01
 aprobado_por: humano
 autor: tfg-planner
-gate: **APROBADO (2026-10-01)**. Decisiones del humano: **ATA024 = ART adaptado** (anotar qué se cambia) · **ATA029 = pre-staging de `sqlite3`/`strings`** (traerlos antes e instalar offline; si no sale → declarar "no factible offline") · el **original no se toca**; la repetición se **añade** con sufijo **`_rev`** y es la **canónica** para esas 9.
+gate: **APROBADO (2026-10-01)**. Decisiones: **ATA024 = ART adaptado** (anotar qué se cambia) · **ATA029 = pre-staging de `sqlite3`/`strings`** (traerlos antes e instalar offline; si no sale → declarar "no factible offline") · el **original no se toca**; la repetición se **añade** con sufijo **`_rev`** y es la **canónica** para esas 9.
 ---
 
 # Plan — Bloque de **repeticiones auditadas** (`fase-03-repeticiones`)
@@ -251,18 +251,18 @@ preflight (manager+agente+relojes+espacio; NAT OFF)
 
 ---
 
-## 9. Gate humano (lenguaje sencillo)
+## 9. Gate humano
 
-> **Qué te pido que apruebes:**
+> **Qué se somete a aprobación:**
 > 1. Repetir **estos 9 ataques**, en **4 tandas** (R1: ATA030/029/024 · R2: ATA014/016 · R3:
 >    ATA035/036/037 · R4: ATA038), **2 veces cada uno** (18 ventanas), con el laboratorio ya probado.
 > 2. **Cómo conviven original y repetición:** el original **no se borra**; la repetición se **añade**
->    con el sufijo `_rev`, se le escribe un **esperado nuevo** (firmado por ti antes del primer `t0`)
+>    con el sufijo `_rev`, se le escribe un **esperado nuevo** (con firma humana antes del primer `t0`)
 >    y **pasa a ser el resultado canónico** de esas 9 en la tabla final, dejando el original como
 >    comparación.
 > 3. **Nada de esto toca la métrica ni el filtro**, ni reescribe el ataque original.
-> 4. **Dos decisiones abiertas** (marca la que prefieras): **ATA024** (¿`ART_adaptado` con `passwd` o
+> 4. **Dos decisiones abiertas:** **ATA024** (¿`ART_adaptado` con `passwd` o
 >    se acepta el hueco?) y **ATA029** (¿pre-stejar `sqlite3` o declarar la atómica «no factible
 >    offline»?).
 >
-> Con tu **OK** se marca este plan `approved_by_human` y se pasa a ejecutar.
+> Con la **aprobación** se marca este plan `approved_by_human` y se pasa a ejecutar.

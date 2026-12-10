@@ -2,10 +2,10 @@
 bloque: analisis-windows-legit
 nombre: Analisis de la ventana legitima Windows (T3-W) y TPR comparado Linux<->Windows
 version: 1
-status: cerrado_en_rama   # NO fusionado en main (el ensayo WE0 del 15-16 nov usa main)
+status: cerrado   # fusionado en main (se mantuvo en rama mientras el ensayo WE0 del 15-16 nov usaba main)
 fecha: 2026-11-15
 rama: bloque/analisis-windows-legit
-commits: 1aca2b6 (bloque) · 00ff1da (revision)
+commits: 0d44852 (bloque) · 0ac4076 (revision)
 ---
 
 # change-doc — bloque `analisis-windows-legit`
@@ -41,6 +41,6 @@ El "envoltorio" SSH (`92052` con padre `sshd.exe`, `92032` con padre `cmd.exe`: 
     python _artefactos/scripts/tabla3_legitimo.py --so windows --detalle <salida>\T3_detalle_windows.csv --unidades-count <M> ...
     python _artefactos/scripts/sensibilidades_tpr.py
 
-## Para fusionar (cuando no haya ventana en curso)
+## Fusion
 
-Son ficheros **nuevos** (no tocan nada sellado): `git merge bloque/analisis-windows-legit` en `main`, luego `pytest` completo.
+Son ficheros **nuevos** (no tocan nada sellado) y ya estan en `main`.

@@ -1,7 +1,7 @@
 # reviews.md — Ataque del plan (bloque `reencuadre-metrica`, R2)
 
 > Revisión del **orquestador** sobre `plan.md` (v1, 913 líneas). Fecha: **2026-10-16**.
-> El humano pidió **máximo rigor** (es el bloque que fija la regla de medición de TODO el TFG).
+> Es el bloque que fija la regla de medición de todo el TFG.
 > **Veredicto: APROBABLE** — sin notas bloqueantes.
 
 ---
@@ -24,7 +24,7 @@
 ## 3. Notas
 1. **Tamaño**: 913 líneas es grande, pero es **proporcional** a lo que se juega este bloque (la regla de todo el TFG). **No se recorta.**
 2. **Lo que R2 NO puede cerrar** (y lo declara): el **número `M`** (llega en L1), la **unidad de VR** (llega en V0) y **`C2/C3`** (contingentes al gate). Correcto.
-3. **Decisiones que van al tutor** (§9.2): confirmar la unidad; el umbral del pruning; el fleco "tamaño/tiempos"; la rejilla de umbrales. No bloquean.
+3. **Decisiones abiertas** (§9.2): la unidad; el umbral del pruning; el fleco "tamaño/tiempos"; la rejilla de umbrales. No bloquean.
 
 ## 4. Recomendación
 **Aprobar** y contestar el gate (§11, 7 preguntas). El ejecutor creará: `Soporte/Metrica/metrica_hids.md` (+ `boveda_congelacion.md`), las **plantillas** (CSV + Excel), los **scripts** y sus **tests**; después, verificación del *tester* (CA-R2-01…14) y cierre.

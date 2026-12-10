@@ -1,7 +1,7 @@
 ---
 nombre: Velociraptor Windows - montaje, ojos, 54 casos x 2 y 72 h, con la misma vara que Wazuh
 fecha: 2026-12-02
-estado: PLAN ESCRITO. El usuario delego la decision y la ejecucion ("te lo dejo a cargo a ti"); se ejecuta por etapas con puerta, y cada etapa deja su RESULTADO.
+estado: EJECUTADO (ver RESULTADO.md y ../velociraptor-windows-legit/plan.md). Decision y ejecucion delegadas en el ejecutor; se ejecuta por etapas con puerta, y cada etapa deja su RESULTADO.
 depende_de: _fases/velociraptor-windows/mapa.md (apartados 6-7) - _fases/repetir-windows/RESULTADO.md - _fases/velociraptor-ojos/plan.md y _fases/velociraptor-v1/plan.md (el modelo de Linux)
 ---
 
@@ -11,7 +11,7 @@ depende_de: _fases/velociraptor-windows/mapa.md (apartados 6-7) - _fases/repetir
 Medir a **Velociraptor 0.77.3 virgen** sobre la **misma máquina Windows, los mismos 54 ataques x 2 y el mismo lanzador** que Wazuh, **guardando todo el crudo**, y dejar una comparación **justa** con Wazuh (Windows) y con Linux.
 Velociraptor virgen **no trae reglas de comportamiento**: mide si **queda huella** (visibilidad), no si **avisa**. Las reglas (C2/C3) son un bloque posterior y opcional.
 
-## 2. Lo que ya sé y hay que respetar (comprobado leyendo programas y datos)
+## 2. Lo que ya se sabe y hay que respetar (comprobado leyendo programas y datos)
 - La medida de Wazuh Windows está **completa** (54 casos ejecutados; `repetir-windows`). Mismo molde para la campaña: `orquestar_repeticion_windows.py` (copia de material por caso, control de validez, registros de receptores, «misma máquina»).
 - **Casi nada del orquestador de Velociraptor Linux sirve tal cual**: marcas INI/FIN emitidas con `echo`/`logger`, detector solo de EBPF, recorte por campos EBPF, anclas de auditd, lanzador `systemd-run`, cliente `C.dbc4…` fijo. Se reutiliza el **esqueleto** (tabla de monitorización, marcas, recorte, huellas, `fase_post`) y se escribe una versión Windows **nueva**, sin tocar la de Linux.
 - **La campaña de Linux de Velociraptor no tuvo control de validez durante la ejecución** (se evaluó después, a mano). Aquí se **construye** y la campaña **falla** si el guion se para o no logra su efecto.
@@ -66,7 +66,7 @@ Velociraptor virgen **no trae reglas de comportamiento**: mide si **queda huella
 Foto nueva `lab-listo-vr-windows`; **no** se modifica ninguna foto existente ni ninguna VM. Servicio del cliente de Velociraptor + su configuración (sin claves en el repositorio). Quitar el agente de Wazuh. Artifacts propios, si hacen falta, versionados en `Soporte/Laboratorio/velociraptor/artifacts_propios/`. Contraseña de las VMs **solo** como variable de entorno del proceso.
 
 ## 8. Verificación fijada
-1. Cada ventana contada tiene su prueba de validez y sus marcas. 2. Huellas de todo lo guardado, con segunda copia en `C:\TFG-copia\`. 3. Comprobador independiente (W5). 4. Determinismo entre repeticiones, **listando** lo que difiera. 5. Programas nuevos con pruebas; la batería completa (620+) sigue en verde. 6. Nada anterior modificado (foto de huellas antes/después). 7. Revisión humana de una muestra de huellas y de lecturas (para la persona).
+1. Cada ventana contada tiene su prueba de validez y sus marcas. 2. Huellas de todo lo guardado, con segunda copia en `C:\TFG-copia\`. 3. Comprobador independiente (W5). 4. Determinismo entre repeticiones, **listando** lo que difiera. 5. Programas nuevos con pruebas; la batería completa (620+) sigue en verde. 6. Nada anterior modificado (foto de huellas antes/después). 7. Revisión humana de una muestra de huellas y de lecturas.
 
 ## 9. Riesgos
 | Riesgo | Trato |

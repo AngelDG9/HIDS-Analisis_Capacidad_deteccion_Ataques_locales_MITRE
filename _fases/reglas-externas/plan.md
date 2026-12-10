@@ -2,14 +2,14 @@
 nombre: reglas-externas — capa C3 (reglas de la comunidad) sobre todo lo grabado, en los dos HIDS y los dos sistemas
 version: 1
 fecha: 2026-12-03
-estado: PLAN (pedido por el usuario el 3-dic: «no hacemos reglas propias; cogemos conjuntos de reglas publicados y probamos cómo se comporta todo, Velociraptor y Wazuh, Windows y Linux»)
+estado: PLAN del 3-dic, ejecutado (ver RESULTADO.md). Decisión: sin reglas propias; se prueban conjuntos de reglas publicados en Velociraptor y Wazuh, Windows y Linux
 depende_de: docs/proyecto.md (configuraciones C0–C3) · Soporte/Metrica/metrica_hids.md + anexo_pertenencia_causal.md · _fases/recuento-wazuh/ (regla R1–R5) · prueba provisional de Sigma en Velociraptor Linux (29-nov)
 ---
 
 # Capa de reglas externas (C3)
 
 ## 1. Qué es y qué no
-- **Es C3** de la métrica (C3 = reglas **externas**). **No hay C2** (reglas propias): decisión del usuario. Se declara.
+- **Es C3** de la métrica (C3 = reglas **externas**). **No hay C2** (reglas propias), por decisión. Se declara.
 - Velociraptor de fábrica **no avisa** de nada: sin esta capa no tiene detecciones ni falsas alarmas. Wazuh sí (C1, ya medido).
 - **Nada se vuelve a ejecutar:** las reglas se aplican **fuera de línea al crudo ya guardado** (ataques y 72 h normales). Así las cuatro combinaciones se miden con los mismos datos que ya están verificados.
 

@@ -23,7 +23,7 @@ No es todavía la medida final. Estos 6 casos pasan a ser «casos de desarrollo�
 | P3 | **Doble iteración** (iter1, iter2), cada una desde `lab-listo-vr` revertido | Misma unidad que Wazuh; permite medir si la extracción es determinista |
 | P4 | **Mismo lanzador y misma ventana que Wazuh v2**: `systemd-run --uid=angel --pipe --wait`, t0 = marca `T0=` del ataque, t1 = fin del lanzamiento + 30 s, recorte crudo [t0-60 s, t1+120 s] | Comparabilidad con Wazuh (sin FIM forzado: no hay agente de Wazuh) |
 | P5 | **Marcas de control** antes y después del ataque (`/bin/echo TFGMARK<n>`): se espera a verlas en los 3 artifacts de procesos | Equivale al `logger` que usamos con `logall`: demuestra que la tubería funciona **antes** de contar nada y que ya llegó todo **después**. Si no llegan, la ventana **falla** (no se cuenta vacía) |
-| P6 | **Se guarda TODO**: copia íntegra del datastore de eventos del cliente (con sha256) + recorte por ventana (gz) + salida del ataque + relojes | Regla del usuario: no repetir nada |
+| P6 | **Se guarda TODO**: copia íntegra del datastore de eventos del cliente (con sha256) + recorte por ventana (gz) + salida del ataque + relojes | Regla: no tener que repetir nada |
 | P7 | **Visibilidad = la «ancla» del caso aparece**: patrones de `*_esperado.csv` (señales `tipo=deteccion`), buscados con límites de palabra en las filas de la ventana, **por artifact** | Reutiliza el ground truth ya validado antes de ver resultados. Es **visibilidad**, no detección |
 | P8 | Wazuh manager y VM Windows **apagados** (RAM); reloj del anfitrión como referencia (VM–PC ≈ 1 s, se registra en cada ventana) | El manager no hace falta y el PC va justo de RAM |
 

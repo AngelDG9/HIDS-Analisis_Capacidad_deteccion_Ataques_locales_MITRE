@@ -51,11 +51,11 @@ Cambio **trivial y objetivo** → lo comprueba el **`tfg-tester`** por `git chec
 
 ---
 
-## 5. ⚠️ CORRECCIÓN tras la verificación (**FALLA**) — decisión del humano: **OPCIÓN A**
+## 5. ⚠️ CORRECCIÓN tras la verificación (**FALLA**): **OPCIÓN A**
 
 La verificación del `tfg-tester` dio **FALLA**, con razón: la regla global `* text eol=lf` trata como **texto** un **binario rastreado** (`Soporte/Laboratorio/topologia.png`) → en un clon con `core.autocrlf=true` aparece como modificado y un `git add` **le borraría bytes internos** (reproducido: el PNG deja de ser válido). Además, el repo tiene **finales de línea MEZCLADOS** y **las huellas se calcularon sobre los bytes del disco** → **ninguna regla única** los protege a todos: siempre cambia alguno.
 
-**Decisión del humano (2026-09-28): OPCIÓN A — revertir y documentar la limitación.**
+**Decisión (2026-09-28): OPCIÓN A — revertir y documentar la limitación.**
 
 ### Tareas (sustituyen al §1)
 

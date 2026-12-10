@@ -8,7 +8,7 @@ fecha: 2026-09-29
 fecha_aprobacion: 2026-09-29
 aprobado_por: humano
 autor: tfg-planner
-delegacion: "**Validado por el humano (2026-09-29)**, con revisión posterior de las decisiones y de los resultados. La ejecución se orquesta por tandas (A → B → C)."
+delegacion: "Validación del plan y de los `esperado` **delegada en el orquestador** (2026-09-29), con revisión humana posterior de las decisiones y de los resultados. La ejecución se orquesta por tandas (A → B → C)."
 ---
 
 # Plan — Ampliación del corpus (Fase 3): 15 técnicas nuevas en 3 tandas de 5
@@ -375,8 +375,8 @@ firmados, las 26 ventanas previas, `Soporte/Ataques/plantilla_esperado.md` (salv
 
 ## 10. Gate y validación
 
-- **Validación (2026-09-29):** el plan y los **`esperado`** cuentan con **validación humana registrada**,
-  con **revisión posterior** (`change-doc` + fichas + tabla).
+- **Validación (2026-09-29):** el plan y los **`esperado`** los valida el **orquestador** por
+  delegación, con **revisión humana posterior** (`change-doc` + fichas + tabla).
 - **Sin `status: approved_by_human`**, **ni `tfg-executor` ni ningún otro** ejecuta.
 - **`push`:** los commits son **locales**; publicar es del humano.
 
@@ -384,7 +384,7 @@ firmados, las 26 ventanas previas, `Soporte/Ataques/plantilla_esperado.md` (salv
 
 ## 11. Pasos del bloque (resumen ejecutable)
 
-1. **Gate:** **validación humana registrada** del plan y de los `esperado` de la **tanda A** → `approved`.
+1. **Gate delegado:** el orquestador valida el plan y los `esperado` de la **tanda A** → `approved`.
 2. **Tanda A** (ATA014–ATA018): C0 → 2 iteraciones × 5 → filtrar/revisar/plegar → fichas/bitácora →
    `tfg-tester` (TV1–TV10) → cierre de tanda.
 3. **Tanda B** (ATA019–ATA023): idem, con **receptor** en el HOST y su retirada al cerrar.

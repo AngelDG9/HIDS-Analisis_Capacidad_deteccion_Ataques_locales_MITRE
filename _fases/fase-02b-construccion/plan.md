@@ -8,7 +8,7 @@ fecha: 2026-10-06
 fecha_aprobacion: 2026-10-06
 aprobado_por: humano
 autor: tfg-orchestrator (micro-plan)
-gate: **APROBADO por el humano (2026-10-06)**. Los pasos son los ya diseñados y aceptados en `Soporte/Laboratorio/windows/pasos_montaje.md` (+ `defender_off.md`) del bloque `fase-02b-diseno`, más el "adelante" explícito del humano para ejecutarlos. **La LÍNEA BASE queda FUERA** (otro paso).
+gate: **APROBADO por el humano (2026-10-06)**. Los pasos son los ya diseñados y aceptados en `Soporte/Laboratorio/windows/pasos_montaje.md` (+ `defender_off.md`) del bloque `fase-02b-diseno`, con aprobación para ejecutarlos. **La LÍNEA BASE queda FUERA** (otro paso).
 ---
 
 # Micro-plan — `fase-02b-construccion`: montaje del laboratorio Windows

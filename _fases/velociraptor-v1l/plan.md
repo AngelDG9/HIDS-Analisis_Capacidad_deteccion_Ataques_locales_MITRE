@@ -2,7 +2,7 @@
 nombre: Velociraptor Linux - V1-L (72 h de actividad legitima) con auditd + EBPF
 version: 2 (tras la auditoria de las ventanas de Wazuh)
 fecha: 2026-11-24
-estado: ARMANDO (2026-11-24 noche) - ventana REAL 25/11 00:00Z -> 28/11 00:00Z (decision del humano; ver §10); L0-L3 hechos y verificados; ejecucion segun Soporte/Laboratorio/legitimo_72h_vr/RUNBOOK_V1L.md
+estado: EJECUTADO - ventana REAL 25/11 00:00Z -> 28/11 00:00Z VALIDA (Soporte/Laboratorio/legitimo_72h_vr/ventana_real/veredicto_validez.md); cambio de fecha en §10; ejecucion segun Soporte/Laboratorio/legitimo_72h_vr/RUNBOOK_V1L.md
 depende_de: _fases/auditoria-ventanas-wazuh/AUDITORIA.md - _fases/velociraptor-v1/plan.md (V1 cerrada) - Dataset/Ataques/Resultados/Velociraptor/linux_ojos/RESULTADO_OJOS.md - _fases/legitimo-v3/plan.md (la ventana de Wazuh que se replica)
 ---
 
@@ -42,7 +42,7 @@ Guardar, **durante 72 h exactas de actividad normal** (la misma receta GHOSTS qu
 | D3 | **Cosecha doble** de auditd: subida por VR (`Generic.Collectors.File`) **y** copia directa de `/var/log/audit/` (tar por SSH, una sola sesion), con sha256 | «Guardar todo» | Solo una |
 | D4 | Fecha: **t0 = 2026-11-30T00:00:00Z -> t1 = 2026-12-03T00:00:00Z** | Misma regla que Wazuh; 5 dias para preparar | Empezar ya (cambia los dias de la semana) |
 | D5 | **Sin parada automatica.** La VM sigue encendida hasta verificar la cosecha; despues se hace el snapshot y se para a mano | En Wazuh la parada a t1+5 carreraba con la cosecha; esperar no pierde nada | Tarea `Stop` |
-| D6 | **Contrasena de la VM solo en memoria del operador** (nunca `-SetSecret`, nunca variable de usuario/registro). Las tareas programadas del host no la necesitan | Regla del usuario | Persistirla |
+| D6 | **Contrasena de la VM solo en memoria del operador** (nunca `-SetSecret`, nunca variable de usuario/registro). Las tareas programadas del host no la necesitan | Regla de contrasenas | Persistirla |
 | D7 | **Servidor VR**: tarea del host cada 30 min que lo reinicia si cae (`arrancar_servidor.ps1`, idempotente) **tras cambiarlo para archivar el `server.log` anterior con sello de hora** (hoy lo sobrescribe). Si cae, el cliente guarda en su cola y entrega al volver | Hoy no arranca solo; V3 usa ese log como evidencia | Solo vigilarlo |
 | D8 | **Tabla de monitorizacion cfg S** (EBPF con todos los eventos + `security_inode_rename` + `mkdir`) **fijada y verificada antes de t0** y comprobada igual al final (equivalente de `CONFIG_IDENTICA`) | No hay otra forma de saber que no cambio | Suponerla |
 | D9 | Si la ventana sale **invalida se repite entera** | Igual que Wazuh | Parches |
@@ -85,8 +85,8 @@ Snapshot nuevo `lab-listo-legit-vr` (los demas **intactos**) con Wazuh fuera, cl
 | Ficheros diarios por hora de recepcion | recorte por hora del evento; marca FIN tras t1 (D10) |
 | Servidor VR caido / log sobrescrito | D7 |
 | PC dormido/actualizando | L0 y V8 |
-| Fallo del operador en vivo (mi sesion) en t0-45, t0-20 o t1+2 | prep/arm se hacen **con holgura** (el timer del invitado admite T0 futuro); si la cosecha se retrasa **no se pierde nada** (VM y servidor siguen encendidos) |
-| Cortes de luz / fallo del disco `D:` | segunda copia en `C:` y **disco externo** (pendiente del humano) |
+| Fallo del operador en vivo (sesion del agente) en t0-45, t0-20 o t1+2 | prep/arm se hacen **con holgura** (el timer del invitado admite T0 futuro); si la cosecha se retrasa **no se pierde nada** (VM y servidor siguen encendidos) |
+| Cortes de luz / fallo del disco `D:` | segunda copia en `C:` y **disco externo** (pendiente) |
 | Contaminacion por SSH del operador | D10 y V4 |
 
 ## 8. Lo que NO es V1-L
@@ -96,8 +96,8 @@ No calcula falsos positivos (C2/C3), no incluye Windows, no toca la receta ni la
 - **L0 hecho** (host: `D:` 640 GB, suspension/hibernacion desactivadas, sin tareas antiguas, git limpio, copia de Wazuh en `C:`).
 - **L1 hecho**: `lab-listo-legit-vr` creado desde `lab-listo-legit-v3` y verificado (`construir_snapshot_legit_vr.py`; evidencia `Soporte/Laboratorio/legitimo_72h_vr/evidencia_L1/`). D2: `num_logs = 120`, `max_log_file = 8` MB.
 - **L2 hecho**: scripts `*_vr` generados con `generar_control_vr.py` (diff declarado en `DIFF_control_vs_wazuh.txt`; **0 ficheros de Wazuh modificados**), `legit_vr.py`, `cosecha_vr.py`, `exportar_denominador_vr.py`, `verificar_validez_ventana_vr.py`, `sellar_vr.py`, `registrar_tareas_vr.ps1` (sin contrasena). Receta: `d1/d2/d3` **identicos byte a byte** a los de Wazuh.
-- **L3 hecho** (ensayo real de 7 h): ver `ensayo_E0_vr.md`. **Puerta D2 cumplida** (disco: ~385 MB en 72 h sobre 4,4 GB). Defectos encontrados y corregidos: 6 (todos en mis scripts).
-- **Quedan L4-L7.** Decisiones del humano recibidas el 2026-11-24: fecha lun 30/11 -> jue 3/12, PC encendido y operador en vivo (yo), disco externo pendiente (no bloquea).
+- **L3 hecho** (ensayo real de 7 h): ver `ensayo_E0_vr.md`. **Puerta D2 cumplida** (disco: ~385 MB en 72 h sobre 4,4 GB). Defectos encontrados y corregidos: 6 (todos en los scripts nuevos).
+- **Quedan L4-L7.** Decisiones del 2026-11-24: fecha lun 30/11 -> jue 3/12, PC encendido y operador en vivo (el agente), disco externo pendiente (no bloquea).
 
-## 10. Cambio de fecha (decision del humano, 2026-11-24 ~20:00Z)
-Con L0-L3 terminados y verificados, el humano decide **empezar hoy**: `t0 = 2026-11-25T00:00:00Z` -> `t1 = 2026-11-28T00:00:00Z` (miercoles -> viernes) en vez de lunes 30/11 -> jueves 3/12. Motivo: los 5 dias de margen de D4 eran para preparar y ensayar, y ya esta hecho; esperar solo retrasa la entrega. **Se declara en la memoria**: la ventana de Wazuh fue lunes-miercoles; la de Velociraptor, miercoles-viernes. La receta son tres jornadas de oficina genericas (08:00-17:00Z + campana B6 17:05-17:50Z), sin dependencia del dia de la semana. Compromisos: PC encendido, sin suspender y sin tocar la VM hasta el sabado 28/11 de madrugada; operador en vivo (yo) a las 23:15Z y 23:40Z del 24/11 y a las 00:02Z del 28/11; Windows Update lo gestiona el operador. Pasos exactos: `RUNBOOK_V1L.md`.
+## 10. Cambio de fecha (decision del 2026-11-24 ~20:00Z)
+Con L0-L3 terminados y verificados, se decide **empezar esa misma noche**: `t0 = 2026-11-25T00:00:00Z` -> `t1 = 2026-11-28T00:00:00Z` (miercoles -> viernes) en vez de lunes 30/11 -> jueves 3/12. Motivo: los 5 dias de margen de D4 eran para preparar y ensayar, y ya esta hecho; esperar solo retrasa la entrega. **Se declara en la memoria**: la ventana de Wazuh fue lunes-miercoles; la de Velociraptor, miercoles-viernes. La receta son tres jornadas de oficina genericas (08:00-17:00Z + campana B6 17:05-17:50Z), sin dependencia del dia de la semana. Compromisos: PC encendido, sin suspender y sin tocar la VM hasta el sabado 28/11 de madrugada; operador en vivo (el agente) a las 23:15Z y 23:40Z del 24/11 y a las 00:02Z del 28/11; Windows Update lo gestiona el operador. Pasos exactos: `RUNBOOK_V1L.md`.

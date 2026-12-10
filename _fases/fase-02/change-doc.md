@@ -88,7 +88,7 @@ actividad legítima** y es controlable en remoto. Es el **hito H2** del roadmap.
 
 ---
 
-## 4. Decisiones humanas
+## 4. Decisiones
 
 | # | Fecha | Decisión |
 |---|---|---|
@@ -135,8 +135,6 @@ Registradas en detalle en **`plan.md` §12**:
   script no existe**. **Obligatorio antes de escribir la primera regla RS3 de Fase 3.**
 - **Autenticación por clave en el nivel 1** (portátil→sobremesa): hoy funciona **por contraseña**;
   `administrators_authorized_keys` no existe. Decidir si se habilita por clave o se declara así.
-- **Hito H1** (Fase 1) **sigue pendiente** de presentar al tutor.
-- **Hito H2**: preparar y presentar (laboratorio + baseline).
 - **Fase 3 — Ataques y detección**: empezar con el piloto (2-3 técnicas R/E/S).
 - **`push`**: los commits son locales; publicar es tarea del humano.
 

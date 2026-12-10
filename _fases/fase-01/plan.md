@@ -158,12 +158,12 @@ cubo de red: **nunca otorgan elegibilidad**, pero **no anulan** una técnica que
 un Data Component de host. Una técnica es `host_eligible=NO` solo si **todos** sus Data
 Components son de red (pura o descartada).
 
-> **Decisión humana (2026-09-19):** se adopta la interpretación **amplia** del filtro inverso;
+> **Decisión (2026-09-19):** se adopta la interpretación **amplia** del filtro inverso;
 > los Data Components de red descartados (`Network Share Access`, `Internet Scan`) no otorgan
 > elegibilidad pero no anulan una técnica con telemetría endpoint. Fundamento: **T1039**
 > (DET0410) → DC0102 (red) + DC0039/DC0055/DC0054 (host) → **`host_eligible=YES`**.
 
-> **Decisión humana (2026-09-19) — T1046 se ratifica como híbrida:** el borrador asumía
+> **Decisión (2026-09-19) — T1046 se ratifica como híbrida:** el borrador asumía
 > `T1046=NO` (red pura), pero el STIX real v19.1 muestra que su cadena
 > **DET0376 → AN1057/1058/1059/1060** incluye **DC0032 Process Creation** además de DC de red.
 > Aplicando la interpretación amplia, **T1046 => `host_eligible=YES` (híbrida)**. El caso de
@@ -214,7 +214,7 @@ Hojas/
 
 **Nota (T1046):** el borrador inicial esperaba `T1046=NO` (red pura). Los datos reales de
 v19.1 muestran que es **híbrida** (DET0376 → AN1057/1058/1059/1060, con `DC0032 Process
-Creation`), por lo que se ratifica `host_eligible=YES` (decisión humana 2026-09-19). La
+Creation`), por lo que se ratifica `host_eligible=YES` (decisión del 2026-09-19). La
 negativa "red pura => NO" se testea con **T1595**.
 
 Los tests de integración (`test_real_stix.py`) reutilizan las aserciones R-03
@@ -298,7 +298,7 @@ Este punto corresponde al hito **H1** del roadmap (lista de técnicas válidas +
 filtro inverso). Hasta que el humano apruebe, `status` permanece en
 `pending_human_approval`.
 
-### 8.1 Corpus final elegido — decisión humana (2026-09-19)
+### 8.1 Corpus final elegido (2026-09-19)
 
 El humano ratifica el **corpus de 13 técnicas** con dos cambios respecto a la recomendación
 automática: **entra T1041 en lugar de T1052** y **entra T1560 en lugar de T1114**.
@@ -308,7 +308,7 @@ automática: **entra T1041 en lugar de T1052** y **entra T1560 en lugar de T1114
 - **T1074, T1119, T1560** (3 Collection)
 
 Reparto: **7 Impact / 3 Exfiltration / 3 Collection**. La variedad "1 técnica por táctica"
-(ampliación de cobertura) se tratará con el tutor como **ciclo siguiente**. Estas 13 técnicas
+(ampliación de cobertura) queda como **ciclo siguiente**. Estas 13 técnicas
 se materializan en `Hojas/ATA_index.csv` (`ATA001...ATA013`, `estado=pendiente`) en la tarea 1.6.
 
 ---

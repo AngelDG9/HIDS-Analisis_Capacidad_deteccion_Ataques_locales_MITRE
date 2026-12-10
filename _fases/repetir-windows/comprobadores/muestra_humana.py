@@ -23,8 +23,7 @@ disc = sorted(i for i in cand if j1[i]["veredicto"] != j2[i]["veredicto"])
 mues = rng.sample(si, 12) + rng.sample(no, 12) + rng.sample(disc, min(6, len(disc)))
 print("# Revisión humana de una muestra de juicios\n")
 print("Los dos evaluadores automáticos decidieron, sin ver resultados, si **lo que cuenta cada aviso lo causó el ataque** (SI) o no (NO). "
-      "Aquí tienes %d casos al azar (%d con SI de los dos, %d con NO de los dos y %d con desacuerdo). "
-      "**Para cada uno marca si estás de acuerdo.** Con que revises unos 10 ya sirve; si varios te parecen mal, dímelo y se repasa ese tipo de aviso.\n" % (
+      "Son %d casos al azar (%d con SI de los dos, %d con NO de los dos y %d con desacuerdo) para que una persona marque si está de acuerdo.\n" % (
           len(mues), 12, 12, len(mues) - 24))
 print("Cómo leerlo: *Quién* = el programa que, según el registro, lo provocó. *Qué* = el objeto del aviso (fichero, registro, texto…).\n")
 for n, i in enumerate(mues, 1):

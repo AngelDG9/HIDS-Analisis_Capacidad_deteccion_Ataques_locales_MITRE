@@ -6,7 +6,7 @@
 
 ---
 
-## 1. La decisión del humano (2026-09-28)
+## 1. La decisión (ratificación humana, 2026-09-28)
 
 De las **17** filas `dudosa` que el ejecutor había resuelto a `ruido` aplicando el criterio de 2026-09-26:
 
@@ -15,8 +15,8 @@ De las **17** filas `dudosa` que el ejecutor había resuelto a `ruido` aplicando
 | **Procesos ajenos** (nuestro login: `systemctl --user`, `find` de `update-motd.d`, un `tar` watch) | **13** | ✅ **`ruido`** — ratificado |
 | **Escrituras del defacement** (ATA007, `80790`/`80781`) | **4** | 🔁 **`deteccion`** — **cambio** |
 
-**Razón del cambio (razonamiento del humano):** las escrituras **son el ataque** → llamarlas "ruido" era **falso**
-(el ruido es actividad ajena). Y el temor al **doble conteo** no aplica: la ficha reporta **dos cifras**
+**Razón del cambio:** las escrituras **son el ataque** → llamarlas "ruido" era **falso**
+(el ruido es actividad ajena). Y el riesgo de **doble conteo** no aplica: la ficha reporta **dos cifras**
 (*alertas* y *`rule_id` distintos*), así que el número de **acciones** sigue siendo el correcto.
 
 ---

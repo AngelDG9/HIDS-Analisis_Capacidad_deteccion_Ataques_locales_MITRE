@@ -9,7 +9,7 @@ Plan: [`plan.md`](plan.md). Estado: **W0 hecho. W1 hecho** (sondas, diseño de m
 | Sin Wazuh (servicio, procesos, ficheros, paquete) | Sí. El desinstalador dejó una carpeta con una clave antigua del agente y copias de configuración (inertes): **se borró** |
 | Sysmon, política de auditoría, Defender, sin internet **iguales** que en las ventanas de Wazuh | Sí (`misma_maquina_w0.txt`: política idéntica a la de `windows_v4`, configuración de Sysmon `055FEBC6…`) |
 | Reloj de la víctima frente al del PC | **0,08 s** (límite 2 s) |
-| Revertir a la foto y que el cliente vuelva solo | Sí, en **48 s** (comprobado exigiendo una conexión *posterior* al arranque; mi primera comprobación contaba una conexión anterior y la rehice) |
+| Revertir a la foto y que el cliente vuelva solo | Sí, en **48 s** (comprobado exigiendo una conexión *posterior* al arranque; la primera comprobación contaba una conexión anterior y se rehizo) |
 | Foto nueva | `lab-listo-vr-windows` (la víctima, apagada). **No se tocó ninguna foto ni VM existente** |
 Procedimiento reproducible: [`Soporte/Laboratorio/velociraptor/windows/montaje/`](../../Soporte/Laboratorio/velociraptor/windows/montaje/).
 
@@ -21,9 +21,9 @@ Procedimiento reproducible: [`Soporte/Laboratorio/velociraptor/windows/montaje/`
 5. **Límite real de Velociraptor (a declarar en la memoria):** el sensor de procesos **ve el inicio de proceso pero muchas veces sin nombre ni línea de comandos** (el rastreador de procesos no llega a rellenarlos). En 16 marcas emitidas tras arrancar la máquina, el texto de la marca salió en el sensor de procesos **1 de 16 veces**; DNS y red las vieron **16 de 16**. Por eso el texto exacto de las marcas se exige en los `.evtx` (completos), y para los sensores de procesos/ficheros se comprueba que **entregan filas con hora de evento** justo después de la marca.
 6. **Marcas:** INICIO emitida dos veces con t0 ≥ 90 s después (se comprueba al final que llegó; su hora de evento demuestra que los sensores estaban vivos antes del ataque); FIN a ≥ t1 + 125 s, esperando a que llegue a todos. Cada una deja huella en proceso, ficheros, DNS y red.
 
-## Lo que falta de W1 y por qué se paró
-- **Piloto con ataques** (7 casos × 2) y decisión final de ojos con los criterios del §6 del plan. Hace falta una ventana de ensayo completa del orquestador (`orquestar_velociraptor_windows.py`, con pruebas en verde); **las últimas tres ventanas de ensayo no llegaron a cerrarse**: dos por fallos míos de diseño de marcas (corregidos y probados) y la última porque el sistema paró el proceso por falta de memoria (recorte que leía ficheros de GB; corregido: ahora lee solo los bytes de cada ventana).
-- Tiempo estimado de la campaña completa: **~15 min por ventana (108 ventanas ≈ 27 h)**, casi todo espera de entrega de datos.
+## Incidencias previas al piloto
+- Antes del piloto, **tres ventanas de ensayo** del orquestador (`orquestar_velociraptor_windows.py`) **no llegaron a cerrarse**: dos por fallos de diseño de las marcas (corregidos y probados) y la última porque el sistema paró el proceso por falta de memoria (recorte que leía ficheros de GB; corregido: ahora lee solo los bytes de cada ventana).
+- Tiempo estimado entonces para la campaña completa: **~15 min por ventana (108 ventanas ≈ 27 h)**, casi todo espera de entrega de datos.
 
 ## Piloto (7 casos × 2: ATA056, 061, 063, 069, 070, 074, 087) — ✅ cumple los criterios del §6 del plan
 - **Marcas INICIO/FIN:** vistas en todos los sensores y dentro de los `.evtx` en las 14 ventanas (una necesitó reintento automático por el retraso de escritura del registro de Windows; ahora el programa espera y repite).

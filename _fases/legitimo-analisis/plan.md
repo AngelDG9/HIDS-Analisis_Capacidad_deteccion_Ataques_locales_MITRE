@@ -22,7 +22,7 @@ nota_gate: |
 > `archives.json`** (el evento decodificado), **no** del `timestamp` (que pierde un 15 % de
 > unidades). El resultado esperado es **FPR(C1,N=0) = 85,7963 %**, **FPR(C0,N=0) = 0,0146 %**,
 > **TPR = 53/55** y **0 cambios** en T2 respecto de M1a; los 2 `FN` siguen siendo
-> **ATA013/ATA034**. La decisión metodológica que necesita tu OK es el **catálogo M1b** (72 h + 4
+> **ATA013/ATA034**. La decisión metodológica que requiere aprobación es el **catálogo M1b** (72 h + 4
 > reglas históricas del operador); la unidad de `FP_uni` no es una opción libre: es la única que
 > no pierde eventos. Se explica en §3.1/§6.1 y se lleva al gate.
 
@@ -704,19 +704,19 @@ se documenta en `lo que no cuadra` y se pregunta.
 
 ## 12. Gate humano (lenguaje sencillo)
 
-**Para ejecutar este bloque necesito que confirmes 3 cosas:**
+**Para ejecutar este bloque se deben confirmar 3 decisiones:**
 
 1. **La unidad de `FP_uni` se toma de la línea de `archives.json`** (el evento decodificado),
    **no** del `timestamp` de la alerta. Con `timestamp` se pierden **44.491** unidades (15,1 %)
-   y el FPR saldría **72,8 %** en vez de **85,8 %**. ¿Lo apruebas?
+   y el FPR saldría **72,8 %** en vez de **85,8 %**. ¿Se aprueba?
 2. **El catálogo para re-juzgar los ataques es el de las 72 h + las 4 reglas del operador**
-   (`5402/5501/5502/5715`) que las 72 h no ejercitaron. Si uso solo las 72 h, **ATA013 y ATA034
-   pasan de NO a SÍ** por ruido del operador: sería un falso positivo de método. ¿Lo apruebas?
+   (`5402/5501/5502/5715`) que las 72 h no ejercitaron. Con solo las 72 h, **ATA013 y ATA034
+   pasan de NO a SÍ** por ruido del operador: sería un falso positivo de método. ¿Se aprueba?
    (La versión “solo 72 h” se publica aparte como sensibilidad, **no** como resultado.)
-3. **Autorizas completar T3/T5** (columnas que estaban vacías “hasta L1”) y el `Aggressive`
-   real de T5, **sin tocar** las fórmulas, la métrica, la bóveda ni los originales. ¿Lo apruebas?
+3. **Completar T3/T5** (columnas que estaban vacías “hasta L1”) y el `Aggressive`
+   real de T5, **sin tocar** las fórmulas, la métrica, la bóveda ni los originales. ¿Se autoriza?
 
-**Si alguna respuesta es “no”, dime cuál y el plan se ajusta antes de ejecutar.**
+**Si alguna se rechaza, el plan se ajusta antes de ejecutar.**
 
 ---
 
@@ -831,7 +831,7 @@ de la base); GM **0,547509**; TPR **53/55**.
 
 ---
 
-*Fin del plan v1 (draft). Pendiente de gate humano.*
+*Fin del plan v1.*
 
 > **Correccion factual (2026-11-08, cierre del bloque).** Tras ejecutar M1b se corrigen dos errores del plan:
 > (1) `FPR` sin `auto_ruido` = **0,664693** (el plan decia 0,664691; usaba `M=342.967`);

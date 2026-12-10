@@ -2,7 +2,7 @@
 bloque: windows-legit
 nombre: Ventana legítima Windows de 72 h — captura, cierre, análisis y M1b-W
 version: 2
-status: pending_human
+status: ejecutado (ventana real del 17 al 20-nov; ver §13)
 fecha: 2026-11-13
 autor: claude (auditoría a fondo sobre el plan v1 de tfg-planner)
 t0: 2026-11-23T00:00:00Z
@@ -47,7 +47,7 @@ ejecuta_ahora: >-
 4. **Cierre (orden duro):** `cosecha` del invitado → `crudo` del manager → análisis →
    `cleanup` (VM encendida) → snapshot final. `stop`/`cleanup` quedan **bloqueados** sin las dos
    puertas (`exit 70/84/87`).
-5. **Lo que se guarda (prioridad del humano: todos los eventos):** `archives` + `alerts` del
+5. **Lo que se guarda (prioridad: todos los eventos):** `archives` + `alerts` del
    manager **+ `ossec.log`/contadores de descartes del manager** + del invitado los **`.evtx`
    completos** (Security, Sysmon, PowerShell, System, Application), su **conteo por EventID**,
    `ossec.log` del agente, estado del operador y las 22 marcas de la campaña.
@@ -56,8 +56,7 @@ ejecuta_ahora: >-
    `.evtx` ↔ `archives` y prueba **todo el código nuevo** en real.
 7. **V1 NO se rebaja a ciegas:** se mide primero (§5). En Linux V1 pasó porque auditd genera
    alertas toda la noche (hueco máx. 62 s); un Windows en reposo tuvo **36 min** sin alertas.
-8. **Coste:** ~1 día de ensayo + 72 h + 5–7 días de análisis. **Plazo del TFG: enero** ⇒ hay
-   margen de sobra; **no se lanza nada con incertidumbre**.
+8. **Coste:** ~1 día de ensayo + 72 h + 5–7 días de análisis. **No se lanza nada con incertidumbre**.
 9. Windows se estudia **por defecto (virgen)**; lo que ahora se guarda (todos los eventos)
    permite evaluar más escenarios después (`+propias`, `+externas`).
 10. **Fichero de salida:** este `plan.md` (raíz).
@@ -67,7 +66,7 @@ ejecuta_ahora: >-
 | # | Hallazgo | Evidencia | Estado |
 |---|---|---|---|
 | **H1** | **`prep` revertía al snapshot v1**, no al v2: habría fallado con *«manifiesto DIFIERE»* (`exit 46`) en pleno domingo. El último `prep` real (12-nov 09:34) ya falló así; el v2 se creó a mano después y **nunca se probó `prep` contra él** | `windows_legit_host_control.ps1` `$Snap` (antes l.159); `windows_legit_host_control.log` 12-nov 09:38 | **CORREGIDO** (`$Snap='…-v2'`, v1 sigue exigido en G-W2) + test |
-| **H2** | **La pausa de Windows Update del PC no está aplicada** (se restauró tras la ventana de Linux). Hoy: sin política `NoAutoUpdate`, `wuauserv` Manual, `UsoSvc` en marcha. El controlador solo miraba que `wuauserv` no estuviera *Running* | `Get-ItemProperty …\WindowsUpdate\AU` vacío (13-nov) | **G-W12 ahora EXIGE la política** (`prep` aborta sin ella). **El humano debe ejecutar la pausa** (§3.1): no puedo tocar la config del sistema del PC |
+| **H2** | **La pausa de Windows Update del PC no está aplicada** (se restauró tras la ventana de Linux). Hoy: sin política `NoAutoUpdate`, `wuauserv` Manual, `UsoSvc` en marcha. El controlador solo miraba que `wuauserv` no estuviera *Running* | `Get-ItemProperty …\WindowsUpdate\AU` vacío (13-nov) | **G-W12 ahora EXIGE la política** (`prep` aborta sin ella). **La pausa se aplica a mano** (§3.1): el agente no cambia la configuración del sistema del PC |
 | **H3** | **Logs de eventos del invitado pequeños y circulares**: Security 20 MB (ya al 17 MB, 21.888 reg.), PowerShell 15 MB (lleno). En 72 h se sobrescribirían; el `.evtx` copiado quedaría truncado | `wevtutil gl` en la VM (13-nov) | **CORREGIDO**: `prep` fija Security 512 MB / Sysmon 256 MB / PowerShell 128 MB y lo verifica (`exit 49`). Probado por SSH (la sesión es *High*). Solo capacidad, no cambia qué se registra |
 | **H4** | **El etiquetador de operador dejaba escapar ~39 de 352 alertas (11 %)** del crudo de 2 h: `sshd.exe`, hijos de `sshd`, `schtasks … TFG-WinLegit-*`, `type …keepalive.log` | análisis del crudo `legitimo-windows-2026-11-12` | **CORREGIDO**: 3 reglas nuevas; sobre el mismo crudo escapan **0**; ninguna acción de `w1/w2/w3` las dispara (test) |
 | **H5** | **`prep` NO arrancaba la pila del host** (GHOSTS API, PostgreSQL, "internet local" 8080/9090/9092) y nada comprobaba que siguiera viva. **La receta y la campaña tienen ~50 `curl` a `intranet.local:8080`: en la prueba de 2 h hubo 32 `curl` y 0 conexiones al 8080** ⇒ esas descargas **fallaron**, distinto de Linux | 17+15+18 menciones en `w1/w2/w3`; `archives` 2 h: Sysmon 3 solo al 9095 (25) | **CORREGIDO**: `prep` arranca la pila (idempotente) y prueba `curl` HTTP 200 **desde el invitado** (`exit 40`); **G-W15** la vigila en `arm`/`watch`/`status`; `cleanup` la para. Verificado: con la pila arriba el invitado descarga el PDF (HTTP 200, 633 B) |
@@ -78,7 +77,7 @@ ejecuta_ahora: >-
 | **H10** | **Los «3 tests que fallan» eran el PATH de Git Bash** (`tar` de Git en vez del de Windows), no un fallo | `test_ejecucion_windows.py` en bash vs PowerShell | **No es bug.** Con `System32` primero: **527 pasan** |
 | **H11** | Manager sano: **18 GB** libres, reloj sincronizado (NTP), `events_dropped=0`; ficheros diarios por día **UTC** (comprobado en los de Linux) ⇒ el `crudo` por día UTC es correcto | `date`, `df`, `wazuh-analysisd.state`, timestamps de `ossec-archive-03.json.gz` | OK |
 | **H13** | **El primer `prep` real del 15-nov falló en el `deploy`**: el paquete salió con `payload\campana` como un **fichero** (el CSV) en vez de una carpeta, y `robocopy campana` falló en el invitado (rc=16). En aislado el mismo código funciona (probable: el borrado del stage viejo de 15 MB aún en curso con el antivirus del host escaneando) | log `prep` 10:05Z; `payload\campana` = 19.291 B (el CSV) | **CORREGIDO**: espera a que el stage desaparezca, crea carpetas con .NET, copia a rutas de fichero explícitas y **verifica la estructura antes de comprimir** (falla pronto y claro). Resellado (200 entradas) |
-| **H14** | **G-W12 (RAM) paró el `prep`**: con 2 VMs (8,3 GB) + pila + Notion/WARP/Defender solo quedaban **1,2 GB** disponibles (mínimo 1,5 GB). El guardarraíl funcionó | `AvailableMBytes`=1163 | **P4 es obligatorio**: cerrar Notion, WARP, navegadores… antes del `prep`. En el ensayo se usó `-RamMinMb 1000` solo para completar la prueba |
+| **H14** | **G-W12 (RAM) paró el `prep`**: con 2 VMs (8,3 GB) + pila + otras aplicaciones y Defender solo quedaban **1,2 GB** disponibles (mínimo 1,5 GB). El guardarraíl funcionó | `AvailableMBytes`=1163 | **P4 es obligatorio**: cerrar las aplicaciones que no hagan falta antes del `prep`. En el ensayo se usó `-RamMinMb 1000` solo para completar la prueba |
 | **H15** | **`prep` completo PASA contra el v2** (15-nov 10:12Z): pila viva en 73 s, revert, logs 512/256/128 MB verificados, deploy, `DEFENDER_OFF=1`, `SESION_ANGEL=1`, lista negra 0 residuos, **curl HTTP 200 desde el invitado**, **manifiesto `4621046f` OK** | `prep_trial3_20261115.txt` | OK (deshecho después; evidencia restaurada) |
 | **H12** | **Reloj del invitado**: ~0,3–0,5 s respecto al host (criterio ≤2 s) | `cosecha` real (`delta_reloj_s=0.34`) | OK |
 
@@ -109,7 +108,7 @@ ventana (**M1b-W**).
 ### 1.3 NO entra
 
 - **Velociraptor**, **memoria**, nuevos ataques B1/B2.
-- **Repetir los ataques con `logall_json=yes`** (decidido: «más adelante»). Hoy los 54 ataques
+- **Repetir los ataques con `logall_json=yes`** (se deja para más adelante). Hoy los 54 ataques
   Windows tienen `alerts` pero **no `archives`**; el re-corte M1b-W es *alerts-only* y se declara.
 - Cambiar la **métrica**, el ruleset, Sysmon, la config del agente, las recetas o la campaña.
 - **Commits** (los hace el orquestador). **Sin secretos** en ficheros ni logs.
@@ -150,8 +149,8 @@ ventana (**M1b-W**).
 |---|---|---|
 | **P1** | **PowerShell elevado** (administrador) para `prep`, `arm`, `cleanup` y `watch_loop` (firewall `TFG-hb-9095`, puertos, `wevtutil`) | abrir *Windows PowerShell (administrador)* |
 | **P2** | **Pausa de Windows Update del PC** (**YA APLICADA el 15-nov**; sigue activa hasta el `restaurar` del jueves 26) (evita que se actualice/reinicie solo). Sin ella `G-W12` falla y `prep` aborta | `powershell -NoProfile -ExecutionPolicy Bypass -File Soporte\Laboratorio\legitimo_72h\pausar_windows_update.ps1 pausar` (y `restaurar` **después** del `cleanup` del jueves 26) |
-| **P3** | **Contraseña del manager en la sesión**, nunca a fichero | `$env:TFG_MANAGER_PW = Read-Host` en la misma ventana donde lances `prep`/`arm`/`watch_loop`/`cleanup` |
-| **P4** | **RAM disponible ≥ 1,5 GB con las VMs y la pila arriba** (**el 15-nov solo había 1,2 GB** con Notion/WARP/etc. abiertos: `prep` aborta) | cerrar navegador, juegos, Discord… durante el WE0 y la ventana |
+| **P3** | **Contraseña del manager en la sesión**, nunca a fichero | `$env:TFG_MANAGER_PW = Read-Host` en la misma ventana donde se lance `prep`/`arm`/`watch_loop`/`cleanup` |
+| **P4** | **RAM disponible ≥ 1,5 GB con las VMs y la pila arriba** (**el 15-nov solo había 1,2 GB** con otras aplicaciones abiertas: `prep` aborta) | cerrar las aplicaciones que no hagan falta durante el WE0 y la ventana |
 | **P5** | **No cerrar sesión, no suspender, no apagar** el PC | — |
 
 ### 3.2 Ensayo WE0 **extendido** (viernes 20 noche → sábado 21 mañana)
@@ -430,7 +429,7 @@ manifiesto 294 (**no se modificó ninguno**: por eso el snapshot v2 sigue siendo
 
 ---
 
-## 12. Lo que el humano debe decidir / hacer
+## 12. Decisiones y acciones pendientes de aprobación
 
 | # | Pregunta / acción | Recomendación |
 |---|---|---|
@@ -440,9 +439,9 @@ manifiesto 294 (**no se modificó ninguno**: por eso el snapshot v2 sigue siendo
 | **Q4** | ¿`watch_loop` con menos de 140 chequeos = **incidencia** (no invalidación) si el latido y `archives` son continuos? | **Sí** |
 | **Q5** | ¿Se aprueba el catálogo M1b-W (ventana ∪ operador ∪ artefactos) con sensibilidad pura? | **Sí** |
 | **Q6** | ¿Se aprueba el snapshot final `…-post72h` y la promoción a `Dataset/` solo si VÁLIDA? | **Sí** |
-| **Q7** | **Commit** de los cambios de esta auditoría (los hace el orquestador/tú) | Antes del WE0, para que el sello apunte a un commit |
+| **Q7** | **Commit** de los cambios de esta auditoría (los hace el orquestador/autor) | Antes del WE0, para que el sello apunte a un commit |
 
-**Nada de la ventana se ejecuta hasta que apruebes y el WE0 pase.**
+**Nada de la ventana se ejecuta sin aprobación y sin que el WE0 pase.**
 
 ---
 
@@ -476,7 +475,7 @@ que en Linux** (comparable). No se rebajó nada.
 
 **Operativa aprendida:** el lanzamiento desacoplado (WMI `Win32_Process.Create` con el entorno completo +
 `TFG_MANAGER_PW` solo en memoria) exige sesión de administrador **solo en el momento de lanzar**; el proceso
-sigue elevado. El margen de RAM con las dos VMs es ~1,6 GB: el PC debe ir ligero (sin WARP/navegadores).
+sigue elevado. El margen de RAM con las dos VMs es ~1,6 GB: el PC debe ir ligero (sin aplicaciones innecesarias).
 
 **Pendiente tras la ventana:** T3-W (FPR) y comparación con Linux (F2); repetir los ataques con `logall_json=yes`
 y lanzador local en Linux y Windows (F3, versión 2; los resultados por SSH quedan como «versión 1 (por SSH)»);

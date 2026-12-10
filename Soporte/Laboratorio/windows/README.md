@@ -1,11 +1,8 @@
 # Laboratorio Windows — decisiones y estructura (bloque `fase-02b-diseno`)
 
-> **Bloque de DISEÑO/ESTUDIO.** Aquí **no se ha instalado, ni descargado, ni atacado
-> nada**, y **no se ha tocado Linux**. Este documento fija las **decisiones D1–D7** del
-> laboratorio Windows, la **estructura de fases B** y la **convención de carpetas por SO**,
-> para que `fase-02b-construccion` y `fase-03b` **nazcan ordenados**.
+> Documento de **diseño previo al montaje** (bloque `fase-02b-diseno`): fija las **decisiones D1–D7** del laboratorio
+> Windows y la convención de carpetas por sistema. Lo ejecutado está en `construccion_resultado.md`.
 >
-> Fuente de decisión: `plan.md` del bloque (`fase-02b-diseno`, `status: approved_by_human`).
 > Documentos hermanos: `estudio_w10_vs_w11.md` (T-W1), `telemetria_windows.md` (E3),
 > `defender_off.md` (E4), `pasos_montaje.md` (E5).
 
@@ -16,8 +13,8 @@
 | # | Decisión | Estado |
 |---|---|---|
 | **D1** | Estructura de fases: **`fase-02b`** (laboratorio Windows) y **`fase-03b`** (ataques Windows) | **Recomendada** (se valida en el gate) |
-| **D2** | **ISO virgen** (no la plantilla del profesor) | **Decidida por el humano** |
-| **D2-W10/W11** | **Windows 10 vs Windows 11** | ⏳ **ABIERTA** — la decide el humano tras `estudio_w10_vs_w11.md` |
+| **D2** | **ISO virgen** (no una plantilla ya preparada) | **Decidida por el humano** |
+| **D2-W10/W11** | **Windows 10 vs Windows 11** | **Decidida: Windows 10 Pro 22H2** (ver `estudio_w10_vs_w11.md`) |
 | **D3** | Windows Defender: **DESACTIVAR** (control ambiental declarado) | **Decidida por el humano** |
 | **D4** | Telemetría: **Sysmon curado + Seguridad 4688 + PowerShell 4104 + Syscheck** | **Decidida por el humano** |
 | **D5** | Agente **Wazuh 4.14.7** MSI, offline/pre-staging, IP `192.168.65.130` | **Recomendada** |
@@ -68,27 +65,26 @@ Windows); cada bloque se archiva como `_fases/fase-02b-<nombre>/` / `_fases/fase
 
 ## 3. D2 — S.O.: **ISO virgen** (no plantilla) y elección W10/W11
 
-### 3.1 ISO virgen — **decidido por el humano**
+### 3.1 ISO virgen
 
-- **Motivo (rigor metodológico):** una VM con software preinstalado variado (la plantilla
-  del profesor `Windows10-DIT-MV.7z`, `http://ait08.us.es/MVs/Alumnos/`, `context.md:150`)
+- **Motivo (rigor metodológico):** una VM con software preinstalado variado (como una
+  plantilla de VM ya preparada)
   **ensucia la línea base**: introduce procesos, servicios y ruido ajenos al laboratorio y
   hace que los resultados **no sean plenamente atribuibles al HIDS**. Una **ISO virgen** da
   un **estado de partida conocido y reproducible**.
-- **Constancia del descarte:** la plantilla del profesor **se evaluó y se descartó** por ese
+- **Constancia del descarte:** la plantilla **se evaluó y se descartó** por ese
   motivo; **no es una opción** de este laboratorio.
 - **Consecuencia asumida:** el montaje sube de coste (instalación desde cero + VMware Tools
   + parches de instalación), pero se gana **atribuibilidad** y **reproducibilidad** (misma
   línea que el Linux: SO limpio + snapshot `base-limpia`).
 
-### 3.2 W10 vs W11 — ⏳ **ABIERTA**
+### 3.2 W10 vs W11 — **Windows 10 Pro 22H2**
 
 El **estudio `estudio_w10_vs_w11.md`** (T-W1) cubre los 5 criterios con evidencias.
 **Resumen de su recomendación:** **Windows 10 Pro 22H2 x64** (máxima fidelidad ART,
 `wmic` presente, menor ruido, menos montaje), **declarando la EOL (2025-10-14)** como
 limitación acotada; **alternativa: Windows 11 Pro 25H2** (vigente, pero pierde los tests
-con `wmic` de T1119/T1490, más ruido y montaje más duro). **La decisión final es del humano**
-(gate del bloque).
+con `wmic` de T1119/T1490, más ruido y montaje más duro). Se montó **Windows 10 Pro 22H2**.
 
 > **Cobertura ART de la piscina P1 (titular matizado):** **38** técnicas cuentan con prueba
 > ART Windows si se cuentan las **sub-técnicas** (**36** híbridas + **2** Windows-only);
@@ -106,7 +102,7 @@ con `wmic` de T1119/T1490, más ruido y montaje más duro). **La decisión final
 
 ## 4. D3 — Windows Defender: **DESACTIVAR** (control ambiental declarado)
 
-**Decidido por el humano: Defender OFF** (Tamper Protection → protección en tiempo real →
+**Defender desactivado** (Tamper Protection → protección en tiempo real →
 protección en la nube / comportamiento).
 
 **Motivo:**
@@ -128,7 +124,7 @@ protección en la nube / comportamiento).
 
 ## 5. D4 — Telemetría de Windows (sustituto de `auditd`)
 
-**Decidido por el humano:** **Sysmon (config curada) + Registro de Seguridad (4688) +
+**Capas activadas:** **Sysmon (config curada) + Registro de Seguridad (4688) +
 PowerShell (4104) + FIM (ficheros y claves)**. El detalle (capas + mapa capa→técnica) está
 en **`telemetria_windows.md`**.
 
@@ -258,7 +254,7 @@ Soporte/Wazuh/Configuracion/runbook_agente_windows.md   # NUEVO (fase-02b-constr
 
 ## 12. Procedimiento del baseline (`fase-02b-baseline`) — aditivo
 
-> implementado por `tfg-executor` (2026-10-07). Detalle y evidencia en `baseline_resultado.md`.
+> Implementado el 2026-10-07. Detalle y evidencia en `baseline_resultado.md`.
 
 - **Actividad legítima:** `Soporte/Wazuh/Scripts/baseline_actividad_windows.ps1` (ciclo ~5 min en
   `C:\lab-legit\`: crear/leer/escribir, `Compress-Archive`, copiar/mover/borrar, buscar/hash,

@@ -21,7 +21,7 @@ a `active-response`**. En la config por defecto de 4.14.7 había:
 1. un bloque `<active-response>` **de ejemplo** ya comentado con `<!-- ... -->` (no con `#`),
 2. un `<localfile>` que solo monitorizaba `/var/ossec/logs/active-responses.log`.
 
-Ambos restos se **eliminaron** (el humano autorizó "comentados o eliminados") para que la
+Ambos restos se **eliminaron** para que la
 config sea inequívoca y la verificación dé **0**. El `<localfile>` eliminado solo ingería el log
 de *active response*, que en detección-only **nunca se escribe** ⇒ no se pierde telemetría real.
 
