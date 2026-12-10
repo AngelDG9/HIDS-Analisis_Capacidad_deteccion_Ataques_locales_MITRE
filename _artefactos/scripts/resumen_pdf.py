@@ -142,9 +142,8 @@ def texto_revision():
     if not os.path.isfile(ruta):
         return "Falta que el autor revise una muestra de sus juicios."
     r = json.load(open(ruta, encoding="utf-8"))
-    return (f"Como control, el autor revisó una muestra al azar de {r['revisados']} de sus juicios (con apoyo de IA para entenderlos): "
-            f"donde los dos opinaban igual coincidió en {r['coincide_cuando_ambos']} de {r['ambos_de_acuerdo']}, sin ninguna contraria "
-            f"({r['primera_sin_ayuda_coincide']} de {r['primera_sin_ayuda_ambos']} a la primera).")
+    return (f"Como control, el autor revisó (con apoyo de IA) {r['revisados']} juicios al azar: coincidió en {r['coincide_cuando_ambos']} de "
+            f"los {r['ambos_de_acuerdo']} en que opinaban igual, sin ninguna contraria ({r['primera_sin_ayuda_coincide']} de {r['primera_sin_ayuda_ambos']} a la primera).")
 
 
 def barra(valor, total, color):
