@@ -27,7 +27,10 @@ RE = os.path.join(REPO, "_fases", "reglas-externas", "datos")
 REC = os.path.join(REPO, "_fases", "repetir-windows", "datos", "recuento")
 HOJAS = os.path.join(REPO, "Hojas")
 SALIDA = os.path.join(REPO, "docs", "resumen-tfg.pdf")
-EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
+# Edge: si se desinstala o se esta actualizando, el ejecutable habitual no esta; EdgeCore guarda otra copia
+_MS = r"C:\Program Files (x86)\Microsoft"
+EDGE = next((r for r in [os.path.join(_MS, "Edge", "Application", "msedge.exe")] + sorted(glob.glob(os.path.join(_MS, "EdgeCore", "*", "msedge.exe")), reverse=True)
+             if os.path.isfile(r)), "msedge.exe")
 AZUL, VERDE, NAVY = "#257de0", "#00a884", "#0f2a4a"
 PAGINAS = 5
 
@@ -174,60 +177,59 @@ def leyenda(vr="Velociraptor"):
 
 
 def svg_lab():
-    return f'''<svg viewBox="0 0 520 168" width="100%">
-<rect x="2" y="2" width="516" height="164" rx="12" fill="#f7f9fc" stroke="#9db4d3" stroke-width="1.4"/>
-<text x="14" y="20" font-size="11" font-weight="700" fill="{NAVY}">Un solo PC con máquinas virtuales, en una red aislada y sin internet</text>
-<rect x="16" y="32" width="156" height="56" rx="8" fill="#fff" stroke="#54657c" stroke-width="1.3"/>
-<text x="26" y="52" font-size="11.5" font-weight="700" fill="{NAVY}">Equipo Linux atacado</text><text x="26" y="68" font-size="9.6" fill="#333">Ubuntu Server 24.04</text>
-<rect x="16" y="98" width="156" height="56" rx="8" fill="#fff" stroke="#54657c" stroke-width="1.3"/>
-<text x="26" y="118" font-size="11.5" font-weight="700" fill="{NAVY}">Equipo Windows atacado</text><text x="26" y="134" font-size="9.6" fill="#333">Windows 10 Pro 22H2</text>
-<rect x="348" y="32" width="156" height="56" rx="8" fill="#fff" stroke="{AZUL}" stroke-width="1.6"/>
-<text x="358" y="52" font-size="11.5" font-weight="700" fill="{NAVY}">Servidor de Wazuh</text><text x="358" y="68" font-size="9.6" fill="#333">analiza y avisa con sus reglas</text>
-<rect x="348" y="98" width="156" height="56" rx="8" fill="#fff" stroke="{VERDE}" stroke-width="1.6"/>
-<text x="358" y="118" font-size="11.5" font-weight="700" fill="{NAVY}">Servidor de Velociraptor</text><text x="358" y="134" font-size="9.6" fill="#333">recoge y guarda información</text>
-<path d="M174 60 L346 60" stroke="{AZUL}" stroke-width="2" stroke-dasharray="5 4"/><path d="M174 126 L346 126" stroke="{VERDE}" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="260" y="89" font-size="10" fill="#8a3b0a" text-anchor="middle" font-weight="700">Las dos herramientas</text><text x="260" y="102" font-size="10" fill="#8a3b0a" text-anchor="middle">nunca a la vez</text>
-</svg>'''
+    def caja(x, y, color, titulo, texto):
+        return (f'<rect x="{x}" y="{y}" width="164" height="56" rx="8" fill="#fff" stroke="{color}" stroke-width="1.5"/>'
+                f'<text x="{x + 12}" y="{y + 23}" font-size="12.5" font-weight="700" fill="{NAVY}">{titulo}</text>'
+                f'<text x="{x + 12}" y="{y + 42}" font-size="11" fill="#333">{texto}</text>')
+    return ('<svg viewBox="0 0 520 140" width="100%">'
+            + caja(4, 8, "#54657c", "Ordenador Linux", "el que recibe los ataques")
+            + caja(4, 76, "#54657c", "Ordenador Windows", "el que recibe los ataques")
+            + caja(352, 8, AZUL, "Wazuh", "vigila y da la alarma")
+            + caja(352, 76, VERDE, "Velociraptor", "recoge información")
+            + f'<path d="M180 70 L340 70" stroke="#8a3b0a" stroke-width="2" marker-start="url(#f)" marker-end="url(#f)"/>'
+            + '<defs><marker id="f" markerWidth="7" markerHeight="7" refX="3.5" refY="3.5" orient="auto-start-reverse"><path d="M0 0 L7 3.5 L0 7 z" fill="#8a3b0a"/></marker></defs>'
+            + '<text x="260" y="56" font-size="11.5" fill="#8a3b0a" text-anchor="middle" font-weight="700">Un programa cada vez</text>'
+            + '<text x="260" y="90" font-size="11" fill="#555" text-anchor="middle">máquinas virtuales sin internet</text></svg>')
 
 
 CSS = f"""
 @page {{ size: A4; margin: 0 }}
 * {{ box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }}
-body {{ margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #17202b; font-size: 10.4pt; line-height: 1.4 }}
-.page {{ width: 210mm; height: 297mm; padding: 13mm 15mm 12mm; page-break-after: always; position: relative; overflow: hidden }}
+body {{ margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #17202b; font-size: 11.6pt; line-height: 1.5 }}
+.page {{ width: 210mm; height: 297mm; padding: 14mm 16mm 12mm; page-break-after: always; position: relative; overflow: hidden }}
 .page:last-child {{ page-break-after: auto }}
-h1 {{ font-size: 25pt; margin: 6px 0 2px; color: #fff; line-height: 1.12 }}
-h2 {{ font-size: 15.5pt; color: {NAVY}; margin: 0 0 8px; padding-bottom: 5px; border-bottom: 3px solid {AZUL} }}
-h3 {{ font-size: 11.4pt; color: {NAVY}; margin: 12px 0 5px }}
-p {{ margin: 0 0 7px }}
-.cover {{ background: {NAVY}; color: #fff; margin: -13mm -15mm 15px; padding: 17mm 15mm 10mm }}
+h1 {{ font-size: 27pt; margin: 8px 0 4px; color: #fff; line-height: 1.12 }}
+h2 {{ font-size: 17pt; color: {NAVY}; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 3px solid {AZUL} }}
+h3 {{ font-size: 12.6pt; color: {NAVY}; margin: 18px 0 7px }}
+p {{ margin: 0 0 8px }}
+.cover {{ background: {NAVY}; color: #fff; margin: -14mm -16mm 18px; padding: 19mm 16mm 12mm }}
 .cover p {{ color: #cfe0f5; margin: 2px 0 }}
-.tiles {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin: 6px 0 4px }}
-.tile {{ background: #f1f6fd; border-radius: 10px; padding: 10px 6px; text-align: center; border-top: 4px solid {AZUL} }}
-.tile b {{ display: block; font-size: 22pt; color: {NAVY}; line-height: 1.1 }}
-.tile span {{ font-size: 8.8pt; color: #444; line-height: 1.3; display: block }}
-.hallazgo {{ display: grid; grid-template-columns: 30px 1fr; gap: 10px; margin: 0 0 11px; align-items: start }}
-.hallazgo i {{ width: 28px; height: 28px; border-radius: 50%; background: {AZUL}; color: #fff; font-style: normal; font-weight: 700; display: flex; align-items: center; justify-content: center }}
-.card {{ background: #f6f8fc; border: 1px solid #d8e2ef; border-radius: 10px; padding: 8px 11px; font-size: 9.6pt }}
-.card b.t {{ display: block; color: {NAVY}; font-size: 10.6pt; margin-bottom: 3px }}
-table {{ border-collapse: collapse; width: 100%; font-size: 9.6pt }}
-th {{ background: {NAVY}; color: #fff; text-align: center; padding: 4px 7px; font-weight: 600 }}
+.tiles {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 4px }}
+.tile {{ background: #f1f6fd; border-radius: 10px; padding: 11px 6px; text-align: center; border-top: 4px solid {AZUL} }}
+.tile b {{ display: block; font-size: 23pt; color: {NAVY}; line-height: 1.1 }}
+.tile span {{ font-size: 10pt; color: #444; line-height: 1.3; display: block }}
+.hallazgo {{ display: grid; grid-template-columns: 32px 1fr; gap: 11px; margin: 0 0 13px; align-items: start }}
+.hallazgo i {{ width: 30px; height: 30px; border-radius: 50%; background: {AZUL}; color: #fff; font-style: normal; font-weight: 700; display: flex; align-items: center; justify-content: center }}
+.card {{ background: #f6f8fc; border: 1px solid #d8e2ef; border-radius: 10px; padding: 10px 13px }}
+.card b.t {{ display: block; color: {NAVY}; font-size: 12.4pt; margin-bottom: 3px }}
+table {{ border-collapse: collapse; width: 100%; font-size: 11pt }}
+th {{ background: {NAVY}; color: #fff; text-align: center; padding: 6px 7px; font-weight: 600 }}
 th:first-child, td:first-child {{ text-align: left }}
-td {{ padding: 4px 7px; border-bottom: 1px solid #dde5f0; text-align: center }}
-td.g {{ font-size: 15pt; font-weight: 700; color: {NAVY} }}
-.caja {{ background: #fff6ec; border-left: 4px solid #f08a24; padding: 8px 11px; border-radius: 7px; margin: 9px 0 }}
-.nota {{ font-size: 9pt; color: #5c6673 }}
-.bars {{ display: grid; grid-template-columns: 112px 1fr; row-gap: 7px; column-gap: 8px; align-items: center; margin: 3px 0 }}
-.bl {{ font-size: 9.6pt; text-align: right; color: #333 }}
-.br {{ display: flex; align-items: center; gap: 6px; margin: 2px 0 }}
+td {{ padding: 7px; border-bottom: 1px solid #dde5f0; text-align: center }}
+td.g {{ font-size: 17pt; font-weight: 700; color: {NAVY} }}
+.caja {{ background: #fff6ec; border-left: 4px solid #f08a24; padding: 10px 13px; border-radius: 7px; margin: 12px 0 }}
+.sub {{ font-weight: 600; color: {NAVY}; margin: 0 0 4px 54px }}
+.bars {{ display: grid; grid-template-columns: 112px 1fr; row-gap: 9px; column-gap: 9px; align-items: center; margin: 4px 0 }}
+.bl {{ font-size: 11pt; text-align: right; color: #333 }}
+.br {{ display: flex; align-items: center; gap: 7px; margin: 2px 0 }}
 .br span {{ display: block; height: 100%; border-radius: 0 4px 4px 0 }}
-.br b {{ font-size: 9.4pt; white-space: nowrap }}
-.ley {{ font-size: 9.4pt; color: #333; margin: 2px 0 4px 106px }}
-.ley i {{ display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 5px 0 14px; vertical-align: -1px }}
-.dos {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px }}
-.dos .bars {{ grid-template-columns: 54px 1fr }}
-ul {{ margin: 3px 0 6px 18px; padding: 0 }} li {{ margin: 3px 0 }}
-.pie {{ position: absolute; left: 15mm; right: 15mm; bottom: 6mm; font-size: 8pt; color: #7a828d; display: flex; justify-content: space-between }}
+.br b {{ font-size: 10.8pt; white-space: nowrap }}
+.ley {{ font-size: 10.8pt; color: #333; margin: 2px 0 6px 107px }}
+.ley i {{ display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 6px 0 15px; vertical-align: -1px }}
+.dos {{ display: grid; grid-template-columns: 1fr 1fr; gap: 18px }}
+.dos .bars {{ grid-template-columns: 66px 1fr }}
+ul {{ margin: 4px 0 6px 19px; padding: 0 }} li {{ margin: 6px 0 }}
+.pie {{ position: absolute; left: 16mm; right: 16mm; bottom: 7mm; font-size: 8.6pt; color: #7a828d; display: flex; justify-content: space-between }}
 """
 
 
@@ -244,23 +246,22 @@ p1 = f"""
  <div class="cover">
   <p>Trabajo Fin de Grado · Universidad de Sevilla · Departamento de Ingeniería Telemática</p>
   <h1>Detección de ataques locales con HIDS</h1>
-  <p style="font-size:13pt;color:#fff">Wazuh y Velociraptor, en Linux y en Windows</p>
-  <p style="margin-top:9px"><b style="color:#fff">Angel Donet Granado</b> · Tutor: D. F. Javier Muñoz Calle · Resumen del trabajo, diciembre de 2026</p>
+  <p style="font-size:14pt;color:#fff">Wazuh y Velociraptor, en Linux y en Windows</p>
+  <p style="margin-top:11px"><b style="color:#fff">Angel Donet Granado</b> · Tutor: D. F. Javier Muñoz Calle · Diciembre de 2026</p>
  </div>
- <h2>De qué va</h2>
- <p>Un <b>HIDS</b> es un programa que vigila un ordenador desde dentro. He lanzado ataques contra equipos de laboratorio para saber <b>cuáles detectan</b> dos HIDS libres, Wazuh y Velociraptor, y <b>cuántas falsas alarmas dan</b> cuando no hay ningún ataque.</p>
+ <p style="font-size:13pt">Un <b>HIDS</b> es un programa que vigila un ordenador desde dentro. He atacado ordenadores de pruebas para ver <b>qué detectan</b> dos de ellos, Wazuh y Velociraptor, y <b>cuántas veces dan la alarma sin motivo</b>.</p>
  <div class="tiles">
-  <div class="tile"><b>{total_casos}</b><span>ataques<br>({casos['linux']} en Linux, {casos['windows']} en Windows)</span></div>
-  <div class="tile"><b>{tecnicas}</b><span>técnicas y subtécnicas del catálogo MITRE ATT&amp;CK</span></div>
-  <div class="tile"><b>4 × 72 h</b><span>de uso normal simulado, sin ataques</span></div>
-  <div class="tile"><b>2 × 2</b><span>herramientas × sistemas operativos</span></div>
+  <div class="tile"><b>{total_casos}</b><span>ataques</span></div>
+  <div class="tile"><b>2</b><span>programas de vigilancia</span></div>
+  <div class="tile"><b>2</b><span>sistemas: Linux y Windows</span></div>
+  <div class="tile"><b>72 h</b><span>de uso normal sin ataques</span></div>
  </div>
- <h2 style="margin-top:16px">Lo que he encontrado</h2>
- <div class="hallazgo"><i>1</i><div><b>Wazuh, tal como viene, obliga a elegir.</b> Contando cualquier aviso detecta el {pct(t4('linux','TPR',3))} de los ataques en Linux y el {pct(t4('windows','TPR',3))} en Windows, pero también avisa continuamente con el uso normal. Quedándose solo con los avisos graves, casi no detecta ({pct(t4('linux','TPR',7))} y {pct(t4('windows','TPR',7))}).</div></div>
- <div class="hallazgo"><i>2</i><div><b>Con las mismas reglas públicas, de lo que guarda cada herramienta salen los mismos ataques.</b> Además, dan avisos serios en más ataques que Wazuh de fábrica: {det('linux', W, 'c3_medio+')} frente a {w_l['c1_7+']} en Linux y {det('windows', W, 'c3_medio+')} frente a {w_w['c1_7+']} en Windows.</div></div>
- <div class="hallazgo"><i>3</i><div><b>Velociraptor, con sus sensores propios, conserva más rastro de cada ataque</b> ({vp('linux','TOTAL',1)}&nbsp;% frente a {vw('linux')}&nbsp;% en Linux; {vp('windows','TOTAL',1)}&nbsp;% frente a {vw('windows')}&nbsp;% en Windows), a cambio de guardar muchos más datos.</div></div>
- <div class="hallazgo"><i>4</i><div><b>Con las mismas reglas, las falsas alarmas son del mismo orden.</b> Wazuh da más, en buena parte por la actividad de su propio programa instalado en el equipo.</div></div>
- <div class="caja" style="margin-top:20px"><b>Qué me llevo.</b> Ninguna de las dos basta tal como viene. Lo que recoge Wazuh permite detectar más de lo que sus reglas avisan. Velociraptor no avisa por sí solo, pero es la que más rastro deja para investigar lo ocurrido.</div>
+ <h2 style="margin-top:24px">Conclusiones</h2>
+ <div class="hallazgo"><i>1</i><div><b>Wazuh, recién instalado, no basta.</b> Si se miran todas sus alarmas, detecta el {pct(t4('linux','TPR',3))} de los ataques en Linux y el {pct(t4('windows','TPR',3))} en Windows, pero entre ellas hay muchísimas falsas. Si se miran solo las graves, se le escapan casi todos.</div></div>
+ <div class="hallazgo"><i>2</i><div><b>Con las mismas reglas, los dos detectan lo mismo.</b> Además, esas reglas marcan como graves más ataques que las de Wazuh.</div></div>
+ <div class="hallazgo"><i>3</i><div><b>Velociraptor guarda muchas más pistas de cada ataque.</b> A cambio, sus datos ocupan mucho más.</div></div>
+ <div class="hallazgo"><i>4</i><div><b>Las falsas alarmas graves solo cambian en Windows,</b> donde Wazuh da más.</div></div>
+ <div class="caja" style="margin-top:22px"><b>En resumen:</b> Wazuh sirve para avisar, pero necesita mejores reglas. Velociraptor no trae alarmas: sirve sobre todo para investigar qué ha pasado.</div>
  {pie(1)}
 </div>"""
 
@@ -269,41 +270,38 @@ p2 = f"""
  <h2>Cómo lo he hecho</h2>
  <div>{svg_lab()}</div>
  <h3>Los ataques</h3>
- <p>Son ataques <b>locales</b> (se ejecutan dentro del equipo): <b>recolectar</b> información ({total_tipo['Collection']} casos), <b>sacarla</b> fuera o exfiltrar ({total_tipo['Exfiltration']}), <b>hacer daño</b> como cifrar, borrar o apagar ({total_tipo['Impact']}) y robar credenciales ({total_tipo['Credential Access']}). Cada uno se ejecuta dos veces y se comprueba que de verdad ocurrió.</p>
- <p class="nota">Origen: {cnt_orig['ART_tal_cual']} de la colección pública Atomic Red Team tal cual, {cnt_orig['ART_adaptado']} adaptados de ella y {cnt_orig['propio']} escritos para este trabajo (sobre todo en Linux, donde la colección trae pocas pruebas).</p>
+ <p>Son {total_casos} ataques que se ejecutan dentro del propio ordenador. Casi todos intentan una de estas tres cosas:</p>
+ <ul>
+  <li><b>Reunir información</b> ({total_tipo['Collection']} ataques).</li>
+  <li><b>Sacarla fuera</b> ({total_tipo['Exfiltration']}).</li>
+  <li><b>Hacer daño:</b> cifrar, borrar o apagar ({total_tipo['Impact']}).</li>
+ </ul>
+ <p>De los {total_casos}, {cnt_orig['propio']} se han creado para este trabajo y el resto viene de Atomic Red Team, una colección pública de ataques de prueba. Cada uno se ejecutó dos veces.</p>
  <h3>El uso normal</h3>
- <p>Para medir las falsas alarmas, un programa (GHOSTS) hace de usuario durante <b>72 horas</b>: navega, abre documentos, usa la consola. Como no hay ataques, <b>todo aviso es una falsa alarma</b>.</p>
- <table>
-  <tr><th>Prueba de 72 horas</th><th>Fechas de 2026</th><th>Acciones del usuario simulado</th></tr>
-  <tr><td>Wazuh en Linux</td><td>2 al 5 de noviembre</td><td>{acciones['wazuh_linux']}</td></tr>
-  <tr><td>Wazuh en Windows</td><td>17 al 20 de noviembre</td><td>{acciones['wazuh_windows']}</td></tr>
-  <tr><td>Velociraptor en Linux</td><td>25 al 28 de noviembre</td><td>{acciones['vr_linux']}</td></tr>
-  <tr><td>Velociraptor en Windows</td><td>7 al 10 de diciembre</td><td>{acciones['vr_windows']}</td></tr>
- </table>
- <h3>Las dos herramientas</h3>
+ <p>Para contar las falsas alarmas, un programa imita a una persona usando el ordenador durante 72 horas: navega, abre documentos y escribe órdenes. Como no hay ningún ataque, <b>toda alarma es falsa</b>.</p>
+ <h3>Los dos programas</h3>
  <div class="dos">
-  <div class="card" style="border-top:4px solid {AZUL}"><b class="t">Wazuh 4.14.7</b>Trae reglas y avisa sola. «De fábrica» aquí significa: sin reglas de aviso añadidas, con los registros habituales activados (auditd en Linux, Sysmon en Windows) y, en Windows, vigilancia de la carpeta de los ataques.</div>
-  <div class="card" style="border-top:4px solid {VERDE}"><b class="t">Velociraptor 0.77.3</b>Herramienta de investigación: recoge información del equipo, incluida la de sus propios sensores de ficheros y red, pero no trae reglas de aviso.</div>
+  <div class="card" style="border-top:4px solid {AZUL}"><b class="t">Wazuh</b>Trae sus propias reglas y da la alarma él solo. Lo he probado sin añadirle reglas; solo activé el registro de actividad del sistema.</div>
+  <div class="card" style="border-top:4px solid {VERDE}"><b class="t">Velociraptor</b>Sirve para investigar: recoge información del ordenador. No trae alarmas.</div>
  </div>
- <h3>¿Cuándo cuento un ataque como detectado?</h3>
- <div class="caja">No basta con que salte un aviso mientras se ataca: <b>el aviso tiene que estar causado por el ataque</b>. Lo deciden reglas fijas (quién hizo la acción, cuándo y con qué programa) y, donde no bastan, dos evaluadores de inteligencia artificial por separado. Como control revisé {revision['revisados']} de sus decisiones al azar (con ayuda de la IA para entenderlas): en las {revision['ambos_de_acuerdo']} en que ellos coincidían, opiné igual en {revision['coincide_cuando_ambos']} ({revision['primera_sin_ayuda_coincide']} de {revision['primera_sin_ayuda_ambos']} en mi primera respuesta).</div>
+ <h3>Cuándo cuenta un ataque como detectado</h3>
+ <div class="caja">Solo si la alarma la ha provocado el ataque. Lo decide un criterio fijo y, en los casos dudosos, dos inteligencias artificiales por separado. Después revisé una muestra de sus decisiones: coincidí en {revision['coincide_cuando_ambos']} de {revision['ambos_de_acuerdo']}.</div>
  {pie(2)}
 </div>"""
 
 p3 = f"""
 <div class="page">
- <h2>Wazuh tal como viene de fábrica</h2>
- <p>Qué parte de los ataques detecta y qué parte de los sucesos registrados durante el uso normal le hace avisar. Wazuh pone a cada aviso un nivel de gravedad; aquí «grave» es nivel 7 o más.</p>
- <table>
-  <tr><th></th><th colspan="2">Contando cualquier aviso</th><th colspan="2">Solo los avisos graves</th></tr>
-  <tr><th></th><th>Ataques detectados (TPR)</th><th>Sucesos normales con aviso (FPR)</th><th>Ataques detectados (TPR)</th><th>Sucesos normales con aviso (FPR)</th></tr>
-  <tr><td><b>Linux</b></td><td class="g">{pct(t4('linux','TPR',3))}</td><td class="g">{pct(t4('linux','FPR',3))}</td><td class="g">{pct(t4('linux','TPR',7))}</td><td>{pct(t4('linux','FPR',7))}</td></tr>
+ <h2>Wazuh tal como viene</h2>
+ <p>Wazuh da a cada alarma un nivel de gravedad. Aquí se compara lo que ocurre al mirar todas las alarmas o solo las graves.</p>
+ <table style="margin-top:10px">
+  <tr><th></th><th colspan="2">Mirando todas las alarmas</th><th colspan="2">Mirando solo las graves</th></tr>
+  <tr><th></th><th>Ataques detectados<br>(TPR)</th><th>Actividad normal<br>que da alarma (FPR)</th><th>Ataques detectados<br>(TPR)</th><th>Actividad normal<br>que da alarma (FPR)</th></tr>
+  <tr><td><b>Linux</b></td><td class="g">{pct(t4('linux','TPR',3))}</td><td class="g">{pct(t4('linux','FPR',3))}</td><td class="g">{pct(t4('linux','TPR',7))}</td><td class="g">casi 0&nbsp;%</td></tr>
   <tr><td><b>Windows</b></td><td class="g">{pct(t4('windows','TPR',3))}</td><td class="g">{pct(t4('windows','FPR',3))}</td><td class="g">{pct(t4('windows','TPR',7))}</td><td class="g">{pct(t4('windows','FPR',7))}</td></tr>
  </table>
- <p class="nota" style="margin-top:5px">En casos: Linux, {w_l['c1_cualquiera']} de {casos['linux']} con cualquier aviso y {w_l['c1_7+']} grave (dudoso); Windows, {w_w['c1_cualquiera']} de {casos['windows']} y {w_w['c1_7+']} graves ({EFECTO_SECUNDARIO} de ellos por un efecto secundario). Con cualquier aviso, por cada aviso acertado hay {n(t4('linux','Usabilidad',0))} falsos en Linux y {n(t4('windows','Usabilidad',0))} en Windows. El resto de métricas (precisión, F1, GM) está en la tabla T4 adjunta.</p>
- <div class="caja"><b>El {pct(t4('linux','TPR',3))} de Linux hay que leerlo con cuidado.</b> En {GENERICO} de los {w_l['c1_cualquiera']} casos el único aviso es «se ha ejecutado un programa», que salta igual con el uso normal. Contando solo las reglas que nunca saltaron sin ataques, quedan <b>{poda['linux']} ataques detectados en Linux y {poda['windows']} en Windows</b>. Además, ese resultado necesita las reglas de auditoría activadas: sin ellas serían {SIN_AUDITD} de {casos['linux']}.</div>
- <h3>Cuántos avisos serían en la práctica, con uso normal</h3>
- <div class="ley"><i style="background:#6b85a8"></i>Cualquier aviso <i style="background:#f08a24"></i>Solo graves</div>
+ <div class="caja"><b>El {pct(t4('linux','TPR',3))} de Linux engaña.</b> En casi todos los casos la única alarma dice «se ha ejecutado un programa», y esa salta también sin ataques. Si solo se cuentan las reglas que nunca saltan en el uso normal, Wazuh detecta {poda['linux']} ataques de {casos['linux']} en Linux y {poda['windows']} de {casos['windows']} en Windows.</div>
+ <h3>Cuántas falsas alarmas habría que revisar</h3>
+ <div class="ley"><i style="background:#6b85a8"></i>Todas <i style="background:#f08a24"></i>Solo las graves</div>
  {barras([("Linux", [(float(w_l['c1_alarmas_hora_cualquiera']), '#6b85a8', n(float(w_l['c1_alarmas_hora_cualquiera'])) + ' por hora'), (float(w_l['c1_alarmas_hora_7+']), '#f08a24', 'menos de 1 al día')]),
           ("Windows", [(float(w_w['c1_alarmas_hora_cualquiera']), '#6b85a8', n(float(w_w['c1_alarmas_hora_cualquiera'])) + ' por hora'), (float(w_w['c1_alarmas_hora_7+']), '#f08a24', n(float(w_w['c1_alarmas_hora_7+'])) + ' por hora')])],
          float(w_l['c1_alarmas_hora_cualquiera']))}
@@ -316,59 +314,51 @@ def panel(col):
 
 
 def fila_tipo(nombre, t):
-    celdas = "".join(f"<td><b>{tipo_det[(s, t)]}</b> de {tipo_casos[(s, t)]}</td>" if tipo_casos[(s, t)] else "<td>—</td>" for s in SO)
-    return f"<tr><td>{nombre}</td>{celdas}</tr>"
+    return f"<tr><td>{nombre}</td>" + "".join(f"<td class='g'>{pct(tipo_det[(s, t)] / tipo_casos[(s, t)])}</td>" for s in SO) + "</tr>"
 
 
 mas = det('linux', VRS, 'c3_bajo+') - det('linux', VR, 'c3_bajo+')
-mas_m = det('linux', VRS, 'c3_medio+') - det('linux', VR, 'c3_medio+')
 p4 = f"""
 <div class="page">
- <h2>Wazuh frente a Velociraptor, en igualdad de condiciones</h2>
- <p>Velociraptor no trae reglas de aviso. Para compararlos apliqué después, a lo que guardó cada uno, <b>las mismas reglas públicas</b> (las colecciones SigmaHQ y, solo en Windows, Hayabusa), todas juntas y con el mismo programa; cada ataque cuenta una vez.</p>
- <h3>Ataques detectados con las mismas reglas</h3>
+ <h2>Los dos con las mismas reglas</h2>
+ <p>Como Velociraptor no trae alarmas, apliqué las mismas reglas públicas a lo que había guardado cada programa.</p>
+ <h3>Ataques detectados</h3>
  {leyenda()}
- <div class="dos"><div><p class="nota" style="margin-left:48px"><b>Cualquier nivel</b></p>{panel('c3_bajo+')}</div><div><p class="nota" style="margin-left:48px"><b>Nivel medio o más</b></p>{panel('c3_medio+')}</div></div>
- <div class="caja">De los registros que guardan los dos salen <b>los mismos casos</b>. Con sus sensores propios, Velociraptor detecta además {mas} en Linux ({mas_m} de nivel medio o más); las reglas públicas apenas aprovechan esa información extra.</div>
- <h3>Según el tipo de ataque (nivel medio o más)</h3>
- <table><tr><th>Tipo</th><th>Linux</th><th>Windows</th></tr>
- {fila_tipo('Exfiltrar información', 'Exfiltration')}{fila_tipo('Recolectar información', 'Collection')}{fila_tipo('Hacer daño', 'Impact')}{fila_tipo('Robar credenciales', 'Credential Access')}</table>
- <p class="nota" style="margin-top:4px">La exfiltración es la que mejor sale; en Linux, sobre todo gracias a una regla sobre el programa <i>curl</i> que también salta con el uso normal.</p>
- <h3>Rastro de los ataques que queda guardado, avise o no</h3>
+ <div class="dos"><div><p class="sub">Todas las alarmas</p>{panel('c3_bajo+')}</div><div><p class="sub">Solo las graves</p>{panel('c3_medio+')}</div></div>
+ <div class="caja">Detectan <b>los mismos ataques</b>. Velociraptor tiene además sensores propios; con ellos encuentra {mas} ataques más en Linux.</div>
+ <h3>Qué tipo de ataque se detecta mejor (alarmas graves)</h3>
+ <table><tr><th></th><th>Linux</th><th>Windows</th></tr>
+ {fila_tipo('Sacar información', 'Exfiltration')}{fila_tipo('Hacer daño', 'Impact')}{fila_tipo('Reunir información', 'Collection')}</table>
+ <h3>Cuántas pistas del ataque quedan guardadas</h3>
  {leyenda('Velociraptor con sus sensores')}
- {barras([(NOMBRE[s], [(vw(s), AZUL, f"{vw(s)} %" + (f" ({vp(s, 'TOTAL', 0)} % con la vigilancia añadida)" if s == 'windows' else "")), (vp(s, 'TOTAL', 1), VERDE, f"{vp(s, 'TOTAL', 1)} %")]) for s in SO], 100)}
- <p>La diferencia está en las <b>conexiones de red</b> y en los <b>ficheros</b>. Red: {vw('linux','red')}&nbsp;% frente a {vp('linux','red',1)}&nbsp;% en Linux y {vw('windows','red')}&nbsp;% frente a {vp('windows','red',1)}&nbsp;% en Windows. Ficheros: {vw('linux','fichero')}&nbsp;% frente a {vp('linux','fichero',1)}&nbsp;% en Linux y {vw('windows','fichero')}&nbsp;% frente a {vp('windows','fichero',1)}&nbsp;% en Windows.</p>
+ {barras([(NOMBRE[s], [(vw(s), AZUL, f"{vw(s)} %"), (vp(s, 'TOTAL', 1), VERDE, f"{vp(s, 'TOTAL', 1)} %")]) for s in SO], 100)}
+ <p style="margin-top:8px">Velociraptor guarda casi todo. Wazuh pierde sobre todo las conexiones de red y los cambios en ficheros.</p>
  {pie(4)}
 </div>"""
 
 p5 = f"""
 <div class="page">
- <h2>Falsas alarmas, datos guardados y límites</h2>
+ <h2>Falsas alarmas, espacio y límites</h2>
  {leyenda()}
  <div class="dos">
-  <div><p class="nota" style="margin-left:48px"><b>Falsas alarmas por hora</b><br>(mismas reglas, nivel medio o más)</p>
+  <div><p class="sub">Falsas alarmas graves por hora<br>(las mismas reglas)</p>
   {barras([(NOMBRE[s], [(fam[(s, 'wazuh')], AZUL, n(fam[(s, 'wazuh')], 1)), (fam[(s, 'vr')], VERDE, n(fam[(s, 'vr')], 1))]) for s in SO], max(fam.values()))}</div>
-  <div><p class="nota" style="margin-left:48px"><b>Datos guardados del equipo</b><br>(MB por hora; Velociraptor, sus sensores)</p>
+  <div><p class="sub">Espacio que ocupan<br>(MB por hora)</p>
   {barras([(NOMBRE[s], [(MB[(s, 'w')], AZUL, n(MB[(s, 'w')], 1)), (MB[(s, 'v')], VERDE, n(MB[(s, 'v')]))]) for s in SO], max(MB.values()))}</div>
  </div>
- <p>Las falsas alarmas son del mismo orden; en Windows, Wazuh da más ({n(fam[('windows','wazuh')])} frente a {n(fam[('windows','vr')])} por hora). Los datos no: los sensores de Velociraptor guardan <b>casi {math.ceil(x_lin)} veces más</b> en Linux y <b>unas {n(round(x_win / 5) * 5)} veces más</b> en Windows.</p>
- <h3>Limitaciones</h3>
+ <p style="margin-top:10px">En Linux las falsas alarmas son casi iguales; en Windows, Wazuh da más. La gran diferencia está en el espacio: Velociraptor ocupa casi {math.ceil(x_lin)} veces más en Linux y más de {n(int(x_win // 10) * 10)} veces más en Windows.</p>
+ <h3>Límites del trabajo</h3>
  <ul>
-  <li>Los dos evaluadores son la misma inteligencia artificial y no fueron del todo ciegos. En Windows, {solo_juzgados['windows']} de los {w_w['c1_cualquiera']} ataques detectados dependen de su decisión.</li>
-  <li>La regla para decidir qué cuenta como detección se fijó después de ver los primeros datos.</li>
-  <li>Ataques sin técnicas para esconderse, en un laboratorio sin red real y con el antivirus de Windows parado.</li>
-  <li>Algunas técnicas no se pueden reproducir en un laboratorio así (nube, dispositivos de red, hardware).</li>
-  <li>Los niveles de gravedad de las reglas públicas y los de Wazuh no son la misma escala.</li>
+  <li>Los ataques no intentan esconderse y todo se ha probado en un laboratorio.</li>
+  <li>En Windows, {solo_juzgados['windows']} de las {w_w['c1_cualquiera']} detecciones de Wazuh las decidió la inteligencia artificial.</li>
+  <li>El criterio para decidir qué es una detección se fijó después de ver los primeros datos.</li>
+  <li>En Linux activé el registro de auditoría. Sin él, Wazuh detecta solo {SIN_AUDITD} de los {casos['linux']} ataques.</li>
+  <li>Algunos ataques no se pueden reproducir sin servicios en la nube o equipos especiales.</li>
  </ul>
- <h3>Cómo se podría continuar</h3>
- <p>Repetir los ataques intentando que no se detecten (evasión) y escribir reglas que aprovechen los sensores propios de Velociraptor.</p>
- <h3>Material que acompaña a este resumen</h3>
- <table>
-  <tr><th>Qué</th><th style="text-align:left">Dónde</th></tr>
-  <tr><td>Comparación Wazuh y Velociraptor, caso a caso</td><td style="text-align:left">resultados / Comparativa_Wazuh_vs_Velociraptor.xlsx</td></tr>
-  <tr><td>Tablas T1 a T5 de Wazuh, con su leyenda</td><td style="text-align:left">resultados / Wazuh_tablas_T1-T5.xlsx</td></tr>
-  <tr><td>Código, documentación y detalle de cada cifra</td><td style="text-align:left">github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE</td></tr>
- </table>
+ <h3>Siguiente paso</h3>
+ <p>Escribir la memoria. Más adelante se podrían repetir los ataques intentando esconderlos.</p>
+ <h3>Junto a este resumen</h3>
+ <p>La carpeta <b>resultados</b> tiene dos hojas de cálculo con todas las tablas. El código y la documentación están en<br>github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE</p>
  {pie(5)}
 </div>"""
 

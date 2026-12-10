@@ -5,7 +5,7 @@
 El CSV es la fuente de verdad; el `.xlsx` es una exportacion: se regenera con una orden y no se edita a mano.
 Lee las tablas vigentes de `_fases/analisis-final/datos/` y `_fases/reglas-externas/datos/` (solo lee) y escribe
 `Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx` (hojas: Leeme, Resumen, Por_tactica, Por_caso, Falsas_alarmas,
-Deteccion_C3, Volumen, Visibilidad_Linux, Origen_ataques, Cobertura_P1_Windows, Requisitos, Leyenda).
+Deteccion_C3, Metricas, Volumen, Origen_ataques, Requisitos, Leyenda).
 Uso: python _artefactos/scripts/exportar_hoja_final.py   (necesita openpyxl)
 """
 import csv
@@ -24,37 +24,33 @@ HO = os.path.join(REPO, "Hojas")
 SALIDA = os.path.join(REPO, "Estudio-Velociraptor", "TFG_HIDS_Wazuh_vs_Velociraptor.xlsx")
 
 HOJAS = [
-    ("Resumen", AF, "tabla_maestra.csv", "Una fila por sistema y HIDS: casos detectados (de fabrica y con reglas externas), huellas vistas y falsas alarmas por hora."),
-    ("Por_tactica", AF, "por_tactica.csv", "Lo mismo por tactica de MITRE ATT&CK (Collection, Exfiltration, Impact)."),
-    ("Por_caso", AF, "por_caso.csv", "Una fila por ataque (ATA001-ATA109): tecnica, deteccion y huellas."),
-    ("Falsas_alarmas", RE, "falsas_alarmas_c3.csv", "Avisos de las reglas externas en las 72 h de actividad normal, por fuente, conjunto de reglas y nivel, y su origen."),
-    ("Deteccion_C3", RE, "deteccion_c3.csv", "Casos detectados con las reglas externas, por conjunto y nivel (con la variante alta y la repeticion 2)."),
-    ("Metricas_reglas_externas", AF, "t4_reglas_externas.csv", "TPR, precision, F1 y usabilidad de las reglas externas por sistema, HIDS y nivel (como T4; sin FPR ni GM: no hay denominador comun)."),
-    ("Volumen", AF, "coste.csv", "Datos que guarda cada HIDS en 72 h de actividad normal (MB y eventos por hora, sin comprimir)."),
-    ("Visibilidad_Linux", AF, "visibilidad_linux.csv", "Huella a huella: que ve Wazuh y que ve Velociraptor de cada ataque de Linux."),
-    ("Visibilidad_Windows", VW, "visibilidad_campana.csv", "Huella a huella: que ve Wazuh y que ve Velociraptor de cada ataque de Windows."),
-    ("Cobertura_P1_Linux", HO, "cobertura_p1_linux.csv", "Tecnicas P1 de Linux: medida o no factible."),
-    ("Origen_ataques", AF, "origen_ataques.csv", "De donde sale cada ataque: Atomic Red Team tal cual, adaptado o propio."),
-    ("Cobertura_P1_Windows", AF, "cobertura_p1_windows.csv", "Las 89 tecnicas P1 del catalogo frente a Windows: 77 tienen Windows como plataforma (54 medidas, 14 cubiertas por sus subtecnicas, 9 no factibles) y 12 no."),
-    ("Requisitos", AF, "requisitos_estudio_v2.csv", "Requisitos del estudio y como los cumple cada HIDS."),
+    ("Resumen", AF, "tabla_maestra.csv", "Lo principal en una tabla: ataques detectados, rastro que queda y falsas alarmas por hora."),
+    ("Por_tactica", AF, "por_tactica.csv", "Lo mismo según el tipo de ataque (recolección, exfiltración, impacto)."),
+    ("Por_caso", AF, "por_caso.csv", "Una fila por cada ataque (ATA001 a ATA109)."),
+    ("Falsas_alarmas", RE, "falsas_alarmas_c3.csv", "Alarmas de las reglas externas durante el uso normal, y quién las provocó."),
+    ("Deteccion_C3", RE, "deteccion_c3.csv", "Ataques detectados con cada conjunto de reglas externas."),
+    ("Metricas_reglas_externas", AF, "t4_reglas_externas.csv", "TPR, precisión, F1 y usabilidad de las reglas externas."),
+    ("Volumen", AF, "coste.csv", "Cuántos datos guarda cada programa."),
+    ("Origen_ataques", AF, "origen_ataques.csv", "De dónde sale cada ataque."),
+    ("Requisitos", AF, "requisitos_estudio_v2.csv", "Requisitos del estudio y cómo los cumple cada programa."),
 ]
 
 LEYENDA = [
-    ("termino", "significado"),
-    ("C1 / de fabrica", "Alertas que Wazuh genera con sus reglas de serie. Velociraptor no trae reglas de aviso: no tiene C1."),
-    ("C3 / reglas externas", "Reglas publicadas (SigmaHQ core y threat hunting, Hayabusa) aplicadas fuera de linea, con el mismo motor, a lo que guardo cada HIDS."),
-    ("bajo+ / medio+ / alto+ (low+, medium+, high+)", "Nivel minimo de la regla Sigma. Los niveles de Sigma y los de Wazuh no son la misma escala."),
-    ("cualquiera / 7+ / 10+", "Casos con alguna alerta de Wazuh de cualquier nivel, de nivel 7 o mas, o de nivel 10 o mas."),
-    ("Un caso se cuenta detectado", "Cuando un aviso pertenece al ataque segun la regla causal R1-R5 (origen, hora, programa de la tecnica, fichero del laboratorio y fondo); no por el simple hecho de que salte una alerta."),
-    ("sensor propio (etw / ebpf)", "Sensores propios de Velociraptor: ETW en Windows (ficheros, red, DNS) y EBPF en Linux (ficheros, red), traducidos al mismo formato que los registros."),
-    ("huellas_vistas", "Huellas del ataque (programas, ficheros, conexiones) que guarda cada HIDS, sobre las listas de los dos evaluadores sumadas (una huella que citan los dos cuenta dos veces). En Windows, Wazuh incluye la vigilancia de ficheros añadida sobre la carpeta de los ataques: sin ella ve 285 de 467 (61 %) en vez de 404."),
-    ("receta", "Avisos causados por el simulador de actividad normal (GHOSTS); en una ventana sin ataques todos son falsas alarmas."),
-    ("instrumentacion", "Avisos causados por el vigilante del laboratorio."),
-    ("hids", "Avisos causados por el propio HIDS (por ejemplo el inventario del agente de Wazuh)."),
-    ("sistema / sin_proceso / sin_arbol", "Avisos del sistema operativo; sin proceso asociado; y sin arbol de procesos para atribuirlos."),
-    ("receta_por_accion", "Avisos de la receta divididos entre las acciones de la ventana (504)."),
-    ("MB_por_hora", "Datos guardados por hora, sin comprimir. Wazuh: lo que recibe del equipo vigilado. Velociraptor: sus sensores (ETW en Windows, EBPF en Linux)."),
-    ("Ventanas de 72 h", "Wazuh Linux 2-5 nov, Wazuh Windows 17-20 nov, Velociraptor Linux 25-28 nov y Velociraptor Windows 7-10 dic de 2026."),
+    ("Término", "Significado"),
+    ("C1 / de fábrica", "Alarmas de Wazuh con las reglas que trae. Velociraptor no trae reglas de aviso."),
+    ("C3 / reglas externas", "Reglas públicas (SigmaHQ y Hayabusa) aplicadas después, con un mismo programa, a lo que guardó cada uno."),
+    ("bajo+ / medio+ / alto+", "Nivel mínimo de la regla externa. No es la misma escala que la de Wazuh."),
+    ("cualquiera / 7+ / 10+", "Nivel mínimo de la alarma de Wazuh."),
+    ("Ataque detectado", "Hay una alarma provocada por el propio ataque, no una que salte por casualidad mientras se ataca."),
+    ("sensor propio (ETW / eBPF)", "Sensores de Velociraptor que observan ficheros y red: ETW en Windows y eBPF en Linux."),
+    ("huellas_vistas", "Pistas del ataque que quedan guardadas. En Windows, la cifra de Wazuh incluye una vigilancia extra sobre la carpeta de los ataques: sin ella ve el 61 % en vez del 87 %."),
+    ("receta", "Alarmas provocadas por el usuario simulado: todas son falsas."),
+    ("instrumentacion", "Alarmas provocadas por las herramientas del laboratorio."),
+    ("hids", "Alarmas provocadas por el propio programa de vigilancia."),
+    ("sistema / sin_proceso / sin_arbol", "Alarmas del sistema operativo, o sin un programa al que atribuirlas."),
+    ("receta_por_accion", "Alarmas del usuario simulado divididas entre sus acciones."),
+    ("MB_por_hora", "Datos guardados por hora, sin comprimir."),
+    ("Pruebas de 72 horas", "Wazuh Linux 2-5 nov, Wazuh Windows 17-20 nov, Velociraptor Linux 25-28 nov y Velociraptor Windows 7-10 dic de 2026."),
 ]
 
 
@@ -92,17 +88,16 @@ def main():
     wb = Workbook()
     ws = wb.active
     ws.title = "Leeme"
-    ws.append(["TFG: deteccion de ataques locales (MITRE ATT&CK) con dos HIDS, Wazuh y Velociraptor, en Linux y Windows"])
-    ws.append(["Hoja de calculo final. Es una exportacion de los CSV de _fases/analisis-final/datos y _fases/reglas-externas/datos (la fuente de verdad); no se edita a mano."])
-    ws.append(["Se regenera con: python _artefactos/scripts/exportar_hoja_final.py"])
+    ws.append(["Detección de ataques locales con HIDS: Wazuh y Velociraptor, en Linux y Windows"])
+    ws.append(["Angel Donet Granado. Resultados del Trabajo Fin de Grado."])
     ws.append([])
     ws.append(["Hoja", "Contenido"])
     for h, _c, _n, desc in HOJAS:
         ws.append([h, desc])
-    ws.append(["Leyenda", "Que significa cada termino y columna."])
+    ws.append(["Leyenda", "Qué significa cada término."])
     ws["A1"].font = Font(bold=True, size=13)
     cab = PatternFill("solid", fgColor="DDE7F3")
-    for c in ws[5]:
+    for c in ws[4]:
         c.font = Font(bold=True); c.fill = cab
     ws.column_dimensions["A"].width = 24
     ws.column_dimensions["B"].width = 120

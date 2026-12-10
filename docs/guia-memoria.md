@@ -48,7 +48,7 @@ Tabla única: [`../_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/ana
 Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.md`](proyecto.md#objetivo). Trabajo futuro: ataques disfrazados (evasión), reglas para el ETW/EBPF (no hay un formato estándar), reglas propias (C2, fuera de alcance por decisión).
 
 ## 7. Límites (obligatorio declararlos)
-Lista completa: [`datos.md`](datos.md#límites-que-hay-que-declarar) y los «Límites» de [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). Los que más pesan: evaluadores = la misma IA (el autor revisó 30 juicios: [`revision-humana/resultado.md`](../_fases/revision-humana/resultado.md)); regla de detección fijada después de ver datos; escalas de nivel distintas (Sigma ↔ Wazuh).
+Lista corta: [`datos.md`](datos.md#límites-que-hay-que-declarar). Detalle: [`limites-detalle.md`](limites-detalle.md) y los «Límites» de [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). Los que más pesan: evaluadores = la misma IA (el autor revisó 30 juicios: [`revision-humana/resultado.md`](../_fases/revision-humana/resultado.md)); regla de detección fijada después de ver datos; escalas de nivel distintas (Sigma ↔ Wazuh).
 
 ## Anexos y obligaciones
 - **Declaración de uso de IA:** redactada en [`declaracion-uso-ia.md`](declaracion-uso-ia.md) (normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)).
