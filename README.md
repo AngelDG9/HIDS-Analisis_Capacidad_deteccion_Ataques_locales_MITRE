@@ -6,9 +6,9 @@ Mide qué ataques locales (109 casos, casi todos de Impact, Exfiltration y Colle
 
 ## El resultado en cuatro líneas
 1. **De fábrica**, Wazuh avisa de casi todos los ataques de Linux, pero con avisos genéricos; con avisos serios (nivel 7 o más en la escala de Wazuh), de muy pocos.
-2. **Con las mismas reglas**, Wazuh y Velociraptor detectan **los mismos casos** (en Linux, con su sensor propio, Velociraptor suma 3): la diferencia entre ellos está en qué datos recogen, no en el motor.
-3. **Velociraptor ve más** (ficheros y red con sus sensores propios), a cambio de guardar más datos (casi diez veces más en Linux y unas cuarenta en Windows). En falsas alarmas no hay diferencia por las reglas, sino porque el agente de Wazuh genera avisos propios.
-4. La **exfiltración** es lo que mejor se detecta con reglas externas; el **impacto** y la **recolección**, lo que menos (sobre todo la recolección en Linux y el impacto en Windows).
+2. **Con las mismas reglas** aplicadas a lo que guardó cada uno, salen **los mismos casos** (en Linux, con sus sensores propios, Velociraptor suma 3): en lo que leen los dos, la información es equivalente; la diferencia está en lo que Velociraptor recoge además.
+3. **Velociraptor ve más** con sus sensores propios (ficheros y red), a cambio de guardar más datos: unas diez veces más que Wazuh en Linux y unas 55 en Windows. En falsas alarmas, con las mismas reglas son del mismo orden; Wazuh da más, en buena parte por avisos de su propio agente.
+4. Con las reglas externas, la **exfiltración** es lo que mejor se detecta (en Linux, sobre todo por una regla sobre `curl` que también salta en lo normal) y la **recolección**, lo que menos.
 
 Cifras y fuentes: [`docs/datos.md`](docs/datos.md) · gráficas: [`_fases/analisis-final/graficas/`](_fases/analisis-final/graficas/).
 

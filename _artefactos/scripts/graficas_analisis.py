@@ -32,9 +32,9 @@ VIS = {"Linux": os.path.join(DATOS, "visibilidad_linux.csv"),
 FV = {"Linux": ("wazuh", "vr_audit", "vr_ebpf"), "Windows": ("wazuh", "vr_evtx", "vr_etw")}
 AZUL, NARANJA, AGUAMARINA = "#257de0", "#f47230", "#00b894"
 TEXTO, TEXTO2, REJILLA = "#191919", "#666666", "#e6e6e6"
-SERIES = (("Wazuh", AZUL), ("Velociraptor (registros del sistema)", NARANJA), ("Velociraptor + ojo propio", AGUAMARINA))
+SERIES = (("Wazuh", AZUL), ("Velociraptor (registros del sistema)", NARANJA), ("Velociraptor + sensores propios", AGUAMARINA))
 TIPOS = {"linea_de_comandos": "línea de\nórdenes", "proceso": "proceso", "fichero": "fichero", "red": "red",
-         "servicio_o_tarea": "servicio\no tarea", "registro": "registro", "texto_de_guion": "texto del guion"}
+         "servicio_o_tarea": "servicio\no tarea", "registro": "registro", "texto_de_guion": "texto del\nguion"}
 
 
 def leer(p):
@@ -107,16 +107,24 @@ def visibilidad_por_tipo(so):
     return out
 
 
+def sin_fim():
+    """% de huellas que ve Wazuh en Windows sin la vigilancia de ficheros añadida sobre la carpeta de ataques."""
+    r = [x for x in leer(os.path.join(DATOS, "visibilidad_windows_wazuh_sin_fim.csv"))
+         if x["vigilancia_sobre_la_carpeta_de_ataques"] == "sin" and x["tipo"] == "TOTAL"][0]
+    return round(100.0 * int(r["huellas_vistas"]) / int(r["huellas"]))
+
+
 def g2(sal):
     fig, axs = plt.subplots(1, 2, figsize=(8.6, 4.2), sharey=True)
     for ax, so in zip(axs, ("Linux", "Windows")):
         v = visibilidad_por_tipo(so)
-        tipos = [t for t in ("linea_de_comandos", "proceso", "fichero", "red", "servicio_o_tarea", "registro") if v.get(t, [0, 0, 0])[2] >= 3]
+        tipos = [t for t in ("linea_de_comandos", "texto_de_guion", "proceso", "fichero", "red", "servicio_o_tarea", "registro") if v.get(t, [0, 0, 0])[2] >= (10 if t == "texto_de_guion" else 3)]
         vals = [[round(100.0 * v[t][i] / v[t][2]) for t in tipos] for i in (0, 1)]
-        barras(ax, ["%s\n(%d)" % (TIPOS[t], v[t][2]) for t in tipos], vals, (SERIES[0], ("Velociraptor (registros + ojo propio)", AGUAMARINA)),
+        barras(ax, ["%s\n(%d)" % (TIPOS[t], v[t][2]) for t in tipos], vals, (SERIES[0], ("Velociraptor (registros + sensores propios)", AGUAMARINA)),
                fmt="{:g}", ancho=0.36, maximo=112)
         tw = sum(x[0] for x in v.values()), sum(x[1] for x in v.values()), sum(x[2] for x in v.values())
-        ax.set_title("%s (%d huellas)\nWazuh %d %% · Velociraptor %d %%" % (so, tw[2], round(100.0 * tw[0] / tw[2]), round(100.0 * tw[1] / tw[2])),
+        nota = "\n(Wazuh sin la vigilancia añadida: %d %%)" % sin_fim() if so == "Windows" else ""
+        ax.set_title("%s (%d huellas)\nWazuh %d %% · Velociraptor %d %%%s" % (so, tw[2], round(100.0 * tw[0] / tw[2]), round(100.0 * tw[1] / tw[2]), nota),
                      loc="left")
         ax.tick_params(axis="x", labelsize=7.5)
     axs[0].set_ylabel("% de huellas que quedan en los datos")
@@ -163,7 +171,7 @@ def g4(sal):
     fig, ax = plt.subplots(figsize=(5.2, 3.2))
     vals = [[round(mb[(so, "wazuh")], 1) for so in ("linux", "windows")],
             [round(mb[(so, "velociraptor")], 1) if (so, "velociraptor") not in pend else "pendiente" for so in ("linux", "windows")]]
-    barras(ax, ["Linux", "Windows"], vals, (SERIES[0], ("Velociraptor (con su ojo propio)", AGUAMARINA)), ancho=0.34, maximo=115)
+    barras(ax, ["Linux", "Windows"], vals, (SERIES[0], ("Velociraptor (sensores propios)", AGUAMARINA)), ancho=0.34, maximo=115)
     ax.set_ylabel("MB por hora (sin comprimir)")
     ax.legend(loc="upper right", fontsize=8)
     ax.set_title("Volumen que guarda cada HIDS en actividad normal", loc="left")

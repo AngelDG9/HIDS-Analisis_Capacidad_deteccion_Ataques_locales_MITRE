@@ -8,12 +8,16 @@ Necesita openpyxl.
 """
 import csv
 import os
+import re
 import shutil
 import sys
 
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 from openpyxl.utils import get_column_letter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from exportar_hoja_final import llano  # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AF = os.path.join(REPO, "_fases", "analisis-final")
@@ -33,7 +37,7 @@ T = [  # (fichero en Hojas/, nombre de la pestaña)
 ]
 CSVS = [os.path.join(AF, "datos", n) for n in (
     "tabla_maestra.csv", "por_tactica.csv", "por_caso.csv", "coste.csv", "visibilidad_linux.csv", "origen_ataques.csv",
-    "cobertura_p1_windows.csv", "requisitos_estudio_v2.csv")] + [os.path.join(RE, n) for n in (
+    "cobertura_p1_windows.csv", "requisitos_estudio_v2.csv", "t4_reglas_externas.csv", "visibilidad_windows_wazuh_sin_fim.csv")] + [os.path.join(RE, n) for n in (
         "deteccion_c3.csv", "falsas_alarmas_c3.csv", "por_caso_c3.csv")] + [
     os.path.join(REPO, "_fases", "velociraptor-windows", "datos", "visibilidad_campana.csv")]
 
@@ -52,11 +56,21 @@ Que hay aqui
 Para leer bien las tablas
   - Los totales de Linux y Windows no se comparan solos: dependen de como estan escritos los ataques. Ver las tres
     lecturas (cualquier aviso, reglas que no saltan en lo normal, nivel 7 o mas) y comparar por tecnica.
-  - Wazuh y Velociraptor se comparan en lo mismo: visibilidad y las mismas reglas externas (C3).
+  - Wazuh y Velociraptor se comparan en lo mismo: visibilidad y las mismas reglas externas (C3), aplicadas despues y con
+    un mismo programa a lo que guardo cada uno. Velociraptor no aviso en vivo.
+  - Visibilidad en Windows: al agente de Wazuh se le añadio vigilancia de ficheros sobre la carpeta de los ataques;
+    sin ella ve el 61 % de las huellas en vez del 87 %. Ninguna deteccion depende de esa vigilancia.
+  - «De fabrica» = sin reglas de aviso añadidas, con auditd (Linux) y Sysmon (Windows) activados; sin las reglas de
+    auditd, Linux detectaria 3 de 55 casos (columnas C0 de T4).
+  - La poda (T5) se ajusta y se mide con los mismos datos.
   - T3 de Windows declara 504 acciones; se lanzaron 502 (dos no cabian en su tramo).
   - En T3 la columna doble_uso viene de tablas antiguas: usar las pestanas T5_doble_uso.
   - En T4 de Windows la fila del numero de casos arrastra un "N = 55" delante de los 54.
   - En las T2 las columnas n_acciones_k y n_acciones_m estan vacias (la unidad es el caso).
+  - En las T2 la columna analisis_manual apunta a la ficha original de cada ataque; la ejecucion que cuenta es la del
+    20-nov (y las repetidas el 1-dic), guardada en el repositorio en Dataset/Ataques/Resultados/Wazuh/.
+  - En T4 y T5, una usabilidad de 0 cuando no hay ninguna deteccion significa «no aplica», no que sea optima.
+  - En T2 de Windows, ATA091 figura como «review»: sus dos ejecuciones no dieron lo mismo; cuenta la primera.
 
 Todo esto, el codigo y como se obtuvo cada cifra estan en el repositorio:
 https://github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE
@@ -65,8 +79,27 @@ Los datos crudos (todos los eventos) no se adjuntan por su tamano.
 
 
 def filas_csv(ruta):
+    # comentario = linea que empieza por «# »; las filas de datos de T4 empiezan por «#Casos», «#Alertas»… y se conservan
     with open(ruta, encoding="utf-8-sig", newline="") as f:
-        return list(csv.reader(l for l in f if not l.startswith("#")))
+        return list(csv.reader(l for l in f if not (l.startswith("# ") or l.startswith('"# '))))
+
+
+def con_windows(filas):
+    """T1 solo marca la cobertura de Linux: se le añaden dos columnas con la de Windows (no se toca el original)."""
+    with open(os.path.join(AF, "datos", "cobertura_p1_windows.csv"), encoding="utf-8-sig", newline="") as f:
+        win = {r["tecnica"]: r for r in csv.DictReader(f)}
+    cab = filas[0]
+    i_t, i_s = cab.index("id_tecnica"), cab.index("id_subtecnica")
+    i_cub, i_est = cab.index("cubierta_en_corpus"), cab.index("estado_cobertura")
+    cab = [("casos_Linux" if c == "cubierta_en_corpus" else "estado_Linux" if c == "estado_cobertura" else c) for c in cab]
+    out = [cab[:i_est + 1] + ["estado_Windows", "casos_Windows"] + cab[i_est + 1:]]
+    for f_ in filas[1:]:
+        clave = f_[i_s] if f_[i_s] not in ("", "—") else f_[i_t]
+        if clave.startswith("."):
+            clave = f_[i_t] + clave
+        w = win.get(clave, {})
+        out.append(f_[:i_est + 1] + [w.get("estado_en_windows", ""), w.get("detalle", "")] + f_[i_est + 1:])
+    return out
 
 
 def valor(v):
@@ -77,7 +110,7 @@ def valor(v):
             return t(v)
         except ValueError:
             pass
-    return "'" + v if v.startswith("=") else v
+    return "'" + v if v.startswith("=") else llano(v)
 
 
 def excel_t(destino):
@@ -88,9 +121,13 @@ def excel_t(destino):
     hojas += [(os.path.join(AF, "datos", "requisitos_estudio_v2.csv"), "Requisitos"), (os.path.join(HOJAS, "leyenda.csv"), "Leyenda")]
     for ruta, nombre in hojas:
         filas = filas_csv(ruta)
+        if nombre == "T1_clasificacion":
+            filas = con_windows(filas)
+        if nombre == "Leyenda":
+            filas = [[re.sub(r"^R\d §[\d.]+$", "—", c) for c in f] for f in filas]
         s = wb.create_sheet(nombre[:31])
         for i, fila in enumerate(filas):
-            s.append(fila if i == 0 else [valor(v) for v in fila])
+            s.append([llano(v) for v in fila] if i == 0 else [valor(v) for v in fila])
         for c in s[1]:
             c.font = Font(bold=True)
             c.fill = cab
@@ -119,7 +156,8 @@ def main():
         nombre = os.path.basename(ruta)
         if nombre == "visibilidad_campana.csv":
             nombre = "visibilidad_windows.csv"
-        shutil.copy2(ruta, os.path.join(datos, nombre))
+        with open(ruta, encoding="utf-8", newline="") as ent, open(os.path.join(datos, nombre), "w", encoding="utf-8", newline="") as sal:
+            sal.write(llano(ent.read()))
     with open(os.path.join(res, "LEEME.txt"), "w", encoding="utf-8-sig", newline="\r\n") as f:
         f.write(LEEME)
     n = sum(len(fs) for _r, _d, fs in os.walk(envio))

@@ -98,9 +98,9 @@ def visibilidad(pl):
 # A6 coste: lo que cada HIDS guarda en el servidor durante las 72 h normales (dias completos de la ventana, sin comprimir).
 # Rutas del crudo (fuera del repositorio, ver docs/datos.md). Velociraptor Windows: se anade al terminar su ventana.
 CRUDO_COSTE = (
-    ("linux", "wazuh", "archives (todo lo que recibe el manager)",
+    ("linux", "wazuh", "archives del equipo vigilado",
      [r"D:\TFG-VMs\legitimo-2026-11-02\denominador\ossec-archive-0%d.json.gz" % d for d in (2, 3, 4)]),
-    ("windows", "wazuh", "archives (todo lo que recibe el manager)",
+    ("windows", "wazuh", "archives del equipo vigilado",
      [r"D:\TFG-VMs\legitimo-windows-2026-11-17\crudo\archives\ossec-archive-%d.json.gz" % d for d in (17, 18, 19)]),
     ("linux", "velociraptor", "sensor EBPF (monitoring)",
      [r"D:\TFG-VMs\legitimo-vr-2026-11-25\crudo_servidor\monitoring\Linux.Events.EBPF\2026-11-%d.json" % d for d in (25, 26, 27)]),
@@ -132,11 +132,20 @@ def coste(salida, crudo_vr="", t0=""):
         if faltan:
             filas.append([so, hids, que, len(ficheros), "falta: " + ";".join(faltan), "", "", "", ""])
             continue
+        # en los archives de Wazuh se cuenta SOLO lo del equipo vigilado (agente 001 Linux, 002 Windows): el manager anota
+        # tambien sus propios registros (agente 000), que no son datos del equipo
+        marca = (b'"agent":{"id":"00%d"' % (1 if so == "linux" else 2)) if hids == "wazuh" else None
         for f in ficheros:
             with (gzip.open(f, "rb") if f.endswith(".gz") else open(f, "rb")) as fh:
-                for blk in iter(lambda: fh.read(1 << 22), b""):
-                    b += len(blk)
-                    n += blk.count(b"\n")
+                if marca:
+                    for linea in fh:
+                        if marca in linea:
+                            b += len(linea)
+                            n += 1
+                else:
+                    for blk in iter(lambda: fh.read(1 << 22), b""):
+                        b += len(blk)
+                        n += blk.count(b"\n")
         horas = 72.0 if "ETW" in que else 24.0 * len(ficheros)        # el ETW son 4 sensores x 3 dias
         filas.append([so, hids, que, len(ficheros), b, n, round(b / horas / 1e6, 2), round(n / horas, 1), horas])
     if not extra:

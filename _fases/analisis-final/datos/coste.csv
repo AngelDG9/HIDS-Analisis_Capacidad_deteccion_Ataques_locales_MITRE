@@ -1,6 +1,6 @@
 sistema,hids,que,dias,bytes_sin_comprimir,eventos,MB_por_hora,eventos_por_hora,horas
-linux,wazuh,archives (todo lo que recibe el manager),3,755012586,394742,10.49,5482.5,72.0
-windows,wazuh,archives (todo lo que recibe el manager),3,120631021,73670,1.68,1023.2,72.0
+linux,wazuh,archives del equipo vigilado,3,723531199,342966,10.05,4763.4,72.0
+windows,wazuh,archives del equipo vigilado,3,89746660,21589,1.25,299.8,72.0
 linux,velociraptor,sensor EBPF (monitoring),3,7138107676,10657882,99.14,148026.1,72.0
 linux,velociraptor,estadisticas del cliente (monitoring),3,5426974,25912,0.08,359.9,72.0
 windows,velociraptor,sensores ETW (monitoring),12,5035808417,3515012,69.94,48819.6,72.0

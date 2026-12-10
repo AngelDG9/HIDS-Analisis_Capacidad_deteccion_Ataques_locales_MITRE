@@ -13,6 +13,6 @@ En las dos se siguió el mismo método de trabajo: por bloques, con un plan escr
 **Para qué se ha usado**
 - Apoyo técnico en la programación, en la configuración del laboratorio y en el análisis de los datos.
 - Apoyo en el mantenimiento del repositorio y su documentación, y en la resolución de consultas.
-- Apoyo en la clasificación de las alertas: dos evaluadores de IA, independientes y a ciegas, con criterios escritos antes de contar, juzgaron qué avisos habían sido causados por cada ataque. Como control, el autor revisó una muestra.
+- Apoyo en la clasificación de las alertas: dos evaluadores de IA, que trabajaron por separado y con criterios escritos antes de contar, juzgaron qué avisos habían sido causados por cada ataque. Como control, el autor revisó una muestra con apoyo de IA para interpretar cada caso.
 
 El autor ha dirigido el trabajo, ha aprobado las decisiones sobre su alcance y método, ha revisado los resultados y ha redactado esta memoria, y asume la responsabilidad de todo su contenido.

@@ -19,6 +19,8 @@ from openpyxl.utils import get_column_letter
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AF = os.path.join(REPO, "_fases", "analisis-final", "datos")
 RE = os.path.join(REPO, "_fases", "reglas-externas", "datos")
+VW = os.path.join(REPO, "_fases", "velociraptor-windows", "datos")
+HO = os.path.join(REPO, "Hojas")
 SALIDA = os.path.join(REPO, "Estudio-Velociraptor", "TFG_HIDS_Wazuh_vs_Velociraptor.xlsx")
 
 HOJAS = [
@@ -27,10 +29,13 @@ HOJAS = [
     ("Por_caso", AF, "por_caso.csv", "Una fila por ataque (ATA001-ATA109): tecnica, deteccion y huellas."),
     ("Falsas_alarmas", RE, "falsas_alarmas_c3.csv", "Avisos de las reglas externas en las 72 h de actividad normal, por fuente, conjunto de reglas y nivel, y su origen."),
     ("Deteccion_C3", RE, "deteccion_c3.csv", "Casos detectados con las reglas externas, por conjunto y nivel (con la variante alta y la repeticion 2)."),
+    ("Metricas_reglas_externas", AF, "t4_reglas_externas.csv", "TPR, precision, F1 y usabilidad de las reglas externas por sistema, HIDS y nivel (como T4; sin FPR ni GM: no hay denominador comun)."),
     ("Volumen", AF, "coste.csv", "Datos que guarda cada HIDS en 72 h de actividad normal (MB y eventos por hora, sin comprimir)."),
     ("Visibilidad_Linux", AF, "visibilidad_linux.csv", "Huella a huella: que ve Wazuh y que ve Velociraptor de cada ataque de Linux."),
+    ("Visibilidad_Windows", VW, "visibilidad_campana.csv", "Huella a huella: que ve Wazuh y que ve Velociraptor de cada ataque de Windows."),
+    ("Cobertura_P1_Linux", HO, "cobertura_p1_linux.csv", "Tecnicas P1 de Linux: medida o no factible."),
     ("Origen_ataques", AF, "origen_ataques.csv", "De donde sale cada ataque: Atomic Red Team tal cual, adaptado o propio."),
-    ("Cobertura_P1_Windows", AF, "cobertura_p1_windows.csv", "Las 89 tecnicas P1 aplicables a Windows: medida, cubierta por subtecnicas o no factible."),
+    ("Cobertura_P1_Windows", AF, "cobertura_p1_windows.csv", "Las 89 tecnicas P1 del catalogo frente a Windows: 77 tienen Windows como plataforma (54 medidas, 14 cubiertas por sus subtecnicas, 9 no factibles) y 12 no."),
     ("Requisitos", AF, "requisitos_estudio_v2.csv", "Requisitos del estudio y como los cumple cada HIDS."),
 ]
 
@@ -41,21 +46,34 @@ LEYENDA = [
     ("bajo+ / medio+ / alto+ (low+, medium+, high+)", "Nivel minimo de la regla Sigma. Los niveles de Sigma y los de Wazuh no son la misma escala."),
     ("cualquiera / 7+ / 10+", "Casos con alguna alerta de Wazuh de cualquier nivel, de nivel 7 o mas, o de nivel 10 o mas."),
     ("Un caso se cuenta detectado", "Cuando un aviso pertenece al ataque segun la regla causal R1-R5 (origen, hora, programa de la tecnica, fichero del laboratorio y fondo); no por el simple hecho de que salte una alerta."),
-    ("ojo propio (etw / ebpf)", "Sensores propios de Velociraptor: ETW en Windows (ficheros, red, DNS) y EBPF en Linux (ficheros, red), traducidos al mismo formato que los registros."),
-    ("huellas_vistas", "Huellas del ataque (programas, ficheros, conexiones) que guarda cada HIDS, sobre las huellas comunes de los dos evaluadores."),
+    ("sensor propio (etw / ebpf)", "Sensores propios de Velociraptor: ETW en Windows (ficheros, red, DNS) y EBPF en Linux (ficheros, red), traducidos al mismo formato que los registros."),
+    ("huellas_vistas", "Huellas del ataque (programas, ficheros, conexiones) que guarda cada HIDS, sobre las listas de los dos evaluadores sumadas (una huella que citan los dos cuenta dos veces). En Windows, Wazuh incluye la vigilancia de ficheros añadida sobre la carpeta de los ataques: sin ella ve 285 de 467 (61 %) en vez de 404."),
     ("receta", "Avisos causados por el simulador de actividad normal (GHOSTS); en una ventana sin ataques todos son falsas alarmas."),
     ("instrumentacion", "Avisos causados por el vigilante del laboratorio."),
     ("hids", "Avisos causados por el propio HIDS (por ejemplo el inventario del agente de Wazuh)."),
     ("sistema / sin_proceso / sin_arbol", "Avisos del sistema operativo; sin proceso asociado; y sin arbol de procesos para atribuirlos."),
     ("receta_por_accion", "Avisos de la receta divididos entre las acciones de la ventana (504)."),
-    ("MB_por_hora", "Datos guardados por hora, sin comprimir. Velociraptor Windows: solo sensores ETW; Velociraptor Linux: solo EBPF."),
+    ("MB_por_hora", "Datos guardados por hora, sin comprimir. Wazuh: lo que recibe del equipo vigilado. Velociraptor: sus sensores (ETW en Windows, EBPF en Linux)."),
     ("Ventanas de 72 h", "Wazuh Linux 2-5 nov, Wazuh Windows 17-20 nov, Velociraptor Linux 25-28 nov y Velociraptor Windows 7-10 dic de 2026."),
 ]
 
 
 def leer(carpeta, nombre):
     with open(os.path.join(carpeta, nombre), encoding="utf-8-sig", newline="") as f:
-        return list(csv.reader(f))
+        return list(csv.reader(l for l in f if not (l.startswith("# ") or l.startswith('"# '))))
+
+
+# nombres internos -> nombres que se entienden, solo en lo que se presenta (los datos de origen no cambian)
+LLANO = (("con su ojo propio", "con sus sensores propios"), ("con el ojo propio de Velociraptor", "con los sensores propios de Velociraptor"),
+         ("c3_vr_ojo_propio_", "c3_vr_sensor_propio_"), ("c3_vr_ojo_", "c3_vr_sensor_propio_"), ("vr_ojo_propio", "vr_sensor_propio"),
+         ("vr_windows_ojo", "vr_windows_con_sensor_propio"), ("vr_linux_ojo", "vr_linux_con_sensor_propio"), ("ojo propio", "sensor propio"),
+         ("en virgen", "de fábrica"), ("VIRGEN", "DE FÁBRICA"), ("Virgen", "De fábrica"), ("virgen", "de fábrica"))
+
+
+def llano(texto):
+    for a, b in LLANO:
+        texto = texto.replace(a, b)
+    return texto
 
 
 def valor(v):
@@ -67,7 +85,7 @@ def valor(v):
         try:
             return float(v)
         except ValueError:
-            return v
+            return llano(v)
 
 
 def main():
@@ -91,7 +109,7 @@ def main():
     for h, carpeta, nombre, _d in HOJAS:
         filas = leer(carpeta, nombre)
         s = wb.create_sheet(h)
-        s.append(filas[0])
+        s.append([llano(c) for c in filas[0]])
         for fila in filas[1:]:
             s.append([valor(v) for v in fila])
         for c in s[1]:

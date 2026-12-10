@@ -1,0 +1,17 @@
+vigilancia_sobre_la_carpeta_de_ataques,tipo,huellas_vistas,huellas
+con,fichero,124,138
+con,linea_de_comandos,32,37
+con,proceso,26,26
+con,red,22,48
+con,registro,2,9
+con,servicio_o_tarea,6,8
+con,texto_de_guion,192,201
+con,TOTAL,404,467
+sin,fichero,5,138
+sin,linea_de_comandos,32,37
+sin,proceso,26,26
+sin,red,22,48
+sin,registro,2,9
+sin,servicio_o_tarea,6,8
+sin,texto_de_guion,192,201
+sin,TOTAL,285,467
