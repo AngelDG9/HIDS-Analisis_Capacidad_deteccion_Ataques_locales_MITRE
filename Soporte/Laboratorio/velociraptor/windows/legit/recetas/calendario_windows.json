@@ -163,9 +163,9 @@
  },
  "total_con_campana": 504,
  "mapa_dias": {
-  "2026-12-03": 1,
-  "2026-12-04": 2,
-  "2026-12-05": 3
+  "2026-12-07": 1,
+  "2026-12-08": 2,
+  "2026-12-09": 3
  },
  "regla_dia": "k = 1 + ((fecha_utc - fecha_t0) mod 3)",
  "mapa_dias_como_se_pasa": "construir_receta_legitima_windows.py --t0 AAAA-MM-DD (o --mapa-dias a:1,b:2,c:3)",

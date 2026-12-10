@@ -1,0 +1,58 @@
+{
+ "marca_fin": {
+  "marca_fin": "TFGMARKFINLEGIT1796860981",
+  "segundos": 130,
+  "por_sensor": {
+   "Windows.ETW.KernelProcess": 64,
+   "Windows.ETW.KernelFile": 72,
+   "Windows.ETW.DNS": 80,
+   "Windows.ETW.KernelNetwork": 130
+  }
+ },
+ "evtx_vr": {
+  "flow_id": "F.DCCUPDOQOAR7I",
+  "ficheros": {
+   "Application.evtx": {
+    "bytes": 2691072,
+    "marcas": {
+     "TFGMARKFINLEGIT1796860981": 0
+    }
+   },
+   "Microsoft-Windows-PowerShell%4Operational.evtx": {
+    "bytes": 51908608,
+    "marcas": {
+     "TFGMARKFINLEGIT1796860981": 10
+    }
+   },
+   "Microsoft-Windows-Sysmon%4Operational.evtx": {
+    "bytes": 19653120,
+    "marcas": {
+     "TFGMARKFINLEGIT1796860981": 29
+    }
+   },
+   "Security.evtx": {
+    "bytes": 24972800,
+    "marcas": {
+     "TFGMARKFINLEGIT1796860981": 15
+    }
+   },
+   "System.evtx": {
+    "bytes": 856064,
+    "marcas": {
+     "TFGMARKFINLEGIT1796860981": 0
+    }
+   }
+  },
+  "intentos": 1
+ },
+ "datastore": {
+  "ficheros": 243
+ },
+ "acciones": {
+  "acciones": 502,
+  "con_salida": 268
+ },
+ "registros_pc": {
+  "ficheros": 20
+ }
+}

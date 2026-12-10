@@ -1,0 +1,434 @@
+[2026-12-06T18:32:53Z] VENTANA Velociraptor Windows t0=2026-12-07T00:00:00Z t1=2026-12-10T00:00:00Z ensayo=False (sin contrasenas)
+[2026-12-06T23:15:00Z] PREP intento 1
+[2026-12-06T23:15:02Z] [prep] prep: gate de sellos Windows OK (C8)
+[2026-12-06T23:15:05Z] [prep] prep: heartbeat.jsonl anterior archivado -> D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\historico\heartbeat_20261206T231505Z.jsonl
+[2026-12-06T23:15:07Z] [prep] prep: sink OK (POST /test ok len=51)
+[2026-12-06T23:15:11Z] [prep] prep: arrancando GHOSTS API + PostgreSQL (start_ghosts.ps1)
+[2026-12-06T23:15:13Z] [prep] prep: arrancando la "internet local" (start_internet_local.ps1)
+[2026-12-06T23:15:23Z] [prep] prep: pila del host viva (GHOSTS API, PostgreSQL, web 8080, sink 9090, webdav 9092)
+[2026-12-06T23:15:23Z] [prep] prep: revert a snapshot y arranque
+[2026-12-06T23:16:15Z] [prep] prep: heartbeat.seq SEQ_ARCHIVADO
+[2026-12-06T23:16:16Z] [prep] prep: log 'Security' maxSize=536870912 (pedido 536870912)
+[2026-12-06T23:16:22Z] [prep] prep: log 'Microsoft-Windows-Sysmon/Operational' maxSize=268435456 (pedido 268435456)
+[2026-12-06T23:16:22Z] [prep] prep: log 'Microsoft-Windows-PowerShell/Operational' maxSize=134217728 (pedido 134217728)
+[2026-12-06T23:16:22Z] [prep] prep: deploy idempotente
+[2026-12-06T23:16:23Z] SSH OK (desktop-btmcfa5\angel)
+[2026-12-06T23:16:23Z] apply: construyendo payload (huella)
+[2026-12-06T23:16:23Z] cliente_origen=D:\TFG-VMs\material-ghosts\client-windows\build-v8.3.1\client
+[2026-12-06T23:16:23Z] CLIENTE_HOST ghosts_exe=8.2.2.0 sha256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+[2026-12-06T23:16:23Z] CLIENTE_HOST ghosts_domain=8.2.7.90 sha256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-06T23:16:43Z] payload construido: C:\Users\angel\AppData\Local\Temp\opencode\tfg-win-legit\payload.zip (51.9 MB)
+[2026-12-06T23:17:38Z] apply: parando actividad/keepalive previos
+[2026-12-06T23:17:43Z] residuos invitado: LIMPIEZA_OK
+[2026-12-06T23:17:43Z] apply: subiendo payload
+[2026-12-06T23:17:48Z] apply: preparando el invitado (carpetas, campana, errores.log, hosts, payload)
+COPIADO client -> C:\Users\angel\ghosts-client (robocopy rc=3)
+
+COPIADO campana -> C:\lab-legit\campana (robocopy rc=1)
+CONSERVADO C:\Users\angel\Documentos\errores.log (bytes=2)
+CAMPANA_LIMPIADA dirs_borrados=0
+HOSTS_OK intranet.local
+RESULT=PASS
+[2026-12-06T23:17:53Z] apply: registrando tareas (actividad=angel/Interactive/Medium; keepalive=SYSTEM)
+TAREAS_FINGERPRINT=85af5338094dfe14358c8dc533ab72ffdcb2ff74163e7e798969bde2beead398
+[2026-12-06T23:17:55Z] apply: arrancando el bucle keepalive (unico emisor del latido)
+SUCCESS: Attempted to run the scheduled task "TFG-WinLegit-Keepalive".
+KEEPALIVE_ESTADO=Folder: \ HostName: DESKTOP-BTMCFA5 TaskName: \TFG-WinLegit-Keepalive Next Run Time: N/A Status: Running Logon Mode: Interactive/Background
+[2026-12-06T23:18:03Z] apply: verificando el invitado
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21279 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL
+MANIFEST_FILES=294
+MANIFEST_SHA256=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7
+CLIENTE_GHOSTS_EXE_FILEVERSION=8.2.2.0
+CLIENTE_GHOSTS_EXE_PRODUCTVERSION=8.0.0.0
+CLIENTE_GHOSTS_EXE_SHA256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+CLIENTE_GHOSTS_DOMAIN_FILEVERSION=8.2.7.90
+CLIENTE_GHOSTS_DOMAIN_PRODUCTVERSION=1.0.0+4d2e160860f508f699f935472b5515358f534844
+CLIENTE_GHOSTS_DOMAIN_SHA256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-06T23:18:10Z] apply: estado de despliegue guardado (payload=1bc0b06f6b83263eb8aa7f1529cb0cf849639ef4c24ceb11e3f9081f8dc8a8f3 manifest=963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7)
+[2026-12-06T23:18:10Z] apply: FIN
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21279 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL
+[2026-12-06T23:18:27Z] [prep] prep: gate Defender/sesion OK (DEFENDER_OFF=1 SESION_ANGEL=1)
+[2026-12-06T23:18:27Z] [prep] prep: lista negra 7.3 OK (0 residuos)
+[2026-12-06T23:18:28Z] [prep] prep: internet local alcanzable desde el invitado (HTTP 200)
+MANIFIESTO_SNAPSHOT=OK
+[2026-12-06T23:18:31Z] [prep] prep: manifiesto OK (963e3cf8a06963fbe74a06858f268eb9aaa8522546fe1c67a622209f1b260dd7)
+[2026-12-06T23:18:31Z] [prep] prep OK (NO armado)
+[2026-12-06T23:18:31Z] PREP rc=0
+[2026-12-06T23:40:00Z] ARM
+[2026-12-06T23:40:18Z] [arm] arm: fijando mapa de dias con --t0 2026-12-07
+[2026-12-06T23:40:19Z] SSH OK (desktop-btmcfa5\angel)
+[2026-12-06T23:40:19Z] apply: construyendo payload (huella)
+[2026-12-06T23:40:19Z] cliente_origen=D:\TFG-VMs\material-ghosts\client-windows\build-v8.3.1\client
+[2026-12-06T23:40:19Z] CLIENTE_HOST ghosts_exe=8.2.2.0 sha256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+[2026-12-06T23:40:19Z] CLIENTE_HOST ghosts_domain=8.2.7.90 sha256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-06T23:40:29Z] payload construido: C:\Users\angel\AppData\Local\Temp\opencode\tfg-win-legit\payload.zip (51.9 MB)
+[2026-12-06T23:40:30Z] apply: parando actividad/keepalive previos
+[2026-12-06T23:40:33Z] residuos invitado: LIMPIEZA_OK
+[2026-12-06T23:40:33Z] apply: subiendo payload
+[2026-12-06T23:40:38Z] apply: preparando el invitado (carpetas, campana, errores.log, hosts, payload)
+COPIADO client -> C:\Users\angel\ghosts-client (robocopy rc=3)
+
+COPIADO campana -> C:\lab-legit\campana (robocopy rc=0)
+CONSERVADO C:\Users\angel\Documentos\errores.log (bytes=2)
+CAMPANA_LIMPIADA dirs_borrados=0
+HOSTS_OK intranet.local
+RESULT=PASS
+[2026-12-06T23:40:41Z] apply: registrando tareas (actividad=angel/Interactive/Medium; keepalive=SYSTEM)
+TAREAS_FINGERPRINT=85af5338094dfe14358c8dc533ab72ffdcb2ff74163e7e798969bde2beead398
+[2026-12-06T23:40:43Z] apply: arrancando el bucle keepalive (unico emisor del latido)
+SUCCESS: Attempted to run the scheduled task "TFG-WinLegit-Keepalive".
+KEEPALIVE_ESTADO=Folder: \ HostName: DESKTOP-BTMCFA5 TaskName: \TFG-WinLegit-Keepalive Next Run Time: N/A Status: Running Logon Mode: Interactive/Background
+[2026-12-06T23:40:52Z] apply: verificando el invitado
+CHECK cliente_exe            OK C:\Users\angel\ghosts-client\ghosts.exe
+CHECK cliente_config         OK C:\Users\angel\ghosts-client\config\application.json
+CHECK cliente_recetas        OK d1/d2/d3 + bloques + keepalive
+CHECK campana_docs           OK C:\lab-legit\campana
+CHECK errores_log            OK C:\Users\angel\Documentos\errores.log
+CHECK tarea_actividad        OK estado=Ready user=angel logon=Interactive runlevel=Limited
+CHECK tarea_keepalive        OK estado=Running user=SYSTEM logon=ServiceAccount
+CHECK tarea_user_angel       OK angel
+CHECK tarea_runlevel         OK Limited
+TAREA_ACT_CWD=C:\Users\angel
+TAREA_ACT_ARGS=/c ""C:\Users\angel\ghosts-client\ghosts.exe" >> "C:\Users\angel\ghosts-client\client.out" 2>&1"
+TAREA_KA_ARGS=-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "C:\Users\angel\ghosts-client\tfg_keepalive_windows.ps1" -Loop
+CHECK svc_Sysmon64           OK Running/Automatic
+CHECK svc_WazuhSvc           FALLO AUSENTE
+CHECK defender_off           OK RTP= Behavior= Tamper= WinDefend=Stopped politica_off=True
+DEFENDER_OFF=1
+DEFENDER_RTP= DEFENDER_BEHAVIOR= DEFENDER_TAMPER= DEFENDER_SVC=Stopped DEFENDER_POLITICA_OFF=True
+CHECK sesion_angel           OK explorer_sesion=1 (1=consola) dueno=DESKTOP-BTMCFA5\angel
+SESION_ANGEL=1
+SESION_EXPLORER=1 IL=Medium
+CHECK powercfg_STANDBYIDLE   OK AC=0x00000000
+CHECK powercfg_HIBERNATEIDLE OK AC=0x00000000
+CHECK powercfg_HYBRIDSLEEP   OK AC=0x00000000
+CHECK disco_libre_mb         OK 21270 MB
+CHECK hosts_intranet         OK intranet.local -> 192.168.65.1
+CHECK wu_politica            OK NoAutoUpdate=1
+CHECK wu_servicio            OK Stopped/Disabled
+CLIENTE_VIVO=False PID=0 WIN_USER=
+HIJOS_VMTOOLSD=0
+CAMPANA_MARCAS=0
+CHECK residuo_stop_flag      OK ausente
+BLACKLIST_STOP_FLAG=1
+BLACKLIST_lab_attack_vacio=1
+BLACKLIST_tareas_ataque=1
+BLACKLIST_armado_flag=1
+BLACKLIST_client_out=1
+BLACKLIST_instance_vacio=1
+BLACKLIST_logs_sin_campana=1
+BLACKLIST_run_ghosts=1
+BLACKLIST_wintemp_tfg=1
+BLACKLIST_temp_opencode=1
+BLACKLIST_b10=1
+BLACKLIST_marcas_campana=1
+CHECK lista_negra            OK 0 residuos
+LISTA_NEGRA_OK=1
+FALLOS=svc_WazuhSvc
+RESULT=FAIL
+MANIFEST_FILES=294
+MANIFEST_SHA256=270c170a0f2530e9e764be1c354d219a831e6cb4199814b926fc2006f977bd10
+CLIENTE_GHOSTS_EXE_FILEVERSION=8.2.2.0
+CLIENTE_GHOSTS_EXE_PRODUCTVERSION=8.0.0.0
+CLIENTE_GHOSTS_EXE_SHA256=b0c5d33b9a20f8ee77a962f40f3dcd89c59f3dec33f6927249c9d18cefe44dec
+CLIENTE_GHOSTS_DOMAIN_FILEVERSION=8.2.7.90
+CLIENTE_GHOSTS_DOMAIN_PRODUCTVERSION=1.0.0+4d2e160860f508f699f935472b5515358f534844
+CLIENTE_GHOSTS_DOMAIN_SHA256=e305cf2069e2ef9a16a2b9f10fab05a70ac6f0fef8042766cd52b15cf2eaa312
+[2026-12-06T23:40:57Z] apply: estado de despliegue guardado (payload=6ebe4b8841498bec75ddc061f0802077720de80506e1efe58278f8a23bc94569 manifest=270c170a0f2530e9e764be1c354d219a831e6cb4199814b926fc2006f977bd10)
+[2026-12-06T23:40:57Z] apply: FIN
+
+[2026-12-06T23:40:59Z] [arm] arm: tabla de Velociraptor y cliente verificados (TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS | SERVIDOR=OK CLIENTE_EDAD_S=0 ETW_CRECE=[KernelProcess:+662220 KernelFile:+19249720 KernelNetwork:+0 DNS:+0] RESULT=PASS)
+[2026-12-06T23:41:02Z] [arm] arm: sello V7 (antes) escrito
+[2026-12-06T23:41:02Z] [arm] arm: ventana_actual.json escrito (D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\ventana_actual.json)
+[2026-12-06T23:41:02Z] [arm] arm OK
+[2026-12-06T23:41:02Z] ARM rc=0
+[2026-12-06T23:41:02Z] WATCH_LOOP arranca
+[2026-12-06T23:41:02Z] suspension del PC bloqueada mientras corra el watch_loop (SetThreadExecutionState)
+[2026-12-06T23:41:02Z] watch_loop arranca: t0=2026-12-07T00:00:00Z t1=2026-12-10T00:00:00Z intervalo_s=1800 ticks=144 min_ok=140 control=D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\windows_legit_host_control_vr.ps1
+[2026-12-07T00:00:02Z] tick 0/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=5 SEQ=10 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T00:30:02Z] tick 1/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=17 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T01:00:01Z] tick 2/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=23 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T01:30:01Z] tick 3/144 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=29 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T02:00:02Z] tick 4/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=35 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T02:30:02Z] tick 5/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=41 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T03:00:03Z] tick 6/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=47 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T03:30:01Z] tick 7/144 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=53 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T04:00:01Z] tick 8/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=59 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T04:30:12Z] tick 9/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=65 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T05:00:02Z] tick 10/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=71 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T05:30:02Z] tick 11/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=77 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T06:00:04Z] tick 12/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=83 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T06:30:02Z] tick 13/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=89 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T07:00:02Z] tick 14/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=95 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T07:30:02Z] tick 15/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=101 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T08:00:02Z] tick 16/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=107 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T08:30:02Z] tick 17/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=113 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T09:00:12Z] tick 18/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=119 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T09:30:02Z] tick 19/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=125 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T10:00:02Z] tick 20/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=131 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T10:30:03Z] tick 21/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=137 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T11:00:02Z] tick 22/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=143 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T11:30:02Z] tick 23/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=149 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T12:00:03Z] tick 24/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=155 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T12:30:02Z] tick 25/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=161 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T13:00:02Z] tick 26/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=167 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T13:30:12Z] tick 27/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=173 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T14:00:02Z] tick 28/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=179 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T14:30:02Z] tick 29/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=185 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T15:00:03Z] tick 30/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=191 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T15:30:02Z] tick 31/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=197 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T16:00:02Z] tick 32/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=203 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T16:30:02Z] tick 33/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=209 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T17:00:04Z] tick 34/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=215 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T17:30:02Z] tick 35/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=221 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T18:00:02Z] tick 36/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=227 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T18:30:02Z] tick 37/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=233 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T19:00:03Z] tick 38/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=239 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T19:30:01Z] tick 39/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=245 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T20:00:01Z] tick 40/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=251 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T20:30:02Z] tick 41/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=257 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T21:00:02Z] tick 42/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=263 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T21:30:02Z] tick 43/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=269 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T22:00:11Z] tick 44/144 rc=0 tarde_s=0 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=275 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T22:30:01Z] tick 45/144 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=281 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T23:00:01Z] tick 46/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=287 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-07T23:30:02Z] tick 47/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=293 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T00:00:02Z] tick 48/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=5 SEQ=298 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T00:30:02Z] tick 49/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=305 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T01:00:02Z] tick 50/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=311 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T01:30:02Z] tick 51/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=317 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T02:00:02Z] tick 52/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=323 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T02:30:03Z] tick 53/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=329 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T03:00:02Z] tick 54/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=335 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T03:30:02Z] tick 55/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=341 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T04:00:02Z] tick 56/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=347 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T04:30:02Z] tick 57/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=353 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T05:00:02Z] tick 58/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=359 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T05:30:03Z] tick 59/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=365 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T06:00:04Z] tick 60/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=371 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T06:30:01Z] tick 61/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=377 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T07:00:01Z] tick 62/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=383 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T07:30:01Z] tick 63/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=389 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T08:00:02Z] tick 64/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=395 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T08:30:02Z] tick 65/144 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=401 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T09:00:01Z] tick 66/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=407 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T09:30:02Z] tick 67/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=413 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T10:00:02Z] tick 68/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=419 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T10:30:02Z] tick 69/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=425 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T11:00:01Z] tick 70/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=431 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T11:30:01Z] tick 71/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=437 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T12:00:03Z] tick 72/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=443 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T12:30:01Z] tick 73/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=449 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T13:00:01Z] tick 74/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=455 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T13:30:02Z] tick 75/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=461 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T14:00:02Z] tick 76/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=467 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T14:30:02Z] tick 77/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=473 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T15:00:12Z] tick 78/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=479 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T15:30:02Z] tick 79/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=485 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T16:00:02Z] tick 80/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=491 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T16:30:02Z] tick 81/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=497 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T17:00:02Z] tick 82/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=503 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T17:30:02Z] tick 83/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=509 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T18:00:02Z] tick 84/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=515 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T18:30:02Z] tick 85/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=521 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T19:00:02Z] tick 86/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=527 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T19:30:01Z] tick 87/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=533 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T20:00:02Z] tick 88/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=539 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T20:30:02Z] tick 89/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=545 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T21:00:02Z] tick 90/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=551 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T21:30:02Z] tick 91/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=557 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T22:00:02Z] tick 92/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=563 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T22:30:01Z] tick 93/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=569 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T23:00:01Z] tick 94/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=575 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-08T23:30:01Z] tick 95/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=581 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T00:00:02Z] tick 96/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=5 SEQ=586 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T00:30:05Z] tick 97/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=593 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T01:00:02Z] tick 98/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=599 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T01:30:02Z] tick 99/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=605 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T02:00:02Z] tick 100/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=611 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T02:30:01Z] tick 101/144 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=617 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T03:00:01Z] tick 102/144 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=623 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T03:30:02Z] tick 103/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=629 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T04:00:03Z] tick 104/144 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=635 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T04:30:02Z] tick 105/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=641 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T05:00:03Z] tick 106/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=647 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T05:30:02Z] tick 107/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=653 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T06:00:02Z] tick 108/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=659 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T06:30:03Z] tick 109/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=665 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T07:00:02Z] tick 110/144 rc=0 tarde_s=0.6 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=671 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T07:30:02Z] tick 111/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=677 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T08:00:12Z] tick 112/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=683 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T08:30:02Z] tick 113/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=689 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T09:00:02Z] tick 114/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=695 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T09:30:04Z] tick 115/144 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=701 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T10:00:02Z] tick 116/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=707 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T10:30:02Z] tick 117/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=713 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T11:00:04Z] tick 118/144 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=719 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T11:30:02Z] tick 119/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=725 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T12:00:01Z] tick 120/144 rc=0 tarde_s=0 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=731 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T12:30:02Z] tick 121/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=737 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T13:00:01Z] tick 122/144 rc=0 tarde_s=0.1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=743 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T13:30:01Z] tick 123/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=749 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T14:00:02Z] tick 124/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=755 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T14:30:01Z] tick 125/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=761 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T15:00:01Z] tick 126/144 rc=0 tarde_s=0.3 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=767 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T15:30:02Z] tick 127/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=773 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T16:00:01Z] tick 128/144 rc=0 tarde_s=0 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=779 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T16:30:01Z] tick 129/144 rc=0 tarde_s=0.2 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=785 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T17:00:03Z] tick 130/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=791 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T17:30:02Z] tick 131/144 rc=0 tarde_s=0.7 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=797 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T18:00:02Z] tick 132/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=803 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T18:30:03Z] tick 133/144 rc=0 tarde_s=1 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=809 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T19:00:06Z] tick 134/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.1 SEQ=815 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T19:30:02Z] tick 135/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=821 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T20:00:02Z] tick 136/144 rc=0 tarde_s=0.8 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=827 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T20:30:03Z] tick 137/144 rc=0 tarde_s=0.9 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=833 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T21:00:02Z] tick 138/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=839 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T21:30:01Z] tick 139/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=845 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T22:00:11Z] tick 140/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0.2 SEQ=851 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T22:30:01Z] tick 141/144 rc=0 tarde_s=0.4 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=857 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T23:00:02Z] tick 142/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=863 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T23:30:02Z] tick 143/144 rc=0 tarde_s=0.5 :: chequeo ok=10 fallos=0 skip=0 :: HB_EDAD_MIN=0 SEQ=869 KA_PID=3380 KA_INSTANCIAS=1 SSH_INVITADO=0
+[2026-12-09T23:30:02Z] watch_loop FIN: esperados=144 ejecutados=144 saltados=0 alarmas=0 veredicto=OK
+[2026-12-09T23:30:02Z] WATCH_LOOP fin rc=0
+[2026-12-10T00:02:00Z] COSECHA
+[2026-12-10T00:02:00Z] [cosecha] cosecha: copiando evidencia del invitado a D:\TFG-VMs\legitimo-vr-windows-2026-12-07\cosecha
+[2026-12-10T00:02:52Z] [cosecha] cosecha: avisos del invitado: AVISO AUSENTE C:\Users\angel\ghosts-client\keepalive.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\recovery.log.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\client.out.1 ; AVISO AUSENTE C:\Users\angel\ghosts-client\stop.flag ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.log ; AVISO AUSENTE C:\Program Files (x86)\ossec-agent\ossec.conf ; AVISO CONTEO_ERROR Microsoft-Windows-Sysmon/Operational : The description string for parameter reference (%1) could not be found
+[2026-12-10T00:02:57Z] [cosecha] cosecha OK: D:\TFG-VMs\legitimo-vr-windows-2026-12-07\cosecha (ficheros=65 verificados=65 avisos=7 evtx=5 delta_reloj_s=0.14 manifest=05be0f645a8606331024e6a11a0d5ce0e1c1d8fb54fc7b3e143818634bc2883e)
+[2026-12-10T00:02:57Z] COSECHA rc=0
+[2026-12-10T00:02:57Z] CRUDO
+[2026-12-10T00:03:00Z] [crudo] crudo: sello V7 (despues) :: [00:03:00Z] sello despues: D:\TFG\HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE\Soporte\Laboratorio\velociraptor\windows\legit\evidencia\sello_despues.json V7_DIFERENCIAS=ninguna
+[2026-12-10T00:03:00Z] [crudo] crudo: legit_vr_windows.py cierre -> D:\TFG-VMs\legitimo-vr-windows-2026-12-07\crudo_vr
+[2026-12-10T00:07:55Z] [crudo] crudo OK: crudo_utc=2026-12-10T00:07:55Z t0=2026-12-07T00:00:00Z t1=2026-12-10T00:00:00Z ficheros=281 manifest_sha256=6c1c2de8221b097c843ee69f1662fd9a102b7e6ff151fd55c27e0934eb418070
+[2026-12-10T00:07:55Z] CRUDO rc=0
+[2026-12-10T00:07:55Z] VERIFICACION V1-V10
+# Validez de la ventana de Velociraptor Windows 2026-12-07T00:00:00Z -> 2026-12-10T00:00:00Z
+
+| Criterio | Estado | Detalle |
+|---|---|---|
+| V1 | PASS | hueco max .evtx (Sysmon+Security)=300 s (9119 sucesos); hueco max ETW red=303 s (1096 filas); limite 600 s |
+| V2 | PASS | acciones por dia {'2026-12-07': 162, '2026-12-08': 178, '2026-12-09': 162} (receta {1: 163, 2: 178, 3: 163}; >=90 %); fuera de bloque=0 |
+| V3 | PASS | chequeos sin alarma=144 con alarma=0 (esperados ~144) |
+| V4 | PASS | sesiones 4624 por SSH (sshd.exe) o desde 192.168.65.1=0; hijos de vmtoolsd en 864 latidos=0 |
+| V5 | PASS | latidos con ruta por defecto=0 de 864 |
+| V6 | FAIL | ficheros que no cuadran con MANIFEST=0; sin copia 2 indicada |
+| V7 | PASS | diferencias antes/despues: ninguna |
+| V8 | PASS | reinicios victima (6005/6006/6008/1074 en reinicios.txt)=0; PC arrancado 2026-12-06T18:27:19Z; Kernel-Power 41/42/107 en ventana=0 |
+| V9 | PASS | delta en la cosecha=0.14 s; max |delta| de los latidos=1.057 s |
+| V10 | PASS | marca FIN en 4/4 sensores; comparacion .evtx VR vs SSH: identicos en la ventana |
+
+**Veredicto: INVALIDA**
+
+[2026-12-10T00:08:50Z] VERIFICACION rc=1
+[2026-12-10T00:08:50Z] RESULTADO POR ACCION
+acciones=502 (Command) en [2026-12-07T00:00:00Z, 2026-12-10T00:00:00Z)
+por dia: {'2026-12-07': 162, '2026-12-08': 178, '2026-12-09': 162}
+resultado: {'ok_comprobada': 441, 'error_programado': 60, 'ok_sin_prueba': 1}
+procesos Sysmon 1 leidos=1818; peticiones web de la victima=43
+[2026-12-10T00:08:52Z] ACCIONES rc=0
+[2026-12-10T00:08:52Z] CLEANUP
+[2026-12-10T00:08:52Z] [cleanup] cleanup: crudo.done presente (D:\TFG-VMs\legitimo-vr-windows-2026-12-07\crudo\crudo.done)
+[2026-12-10T00:08:52Z] [cleanup] cleanup: cosecha.done presente (D:\TFG-VMs\legitimo-vr-windows-2026-12-07\cosecha\cosecha.done)
+[2026-12-10T00:10:09Z] [cleanup] cleanup: bucle_salio=True
+[2026-12-10T00:10:11Z] [cleanup] sink: (ver heartbeat_sink_ctl.log)
+[2026-12-10T00:10:12Z] [cleanup] actividad: armado.flag FLAG_RETIRADO
+[2026-12-10T00:10:13Z] [cleanup] cleanup: tareas invitado retiradas [actividad=SUCCESS: The scheduled task "TFG-WinLegit-Actividad" was successfully deleted. keepalive=SUCCESS: The scheduled task "TFG-WinLegit-Keepalive" was successfully deleted.]
+[2026-12-10T00:10:29Z] [cleanup] cleanup: GHOSTS/PostgreSQL parados (api_procesos=0 postgres_parado=True)
+[2026-12-10T00:10:35Z] [cleanup] cleanup: internet local parada (puertos aun abiertos=0)
+[2026-12-10T00:10:35Z] [cleanup] cleanup: tabla de sensores identica (TABLA=Generic.Client.Stats,Windows.ETW.DNS,Windows.ETW.KernelFile,Windows.ETW.KernelNetwork,Windows.ETW.KernelProcess TABLA_SHA=936f85ec6033f6a439ce26d5711e3c789aacf624ca6028908fb070f7a616b372 RESULT=PASS)
+[2026-12-10T00:10:38Z] [cleanup] cleanup: guardarrailes fallos=0 victima_windows_off=True victima_linux_off=True manager_on=False
+[2026-12-10T00:10:38Z] CLEANUP rc=0
+[2026-12-10T00:10:38Z] FOTO post-vr-windows-legit-2026-12-07 rc=0 
+[2026-12-10T00:10:38Z] VENTANA TERMINADA
