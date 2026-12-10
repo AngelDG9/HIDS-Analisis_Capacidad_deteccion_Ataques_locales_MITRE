@@ -3,7 +3,7 @@
 """preparar_envio.py - la parte «1_Resultados» de la entrega al tutor: resumen en PDF, Excel global, Tabla 1 y graficas.
 
 Solo copia (y reune en Excel) ficheros vigentes del repositorio; no calcula nada nuevo. Uso:
-python preparar_envio.py [carpeta]   (por defecto D:\\TFG-VMs\\entrega-profesor\\1_Resultados). Necesita openpyxl.
+python preparar_envio.py [carpeta]   (por defecto D:\\TFG-VMs\\TFG_HIDS_Angel_Donet_Granado\\1_Resultados). Necesita openpyxl.
 """
 import csv
 import os
@@ -98,7 +98,7 @@ def excel_t(destino):
 
 
 def main():
-    destino = sys.argv[1] if len(sys.argv) > 1 else r"D:\TFG-VMs\entrega-profesor\1_Resultados"
+    destino = sys.argv[1] if len(sys.argv) > 1 else r"D:\TFG-VMs\TFG_HIDS_Angel_Donet_Granado\1_Resultados"
     graf = os.path.join(destino, "graficas")
     os.makedirs(graf, exist_ok=True)
     shutil.copy2(os.path.join(REPO, "docs", "resumen-tfg.pdf"), os.path.join(destino, PDF))
