@@ -200,7 +200,7 @@ def g5(sal):
         ax.set_title(so.capitalize(), loc="left")
     axs[0].set_ylabel("% de casos detectados")
     leyenda_arriba(fig, axs[0], 1)
-    fig.suptitle("Detección por tipo de ataque", x=0.01, ha="left", fontsize=11, color=TEXTO)
+    fig.suptitle("Detección por tipo de ataque (según la táctica principal; 3 casos de Credential Access no salen)", x=0.01, ha="left", fontsize=11, color=TEXTO)
     fig.tight_layout(rect=(0, 0, 1, 0.8))
     fig.savefig(os.path.join(sal, "g5_por_tactica.png"), dpi=200)
     plt.close(fig)

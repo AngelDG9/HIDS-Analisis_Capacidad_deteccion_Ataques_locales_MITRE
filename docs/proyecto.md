@@ -15,14 +15,14 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 |---|---|---|
 | O1 | Clasificar las técnicas P1 aplicables a un equipo | T1 |
 | O2 | Ejecutar los ataques y guardarlos como «paquete equivalente a pcap» | T2 |
-| O3 | Medir el error con actividad legítima real (GHOSTS) | T3 |
+| O3 | Medir el error con actividad legítima simulada (GHOSTS) | T3 |
 | O4 | Calcular las métricas por nivel y configuración | T4 |
 | O5 | Medir el efecto de podar reglas (*pruning*) | T5 |
 | O6 | Evaluar Velociraptor con los mismos ataques y compararlo con Wazuh | visibilidad (`_fases/velociraptor-windows/RESULTADO.md`, `_fases/analisis-final/datos/visibilidad_linux.csv`), C3 (`_fases/reglas-externas/RESULTADO.md`) y tabla maestra (`_fases/analisis-final/`) |
 | O7 | Homogeneidad con los trabajos hermanos | Hojas «Requisitos de estudios» y «Leyenda» |
 | O8 | Redactar la memoria | Memoria |
 
-**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**. Las tablas que se entregan, con los dos HIDS lado a lado, están en `Estudio-Comparativo/`; las de Wazuh en CSV, en `Hojas/`; la comparativa (rastro, coste), en `Estudio-Velociraptor/`.
+**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**. El Excel que se entrega, con los dos HIDS lado a lado, está en `Estudio-Comparativo/`; las de Wazuh en CSV, en `Hojas/`; la comparativa (rastro, coste), en `Estudio-Velociraptor/`.
 
 ## Alcance
 - **Técnicas:** solo P1. Aplicables a un equipo: **89** (72 de Linux y 17 que no son de Linux). Catálogo: `Hojas/corpus_host.csv` (697 técnicas, 625 aplicables a un equipo).
@@ -71,7 +71,7 @@ No son los «Requisitos de estudios» de la hoja de cálculo. Los informes antig
 | RF-01 | Clasificación P1 y Tabla 1 con equivalencias |
 | RF-02 | Cada ataque como «paquete equivalente a pcap» |
 | RF-03 | Detección de Wazuh virgen: TPR por caso y FPR por unidad legítima |
-| RF-04 | Actividad legítima real: GHOSTS, 72 h, denominador medido |
+| RF-04 | Actividad legítima simulada: GHOSTS, 72 h, denominador medido |
 | RF-05 | TPR, FPR, TNR, Precisión, F1, GM y Usabilidad por HIDS × configuración × umbral |
 | RF-06 | *Pruning* (T5): 500/1000, Conservative, Generalized, Aggressive |
 | RF-07 | Velociraptor sobre el mismo corpus y comparación por técnica |

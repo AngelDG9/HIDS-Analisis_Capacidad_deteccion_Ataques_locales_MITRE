@@ -5,15 +5,15 @@ linux,wazuh,alto o mas,55,0,0.0,0,0,0.0,0.0,0.0,no aplica
 linux,velociraptor (registros del sistema),bajo o mas,55,22,0.4,475,9722,135.028,0.046582,0.083447,20.4674
 linux,velociraptor (registros del sistema),medio o mas,55,10,0.181818,14,91,1.264,0.133333,0.153846,6.5
 linux,velociraptor (registros del sistema),alto o mas,55,0,0.0,0,0,0.0,0.0,0.0,no aplica
-linux,velociraptor (con sus sensores propios),bajo o mas,55,25,0.454545,791,9722,135.028,0.07524,0.129109,12.2908
-linux,velociraptor (con sus sensores propios),medio o mas,55,11,0.2,28,91,1.264,0.235294,0.216216,3.25
+linux,velociraptor (con sus sensores propios),bajo o mas,55,25,0.454545,488,9722,135.028,0.047796,0.086497,19.9221
+linux,velociraptor (con sus sensores propios),medio o mas,55,11,0.2,15,91,1.264,0.141509,0.165746,6.0667
 linux,velociraptor (con sus sensores propios),alto o mas,55,1,0.018182,1,0,0.0,1.0,0.035714,0.0
-windows,wazuh,bajo o mas,54,20,0.37037,207,3248,45.111,0.059913,0.103142,15.6908
-windows,wazuh,medio o mas,54,18,0.333333,172,1005,13.958,0.146134,0.20319,5.843
-windows,wazuh,alto o mas,54,5,0.092593,63,32,0.444,0.663158,0.162497,0.5079
-windows,velociraptor (registros del sistema),bajo o mas,54,20,0.37037,190,2670,37.083,0.066434,0.112659,14.0526
-windows,velociraptor (registros del sistema),medio o mas,54,18,0.333333,158,699,9.708,0.184364,0.237415,4.4241
-windows,velociraptor (registros del sistema),alto o mas,54,5,0.092593,51,20,0.278,0.71831,0.16404,0.3922
-windows,velociraptor (con sus sensores propios),bajo o mas,54,20,0.37037,191,2687,37.319,0.066366,0.112562,14.0681
-windows,velociraptor (con sus sensores propios),medio o mas,54,18,0.333333,158,712,9.889,0.181609,0.235119,4.5063
-windows,velociraptor (con sus sensores propios),alto o mas,54,5,0.092593,51,31,0.431,0.621951,0.161188,0.6078
+windows,wazuh,bajo o mas,54,20,0.37037,146,3248,45.111,0.043017,0.077081,22.2466
+windows,wazuh,medio o mas,54,18,0.333333,120,1005,13.958,0.106667,0.161616,8.375
+windows,wazuh,alto o mas,54,5,0.092593,52,32,0.444,0.619048,0.16109,0.6154
+windows,velociraptor (registros del sistema),bajo o mas,54,20,0.37037,133,2670,37.083,0.047449,0.084121,20.0752
+windows,velociraptor (registros del sistema),medio o mas,54,18,0.333333,109,699,9.708,0.134901,0.19207,6.4128
+windows,velociraptor (registros del sistema),alto o mas,54,5,0.092593,44,20,0.278,0.6875,0.163205,0.4545
+windows,velociraptor (con sus sensores propios),bajo o mas,54,20,0.37037,134,2687,37.319,0.047501,0.084203,20.0522
+windows,velociraptor (con sus sensores propios),medio o mas,54,18,0.333333,109,712,9.889,0.132765,0.189895,6.5321
+windows,velociraptor (con sus sensores propios),alto o mas,54,5,0.092593,44,31,0.431,0.586667,0.159942,0.7045

@@ -13,7 +13,7 @@ import csv
 import os
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-C3 = r"D:\TFG-VMs\c3"
+C3 = r"D:\TFG-VMs\c3_sin_dobles"        # avisos de ataque sin repetidos (c3_sin_dobles.py)
 RE = os.path.join(REPO, "_fases", "reglas-externas", "datos")
 SALIDA = os.path.join(REPO, "_fases", "analisis-final", "datos", "t4_reglas_externas.csv")
 CASOS = {"linux": 55, "windows": 54}

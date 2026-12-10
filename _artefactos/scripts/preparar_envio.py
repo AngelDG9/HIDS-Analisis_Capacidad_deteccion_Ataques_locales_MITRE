@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""preparar_envio.py - carpeta para enviar al tutor: el resumen en PDF y los resultados (Tablas 1-5, comparativa y graficas).
+"""preparar_envio.py - la parte «1_Resultados» de la entrega al tutor: resumen en PDF, Excel global, Tabla 1 y graficas.
 
 Solo copia (y reune en Excel) ficheros vigentes del repositorio; no calcula nada nuevo. Uso:
-python preparar_envio.py [carpeta]   (por defecto Escritorio\\envio). Necesita openpyxl.
+python preparar_envio.py [carpeta]   (por defecto D:\\TFG-VMs\\entrega-profesor\\1_Resultados). Necesita openpyxl.
 """
 import csv
 import os
@@ -34,23 +34,7 @@ T = [  # (fichero en Hojas/, nombre de la pestaña)
     ("T5_doble_uso_v4.csv", "T5_doble_uso_Linux"), ("T5_doble_uso_windows_v4.csv", "T5_doble_uso_Windows"),
     ("comparacion_linux_windows_v4.csv", "Linux_vs_Windows"),
 ]
-TABLAS = ("Tabla 1 - Matriz MITRE Enterprise v19 (HIDS).xlsx", "Tablas 2, 3, 4, 5 - Linux.xlsx", "Tablas 2, 3, 4, 5 - Windows.xlsx")
-
-LEEME = """RESULTADOS DEL TFG - Angel Donet Granado
-Primero, el PDF.
-
-  Tabla 1 - Matriz MITRE Enterprise v19 (HIDS).xlsx   Clasificación de las técnicas.
-  Tablas 2, 3, 4, 5 - Linux.xlsx
-  Tablas 2, 3, 4, 5 - Windows.xlsx    Ataques, actividad normal, métricas y poda, con las herramientas lado a lado
-                                      y una hoja por nivel de gravedad. Cada Excel empieza con una hoja que lo explica.
-  Comparativa_Wazuh_vs_Velociraptor.xlsx   Además: rastro que queda de cada ataque, espacio y falsas alarmas.
-  graficas/                           Las cinco gráficas.
-
-El rastro que ve Wazuh en Windows sale como 87 % en la comparativa: cuenta la vigilancia extra que se puso sobre la
-carpeta de los ataques. Sin ella es el 61 %, la cifra del resumen.
-
-Código y documentación: https://github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE
-"""
+LIBROS = ("Resultados_TFG_HIDS.xlsx", "Tabla 1 - Matriz MITRE Enterprise v19 (HIDS).xlsx")
 
 
 def filas_csv(ruta):
@@ -114,28 +98,16 @@ def excel_t(destino):
 
 
 def main():
-    envio = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.expanduser("~"), "Desktop", "envio")
-    res = os.path.join(envio, "resultados")
-    graf = os.path.join(res, "graficas")
-    # restos de versiones anteriores de este programa
-    for d in ("datos_csv", "tablas_T1-T5", "comparativa"):
-        shutil.rmtree(os.path.join(res, d), ignore_errors=True)
-    if os.path.isfile(os.path.join(res, "Wazuh_tablas_T1-T5.xlsx")):
-        os.remove(os.path.join(res, "Wazuh_tablas_T1-T5.xlsx"))
+    destino = sys.argv[1] if len(sys.argv) > 1 else r"D:\TFG-VMs\entrega-profesor\1_Resultados"
+    graf = os.path.join(destino, "graficas")
     os.makedirs(graf, exist_ok=True)
-    shutil.copy2(os.path.join(REPO, "docs", "resumen-tfg.pdf"), os.path.join(envio, PDF))
-    for t in TABLAS:   # las genera tablas_profesor.py
-        shutil.copy2(os.path.join(REPO, "Estudio-Comparativo", t), os.path.join(res, t))
-    shutil.copy2(os.path.join(REPO, "Estudio-Velociraptor", "TFG_HIDS_Wazuh_vs_Velociraptor.xlsx"),
-                 os.path.join(res, "Comparativa_Wazuh_vs_Velociraptor.xlsx"))
+    shutil.copy2(os.path.join(REPO, "docs", "resumen-tfg.pdf"), os.path.join(destino, PDF))
+    for libro in LIBROS:   # los genera excel_global.py
+        shutil.copy2(os.path.join(REPO, "Estudio-Comparativo", libro), os.path.join(destino, libro))
     for f in sorted(os.listdir(os.path.join(AF, "graficas"))):
         if f.endswith(".png"):
             shutil.copy2(os.path.join(AF, "graficas", f), os.path.join(graf, f))
-    with open(os.path.join(res, "LEEME.txt"), "w", encoding="utf-8-sig", newline="\r\n") as f:
-        f.write(LEEME)
-    n = sum(len(fs) for _r, _d, fs in os.walk(envio))
-    tam = sum(os.path.getsize(os.path.join(r, f)) for r, _d, fs in os.walk(envio) for f in fs)
-    print("envio preparado en %s: %d ficheros, %.1f MB" % (envio, n, tam / 1e6))
+    print("preparado en %s: %d ficheros" % (destino, sum(len(fs) for _r, _d, fs in os.walk(destino))))
 
 
 if __name__ == "__main__":

@@ -280,7 +280,7 @@ p1 = f"""
  <div class="hallazgo"><i>1</i><div><b>Wazuh, sin añadirle reglas de alarma, no basta.</b> Si se miran todas sus alarmas, detecta el {pct(t4('linux','TPR',3))} de los ataques en Linux y el {pct(t4('windows','TPR',3))} en Windows, pero entre ellas hay muchísimas falsas. Si se miran solo las de nivel alto (7 o más), se le escapan casi todos.</div></div>
  <div class="hallazgo"><i>2</i><div><b>Con las mismas reglas externas (SigmaHQ y Hayabusa), los dos detectan lo mismo:</b> {det('linux', W, 'c3_bajo+')} de {casos['linux']} ataques en Linux y {det('windows', W, 'c3_bajo+')} de {casos['windows']} en Windows.</div></div>
  <div class="hallazgo"><i>3</i><div><b>Velociraptor guarda muchas más pistas de cada ataque.</b> A cambio, sus datos ocupan mucho más.</div></div>
- <div class="hallazgo"><i>4</i><div><b>Con las reglas externas, las falsas alarmas solo cambian en Windows,</b> donde Wazuh da más.</div></div>
+ <div class="hallazgo"><i>4</i><div><b>Con las reglas externas, las falsas alarmas de nivel medio o más solo cambian en Windows,</b> donde Wazuh da más.</div></div>
  <div class="caja" style="margin-top:20px"><b>En resumen:</b> con reglas públicas se escapan más de la mitad de los ataques. Wazuh sirve mejor para avisar y Velociraptor para investigar después, porque guarda muchas más pistas.</div>
  {pie(1)}
 </div>"""
@@ -314,16 +314,16 @@ p2 = f"""
 p3 = f"""
 <div class="page">
  <h2>Wazuh con sus propias reglas</h2>
- <p>He probado Wazuh 4.14.7 sin añadirle reglas de alarma. Para saber qué pasa, usa registros del sistema: en Linux, la <b>auditoría</b> (apunta qué programas se abren y qué ficheros se tocan), que probé apagada y encendida; en Windows, los registros de siempre más <b>Sysmon</b> (con la configuración pública de SwiftOnSecurity). A cada alarma le pone un nivel: cuanto más alto, más seria.</p>
+ <p>He probado Wazuh 4.14.7 sin añadirle reglas de alarma. Para saber qué pasa, usa registros del sistema: en Linux, la <b>auditoría</b> (apunta qué programas se abren y qué ficheros se tocan), sobre la que Wazuh tiene reglas propias; en Windows, los registros de siempre más <b>Sysmon</b> (con la configuración pública de SwiftOnSecurity). A cada alarma le pone un nivel: cuanto más alto, más seria.</p>
  <h3>Cuánto detecta y cuánto avisa sin motivo</h3>
  <table>
   <tr><th></th><th colspan="2">Todas las alarmas</th><th colspan="2">Solo nivel 7 o más</th></tr>
   <tr><th></th><th>Ataques<br>detectados</th><th>Actividad normal<br>con alarma</th><th>Ataques<br>detectados</th><th>Actividad normal<br>con alarma</th></tr>
-  {fila_modo('Linux sin auditoría', 'linux', 'C0')}
-  {fila_modo('Linux con auditoría', 'linux', 'C1')}
+  {fila_modo('Linux sin las reglas de auditoría', 'linux', 'C0')}
+  {fila_modo('Linux con ellas', 'linux', 'C1')}
   {fila_modo('Windows', 'windows', 'C1')}
  </table>
- <p style="margin-top:8px">En Linux, Wazuh ve poco hasta que se activa el registro de auditoría del sistema. Con él detecta casi todo, pero también salta con casi cualquier cosa.</p>
+ <p style="margin-top:8px">En Linux, casi todo lo que detecta Wazuh sale de sus reglas sobre la auditoría. Con ellas detecta casi todo, pero también salta con casi cualquier cosa.</p>
  <div class="caja"><b>El {pct(t4('linux','TPR',3))} de Linux engaña.</b> En casi todos los casos la única alarma dice «se ha ejecutado un programa», y esa salta también sin ataques.</div>
  <h3>Qué pasa si se quitan las reglas ruidosas (poda)</h3>
  <table>
@@ -347,7 +347,13 @@ def fila_conj(nombre, conjunto, negrita=False):
     for s in SO:
         for u in ("low+", "medium+"):
             v = CONJ.get((s, "wazuh", conjunto, u))
-            texto = "—" if v is None else str(v)
+            if v is None:
+                texto = "—" if (s == "linux" and conjunto == "S3_hayabusa") else "0"
+            else:
+                texto = str(v)
+                v_vr = CONJ.get((s, "velociraptor", conjunto, u), 0)
+                if v_vr != v:
+                    texto += f" <small>(Velociraptor {v_vr})</small>"
             celdas += f"<td{' class=g' if negrita else ''}>{texto}</td>"
     return f"<tr><td>{nombre}</td>{celdas}</tr>"
 
@@ -397,10 +403,10 @@ p5 = f"""
  <div class="dos">
   <div><p class="sub">Falsas alarmas por hora<br>(reglas externas, medio o más)</p>
   {barras([(NOMBRE[s], [(fam[(s, 'wazuh')], AZUL, n(fam[(s, 'wazuh')], 1)), (fam[(s, 'vr')], VERDE, n(fam[(s, 'vr')], 1))]) for s in SO], max(fam.values()))}</div>
-  <div><p class="sub">Espacio que ocupan<br>(MB por hora)</p>
+  <div><p class="sub">Espacio que ocupan, MB por hora<br>(Velociraptor: sus sensores)</p>
   {barras([(NOMBRE[s], [(MB[(s, 'w')], AZUL, n(MB[(s, 'w')], 1)), (MB[(s, 'v')], VERDE, n(MB[(s, 'v')]))]) for s in SO], max(MB.values()))}</div>
  </div>
- <p style="margin-top:8px">En Linux las falsas alarmas son casi iguales; en Windows, Wazuh da más, y la mitad de esa diferencia son avisos sobre su propio programa al funcionar. La gran diferencia está en el espacio: Velociraptor ocupa casi {math.ceil(x_lin)} veces más en Linux y más de {n(int(x_win // 10) * 10)} veces más en Windows.</p>
+ <p style="margin-top:8px">En Linux las falsas alarmas son casi iguales; en Windows, Wazuh da más, y la mitad de esa diferencia son avisos sobre su propio programa al funcionar. La gran diferencia está en el espacio: los sensores de Velociraptor ocupan casi {math.ceil(x_lin)} veces más en Linux y más de {n(int(x_win // 10) * 10)} veces más en Windows.</p>
  {pie(5)}
 </div>"""
 
@@ -421,7 +427,7 @@ p6 = f"""
   <li>Escribir reglas propias que aprovechen los sensores de Velociraptor.</li>
  </ul>
  <h3>Junto a este resumen</h3>
- <p>La carpeta <b>resultados</b> tiene las Tablas 1 a 5 con las herramientas lado a lado, la comparación entre los dos programas y las gráficas. El código y la documentación están en<br>github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE</p>
+ <p>Acompañan a este resumen un Excel con todas las tablas, los ficheros de salida y la configuración para repetirlo. El código y la documentación están en<br>github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE</p>
  {pie(6)}
 </div>"""
 

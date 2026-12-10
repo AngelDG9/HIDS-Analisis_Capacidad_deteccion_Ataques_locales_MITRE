@@ -68,6 +68,18 @@ def origen_de(texto):
     return "sin_dato", ""
 
 
+# Correcciones del 10-dic (auditoria): la ficha de cada ataque manda sobre el indice en la subtecnica, y ATA001 no es
+# «tal cual» (cambia las ordenes de la atomica: RSA -> openssl enc).
+ORIGEN_CORREGIDO = {"ATA001": "ART_adaptado"}
+
+
+def tecnica_de_la_ficha(so, ata, por_defecto):
+    ruta = R("Dataset", "Ataques", "Resultados", "Wazuh", so, ata + "_meta.md")
+    with open(ruta, encoding="utf-8-sig", errors="replace") as fh:
+        m = re.search(r'^tecnica:\s*"?(T\d{4}(?:\.\d{3})?)', fh.read(), re.M)
+    return m.group(1) if m else por_defecto
+
+
 def origen_ataques():
     """Linux: la auditoria caso a caso de la fase 3 (`Hojas/auditoria_origen.csv`, columna `fuente`), que es la fuente
     con criterio declarado; la lectura automatica de la ficha discrepa en ATA002/008/013 (ART con parametros cambiados:
@@ -81,7 +93,8 @@ def origen_ataques():
                 o, mot = a["fuente"], "auditoria fase 3: " + limpiar(a["como_se_construyo"] or a["motivo_detalle"])[:180]
             else:
                 o, mot = origen_de(texto_ficha(r["artefacto"]))
-            filas.append([so, r["ata_id"], r["tecnica"], r["tactica"], o, mot, r["artefacto"]])
+            filas.append([so, r["ata_id"], tecnica_de_la_ficha(so, r["ata_id"], r["tecnica"]), r["tactica"],
+                          ORIGEN_CORREGIDO.get(r["ata_id"], o), mot, r["artefacto"]])
     return filas
 
 

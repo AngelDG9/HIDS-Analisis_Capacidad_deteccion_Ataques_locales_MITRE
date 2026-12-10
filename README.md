@@ -2,7 +2,7 @@
 
 Trabajo Fin de Grado · Universidad de Sevilla, Dpto. Ingeniería Telemática.
 
-Mide qué ataques locales (109 casos, casi todos de Impact, Exfiltration y Collection; 3 incluyen Credential Access) detectan **Wazuh** y **Velociraptor** en **Linux** y **Windows**, y cuántas falsas alarmas dan con 72 h de actividad normal simulada. Tres miradas: lo que avisan **de fábrica**, lo que avisan con las **mismas reglas externas publicadas** (SigmaHQ y Hayabusa) y la **visibilidad** (qué rastro de cada ataque guarda cada uno).
+Mide qué ataques locales (109 casos, casi todos de Impact, Exfiltration y Collection; algunos tocan además Credential Access) detectan **Wazuh** y **Velociraptor** en **Linux** y **Windows**, y cuántas falsas alarmas dan con 72 h de actividad normal simulada. Tres miradas: lo que avisan **de fábrica**, lo que avisan con las **mismas reglas externas publicadas** (SigmaHQ y Hayabusa) y la **visibilidad** (qué rastro de cada ataque guarda cada uno).
 
 ## El resultado en cuatro líneas
 1. **De fábrica**, Wazuh avisa de casi todos los ataques de Linux, pero con avisos genéricos; con avisos serios (nivel 7 o más en la escala de Wazuh), de muy pocos.
@@ -10,7 +10,7 @@ Mide qué ataques locales (109 casos, casi todos de Impact, Exfiltration y Colle
 3. **Velociraptor ve más** con sus sensores propios (ficheros y red), a cambio de guardar más datos: unas diez veces más que Wazuh en Linux y unas 55 en Windows. En falsas alarmas, con las mismas reglas son del mismo orden; Wazuh da más, en buena parte por avisos de su propio agente.
 4. Con las reglas externas, la **exfiltración** es lo que mejor se detecta (en Linux, sobre todo por una regla sobre `curl` que también salta en lo normal) y la **recolección**, lo que menos.
 
-Tablas finales: [`Estudio-Comparativo/`](Estudio-Comparativo/LEEME.md) · cifras y fuentes: [`docs/datos.md`](docs/datos.md) · gráficas: [`_fases/analisis-final/graficas/`](_fases/analisis-final/graficas/).
+Excel final: [`Estudio-Comparativo/`](Estudio-Comparativo/LEEME.md) · cifras y fuentes: [`docs/datos.md`](docs/datos.md) · gráficas: [`_fases/analisis-final/graficas/`](_fases/analisis-final/graficas/).
 
 ## Por dónde entrar
 | Quiero… | Documento |
@@ -33,7 +33,7 @@ Los agentes (Claude Code) leen [`CLAUDE.md`](CLAUDE.md).
 | `_artefactos/` | programas (con pruebas) y matriz MITRE | [`_artefactos/scripts/LEEME.md`](_artefactos/scripts/LEEME.md) |
 | `Soporte/` | laboratorio, configuración de Wazuh, métrica congelada | montaje: `Soporte/Laboratorio/README.md` (Wazuh en Linux), `Soporte/Laboratorio/windows/README.md` y `Soporte/Laboratorio/velociraptor/MONTAJE_V0.md` |
 | `Bitacora/` | registro por ataque `ATA<NNN>` | — |
-| `Estudio-*/` | presentación (estructura de los trabajos hermanos); **las Tablas 1–5 finales están en `Estudio-Comparativo/`** | [`Estudio-Comparativo/`](Estudio-Comparativo/LEEME.md) · [`Estudio-Velociraptor/`](Estudio-Velociraptor/README.md) · [`Estudio-Wazuh/`](Estudio-Wazuh/LEEME.md) |
+| `Estudio-*/` | presentación (estructura de los trabajos hermanos); **el Excel final y la Tabla 1 están en `Estudio-Comparativo/`** | [`Estudio-Comparativo/`](Estudio-Comparativo/LEEME.md) · [`Estudio-Velociraptor/`](Estudio-Velociraptor/README.md) · [`Estudio-Wazuh/`](Estudio-Wazuh/LEEME.md) |
 | `_archivo/` | lo retirado: **no usar** | — |
 
 La estructura imita la de los TFG hermanos del grupo. **Antes de tocar nada:** muchos ficheros están sellados con huellas ([normas](docs/normas-y-trampas.md#huellas-y-finales-de-línea)).

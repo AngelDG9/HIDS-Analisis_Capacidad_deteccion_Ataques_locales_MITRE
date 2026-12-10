@@ -1,301 +1,661 @@
-sistema,herramienta,nivel_wazuh,variante,GM,pct_deteccion,reglas_quitadas,alertas_TP,alertas_FP,Usabilidad
-linux,Wazuh C0 (reglas base),0,No Pruning,0.233533,0.054545,0,5,50,10.0
-linux,Wazuh C0 (reglas base),0,Pruning 500,0.233533,0.054545,0,5,50,10.0
-linux,Wazuh C0 (reglas base),0,Pruning 1000,0.233533,0.054545,0,5,50,10.0
-linux,Wazuh C0 (reglas base),0,Conservative,0.23355,0.054545,2,5,0,0.0
-linux,Wazuh C0 (reglas base),0,Generalized Conservative,0.23355,0.054545,2,5,0,0.0
-linux,Wazuh C0 (reglas base),0,Aggressive (G-Mean),0.23355,0.054545,2,5,0,0.0
-linux,Wazuh C0 (reglas base),3,No Pruning,0.233533,0.054545,0,5,50,10.0
-linux,Wazuh C0 (reglas base),3,Pruning 500,0.233533,0.054545,0,5,50,10.0
-linux,Wazuh C0 (reglas base),3,Pruning 1000,0.233533,0.054545,0,5,50,10.0
-linux,Wazuh C0 (reglas base),3,Conservative,0.23355,0.054545,2,5,0,0.0
-linux,Wazuh C0 (reglas base),3,Generalized Conservative,0.23355,0.054545,2,5,0,0.0
-linux,Wazuh C0 (reglas base),3,Aggressive (G-Mean),0.23355,0.054545,2,5,0,0.0
-linux,Wazuh C0 (reglas base),7,No Pruning,0.13484,0.018182,0,1,0,0.0
-linux,Wazuh C0 (reglas base),7,Pruning 500,0.13484,0.018182,0,1,0,0.0
-linux,Wazuh C0 (reglas base),7,Pruning 1000,0.13484,0.018182,0,1,0,0.0
-linux,Wazuh C0 (reglas base),7,Conservative,0.13484,0.018182,0,1,0,0.0
-linux,Wazuh C0 (reglas base),7,Generalized Conservative,0.13484,0.018182,0,1,0,0.0
-linux,Wazuh C0 (reglas base),7,Aggressive (G-Mean),0.13484,0.018182,0,1,0,0.0
-linux,Wazuh C0 (reglas base),10,No Pruning,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),10,Pruning 500,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),10,Pruning 1000,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),10,Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),10,Generalized Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),12,No Pruning,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),12,Pruning 500,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),12,Pruning 1000,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),12,Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),12,Generalized Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh C0 (reglas base),12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-linux,Wazuh C1 (de fábrica),0,No Pruning,0.369963,0.963636,0,69,294252,4264.5217
-linux,Wazuh C1 (de fábrica),0,Pruning 500,0.269501,0.072727,3,10,455,45.5
-linux,Wazuh C1 (de fábrica),0,Pruning 1000,0.269501,0.072727,3,10,455,45.5
-linux,Wazuh C1 (de fábrica),0,Conservative,0.370433,0.963636,4,69,294128,4262.7246
-linux,Wazuh C1 (de fábrica),0,Generalized Conservative,0.23355,0.054545,10,5,0,0.0
-linux,Wazuh C1 (de fábrica),0,Aggressive (G-Mean),0.547509,0.963636,9,58,236277,4073.7414
-linux,Wazuh C1 (de fábrica),3,No Pruning,0.369963,0.963636,0,69,294252,4264.5217
-linux,Wazuh C1 (de fábrica),3,Pruning 500,0.269501,0.072727,3,10,455,45.5
-linux,Wazuh C1 (de fábrica),3,Pruning 1000,0.269501,0.072727,3,10,455,45.5
-linux,Wazuh C1 (de fábrica),3,Conservative,0.370433,0.963636,4,69,294128,4262.7246
-linux,Wazuh C1 (de fábrica),3,Generalized Conservative,0.23355,0.054545,10,5,0,0.0
-linux,Wazuh C1 (de fábrica),3,Aggressive (G-Mean),0.547509,0.963636,9,58,236277,4073.7414
-linux,Wazuh C1 (de fábrica),7,No Pruning,0.13484,0.018182,0,1,2,2.0
-linux,Wazuh C1 (de fábrica),7,Pruning 500,0.13484,0.018182,0,1,2,2.0
-linux,Wazuh C1 (de fábrica),7,Pruning 1000,0.13484,0.018182,0,1,2,2.0
-linux,Wazuh C1 (de fábrica),7,Conservative,0.13484,0.018182,1,1,0,0.0
-linux,Wazuh C1 (de fábrica),7,Generalized Conservative,0.13484,0.018182,1,1,0,0.0
-linux,Wazuh C1 (de fábrica),7,Aggressive (G-Mean),0.13484,0.018182,1,1,0,0.0
-linux,Wazuh C1 (de fábrica),10,No Pruning,0.0,0.0,0,0,2,N/A
-linux,Wazuh C1 (de fábrica),10,Pruning 500,0.0,0.0,0,0,2,N/A
-linux,Wazuh C1 (de fábrica),10,Pruning 1000,0.0,0.0,0,0,2,N/A
-linux,Wazuh C1 (de fábrica),10,Conservative,0.0,0.0,1,0,0,N/A
-linux,Wazuh C1 (de fábrica),10,Generalized Conservative,0.0,0.0,1,0,0,N/A
-linux,Wazuh C1 (de fábrica),10,Aggressive (G-Mean),0.0,0.0,1,0,0,N/A
-linux,Wazuh C1 (de fábrica),12,No Pruning,0.0,0.0,0,0,0,N/A
-linux,Wazuh C1 (de fábrica),12,Pruning 500,0.0,0.0,0,0,0,N/A
-linux,Wazuh C1 (de fábrica),12,Pruning 1000,0.0,0.0,0,0,0,N/A
-linux,Wazuh C1 (de fábrica),12,Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh C1 (de fábrica),12,Generalized Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh C1 (de fábrica),12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,0,No Pruning,0.618858,0.4,0,42,13595,323.6905
-linux,Wazuh + reglas externas,0,Pruning 500,0.571914,0.327273,5,28,192,6.8571
-linux,Wazuh + reglas externas,0,Pruning 1000,0.629775,0.4,1,42,3375,80.3571
-linux,Wazuh + reglas externas,0,Conservative,0.629795,0.4,7,42,3289,78.3095
-linux,Wazuh + reglas externas,0,Generalized Conservative,0.447214,0.2,15,18,0,0.0
-linux,Wazuh + reglas externas,0,Aggressive (G-Mean),0.629853,0.4,10,39,3204,82.1538
-linux,Wazuh + reglas externas,3,No Pruning,0.618858,0.4,0,42,13595,323.6905
-linux,Wazuh + reglas externas,3,Pruning 500,0.571914,0.327273,5,28,192,6.8571
-linux,Wazuh + reglas externas,3,Pruning 1000,0.629775,0.4,1,42,3375,80.3571
-linux,Wazuh + reglas externas,3,Conservative,0.629795,0.4,7,42,3289,78.3095
-linux,Wazuh + reglas externas,3,Generalized Conservative,0.447214,0.2,15,18,0,0.0
-linux,Wazuh + reglas externas,3,Aggressive (G-Mean),0.629853,0.4,10,39,3204,82.1538
-linux,Wazuh + reglas externas,7,No Pruning,0.426347,0.181818,0,11,97,8.8182
-linux,Wazuh + reglas externas,7,Pruning 500,0.426347,0.181818,0,11,97,8.8182
-linux,Wazuh + reglas externas,7,Pruning 1000,0.426347,0.181818,0,11,97,8.8182
-linux,Wazuh + reglas externas,7,Conservative,0.426387,0.181818,4,11,21,1.9091
-linux,Wazuh + reglas externas,7,Generalized Conservative,0.26968,0.072727,5,4,0,0.0
-linux,Wazuh + reglas externas,7,Aggressive (G-Mean),0.426387,0.181818,4,11,21,1.9091
-linux,Wazuh + reglas externas,10,No Pruning,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,10,Pruning 500,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,10,Pruning 1000,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,10,Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,12,No Pruning,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,12,Pruning 500,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,12,Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
-linux,Wazuh + reglas externas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,0,No Pruning,0.620054,0.4,0,42,9722,231.4762
-linux,Velociraptor + reglas externas,0,Pruning 500,0.587625,0.345455,2,32,159,4.9688
-linux,Velociraptor + reglas externas,0,Pruning 1000,0.63121,0.4,1,42,1091,25.9762
-linux,Velociraptor + reglas externas,0,Conservative,0.631219,0.4,5,42,1017,24.2143
-linux,Velociraptor + reglas externas,0,Generalized Conservative,0.467099,0.218182,11,20,0,0.0
-linux,Velociraptor + reglas externas,0,Aggressive (G-Mean),0.63122,0.4,6,41,1016,24.7805
-linux,Velociraptor + reglas externas,3,No Pruning,0.620054,0.4,0,42,9722,231.4762
-linux,Velociraptor + reglas externas,3,Pruning 500,0.587625,0.345455,2,32,159,4.9688
-linux,Velociraptor + reglas externas,3,Pruning 1000,0.63121,0.4,1,42,1091,25.9762
-linux,Velociraptor + reglas externas,3,Conservative,0.631219,0.4,5,42,1017,24.2143
-linux,Velociraptor + reglas externas,3,Generalized Conservative,0.467099,0.218182,11,20,0,0.0
-linux,Velociraptor + reglas externas,3,Aggressive (G-Mean),0.63122,0.4,6,41,1016,24.7805
-linux,Velociraptor + reglas externas,7,No Pruning,0.426341,0.181818,0,11,91,8.2727
-linux,Velociraptor + reglas externas,7,Pruning 500,0.426341,0.181818,0,11,91,8.2727
-linux,Velociraptor + reglas externas,7,Pruning 1000,0.426341,0.181818,0,11,91,8.2727
-linux,Velociraptor + reglas externas,7,Conservative,0.426383,0.181818,3,11,21,1.9091
-linux,Velociraptor + reglas externas,7,Generalized Conservative,0.26968,0.072727,4,4,0,0.0
-linux,Velociraptor + reglas externas,7,Aggressive (G-Mean),0.426383,0.181818,3,11,21,1.9091
-linux,Velociraptor + reglas externas,10,No Pruning,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,10,Pruning 500,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,10,Pruning 1000,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,10,Conservative,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,12,No Pruning,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,12,Pruning 500,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,12,Conservative,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
-linux,Velociraptor + reglas externas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-linux,Velociraptor + externas + sensores propios,0,No Pruning,0.668417,0.454545,0,45,9722,216.0444
-linux,Velociraptor + externas + sensores propios,0,Pruning 500,0.632395,0.4,2,35,159,4.5429
-linux,Velociraptor + externas + sensores propios,0,Pruning 1000,0.673616,0.454545,1,45,1091,24.2444
-linux,Velociraptor + externas + sensores propios,0,Conservative,0.67362,0.454545,5,45,1017,22.6
-linux,Velociraptor + externas + sensores propios,0,Generalized Conservative,0.522233,0.272727,11,23,0,0.0
-linux,Velociraptor + externas + sensores propios,0,Aggressive (G-Mean),0.673621,0.454545,6,44,1016,23.0909
-linux,Velociraptor + externas + sensores propios,3,No Pruning,0.668417,0.454545,0,45,9722,216.0444
-linux,Velociraptor + externas + sensores propios,3,Pruning 500,0.632395,0.4,2,35,159,4.5429
-linux,Velociraptor + externas + sensores propios,3,Pruning 1000,0.673616,0.454545,1,45,1091,24.2444
-linux,Velociraptor + externas + sensores propios,3,Conservative,0.67362,0.454545,5,45,1017,22.6
-linux,Velociraptor + externas + sensores propios,3,Generalized Conservative,0.522233,0.272727,11,23,0,0.0
-linux,Velociraptor + externas + sensores propios,3,Aggressive (G-Mean),0.673621,0.454545,6,44,1016,23.0909
-linux,Velociraptor + externas + sensores propios,7,No Pruning,0.447186,0.2,0,12,91,7.5833
-linux,Velociraptor + externas + sensores propios,7,Pruning 500,0.447186,0.2,0,12,91,7.5833
-linux,Velociraptor + externas + sensores propios,7,Pruning 1000,0.447186,0.2,0,12,91,7.5833
-linux,Velociraptor + externas + sensores propios,7,Conservative,0.447205,0.2,3,12,21,1.75
-linux,Velociraptor + externas + sensores propios,7,Generalized Conservative,0.301511,0.090909,4,5,0,0.0
-linux,Velociraptor + externas + sensores propios,7,Aggressive (G-Mean),0.447205,0.2,3,12,21,1.75
-linux,Velociraptor + externas + sensores propios,10,No Pruning,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,10,Pruning 500,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,10,Pruning 1000,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,10,Conservative,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,10,Generalized Conservative,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,10,Aggressive (G-Mean),0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,12,No Pruning,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,12,Pruning 500,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,12,Pruning 1000,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,12,Conservative,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,12,Generalized Conservative,0.13484,0.018182,0,1,0,0.0
-linux,Velociraptor + externas + sensores propios,12,Aggressive (G-Mean),0.13484,0.018182,0,1,0,0.0
-windows,Wazuh C0 (reglas base),0,No Pruning,0.560217,0.444444,0,33,6344,192.2424
-windows,Wazuh C0 (reglas base),0,Pruning 500,0.550365,0.314815,2,24,817,34.0417
-windows,Wazuh C0 (reglas base),0,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
-windows,Wazuh C0 (reglas base),0,Conservative,0.577889,0.444444,20,33,5367,162.6364
-windows,Wazuh C0 (reglas base),0,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
-windows,Wazuh C0 (reglas base),0,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
-windows,Wazuh C0 (reglas base),3,No Pruning,0.560217,0.444444,0,33,6344,192.2424
-windows,Wazuh C0 (reglas base),3,Pruning 500,0.550365,0.314815,2,24,817,34.0417
-windows,Wazuh C0 (reglas base),3,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
-windows,Wazuh C0 (reglas base),3,Conservative,0.577889,0.444444,20,33,5367,162.6364
-windows,Wazuh C0 (reglas base),3,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
-windows,Wazuh C0 (reglas base),3,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
-windows,Wazuh C0 (reglas base),7,No Pruning,0.358847,0.12963,0,7,143,20.4286
-windows,Wazuh C0 (reglas base),7,Pruning 500,0.358847,0.12963,0,7,143,20.4286
-windows,Wazuh C0 (reglas base),7,Pruning 1000,0.358847,0.12963,0,7,143,20.4286
-windows,Wazuh C0 (reglas base),7,Conservative,0.359323,0.12963,5,7,86,12.2857
-windows,Wazuh C0 (reglas base),7,Generalized Conservative,0.30429,0.092593,6,5,0,0.0
-windows,Wazuh C0 (reglas base),7,Aggressive (G-Mean),0.359323,0.12963,5,7,86,12.2857
-windows,Wazuh C0 (reglas base),10,No Pruning,0.332653,0.111111,0,6,88,14.6667
-windows,Wazuh C0 (reglas base),10,Pruning 500,0.332653,0.111111,0,6,88,14.6667
-windows,Wazuh C0 (reglas base),10,Pruning 1000,0.332653,0.111111,0,6,88,14.6667
-windows,Wazuh C0 (reglas base),10,Conservative,0.332669,0.111111,1,6,86,14.3333
-windows,Wazuh C0 (reglas base),10,Generalized Conservative,0.272166,0.074074,2,4,0,0.0
-windows,Wazuh C0 (reglas base),10,Aggressive (G-Mean),0.332669,0.111111,1,6,86,14.3333
-windows,Wazuh C0 (reglas base),12,No Pruning,0.27161,0.074074,0,4,88,22.0
-windows,Wazuh C0 (reglas base),12,Pruning 500,0.27161,0.074074,0,4,88,22.0
-windows,Wazuh C0 (reglas base),12,Pruning 1000,0.27161,0.074074,0,4,88,22.0
-windows,Wazuh C0 (reglas base),12,Conservative,0.271623,0.074074,1,4,86,21.5
-windows,Wazuh C0 (reglas base),12,Generalized Conservative,0.19245,0.037037,2,2,0,0.0
-windows,Wazuh C0 (reglas base),12,Aggressive (G-Mean),0.271623,0.074074,1,4,86,21.5
-windows,Wazuh C1 (de fábrica),0,No Pruning,0.560217,0.444444,0,33,6344,192.2424
-windows,Wazuh C1 (de fábrica),0,Pruning 500,0.550365,0.314815,2,24,817,34.0417
-windows,Wazuh C1 (de fábrica),0,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
-windows,Wazuh C1 (de fábrica),0,Conservative,0.577889,0.444444,20,33,5367,162.6364
-windows,Wazuh C1 (de fábrica),0,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
-windows,Wazuh C1 (de fábrica),0,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
-windows,Wazuh C1 (de fábrica),3,No Pruning,0.560217,0.444444,0,33,6344,192.2424
-windows,Wazuh C1 (de fábrica),3,Pruning 500,0.550365,0.314815,2,24,817,34.0417
-windows,Wazuh C1 (de fábrica),3,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
-windows,Wazuh C1 (de fábrica),3,Conservative,0.577889,0.444444,20,33,5367,162.6364
-windows,Wazuh C1 (de fábrica),3,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
-windows,Wazuh C1 (de fábrica),3,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
-windows,Wazuh C1 (de fábrica),7,No Pruning,0.358847,0.12963,0,7,143,20.4286
-windows,Wazuh C1 (de fábrica),7,Pruning 500,0.358847,0.12963,0,7,143,20.4286
-windows,Wazuh C1 (de fábrica),7,Pruning 1000,0.358847,0.12963,0,7,143,20.4286
-windows,Wazuh C1 (de fábrica),7,Conservative,0.359323,0.12963,5,7,86,12.2857
-windows,Wazuh C1 (de fábrica),7,Generalized Conservative,0.30429,0.092593,6,5,0,0.0
-windows,Wazuh C1 (de fábrica),7,Aggressive (G-Mean),0.359323,0.12963,5,7,86,12.2857
-windows,Wazuh C1 (de fábrica),10,No Pruning,0.332653,0.111111,0,6,88,14.6667
-windows,Wazuh C1 (de fábrica),10,Pruning 500,0.332653,0.111111,0,6,88,14.6667
-windows,Wazuh C1 (de fábrica),10,Pruning 1000,0.332653,0.111111,0,6,88,14.6667
-windows,Wazuh C1 (de fábrica),10,Conservative,0.332669,0.111111,1,6,86,14.3333
-windows,Wazuh C1 (de fábrica),10,Generalized Conservative,0.272166,0.074074,2,4,0,0.0
-windows,Wazuh C1 (de fábrica),10,Aggressive (G-Mean),0.332669,0.111111,1,6,86,14.3333
-windows,Wazuh C1 (de fábrica),12,No Pruning,0.27161,0.074074,0,4,88,22.0
-windows,Wazuh C1 (de fábrica),12,Pruning 500,0.27161,0.074074,0,4,88,22.0
-windows,Wazuh C1 (de fábrica),12,Pruning 1000,0.27161,0.074074,0,4,88,22.0
-windows,Wazuh C1 (de fábrica),12,Conservative,0.271623,0.074074,1,4,86,21.5
-windows,Wazuh C1 (de fábrica),12,Generalized Conservative,0.19245,0.037037,2,2,0,0.0
-windows,Wazuh C1 (de fábrica),12,Aggressive (G-Mean),0.271623,0.074074,1,4,86,21.5
-windows,Wazuh + reglas externas,0,No Pruning,0.564245,0.37037,0,50,3248,64.96
-windows,Wazuh + reglas externas,0,Pruning 500,0.557009,0.351852,1,47,2537,53.9787
-windows,Wazuh + reglas externas,0,Pruning 1000,0.564245,0.37037,0,50,3248,64.96
-windows,Wazuh + reglas externas,0,Conservative,0.591437,0.37037,21,50,1004,20.08
-windows,Wazuh + reglas externas,0,Generalized Conservative,0.593171,0.351852,27,38,0,0.0
-windows,Wazuh + reglas externas,0,Aggressive (G-Mean),0.595605,0.37037,24,43,735,17.093
-windows,Wazuh + reglas externas,3,No Pruning,0.564245,0.37037,0,50,3248,64.96
-windows,Wazuh + reglas externas,3,Pruning 500,0.557009,0.351852,1,47,2537,53.9787
-windows,Wazuh + reglas externas,3,Pruning 1000,0.564245,0.37037,0,50,3248,64.96
-windows,Wazuh + reglas externas,3,Conservative,0.591437,0.37037,21,50,1004,20.08
-windows,Wazuh + reglas externas,3,Generalized Conservative,0.593171,0.351852,27,38,0,0.0
-windows,Wazuh + reglas externas,3,Aggressive (G-Mean),0.595605,0.37037,24,43,735,17.093
-windows,Wazuh + reglas externas,7,No Pruning,0.563511,0.333333,0,34,1005,29.5588
-windows,Wazuh + reglas externas,7,Pruning 500,0.563511,0.333333,0,34,1005,29.5588
-windows,Wazuh + reglas externas,7,Pruning 1000,0.563511,0.333333,0,34,1005,29.5588
-windows,Wazuh + reglas externas,7,Conservative,0.575087,0.333333,11,34,145,4.2647
-windows,Wazuh + reglas externas,7,Generalized Conservative,0.57735,0.333333,15,27,0,0.0
-windows,Wazuh + reglas externas,7,Aggressive (G-Mean),0.577146,0.333333,13,29,24,0.8276
-windows,Wazuh + reglas externas,10,No Pruning,0.304004,0.092593,0,11,32,2.9091
-windows,Wazuh + reglas externas,10,Pruning 500,0.304004,0.092593,0,11,32,2.9091
-windows,Wazuh + reglas externas,10,Pruning 1000,0.304004,0.092593,0,11,32,2.9091
-windows,Wazuh + reglas externas,10,Conservative,0.304183,0.092593,2,11,12,1.0909
-windows,Wazuh + reglas externas,10,Generalized Conservative,0.30429,0.092593,3,10,0,0.0
-windows,Wazuh + reglas externas,10,Aggressive (G-Mean),0.30429,0.092593,3,10,0,0.0
-windows,Wazuh + reglas externas,12,No Pruning,0.0,0.0,0,0,0,N/A
-windows,Wazuh + reglas externas,12,Pruning 500,0.0,0.0,0,0,0,N/A
-windows,Wazuh + reglas externas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
-windows,Wazuh + reglas externas,12,Conservative,0.0,0.0,0,0,0,N/A
-windows,Wazuh + reglas externas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
-windows,Wazuh + reglas externas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-windows,Velociraptor + reglas externas,0,No Pruning,0.559505,0.37037,0,51,2670,52.3529
-windows,Velociraptor + reglas externas,0,Pruning 500,0.554562,0.351852,1,48,2023,42.1458
-windows,Velociraptor + reglas externas,0,Pruning 1000,0.559505,0.37037,0,51,2670,52.3529
-windows,Velociraptor + reglas externas,0,Conservative,0.587166,0.37037,18,51,940,18.4314
-windows,Velociraptor + reglas externas,0,Generalized Conservative,0.593171,0.351852,24,39,0,0.0
-windows,Velociraptor + reglas externas,0,Aggressive (G-Mean),0.592891,0.351852,22,41,24,0.5854
-windows,Velociraptor + reglas externas,3,No Pruning,0.559505,0.37037,0,51,2670,52.3529
-windows,Velociraptor + reglas externas,3,Pruning 500,0.554562,0.351852,1,48,2023,42.1458
-windows,Velociraptor + reglas externas,3,Pruning 1000,0.559505,0.37037,0,51,2670,52.3529
-windows,Velociraptor + reglas externas,3,Conservative,0.587166,0.37037,18,51,940,18.4314
-windows,Velociraptor + reglas externas,3,Generalized Conservative,0.593171,0.351852,24,39,0,0.0
-windows,Velociraptor + reglas externas,3,Aggressive (G-Mean),0.592891,0.351852,22,41,24,0.5854
-windows,Velociraptor + reglas externas,7,No Pruning,0.565781,0.333333,0,34,699,20.5588
-windows,Velociraptor + reglas externas,7,Pruning 500,0.565781,0.333333,0,34,699,20.5588
-windows,Velociraptor + reglas externas,7,Pruning 1000,0.565781,0.333333,0,34,699,20.5588
-windows,Velociraptor + reglas externas,7,Conservative,0.574326,0.333333,9,34,145,4.2647
-windows,Velociraptor + reglas externas,7,Generalized Conservative,0.57735,0.333333,13,27,0,0.0
-windows,Velociraptor + reglas externas,7,Aggressive (G-Mean),0.577078,0.333333,11,29,24,0.8276
-windows,Velociraptor + reglas externas,10,No Pruning,0.304051,0.092593,0,11,20,1.8182
-windows,Velociraptor + reglas externas,10,Pruning 500,0.304051,0.092593,0,11,20,1.8182
-windows,Velociraptor + reglas externas,10,Pruning 1000,0.304051,0.092593,0,11,20,1.8182
-windows,Velociraptor + reglas externas,10,Conservative,0.304147,0.092593,1,11,12,1.0909
-windows,Velociraptor + reglas externas,10,Generalized Conservative,0.30429,0.092593,2,10,0,0.0
-windows,Velociraptor + reglas externas,10,Aggressive (G-Mean),0.30429,0.092593,2,10,0,0.0
-windows,Velociraptor + reglas externas,12,No Pruning,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + reglas externas,12,Pruning 500,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + reglas externas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + reglas externas,12,Conservative,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + reglas externas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + reglas externas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
-windows,Velociraptor + externas + sensores propios,0,No Pruning,0.586051,0.37037,0,51,2687,52.6863
-windows,Velociraptor + externas + sensores propios,0,Pruning 500,0.575331,0.351852,1,48,2040,42.5
-windows,Velociraptor + externas + sensores propios,0,Pruning 1000,0.586051,0.37037,0,51,2687,52.6863
-windows,Velociraptor + externas + sensores propios,0,Conservative,0.598707,0.37037,21,51,940,18.4314
-windows,Velociraptor + externas + sensores propios,0,Generalized Conservative,0.593171,0.351852,27,39,0,0.0
-windows,Velociraptor + externas + sensores propios,0,Aggressive (G-Mean),0.60127,0.37037,24,44,671,15.25
-windows,Velociraptor + externas + sensores propios,3,No Pruning,0.586051,0.37037,0,51,2687,52.6863
-windows,Velociraptor + externas + sensores propios,3,Pruning 500,0.575331,0.351852,1,48,2040,42.5
-windows,Velociraptor + externas + sensores propios,3,Pruning 1000,0.586051,0.37037,0,51,2687,52.6863
-windows,Velociraptor + externas + sensores propios,3,Conservative,0.598707,0.37037,21,51,940,18.4314
-windows,Velociraptor + externas + sensores propios,3,Generalized Conservative,0.593171,0.351852,27,39,0,0.0
-windows,Velociraptor + externas + sensores propios,3,Aggressive (G-Mean),0.60127,0.37037,24,44,671,15.25
-windows,Velociraptor + externas + sensores propios,7,No Pruning,0.571855,0.333333,0,34,712,20.9412
-windows,Velociraptor + externas + sensores propios,7,Pruning 500,0.571855,0.333333,0,34,712,20.9412
-windows,Velociraptor + externas + sensores propios,7,Pruning 1000,0.571855,0.333333,0,34,712,20.9412
-windows,Velociraptor + externas + sensores propios,7,Conservative,0.575944,0.333333,11,34,145,4.2647
-windows,Velociraptor + externas + sensores propios,7,Generalized Conservative,0.57735,0.333333,15,27,0,0.0
-windows,Velociraptor + externas + sensores propios,7,Aggressive (G-Mean),0.577224,0.333333,13,29,24,0.8276
-windows,Velociraptor + externas + sensores propios,10,No Pruning,0.304118,0.092593,0,11,31,2.8182
-windows,Velociraptor + externas + sensores propios,10,Pruning 500,0.304118,0.092593,0,11,31,2.8182
-windows,Velociraptor + externas + sensores propios,10,Pruning 1000,0.304118,0.092593,0,11,31,2.8182
-windows,Velociraptor + externas + sensores propios,10,Conservative,0.304224,0.092593,2,11,12,1.0909
-windows,Velociraptor + externas + sensores propios,10,Generalized Conservative,0.30429,0.092593,3,10,0,0.0
-windows,Velociraptor + externas + sensores propios,10,Aggressive (G-Mean),0.30429,0.092593,3,10,0,0.0
-windows,Velociraptor + externas + sensores propios,12,No Pruning,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + externas + sensores propios,12,Pruning 500,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + externas + sensores propios,12,Pruning 1000,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + externas + sensores propios,12,Conservative,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + externas + sensores propios,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
-windows,Velociraptor + externas + sensores propios,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+sistema,rs,conjunto,nivel_wazuh,variante,GM,pct_deteccion,reglas_quitadas,alertas_TP,alertas_FP,Usabilidad
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,0,No Pruning,0.233533,0.054545,0,5,50,10.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,0,Pruning 500,0.233533,0.054545,0,5,50,10.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,0,Pruning 1000,0.233533,0.054545,0,5,50,10.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,0,Conservative,0.23355,0.054545,2,5,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,0,Generalized Conservative,0.23355,0.054545,2,5,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,0,Aggressive (G-Mean),0.23355,0.054545,2,5,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,3,No Pruning,0.233533,0.054545,0,5,50,10.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,3,Pruning 500,0.233533,0.054545,0,5,50,10.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,3,Pruning 1000,0.233533,0.054545,0,5,50,10.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,3,Conservative,0.23355,0.054545,2,5,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,3,Generalized Conservative,0.23355,0.054545,2,5,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,3,Aggressive (G-Mean),0.23355,0.054545,2,5,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,7,No Pruning,0.13484,0.018182,0,1,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,7,Pruning 500,0.13484,0.018182,0,1,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,7,Pruning 1000,0.13484,0.018182,0,1,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,7,Conservative,0.13484,0.018182,0,1,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,7,Generalized Conservative,0.13484,0.018182,0,1,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,7,Aggressive (G-Mean),0.13484,0.018182,0,1,0,0.0
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,10,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,10,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,10,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS1,Wazuh C0 · sin las reglas de auditoría,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,0,No Pruning,0.369963,0.963636,0,69,294252,4264.5217
+linux,RS2,Wazuh C1 · de fábrica,0,Pruning 500,0.269501,0.072727,3,10,455,45.5
+linux,RS2,Wazuh C1 · de fábrica,0,Pruning 1000,0.269501,0.072727,3,10,455,45.5
+linux,RS2,Wazuh C1 · de fábrica,0,Conservative,0.370433,0.963636,4,69,294128,4262.7246
+linux,RS2,Wazuh C1 · de fábrica,0,Generalized Conservative,0.23355,0.054545,10,5,0,0.0
+linux,RS2,Wazuh C1 · de fábrica,0,Aggressive (G-Mean),0.547509,0.963636,9,58,236277,4073.7414
+linux,RS2,Wazuh C1 · de fábrica,3,No Pruning,0.369963,0.963636,0,69,294252,4264.5217
+linux,RS2,Wazuh C1 · de fábrica,3,Pruning 500,0.269501,0.072727,3,10,455,45.5
+linux,RS2,Wazuh C1 · de fábrica,3,Pruning 1000,0.269501,0.072727,3,10,455,45.5
+linux,RS2,Wazuh C1 · de fábrica,3,Conservative,0.370433,0.963636,4,69,294128,4262.7246
+linux,RS2,Wazuh C1 · de fábrica,3,Generalized Conservative,0.23355,0.054545,10,5,0,0.0
+linux,RS2,Wazuh C1 · de fábrica,3,Aggressive (G-Mean),0.547509,0.963636,9,58,236277,4073.7414
+linux,RS2,Wazuh C1 · de fábrica,7,No Pruning,0.13484,0.018182,0,1,2,2.0
+linux,RS2,Wazuh C1 · de fábrica,7,Pruning 500,0.13484,0.018182,0,1,2,2.0
+linux,RS2,Wazuh C1 · de fábrica,7,Pruning 1000,0.13484,0.018182,0,1,2,2.0
+linux,RS2,Wazuh C1 · de fábrica,7,Conservative,0.13484,0.018182,1,1,0,0.0
+linux,RS2,Wazuh C1 · de fábrica,7,Generalized Conservative,0.13484,0.018182,1,1,0,0.0
+linux,RS2,Wazuh C1 · de fábrica,7,Aggressive (G-Mean),0.13484,0.018182,1,1,0,0.0
+linux,RS2,Wazuh C1 · de fábrica,10,No Pruning,0.0,0.0,0,0,2,N/A
+linux,RS2,Wazuh C1 · de fábrica,10,Pruning 500,0.0,0.0,0,0,2,N/A
+linux,RS2,Wazuh C1 · de fábrica,10,Pruning 1000,0.0,0.0,0,0,2,N/A
+linux,RS2,Wazuh C1 · de fábrica,10,Conservative,0.0,0.0,1,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,10,Generalized Conservative,0.0,0.0,1,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,10,Aggressive (G-Mean),0.0,0.0,1,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS2,Wazuh C1 · de fábrica,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,0,No Pruning,0.630112,0.4,0,42,3375,80.3571
+linux,RS3,SigmaHQ core,0,Pruning 500,0.571935,0.327273,4,28,192,6.8571
+linux,RS3,SigmaHQ core,0,Pruning 1000,0.630112,0.4,0,42,3375,80.3571
+linux,RS3,SigmaHQ core,0,Conservative,0.63013,0.4,6,42,3289,78.3095
+linux,RS3,SigmaHQ core,0,Generalized Conservative,0.447214,0.2,14,18,0,0.0
+linux,RS3,SigmaHQ core,0,Aggressive (G-Mean),0.63018,0.4,9,39,3204,82.1538
+linux,RS3,SigmaHQ core,3,No Pruning,0.630112,0.4,0,42,3375,80.3571
+linux,RS3,SigmaHQ core,3,Pruning 500,0.571935,0.327273,4,28,192,6.8571
+linux,RS3,SigmaHQ core,3,Pruning 1000,0.630112,0.4,0,42,3375,80.3571
+linux,RS3,SigmaHQ core,3,Conservative,0.63013,0.4,6,42,3289,78.3095
+linux,RS3,SigmaHQ core,3,Generalized Conservative,0.447214,0.2,14,18,0,0.0
+linux,RS3,SigmaHQ core,3,Aggressive (G-Mean),0.63018,0.4,9,39,3204,82.1538
+linux,RS3,SigmaHQ core,7,No Pruning,0.426354,0.181818,0,11,97,8.8182
+linux,RS3,SigmaHQ core,7,Pruning 500,0.426354,0.181818,0,11,97,8.8182
+linux,RS3,SigmaHQ core,7,Pruning 1000,0.426354,0.181818,0,11,97,8.8182
+linux,RS3,SigmaHQ core,7,Conservative,0.426388,0.181818,4,11,21,1.9091
+linux,RS3,SigmaHQ core,7,Generalized Conservative,0.26968,0.072727,5,4,0,0.0
+linux,RS3,SigmaHQ core,7,Aggressive (G-Mean),0.426388,0.181818,4,11,21,1.9091
+linux,RS3,SigmaHQ core,10,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,10,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,10,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS3,SigmaHQ core,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,0,No Pruning,0.0,0.0,0,0,10220,N/A
+linux,RS4,SigmaHQ threat hunting,0,Pruning 500,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,0,Pruning 1000,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,0,Conservative,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,0,Generalized Conservative,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,0,Aggressive (G-Mean),0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,3,No Pruning,0.0,0.0,0,0,10220,N/A
+linux,RS4,SigmaHQ threat hunting,3,Pruning 500,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,3,Pruning 1000,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,3,Conservative,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,3,Generalized Conservative,0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,3,Aggressive (G-Mean),0.0,0.0,1,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,7,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,7,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,7,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,7,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,7,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,7,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,10,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,10,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,10,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS4,SigmaHQ threat hunting,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,0,No Pruning,0.620582,0.4,0,42,13595,323.6905
+linux,RS6,Externas juntas,0,Pruning 500,0.571935,0.327273,5,28,192,6.8571
+linux,RS6,Externas juntas,0,Pruning 1000,0.630112,0.4,1,42,3375,80.3571
+linux,RS6,Externas juntas,0,Conservative,0.63013,0.4,7,42,3289,78.3095
+linux,RS6,Externas juntas,0,Generalized Conservative,0.447214,0.2,15,18,0,0.0
+linux,RS6,Externas juntas,0,Aggressive (G-Mean),0.63018,0.4,10,39,3204,82.1538
+linux,RS6,Externas juntas,3,No Pruning,0.620582,0.4,0,42,13595,323.6905
+linux,RS6,Externas juntas,3,Pruning 500,0.571935,0.327273,5,28,192,6.8571
+linux,RS6,Externas juntas,3,Pruning 1000,0.630112,0.4,1,42,3375,80.3571
+linux,RS6,Externas juntas,3,Conservative,0.63013,0.4,7,42,3289,78.3095
+linux,RS6,Externas juntas,3,Generalized Conservative,0.447214,0.2,15,18,0,0.0
+linux,RS6,Externas juntas,3,Aggressive (G-Mean),0.63018,0.4,10,39,3204,82.1538
+linux,RS6,Externas juntas,7,No Pruning,0.426354,0.181818,0,11,97,8.8182
+linux,RS6,Externas juntas,7,Pruning 500,0.426354,0.181818,0,11,97,8.8182
+linux,RS6,Externas juntas,7,Pruning 1000,0.426354,0.181818,0,11,97,8.8182
+linux,RS6,Externas juntas,7,Conservative,0.426388,0.181818,4,11,21,1.9091
+linux,RS6,Externas juntas,7,Generalized Conservative,0.26968,0.072727,5,4,0,0.0
+linux,RS6,Externas juntas,7,Aggressive (G-Mean),0.426388,0.181818,4,11,21,1.9091
+linux,RS6,Externas juntas,10,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,10,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,10,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS6,Externas juntas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,0,No Pruning,0.369948,0.963636,0,111,307847,2773.3964
+linux,RS7,Wazuh C1 + externas juntas,0,Pruning 500,0.602472,0.363636,8,38,647,17.0263
+linux,RS7,Wazuh C1 + externas juntas,0,Pruning 1000,0.643912,0.418182,4,52,3830,73.6538
+linux,RS7,Wazuh C1 + externas juntas,0,Conservative,0.370433,0.963636,11,111,297417,2679.4324
+linux,RS7,Wazuh C1 + externas juntas,0,Generalized Conservative,0.467099,0.218182,25,23,0,0.0
+linux,RS7,Wazuh C1 + externas juntas,0,Aggressive (G-Mean),0.644868,0.418182,20,44,2650,60.2273
+linux,RS7,Wazuh C1 + externas juntas,3,No Pruning,0.369948,0.963636,0,111,307847,2773.3964
+linux,RS7,Wazuh C1 + externas juntas,3,Pruning 500,0.602472,0.363636,8,38,647,17.0263
+linux,RS7,Wazuh C1 + externas juntas,3,Pruning 1000,0.643912,0.418182,4,52,3830,73.6538
+linux,RS7,Wazuh C1 + externas juntas,3,Conservative,0.370433,0.963636,11,111,297417,2679.4324
+linux,RS7,Wazuh C1 + externas juntas,3,Generalized Conservative,0.467099,0.218182,25,23,0,0.0
+linux,RS7,Wazuh C1 + externas juntas,3,Aggressive (G-Mean),0.644868,0.418182,20,44,2650,60.2273
+linux,RS7,Wazuh C1 + externas juntas,7,No Pruning,0.426353,0.181818,0,12,99,8.25
+linux,RS7,Wazuh C1 + externas juntas,7,Pruning 500,0.426353,0.181818,0,12,99,8.25
+linux,RS7,Wazuh C1 + externas juntas,7,Pruning 1000,0.426353,0.181818,0,12,99,8.25
+linux,RS7,Wazuh C1 + externas juntas,7,Conservative,0.426388,0.181818,5,12,21,1.75
+linux,RS7,Wazuh C1 + externas juntas,7,Generalized Conservative,0.26968,0.072727,6,5,0,0.0
+linux,RS7,Wazuh C1 + externas juntas,7,Aggressive (G-Mean),0.426388,0.181818,5,12,21,1.75
+linux,RS7,Wazuh C1 + externas juntas,10,No Pruning,0.0,0.0,0,0,2,N/A
+linux,RS7,Wazuh C1 + externas juntas,10,Pruning 500,0.0,0.0,0,0,2,N/A
+linux,RS7,Wazuh C1 + externas juntas,10,Pruning 1000,0.0,0.0,0,0,2,N/A
+linux,RS7,Wazuh C1 + externas juntas,10,Conservative,0.0,0.0,1,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,10,Generalized Conservative,0.0,0.0,1,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,10,Aggressive (G-Mean),0.0,0.0,1,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS7,Wazuh C1 + externas juntas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,0,No Pruning,0.63121,0.4,0,42,1091,25.9762
+linux,RS8,SigmaHQ core,0,Pruning 500,0.587625,0.345455,1,32,159,4.9688
+linux,RS8,SigmaHQ core,0,Pruning 1000,0.63121,0.4,0,42,1091,25.9762
+linux,RS8,SigmaHQ core,0,Conservative,0.631219,0.4,4,42,1017,24.2143
+linux,RS8,SigmaHQ core,0,Generalized Conservative,0.467099,0.218182,10,20,0,0.0
+linux,RS8,SigmaHQ core,0,Aggressive (G-Mean),0.63122,0.4,5,41,1016,24.7805
+linux,RS8,SigmaHQ core,3,No Pruning,0.63121,0.4,0,42,1091,25.9762
+linux,RS8,SigmaHQ core,3,Pruning 500,0.587625,0.345455,1,32,159,4.9688
+linux,RS8,SigmaHQ core,3,Pruning 1000,0.63121,0.4,0,42,1091,25.9762
+linux,RS8,SigmaHQ core,3,Conservative,0.631219,0.4,4,42,1017,24.2143
+linux,RS8,SigmaHQ core,3,Generalized Conservative,0.467099,0.218182,10,20,0,0.0
+linux,RS8,SigmaHQ core,3,Aggressive (G-Mean),0.63122,0.4,5,41,1016,24.7805
+linux,RS8,SigmaHQ core,7,No Pruning,0.426341,0.181818,0,11,91,8.2727
+linux,RS8,SigmaHQ core,7,Pruning 500,0.426341,0.181818,0,11,91,8.2727
+linux,RS8,SigmaHQ core,7,Pruning 1000,0.426341,0.181818,0,11,91,8.2727
+linux,RS8,SigmaHQ core,7,Conservative,0.426383,0.181818,3,11,21,1.9091
+linux,RS8,SigmaHQ core,7,Generalized Conservative,0.26968,0.072727,4,4,0,0.0
+linux,RS8,SigmaHQ core,7,Aggressive (G-Mean),0.426383,0.181818,3,11,21,1.9091
+linux,RS8,SigmaHQ core,10,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,10,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,10,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS8,SigmaHQ core,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,0,No Pruning,0.0,0.0,0,0,8631,N/A
+linux,RS9,SigmaHQ threat hunting,0,Pruning 500,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,0,Pruning 1000,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,0,Conservative,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,0,Generalized Conservative,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,0,Aggressive (G-Mean),0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,3,No Pruning,0.0,0.0,0,0,8631,N/A
+linux,RS9,SigmaHQ threat hunting,3,Pruning 500,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,3,Pruning 1000,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,3,Conservative,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,3,Generalized Conservative,0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,3,Aggressive (G-Mean),0.0,0.0,1,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,7,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,7,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,7,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,7,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,7,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,7,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,10,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,10,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,10,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS9,SigmaHQ threat hunting,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,0,No Pruning,0.620054,0.4,0,42,9722,231.4762
+linux,RS11,Externas juntas,0,Pruning 500,0.587625,0.345455,2,32,159,4.9688
+linux,RS11,Externas juntas,0,Pruning 1000,0.63121,0.4,1,42,1091,25.9762
+linux,RS11,Externas juntas,0,Conservative,0.631219,0.4,5,42,1017,24.2143
+linux,RS11,Externas juntas,0,Generalized Conservative,0.467099,0.218182,11,20,0,0.0
+linux,RS11,Externas juntas,0,Aggressive (G-Mean),0.63122,0.4,6,41,1016,24.7805
+linux,RS11,Externas juntas,3,No Pruning,0.620054,0.4,0,42,9722,231.4762
+linux,RS11,Externas juntas,3,Pruning 500,0.587625,0.345455,2,32,159,4.9688
+linux,RS11,Externas juntas,3,Pruning 1000,0.63121,0.4,1,42,1091,25.9762
+linux,RS11,Externas juntas,3,Conservative,0.631219,0.4,5,42,1017,24.2143
+linux,RS11,Externas juntas,3,Generalized Conservative,0.467099,0.218182,11,20,0,0.0
+linux,RS11,Externas juntas,3,Aggressive (G-Mean),0.63122,0.4,6,41,1016,24.7805
+linux,RS11,Externas juntas,7,No Pruning,0.426341,0.181818,0,11,91,8.2727
+linux,RS11,Externas juntas,7,Pruning 500,0.426341,0.181818,0,11,91,8.2727
+linux,RS11,Externas juntas,7,Pruning 1000,0.426341,0.181818,0,11,91,8.2727
+linux,RS11,Externas juntas,7,Conservative,0.426383,0.181818,3,11,21,1.9091
+linux,RS11,Externas juntas,7,Generalized Conservative,0.26968,0.072727,4,4,0,0.0
+linux,RS11,Externas juntas,7,Aggressive (G-Mean),0.426383,0.181818,3,11,21,1.9091
+linux,RS11,Externas juntas,10,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,10,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,10,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,12,No Pruning,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,12,Pruning 500,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,12,Conservative,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+linux,RS11,Externas juntas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+linux,RS12,Externas juntas + sensores propios,0,No Pruning,0.668417,0.454545,0,45,9722,216.0444
+linux,RS12,Externas juntas + sensores propios,0,Pruning 500,0.632395,0.4,2,35,159,4.5429
+linux,RS12,Externas juntas + sensores propios,0,Pruning 1000,0.673616,0.454545,1,45,1091,24.2444
+linux,RS12,Externas juntas + sensores propios,0,Conservative,0.67362,0.454545,5,45,1017,22.6
+linux,RS12,Externas juntas + sensores propios,0,Generalized Conservative,0.522233,0.272727,11,23,0,0.0
+linux,RS12,Externas juntas + sensores propios,0,Aggressive (G-Mean),0.673621,0.454545,6,44,1016,23.0909
+linux,RS12,Externas juntas + sensores propios,3,No Pruning,0.668417,0.454545,0,45,9722,216.0444
+linux,RS12,Externas juntas + sensores propios,3,Pruning 500,0.632395,0.4,2,35,159,4.5429
+linux,RS12,Externas juntas + sensores propios,3,Pruning 1000,0.673616,0.454545,1,45,1091,24.2444
+linux,RS12,Externas juntas + sensores propios,3,Conservative,0.67362,0.454545,5,45,1017,22.6
+linux,RS12,Externas juntas + sensores propios,3,Generalized Conservative,0.522233,0.272727,11,23,0,0.0
+linux,RS12,Externas juntas + sensores propios,3,Aggressive (G-Mean),0.673621,0.454545,6,44,1016,23.0909
+linux,RS12,Externas juntas + sensores propios,7,No Pruning,0.447186,0.2,0,12,91,7.5833
+linux,RS12,Externas juntas + sensores propios,7,Pruning 500,0.447186,0.2,0,12,91,7.5833
+linux,RS12,Externas juntas + sensores propios,7,Pruning 1000,0.447186,0.2,0,12,91,7.5833
+linux,RS12,Externas juntas + sensores propios,7,Conservative,0.447205,0.2,3,12,21,1.75
+linux,RS12,Externas juntas + sensores propios,7,Generalized Conservative,0.301511,0.090909,4,5,0,0.0
+linux,RS12,Externas juntas + sensores propios,7,Aggressive (G-Mean),0.447205,0.2,3,12,21,1.75
+linux,RS12,Externas juntas + sensores propios,10,No Pruning,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,10,Pruning 500,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,10,Pruning 1000,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,10,Conservative,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,10,Generalized Conservative,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,10,Aggressive (G-Mean),0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,12,No Pruning,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,12,Pruning 500,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,12,Pruning 1000,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,12,Conservative,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,12,Generalized Conservative,0.13484,0.018182,0,1,0,0.0
+linux,RS12,Externas juntas + sensores propios,12,Aggressive (G-Mean),0.13484,0.018182,0,1,0,0.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,0,No Pruning,0.560217,0.444444,0,33,6344,192.2424
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,0,Pruning 500,0.550365,0.314815,2,24,817,34.0417
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,0,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,0,Conservative,0.577889,0.444444,20,33,5367,162.6364
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,0,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,0,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,3,No Pruning,0.560217,0.444444,0,33,6344,192.2424
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,3,Pruning 500,0.550365,0.314815,2,24,817,34.0417
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,3,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,3,Conservative,0.577889,0.444444,20,33,5367,162.6364
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,3,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,3,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,7,No Pruning,0.358847,0.12963,0,7,143,20.4286
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,7,Pruning 500,0.358847,0.12963,0,7,143,20.4286
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,7,Pruning 1000,0.358847,0.12963,0,7,143,20.4286
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,7,Conservative,0.359323,0.12963,5,7,86,12.2857
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,7,Generalized Conservative,0.30429,0.092593,6,5,0,0.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,7,Aggressive (G-Mean),0.359323,0.12963,5,7,86,12.2857
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,10,No Pruning,0.332653,0.111111,0,6,88,14.6667
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,10,Pruning 500,0.332653,0.111111,0,6,88,14.6667
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,10,Pruning 1000,0.332653,0.111111,0,6,88,14.6667
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,10,Conservative,0.332669,0.111111,1,6,86,14.3333
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,10,Generalized Conservative,0.272166,0.074074,2,4,0,0.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,10,Aggressive (G-Mean),0.332669,0.111111,1,6,86,14.3333
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,12,No Pruning,0.27161,0.074074,0,4,88,22.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,12,Pruning 500,0.27161,0.074074,0,4,88,22.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,12,Pruning 1000,0.27161,0.074074,0,4,88,22.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,12,Conservative,0.271623,0.074074,1,4,86,21.5
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,12,Generalized Conservative,0.19245,0.037037,2,2,0,0.0
+windows,RS1,Wazuh C0 · sin las reglas de auditoría,12,Aggressive (G-Mean),0.271623,0.074074,1,4,86,21.5
+windows,RS2,Wazuh C1 · de fábrica,0,No Pruning,0.560217,0.444444,0,33,6344,192.2424
+windows,RS2,Wazuh C1 · de fábrica,0,Pruning 500,0.550365,0.314815,2,24,817,34.0417
+windows,RS2,Wazuh C1 · de fábrica,0,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
+windows,RS2,Wazuh C1 · de fábrica,0,Conservative,0.577889,0.444444,20,33,5367,162.6364
+windows,RS2,Wazuh C1 · de fábrica,0,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
+windows,RS2,Wazuh C1 · de fábrica,0,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
+windows,RS2,Wazuh C1 · de fábrica,3,No Pruning,0.560217,0.444444,0,33,6344,192.2424
+windows,RS2,Wazuh C1 · de fábrica,3,Pruning 500,0.550365,0.314815,2,24,817,34.0417
+windows,RS2,Wazuh C1 · de fábrica,3,Pruning 1000,0.543647,0.314815,1,24,1321,55.0417
+windows,RS2,Wazuh C1 · de fábrica,3,Conservative,0.577889,0.444444,20,33,5367,162.6364
+windows,RS2,Wazuh C1 · de fábrica,3,Generalized Conservative,0.471405,0.222222,24,19,0,0.0
+windows,RS2,Wazuh C1 · de fábrica,3,Aggressive (G-Mean),0.582431,0.444444,21,32,5111,159.7188
+windows,RS2,Wazuh C1 · de fábrica,7,No Pruning,0.358847,0.12963,0,7,143,20.4286
+windows,RS2,Wazuh C1 · de fábrica,7,Pruning 500,0.358847,0.12963,0,7,143,20.4286
+windows,RS2,Wazuh C1 · de fábrica,7,Pruning 1000,0.358847,0.12963,0,7,143,20.4286
+windows,RS2,Wazuh C1 · de fábrica,7,Conservative,0.359323,0.12963,5,7,86,12.2857
+windows,RS2,Wazuh C1 · de fábrica,7,Generalized Conservative,0.30429,0.092593,6,5,0,0.0
+windows,RS2,Wazuh C1 · de fábrica,7,Aggressive (G-Mean),0.359323,0.12963,5,7,86,12.2857
+windows,RS2,Wazuh C1 · de fábrica,10,No Pruning,0.332653,0.111111,0,6,88,14.6667
+windows,RS2,Wazuh C1 · de fábrica,10,Pruning 500,0.332653,0.111111,0,6,88,14.6667
+windows,RS2,Wazuh C1 · de fábrica,10,Pruning 1000,0.332653,0.111111,0,6,88,14.6667
+windows,RS2,Wazuh C1 · de fábrica,10,Conservative,0.332669,0.111111,1,6,86,14.3333
+windows,RS2,Wazuh C1 · de fábrica,10,Generalized Conservative,0.272166,0.074074,2,4,0,0.0
+windows,RS2,Wazuh C1 · de fábrica,10,Aggressive (G-Mean),0.332669,0.111111,1,6,86,14.3333
+windows,RS2,Wazuh C1 · de fábrica,12,No Pruning,0.27161,0.074074,0,4,88,22.0
+windows,RS2,Wazuh C1 · de fábrica,12,Pruning 500,0.27161,0.074074,0,4,88,22.0
+windows,RS2,Wazuh C1 · de fábrica,12,Pruning 1000,0.27161,0.074074,0,4,88,22.0
+windows,RS2,Wazuh C1 · de fábrica,12,Conservative,0.271623,0.074074,1,4,86,21.5
+windows,RS2,Wazuh C1 · de fábrica,12,Generalized Conservative,0.19245,0.037037,2,2,0,0.0
+windows,RS2,Wazuh C1 · de fábrica,12,Aggressive (G-Mean),0.271623,0.074074,1,4,86,21.5
+windows,RS3,SigmaHQ core,0,No Pruning,0.518729,0.277778,0,32,716,22.375
+windows,RS3,SigmaHQ core,0,Pruning 500,0.518729,0.277778,0,32,716,22.375
+windows,RS3,SigmaHQ core,0,Pruning 1000,0.518729,0.277778,0,32,716,22.375
+windows,RS3,SigmaHQ core,0,Conservative,0.52509,0.277778,10,32,160,5.0
+windows,RS3,SigmaHQ core,0,Generalized Conservative,0.527046,0.277778,12,29,0,0.0
+windows,RS3,SigmaHQ core,0,Aggressive (G-Mean),0.527046,0.277778,12,29,0,0.0
+windows,RS3,SigmaHQ core,3,No Pruning,0.518729,0.277778,0,32,716,22.375
+windows,RS3,SigmaHQ core,3,Pruning 500,0.518729,0.277778,0,32,716,22.375
+windows,RS3,SigmaHQ core,3,Pruning 1000,0.518729,0.277778,0,32,716,22.375
+windows,RS3,SigmaHQ core,3,Conservative,0.52509,0.277778,10,32,160,5.0
+windows,RS3,SigmaHQ core,3,Generalized Conservative,0.527046,0.277778,12,29,0,0.0
+windows,RS3,SigmaHQ core,3,Aggressive (G-Mean),0.527046,0.277778,12,29,0,0.0
+windows,RS3,SigmaHQ core,7,No Pruning,0.525359,0.277778,0,21,138,6.5714
+windows,RS3,SigmaHQ core,7,Pruning 500,0.525359,0.277778,0,21,138,6.5714
+windows,RS3,SigmaHQ core,7,Pruning 1000,0.525359,0.277778,0,21,138,6.5714
+windows,RS3,SigmaHQ core,7,Conservative,0.5269,0.277778,5,21,12,0.5714
+windows,RS3,SigmaHQ core,7,Generalized Conservative,0.527046,0.277778,6,20,0,0.0
+windows,RS3,SigmaHQ core,7,Aggressive (G-Mean),0.527046,0.277778,6,20,0,0.0
+windows,RS3,SigmaHQ core,10,No Pruning,0.304121,0.092593,0,9,24,2.6667
+windows,RS3,SigmaHQ core,10,Pruning 500,0.304121,0.092593,0,9,24,2.6667
+windows,RS3,SigmaHQ core,10,Pruning 1000,0.304121,0.092593,0,9,24,2.6667
+windows,RS3,SigmaHQ core,10,Conservative,0.304206,0.092593,1,9,12,1.3333
+windows,RS3,SigmaHQ core,10,Generalized Conservative,0.30429,0.092593,2,8,0,0.0
+windows,RS3,SigmaHQ core,10,Aggressive (G-Mean),0.30429,0.092593,2,8,0,0.0
+windows,RS3,SigmaHQ core,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS3,SigmaHQ core,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS3,SigmaHQ core,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS3,SigmaHQ core,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS3,SigmaHQ core,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS3,SigmaHQ core,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,0,No Pruning,0.354478,0.12963,0,10,838,83.8
+windows,RS4,SigmaHQ threat hunting,0,Pruning 500,0.354478,0.12963,0,10,838,83.8
+windows,RS4,SigmaHQ threat hunting,0,Pruning 1000,0.354478,0.12963,0,10,838,83.8
+windows,RS4,SigmaHQ threat hunting,0,Conservative,0.359591,0.12963,6,10,54,5.4
+windows,RS4,SigmaHQ threat hunting,0,Generalized Conservative,0.333333,0.111111,8,7,0,0.0
+windows,RS4,SigmaHQ threat hunting,0,Aggressive (G-Mean),0.359691,0.12963,7,9,42,4.6667
+windows,RS4,SigmaHQ threat hunting,3,No Pruning,0.354478,0.12963,0,10,838,83.8
+windows,RS4,SigmaHQ threat hunting,3,Pruning 500,0.354478,0.12963,0,10,838,83.8
+windows,RS4,SigmaHQ threat hunting,3,Pruning 1000,0.354478,0.12963,0,10,838,83.8
+windows,RS4,SigmaHQ threat hunting,3,Conservative,0.359591,0.12963,6,10,54,5.4
+windows,RS4,SigmaHQ threat hunting,3,Generalized Conservative,0.333333,0.111111,8,7,0,0.0
+windows,RS4,SigmaHQ threat hunting,3,Aggressive (G-Mean),0.359691,0.12963,7,9,42,4.6667
+windows,RS4,SigmaHQ threat hunting,7,No Pruning,0.331716,0.111111,0,8,385,48.125
+windows,RS4,SigmaHQ threat hunting,7,Pruning 500,0.331716,0.111111,0,8,385,48.125
+windows,RS4,SigmaHQ threat hunting,7,Pruning 1000,0.331716,0.111111,0,8,385,48.125
+windows,RS4,SigmaHQ threat hunting,7,Conservative,0.332916,0.111111,3,8,54,6.75
+windows,RS4,SigmaHQ threat hunting,7,Generalized Conservative,0.272166,0.074074,5,5,0,0.0
+windows,RS4,SigmaHQ threat hunting,7,Aggressive (G-Mean),0.333009,0.111111,4,7,42,6.0
+windows,RS4,SigmaHQ threat hunting,10,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,10,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,10,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS4,SigmaHQ threat hunting,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS5,Hayabusa,0,No Pruning,0.319989,0.111111,0,8,1694,211.75
+windows,RS5,Hayabusa,0,Pruning 500,0.265897,0.074074,1,5,983,196.6
+windows,RS5,Hayabusa,0,Pruning 1000,0.319989,0.111111,0,8,1694,211.75
+windows,RS5,Hayabusa,0,Conservative,0.327178,0.111111,5,8,790,98.75
+windows,RS5,Hayabusa,0,Generalized Conservative,0.136083,0.018519,7,2,0,0.0
+windows,RS5,Hayabusa,0,Aggressive (G-Mean),0.327178,0.111111,5,8,790,98.75
+windows,RS5,Hayabusa,3,No Pruning,0.319989,0.111111,0,8,1694,211.75
+windows,RS5,Hayabusa,3,Pruning 500,0.265897,0.074074,1,5,983,196.6
+windows,RS5,Hayabusa,3,Pruning 1000,0.319989,0.111111,0,8,1694,211.75
+windows,RS5,Hayabusa,3,Conservative,0.327178,0.111111,5,8,790,98.75
+windows,RS5,Hayabusa,3,Generalized Conservative,0.136083,0.018519,7,2,0,0.0
+windows,RS5,Hayabusa,3,Aggressive (G-Mean),0.327178,0.111111,5,8,790,98.75
+windows,RS5,Hayabusa,7,No Pruning,0.26911,0.074074,0,5,482,96.4
+windows,RS5,Hayabusa,7,Pruning 500,0.26911,0.074074,0,5,482,96.4
+windows,RS5,Hayabusa,7,Pruning 1000,0.26911,0.074074,0,5,482,96.4
+windows,RS5,Hayabusa,7,Conservative,0.271667,0.074074,3,5,79,15.8
+windows,RS5,Hayabusa,7,Generalized Conservative,0.136083,0.018519,4,2,0,0.0
+windows,RS5,Hayabusa,7,Aggressive (G-Mean),0.271667,0.074074,3,5,79,15.8
+windows,RS5,Hayabusa,10,No Pruning,0.136058,0.018519,0,2,8,4.0
+windows,RS5,Hayabusa,10,Pruning 500,0.136058,0.018519,0,2,8,4.0
+windows,RS5,Hayabusa,10,Pruning 1000,0.136058,0.018519,0,2,8,4.0
+windows,RS5,Hayabusa,10,Conservative,0.136083,0.018519,1,2,0,0.0
+windows,RS5,Hayabusa,10,Generalized Conservative,0.136083,0.018519,1,2,0,0.0
+windows,RS5,Hayabusa,10,Aggressive (G-Mean),0.136083,0.018519,1,2,0,0.0
+windows,RS5,Hayabusa,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS5,Hayabusa,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS5,Hayabusa,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS5,Hayabusa,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS5,Hayabusa,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS5,Hayabusa,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS6,Externas juntas,0,No Pruning,0.573966,0.37037,0,50,3248,64.96
+windows,RS6,Externas juntas,0,Pruning 500,0.564898,0.351852,1,47,2537,53.9787
+windows,RS6,Externas juntas,0,Pruning 1000,0.573966,0.37037,0,50,3248,64.96
+windows,RS6,Externas juntas,0,Conservative,0.595127,0.37037,21,50,1004,20.08
+windows,RS6,Externas juntas,0,Generalized Conservative,0.593171,0.351852,27,38,0,0.0
+windows,RS6,Externas juntas,0,Aggressive (G-Mean),0.598389,0.37037,24,43,735,17.093
+windows,RS6,Externas juntas,3,No Pruning,0.573966,0.37037,0,50,3248,64.96
+windows,RS6,Externas juntas,3,Pruning 500,0.564898,0.351852,1,47,2537,53.9787
+windows,RS6,Externas juntas,3,Pruning 1000,0.573966,0.37037,0,50,3248,64.96
+windows,RS6,Externas juntas,3,Conservative,0.595127,0.37037,21,50,1004,20.08
+windows,RS6,Externas juntas,3,Generalized Conservative,0.593171,0.351852,27,38,0,0.0
+windows,RS6,Externas juntas,3,Aggressive (G-Mean),0.598389,0.37037,24,43,735,17.093
+windows,RS6,Externas juntas,7,No Pruning,0.566484,0.333333,0,34,1005,29.5588
+windows,RS6,Externas juntas,7,Pruning 500,0.566484,0.333333,0,34,1005,29.5588
+windows,RS6,Externas juntas,7,Pruning 1000,0.566484,0.333333,0,34,1005,29.5588
+windows,RS6,Externas juntas,7,Conservative,0.575569,0.333333,11,34,145,4.2647
+windows,RS6,Externas juntas,7,Generalized Conservative,0.57735,0.333333,15,27,0,0.0
+windows,RS6,Externas juntas,7,Aggressive (G-Mean),0.57719,0.333333,13,29,24,0.8276
+windows,RS6,Externas juntas,10,No Pruning,0.304065,0.092593,0,11,32,2.9091
+windows,RS6,Externas juntas,10,Pruning 500,0.304065,0.092593,0,11,32,2.9091
+windows,RS6,Externas juntas,10,Pruning 1000,0.304065,0.092593,0,11,32,2.9091
+windows,RS6,Externas juntas,10,Conservative,0.304206,0.092593,2,11,12,1.0909
+windows,RS6,Externas juntas,10,Generalized Conservative,0.30429,0.092593,3,10,0,0.0
+windows,RS6,Externas juntas,10,Aggressive (G-Mean),0.30429,0.092593,3,10,0,0.0
+windows,RS6,Externas juntas,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS6,Externas juntas,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS6,Externas juntas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS6,Externas juntas,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS6,Externas juntas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS6,Externas juntas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS7,Wazuh C1 + externas juntas,0,No Pruning,0.617357,0.574074,0,83,9592,115.5663
+windows,RS7,Wazuh C1 + externas juntas,0,Pruning 500,0.677001,0.518519,3,71,3354,47.2394
+windows,RS7,Wazuh C1 + externas juntas,0,Pruning 1000,0.677791,0.537037,1,74,4569,61.7432
+windows,RS7,Wazuh C1 + externas juntas,0,Conservative,0.656638,0.574074,41,83,6371,76.759
+windows,RS7,Wazuh C1 + externas juntas,0,Generalized Conservative,0.693889,0.481481,51,57,0,0.0
+windows,RS7,Wazuh C1 + externas juntas,0,Aggressive (G-Mean),0.720522,0.537037,47,64,737,11.5156
+windows,RS7,Wazuh C1 + externas juntas,3,No Pruning,0.617357,0.574074,0,83,9592,115.5663
+windows,RS7,Wazuh C1 + externas juntas,3,Pruning 500,0.677001,0.518519,3,71,3354,47.2394
+windows,RS7,Wazuh C1 + externas juntas,3,Pruning 1000,0.677791,0.537037,1,74,4569,61.7432
+windows,RS7,Wazuh C1 + externas juntas,3,Conservative,0.656638,0.574074,41,83,6371,76.759
+windows,RS7,Wazuh C1 + externas juntas,3,Generalized Conservative,0.693889,0.481481,51,57,0,0.0
+windows,RS7,Wazuh C1 + externas juntas,3,Aggressive (G-Mean),0.720522,0.537037,47,64,737,11.5156
+windows,RS7,Wazuh C1 + externas juntas,7,No Pruning,0.596192,0.37037,0,41,1148,28.0
+windows,RS7,Wazuh C1 + externas juntas,7,Pruning 500,0.596192,0.37037,0,41,1148,28.0
+windows,RS7,Wazuh C1 + externas juntas,7,Pruning 1000,0.596192,0.37037,0,41,1148,28.0
+windows,RS7,Wazuh C1 + externas juntas,7,Conservative,0.60659,0.37037,16,41,231,5.6341
+windows,RS7,Wazuh C1 + externas juntas,7,Generalized Conservative,0.608581,0.37037,21,32,0,0.0
+windows,RS7,Wazuh C1 + externas juntas,7,Aggressive (G-Mean),0.608411,0.37037,19,34,24,0.7059
+windows,RS7,Wazuh C1 + externas juntas,10,No Pruning,0.429134,0.185185,0,17,120,7.0588
+windows,RS7,Wazuh C1 + externas juntas,10,Pruning 500,0.429134,0.185185,0,17,120,7.0588
+windows,RS7,Wazuh C1 + externas juntas,10,Pruning 1000,0.429134,0.185185,0,17,120,7.0588
+windows,RS7,Wazuh C1 + externas juntas,10,Conservative,0.429354,0.185185,3,17,98,5.7647
+windows,RS7,Wazuh C1 + externas juntas,10,Generalized Conservative,0.3849,0.148148,5,14,0,0.0
+windows,RS7,Wazuh C1 + externas juntas,10,Aggressive (G-Mean),0.429474,0.185185,4,16,86,5.375
+windows,RS7,Wazuh C1 + externas juntas,12,No Pruning,0.27161,0.074074,0,4,88,22.0
+windows,RS7,Wazuh C1 + externas juntas,12,Pruning 500,0.27161,0.074074,0,4,88,22.0
+windows,RS7,Wazuh C1 + externas juntas,12,Pruning 1000,0.27161,0.074074,0,4,88,22.0
+windows,RS7,Wazuh C1 + externas juntas,12,Conservative,0.271623,0.074074,1,4,86,21.5
+windows,RS7,Wazuh C1 + externas juntas,12,Generalized Conservative,0.19245,0.037037,2,2,0,0.0
+windows,RS7,Wazuh C1 + externas juntas,12,Aggressive (G-Mean),0.271623,0.074074,1,4,86,21.5
+windows,RS8,SigmaHQ core,0,No Pruning,0.518193,0.277778,0,32,452,14.125
+windows,RS8,SigmaHQ core,0,Pruning 500,0.518193,0.277778,0,32,452,14.125
+windows,RS8,SigmaHQ core,0,Pruning 1000,0.518193,0.277778,0,32,452,14.125
+windows,RS8,SigmaHQ core,0,Conservative,0.523723,0.277778,8,32,160,5.0
+windows,RS8,SigmaHQ core,0,Generalized Conservative,0.527046,0.277778,10,29,0,0.0
+windows,RS8,SigmaHQ core,0,Aggressive (G-Mean),0.527046,0.277778,10,29,0,0.0
+windows,RS8,SigmaHQ core,3,No Pruning,0.518193,0.277778,0,32,452,14.125
+windows,RS8,SigmaHQ core,3,Pruning 500,0.518193,0.277778,0,32,452,14.125
+windows,RS8,SigmaHQ core,3,Pruning 1000,0.518193,0.277778,0,32,452,14.125
+windows,RS8,SigmaHQ core,3,Conservative,0.523723,0.277778,8,32,160,5.0
+windows,RS8,SigmaHQ core,3,Generalized Conservative,0.527046,0.277778,10,29,0,0.0
+windows,RS8,SigmaHQ core,3,Aggressive (G-Mean),0.527046,0.277778,10,29,0,0.0
+windows,RS8,SigmaHQ core,7,No Pruning,0.526425,0.277778,0,21,30,1.4286
+windows,RS8,SigmaHQ core,7,Pruning 500,0.526425,0.277778,0,21,30,1.4286
+windows,RS8,SigmaHQ core,7,Pruning 1000,0.526425,0.277778,0,21,30,1.4286
+windows,RS8,SigmaHQ core,7,Conservative,0.526798,0.277778,3,21,12,0.5714
+windows,RS8,SigmaHQ core,7,Generalized Conservative,0.527046,0.277778,4,20,0,0.0
+windows,RS8,SigmaHQ core,7,Aggressive (G-Mean),0.527046,0.277778,4,20,0,0.0
+windows,RS8,SigmaHQ core,10,No Pruning,0.304147,0.092593,0,9,12,1.3333
+windows,RS8,SigmaHQ core,10,Pruning 500,0.304147,0.092593,0,9,12,1.3333
+windows,RS8,SigmaHQ core,10,Pruning 1000,0.304147,0.092593,0,9,12,1.3333
+windows,RS8,SigmaHQ core,10,Conservative,0.304147,0.092593,0,9,12,1.3333
+windows,RS8,SigmaHQ core,10,Generalized Conservative,0.30429,0.092593,1,8,0,0.0
+windows,RS8,SigmaHQ core,10,Aggressive (G-Mean),0.30429,0.092593,1,8,0,0.0
+windows,RS8,SigmaHQ core,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS8,SigmaHQ core,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS8,SigmaHQ core,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS8,SigmaHQ core,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS8,SigmaHQ core,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS8,SigmaHQ core,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,0,No Pruning,0.351945,0.12963,0,10,742,74.2
+windows,RS9,SigmaHQ threat hunting,0,Pruning 500,0.351945,0.12963,0,10,742,74.2
+windows,RS9,SigmaHQ threat hunting,0,Pruning 1000,0.351945,0.12963,0,10,742,74.2
+windows,RS9,SigmaHQ threat hunting,0,Conservative,0.359277,0.12963,5,10,54,5.4
+windows,RS9,SigmaHQ threat hunting,0,Generalized Conservative,0.333333,0.111111,7,7,0,0.0
+windows,RS9,SigmaHQ threat hunting,0,Aggressive (G-Mean),0.359447,0.12963,6,9,42,4.6667
+windows,RS9,SigmaHQ threat hunting,3,No Pruning,0.351945,0.12963,0,10,742,74.2
+windows,RS9,SigmaHQ threat hunting,3,Pruning 500,0.351945,0.12963,0,10,742,74.2
+windows,RS9,SigmaHQ threat hunting,3,Pruning 1000,0.351945,0.12963,0,10,742,74.2
+windows,RS9,SigmaHQ threat hunting,3,Conservative,0.359277,0.12963,5,10,54,5.4
+windows,RS9,SigmaHQ threat hunting,3,Generalized Conservative,0.333333,0.111111,7,7,0,0.0
+windows,RS9,SigmaHQ threat hunting,3,Aggressive (G-Mean),0.359447,0.12963,6,9,42,4.6667
+windows,RS9,SigmaHQ threat hunting,7,No Pruning,0.331218,0.111111,0,8,337,42.125
+windows,RS9,SigmaHQ threat hunting,7,Pruning 500,0.331218,0.111111,0,8,337,42.125
+windows,RS9,SigmaHQ threat hunting,7,Pruning 1000,0.331218,0.111111,0,8,337,42.125
+windows,RS9,SigmaHQ threat hunting,7,Conservative,0.332625,0.111111,3,8,54,6.75
+windows,RS9,SigmaHQ threat hunting,7,Generalized Conservative,0.272166,0.074074,5,5,0,0.0
+windows,RS9,SigmaHQ threat hunting,7,Aggressive (G-Mean),0.332783,0.111111,4,7,42,6.0
+windows,RS9,SigmaHQ threat hunting,10,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,10,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,10,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,10,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,10,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,10,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS9,SigmaHQ threat hunting,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS10,Hayabusa,0,No Pruning,0.338522,0.12963,0,9,1476,164.0
+windows,RS10,Hayabusa,0,Pruning 500,0.294214,0.092593,1,6,829,138.1667
+windows,RS10,Hayabusa,0,Pruning 1000,0.338522,0.12963,0,9,1476,164.0
+windows,RS10,Hayabusa,0,Conservative,0.349622,0.12963,5,9,726,80.6667
+windows,RS10,Hayabusa,0,Generalized Conservative,0.19245,0.037037,7,3,0,0.0
+windows,RS10,Hayabusa,0,Aggressive (G-Mean),0.349622,0.12963,5,9,726,80.6667
+windows,RS10,Hayabusa,3,No Pruning,0.338522,0.12963,0,9,1476,164.0
+windows,RS10,Hayabusa,3,Pruning 500,0.294214,0.092593,1,6,829,138.1667
+windows,RS10,Hayabusa,3,Pruning 1000,0.338522,0.12963,0,9,1476,164.0
+windows,RS10,Hayabusa,3,Conservative,0.349622,0.12963,5,9,726,80.6667
+windows,RS10,Hayabusa,3,Generalized Conservative,0.19245,0.037037,7,3,0,0.0
+windows,RS10,Hayabusa,3,Aggressive (G-Mean),0.349622,0.12963,5,9,726,80.6667
+windows,RS10,Hayabusa,7,No Pruning,0.268592,0.074074,0,5,332,66.4
+windows,RS10,Hayabusa,7,Pruning 500,0.268592,0.074074,0,5,332,66.4
+windows,RS10,Hayabusa,7,Pruning 1000,0.268592,0.074074,0,5,332,66.4
+windows,RS10,Hayabusa,7,Conservative,0.27132,0.074074,3,5,79,15.8
+windows,RS10,Hayabusa,7,Generalized Conservative,0.136083,0.018519,4,2,0,0.0
+windows,RS10,Hayabusa,7,Aggressive (G-Mean),0.27132,0.074074,3,5,79,15.8
+windows,RS10,Hayabusa,10,No Pruning,0.13604,0.018519,0,2,8,4.0
+windows,RS10,Hayabusa,10,Pruning 500,0.13604,0.018519,0,2,8,4.0
+windows,RS10,Hayabusa,10,Pruning 1000,0.13604,0.018519,0,2,8,4.0
+windows,RS10,Hayabusa,10,Conservative,0.136083,0.018519,1,2,0,0.0
+windows,RS10,Hayabusa,10,Generalized Conservative,0.136083,0.018519,1,2,0,0.0
+windows,RS10,Hayabusa,10,Aggressive (G-Mean),0.136083,0.018519,1,2,0,0.0
+windows,RS10,Hayabusa,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS10,Hayabusa,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS10,Hayabusa,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS10,Hayabusa,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS10,Hayabusa,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS10,Hayabusa,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS11,Externas juntas,0,No Pruning,0.559505,0.37037,0,51,2670,52.3529
+windows,RS11,Externas juntas,0,Pruning 500,0.554562,0.351852,1,48,2023,42.1458
+windows,RS11,Externas juntas,0,Pruning 1000,0.559505,0.37037,0,51,2670,52.3529
+windows,RS11,Externas juntas,0,Conservative,0.587166,0.37037,18,51,940,18.4314
+windows,RS11,Externas juntas,0,Generalized Conservative,0.593171,0.351852,24,39,0,0.0
+windows,RS11,Externas juntas,0,Aggressive (G-Mean),0.592891,0.351852,22,41,24,0.5854
+windows,RS11,Externas juntas,3,No Pruning,0.559505,0.37037,0,51,2670,52.3529
+windows,RS11,Externas juntas,3,Pruning 500,0.554562,0.351852,1,48,2023,42.1458
+windows,RS11,Externas juntas,3,Pruning 1000,0.559505,0.37037,0,51,2670,52.3529
+windows,RS11,Externas juntas,3,Conservative,0.587166,0.37037,18,51,940,18.4314
+windows,RS11,Externas juntas,3,Generalized Conservative,0.593171,0.351852,24,39,0,0.0
+windows,RS11,Externas juntas,3,Aggressive (G-Mean),0.592891,0.351852,22,41,24,0.5854
+windows,RS11,Externas juntas,7,No Pruning,0.565781,0.333333,0,34,699,20.5588
+windows,RS11,Externas juntas,7,Pruning 500,0.565781,0.333333,0,34,699,20.5588
+windows,RS11,Externas juntas,7,Pruning 1000,0.565781,0.333333,0,34,699,20.5588
+windows,RS11,Externas juntas,7,Conservative,0.574326,0.333333,9,34,145,4.2647
+windows,RS11,Externas juntas,7,Generalized Conservative,0.57735,0.333333,13,27,0,0.0
+windows,RS11,Externas juntas,7,Aggressive (G-Mean),0.577078,0.333333,11,29,24,0.8276
+windows,RS11,Externas juntas,10,No Pruning,0.304051,0.092593,0,11,20,1.8182
+windows,RS11,Externas juntas,10,Pruning 500,0.304051,0.092593,0,11,20,1.8182
+windows,RS11,Externas juntas,10,Pruning 1000,0.304051,0.092593,0,11,20,1.8182
+windows,RS11,Externas juntas,10,Conservative,0.304147,0.092593,1,11,12,1.0909
+windows,RS11,Externas juntas,10,Generalized Conservative,0.30429,0.092593,2,10,0,0.0
+windows,RS11,Externas juntas,10,Aggressive (G-Mean),0.30429,0.092593,2,10,0,0.0
+windows,RS11,Externas juntas,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS11,Externas juntas,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS11,Externas juntas,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS11,Externas juntas,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS11,Externas juntas,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS11,Externas juntas,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A
+windows,RS12,Externas juntas + sensores propios,0,No Pruning,0.586051,0.37037,0,51,2687,52.6863
+windows,RS12,Externas juntas + sensores propios,0,Pruning 500,0.575331,0.351852,1,48,2040,42.5
+windows,RS12,Externas juntas + sensores propios,0,Pruning 1000,0.586051,0.37037,0,51,2687,52.6863
+windows,RS12,Externas juntas + sensores propios,0,Conservative,0.598707,0.37037,21,51,940,18.4314
+windows,RS12,Externas juntas + sensores propios,0,Generalized Conservative,0.593171,0.351852,27,39,0,0.0
+windows,RS12,Externas juntas + sensores propios,0,Aggressive (G-Mean),0.60127,0.37037,24,44,671,15.25
+windows,RS12,Externas juntas + sensores propios,3,No Pruning,0.586051,0.37037,0,51,2687,52.6863
+windows,RS12,Externas juntas + sensores propios,3,Pruning 500,0.575331,0.351852,1,48,2040,42.5
+windows,RS12,Externas juntas + sensores propios,3,Pruning 1000,0.586051,0.37037,0,51,2687,52.6863
+windows,RS12,Externas juntas + sensores propios,3,Conservative,0.598707,0.37037,21,51,940,18.4314
+windows,RS12,Externas juntas + sensores propios,3,Generalized Conservative,0.593171,0.351852,27,39,0,0.0
+windows,RS12,Externas juntas + sensores propios,3,Aggressive (G-Mean),0.60127,0.37037,24,44,671,15.25
+windows,RS12,Externas juntas + sensores propios,7,No Pruning,0.571855,0.333333,0,34,712,20.9412
+windows,RS12,Externas juntas + sensores propios,7,Pruning 500,0.571855,0.333333,0,34,712,20.9412
+windows,RS12,Externas juntas + sensores propios,7,Pruning 1000,0.571855,0.333333,0,34,712,20.9412
+windows,RS12,Externas juntas + sensores propios,7,Conservative,0.575944,0.333333,11,34,145,4.2647
+windows,RS12,Externas juntas + sensores propios,7,Generalized Conservative,0.57735,0.333333,15,27,0,0.0
+windows,RS12,Externas juntas + sensores propios,7,Aggressive (G-Mean),0.577224,0.333333,13,29,24,0.8276
+windows,RS12,Externas juntas + sensores propios,10,No Pruning,0.304118,0.092593,0,11,31,2.8182
+windows,RS12,Externas juntas + sensores propios,10,Pruning 500,0.304118,0.092593,0,11,31,2.8182
+windows,RS12,Externas juntas + sensores propios,10,Pruning 1000,0.304118,0.092593,0,11,31,2.8182
+windows,RS12,Externas juntas + sensores propios,10,Conservative,0.304224,0.092593,2,11,12,1.0909
+windows,RS12,Externas juntas + sensores propios,10,Generalized Conservative,0.30429,0.092593,3,10,0,0.0
+windows,RS12,Externas juntas + sensores propios,10,Aggressive (G-Mean),0.30429,0.092593,3,10,0,0.0
+windows,RS12,Externas juntas + sensores propios,12,No Pruning,0.0,0.0,0,0,0,N/A
+windows,RS12,Externas juntas + sensores propios,12,Pruning 500,0.0,0.0,0,0,0,N/A
+windows,RS12,Externas juntas + sensores propios,12,Pruning 1000,0.0,0.0,0,0,0,N/A
+windows,RS12,Externas juntas + sensores propios,12,Conservative,0.0,0.0,0,0,0,N/A
+windows,RS12,Externas juntas + sensores propios,12,Generalized Conservative,0.0,0.0,0,0,0,N/A
+windows,RS12,Externas juntas + sensores propios,12,Aggressive (G-Mean),0.0,0.0,0,0,0,N/A

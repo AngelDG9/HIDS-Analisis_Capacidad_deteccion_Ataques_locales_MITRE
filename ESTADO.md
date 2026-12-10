@@ -4,11 +4,11 @@
 
 **La parte técnica está terminada.** Queda la **memoria** (aún sin texto): [`docs/guia-memoria.md`](docs/guia-memoria.md).
 
-- Resultados: [`docs/datos.md`](docs/datos.md). Tablas 1–5 que se entregan: [`Estudio-Comparativo/`](Estudio-Comparativo/LEEME.md).
-- Resumen para el tutor: [`docs/resumen-tfg.pdf`](docs/resumen-tfg.pdf) (la copia para enviar está en el Escritorio, carpeta `envio`).
+- Resultados: [`docs/datos.md`](docs/datos.md). Lo que se entrega: [`Estudio-Comparativo/`](Estudio-Comparativo/LEEME.md).
+- El tutor pidió (10-dic) el Excel global, los ficheros de salida y la configuración: carpeta de entrega montada fuera del repositorio (`D:\TFG-VMs\entrega-profesor\`), para compartir por Drive.
 
 ## Pendiente
-- [ ] Correo al tutor (lo escribe el autor) y confirmar la fecha de entrega.
+- [ ] Subir la carpeta de entrega y avisar al tutor (reunión propuesta: 18-dic).
 - [ ] Pasar a la memoria la [declaración de uso de IA](docs/declaracion-uso-ia.md).
 - [ ] Escribir la memoria.
 

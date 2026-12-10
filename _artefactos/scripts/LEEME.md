@@ -164,8 +164,9 @@ Notas para leer las tablas:
 | `graficas_analisis.py` | Gráficas para la memoria | vigente | `_fases/analisis-final/plan.md` (A7) |
 | `exportar_hoja_final.py` | Hoja de cálculo final comparativa (`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`): exporta las tablas vigentes; necesita `openpyxl` | vigente | `_fases/analisis-final/plan.md` (A7) |
 | `resumen_pdf.py` | Resumen visual del TFG (`docs/resumen-tfg.pdf`, 6 páginas, lenguaje llano): lee las cifras de las tablas y lo imprime con Edge | vigente | `docs/resumen-tfg.pdf` |
-| `preparar_envio.py` | Carpeta para el tutor en el Escritorio (`envio`): el PDF, las Tablas 1–5, la comparativa y las gráficas; necesita `openpyxl` | vigente | pedido del autor (10-dic) |
-| `tablas_profesor.py` | **Tablas 1–5 finales** con la forma de la plantilla del profesor (`Estudio-Comparativo/`), los dos HIDS lado a lado; se para si no reproduce las cifras validadas; necesita `openpyxl` y `pyyaml` | vigente | `_fases/tablas-profesor/plan.md` |
+| `preparar_envio.py` | Carpeta para el tutor en el Escritorio (`envio`): el PDF, el Excel final, la Tabla 1 y las gráficas (parte `1_Resultados` de la entrega); necesita `openpyxl` | vigente | pedido del autor (10-dic) |
+| `excel_global.py` | **Excel final** con la forma de la plantilla del profesor (`Estudio-Comparativo/`): 12 conjuntos de reglas, Linux y Windows, y la Tabla 1; se para si no reproduce las cifras validadas; necesita `openpyxl`, `pyyaml` y LibreOffice | vigente | `_fases/tablas-profesor/plan.md` |
+| `c3_sin_dobles.py` | Quita los avisos repetidos en los ataques de las reglas externas (copia en `D:\TFG-VMs\c3_sin_dobles`; los casos detectados no cambian) | vigente | auditoría del 10-dic |
 | `t4_reglas_externas.py` | Métricas (como T4) de las reglas externas: TPR, precisión, F1 y usabilidad | vigente | `_fases/analisis-final/datos/t4_reglas_externas.csv` |
 
 ## Utilidades comunes

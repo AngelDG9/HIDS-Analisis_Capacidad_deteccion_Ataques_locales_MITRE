@@ -39,7 +39,7 @@ Tabla única: [`../_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/ana
 
 **Ideas que sostienen los datos** (comprobadas; cada una con su fuente arriba):
 1. Con las **mismas reglas** aplicadas a lo que guardó cada uno (con un mismo motor, el de Velociraptor, fuera de línea), salen **los mismos casos**: en los registros que leen los dos, la información es equivalente; la diferencia está en lo que Velociraptor recoge además. (Velociraptor no avisó en vivo y el motor de Wazuh no intervino en esta capa.)
-2. Cada fuente tiene su fuerte: líneas de órdenes y texto de PowerShell en los registros del sistema; ficheros y red en los sensores propios de Velociraptor (en Windows, Wazuh también ve casi todos los ficheros).
+2. Cada fuente tiene su fuerte: líneas de órdenes y texto de PowerShell en los registros del sistema; ficheros y red en los sensores propios de Velociraptor (en Windows, Wazuh solo veía los ficheros gracias a una vigilancia extra de la carpeta de los ataques).
 3. Ver más **cuesta**: el sensor propio de Velociraptor en Linux guarda casi diez veces más datos por hora que Wazuh (unas 55 en Windows, contando solo lo que Wazuh recibe del equipo).
 4. Las reglas externas **suben la gravedad** de lo detectado; a nivel bajo, la detección de fábrica de Wazuh se apoya en avisos genéricos.
 5. Los totales Linux ↔ Windows dependen de **cómo están escritos los ataques**: dar siempre las tres lecturas ([`datos.md`](datos.md#cómo-leer-las-cifras)).
@@ -52,6 +52,6 @@ Los de [`datos.md`](datos.md#límites-que-hay-que-declarar), y basta.
 
 ## Anexos y obligaciones
 - **Declaración de uso de IA:** redactada en [`declaracion-uso-ia.md`](declaracion-uso-ia.md) (normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)).
-- **Tablas 1–5 finales** (anexo de la memoria): [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md) (`tablas_profesor.py`).
+- **Excel final y Tabla 1** (anexo de la memoria): [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md) (`excel_global.py`).
 - Comparativa (rastro y coste, con Requisitos y Leyenda): [`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`](../Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx) (se regenera con `exportar_hoja_final.py`). Los CSV de T1–T5 de Wazuh están en `Hojas/`.
 - Reproducibilidad: programas en `_artefactos/scripts/` (con pruebas) y crudo fuera de git ([`datos.md`](datos.md#datos-crudos)).

@@ -3,7 +3,7 @@
 Comprobado contra los datos el 10-dic-2026. Siglas: [`proyecto.md`](proyecto.md#glosario).
 
 ## Resultados
-**Tablas finales (formato del profesor, con métricas y poda de los dos HIDS):** [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md). Todo en una tabla: [`tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv). Gráficas: [`graficas/`](../_fases/analisis-final/graficas/).
+**Excel final (formato del profesor, con métricas y poda de los dos HIDS):** [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md). Todo en una tabla: [`tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv). Gráficas: [`graficas/`](../_fases/analisis-final/graficas/).
 
 ### Ataques
 | Qué | Linux (55) | Windows (54) |
@@ -27,12 +27,12 @@ Las cuatro ventanas son válidas: Wazuh Linux 2–5 nov, Wazuh Windows 17–20 n
 - Wazuh y Velociraptor se comparan en lo mismo: rastro guardado y las mismas reglas externas (aplicadas después, con un solo motor).
 - El rastro de Wazuh en Windows es sin la vigilancia extra que se puso sobre la carpeta de ataques (con ella, 87 %; las tablas dan esa).
 - «Detectado» lo decide la regla de pertenencia causal ([anexo](../Soporte/Metrica/anexo_pertenencia_causal.md)).
-- «De fábrica» = sin reglas añadidas. En Linux hay dos modos: sin auditoría (C0, 3 de 55) y con 5 reglas de auditd (C1, 53 de 55).
+- «De fábrica» = sin reglas de alarma añadidas, con auditd (5 reglas de recogida) o Sysmon activados. En Linux: sin las reglas de Wazuh sobre auditd (C0) 3 de 55; con ellas (C1) 53 de 55. C0 no es una campaña con auditd apagado.
 
 ## Dónde está cada cosa
 | Busco… | Está en |
 |---|---|
-| Tablas 1–5 finales (las que se entregan) | [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md) |
+| Excel final y Tabla 1 (lo que se entrega) | [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md) |
 | Tablas de Wazuh T1–T5 en CSV (cuál vale) | [`Hojas/LEEME.md`](../Hojas/LEEME.md) (protegido; dice que Velociraptor no tiene tablas: las suyas están en `_fases/velociraptor-windows/datos/`, `_fases/reglas-externas/datos/` y `_fases/analisis-final/datos/`) |
 | Qué carpeta de resultados de ataques vale | [`Dataset/LEEME.md`](../Dataset/LEEME.md) |
 | De dónde sale cada ataque (Atomic Red Team o propio) · cobertura de técnicas | [`origen_ataques.csv`](../_fases/analisis-final/datos/origen_ataques.csv) · `Hojas/cobertura_p1_linux.csv` y [`cobertura_p1_windows.csv`](../_fases/analisis-final/datos/cobertura_p1_windows.csv) |
@@ -61,7 +61,7 @@ En `D:\TFG-VMs\`; fotos que importan:
 - No usar `fallo-2026-10-19-disco-lleno-NO-USAR`. `revision-vr-windows\` es una copia para mirar dentro (se puede borrar).
 
 ## Copias
-- **Pendrive** `E:\TFG-copia-externa\` (FAT32): todo el crudo que no está en GitHub, verificado fichero a fichero (2-dic: 32 GB; 3-dic: campaña de VR Windows, con el fichero de más de 4 GB partido; 4-dic: base de GHOSTS y ensayos; 10-dic: ventana de Velociraptor Windows, con los ficheros grandes **comprimidos en `.gz`** porque no cabía entera: hay que descomprimirlos para usarlos). Inventario: su `LEEME.md` (copia en `D:\TFG-VMs\LEEME_copia_externa.md`). Los ficheros personales del pendrive están en `E:\Mis archivos\`.
+- **Pendrive** `E:\TFG-copia-externa\` (FAT32): todo el crudo que no está en GitHub, verificado fichero a fichero (2-dic: 32 GB; 3-dic: campaña de VR Windows, con el fichero de más de 4 GB partido; 4-dic: base de GHOSTS y ensayos; 10-dic: ventana de Velociraptor Windows, con los ficheros grandes **comprimidos en `.gz`** porque no cabía entera: hay que descomprimirlos para usarlos). Inventario: su `LEEME.md` (copia en `D:\TFG-VMs\LEEME_copia_externa.md`).
 - **Segundo disco** `C:\TFG-copia\` (revisado el 29-nov; **no incluye** la ventana de Velociraptor Windows del 7–10 dic; inventario `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/INVENTARIO_COPIAS.md`). Al restaurar, usar los `*_COMPLETO.zip` / `*_ENTERO.zip` / `*_VERIF.zip`, no los primeros zips del inventario (estaban incompletos).
 - **Sin copia:** las tres máquinas virtuales (unos 107 GB), `ISO\`, `material-ghosts` y los intermedios regenerables (`c3\`, `recuento-v4\`…). El código y los documentos, en GitHub.
 

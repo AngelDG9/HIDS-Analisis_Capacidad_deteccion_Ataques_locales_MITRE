@@ -1,6 +1,6 @@
 # Estudio-Velociraptor
 
-Carpeta de presentación por herramienta (misma estructura que los trabajos hermanos). Aquí está la **hoja de cálculo final** (Wazuh y Velociraptor); los resultados de Velociraptor, bloque a bloque, están en:
+Carpeta de presentación por herramienta (misma estructura que los trabajos hermanos). **Los resultados que valen están en [`../Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md)**; aquí queda una hoja comparativa anterior; los resultados de Velociraptor, bloque a bloque, están en:
 
 | Qué | Dónde |
 |---|---|

@@ -40,7 +40,9 @@ def leer(p):
 
 
 def casos(pl):
-    return {r["ata_id"]: (r["tactica"], r["tecnica"]) for r in leer(INDICE[pl])}
+    # la subtecnica la fija la ficha de cada ataque (el indice dejo 5 casos de Linux con la tecnica madre)
+    from inventario_ataques import tecnica_de_la_ficha
+    return {r["ata_id"]: (r["tactica"], tecnica_de_la_ficha(pl, r["ata_id"], r["tecnica"])) for r in leer(INDICE[pl])}
 
 
 def c1_detectados(pl):
