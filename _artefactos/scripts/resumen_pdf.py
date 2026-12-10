@@ -11,6 +11,7 @@ import math
 import csv
 import glob
 import html
+import json
 import os
 import re
 import subprocess
@@ -135,6 +136,16 @@ def svg_r():
     return "".join(out)
 
 
+def texto_revision():
+    """Estado de la revision humana de la muestra de 30 juicios: sale del fichero que escribe la web de revision."""
+    ruta = os.path.join(REPO, "_fases", "revision-humana", "resultado.json")
+    if not os.path.isfile(ruta):
+        return "Falta que el autor revise una muestra de sus juicios."
+    r = json.load(open(ruta, encoding="utf-8"))
+    return (f"El autor revisó {r['revisados']} de sus juicios (con ayuda de una IA): coincidió en {r['coincide_cuando_ambos']} "
+            f"de los {r['ambos_de_acuerdo']} en que los dos evaluadores opinaban igual.")
+
+
 def barra(valor, total, color):
     return f'<div class="bar"><span style="width:{100 * valor / total:.0f}%;background:{color}"></span></div>'
 
@@ -185,7 +196,7 @@ pie = lambda n_: f'<div class="pie"><span>Detección de ataques locales con HIDS
 p1 = f"""
 <div class="page">
  <div class="cover">
-  <p>Trabajo Fin de Grado · Universidad de Sevilla · Dpto. de Ingeniería Telemática<br>Tutor: D. F. Javier Muñoz Calle</p>
+  <p>Trabajo Fin de Grado · Universidad de Sevilla · Dpto. de Ingeniería Telemática<br><b>Autor: Angel Donet Granado</b> · Tutor: D. F. Javier Muñoz Calle</p>
   <h1>Detección de ataques locales con HIDS</h1>
   <p style="font-size:13pt;color:#fff">Wazuh frente a Velociraptor, en Linux y en Windows, sobre la matriz MITRE ATT&amp;CK</p>
   <p>Resumen visual de lo hecho y de cómo se hizo · diciembre de 2026</p>
@@ -327,7 +338,7 @@ p6 = f"""
    <li>La <b>exfiltración</b> es lo más detectable; el <b>impacto</b> y la <b>recolección</b>, lo menos.</li>
    <li>Vigilar tiene un coste: <b>ruido propio</b> (Wazuh) y <b>volumen de datos</b> (Velociraptor).</li></ul></div>
   <div class="card k2"><h3>Límites declarados</h3><ul>
-   <li>Los dos evaluadores son la misma IA; una persona revisará una muestra de sus juicios.</li>
+   <li>Los dos evaluadores son la misma IA. {texto_revision()}</li>
    <li>La regla de pertenencia se fijó después de ver los datos.</li>
    <li>Laboratorio aislado: ataques acotados (sin red real, servicios de sustitución) y Windows con Defender parado.</li>
    <li>Ataques <b>sin evasión</b>: son los de manual, no ataques disfrazados.</li>
@@ -345,7 +356,7 @@ p6 = f"""
   <tr><td>Datos crudos (todos los eventos de cada ataque y de las cuatro ventanas)</td><td>Fuera de git, con copia externa verificada fichero a fichero (sha-256)</td></tr>
   <tr><td>Estado, cifras y qué vale</td><td><code>ESTADO.md</code> y <code>docs/datos.md</code></td></tr>
  </table>
- <p class="nota" style="margin-top:8px">Cada cifra de este resumen se genera con un programa (<code>_artefactos/scripts/resumen_pdf.py</code>) a partir de las tablas vigentes; ninguna está escrita a mano. Memoria en redacción.</p>
+ <p class="nota" style="margin-top:8px">Cada cifra de este resumen se genera con un programa (<code>_artefactos/scripts/resumen_pdf.py</code>) a partir de las tablas vigentes; ninguna está escrita a mano. La memoria es el siguiente paso.</p>
  {pie(6)}
 </div>"""
 

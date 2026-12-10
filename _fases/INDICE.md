@@ -86,6 +86,7 @@ Construyeron los 55 casos. Sus **medidas** quedaron superadas por la repetición
 | `velociraptor-windows-legit` | 72 h normales de Velociraptor en Windows: plan, mini-ensayo (2 h), ensayo nocturno (10 h) y **ventana real de 72 h (7–10 dic) válidas** (`plan.md` §8) | ✅ |
 | `reglas-externas` | Capa C3: reglas de la comunidad (SigmaHQ, Hayabusa) sobre todo lo grabado, mismo motor y misma regla de pertenencia para los dos HIDS, más el ojo propio de Velociraptor (`RESULTADO.md`, 3-dic) | ✅ |
 | `analisis-final` | Tablas y gráficas para la memoria: visibilidad Linux, por táctica y caso, volumen, tabla maestra, origen de los ataques y cobertura de Windows (`plan.md` §4, 3–4 dic) | ✅ (10-dic) |
+| `revision-humana` | El autor revisa los 30 juicios de la muestra con una web local (`plan.md`; `abrir.cmd`) | ⏳ (en curso) |
 
 ## Organización
 | Bloque | Qué fue / en qué quedó | Sigue |

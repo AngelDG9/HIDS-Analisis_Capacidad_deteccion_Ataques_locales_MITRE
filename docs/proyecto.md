@@ -4,6 +4,7 @@ Qué es el TFG y las decisiones que no cambian de un día para otro. El estado v
 
 ## Ficha
 - **Título:** *Análisis de la capacidad de detección de ataques locales de la matriz MITRE ATT&CK Enterprise mediante HIDS.*
+- **Autor:** Angel Donet Granado.
 - **Tutor:** D. F. Javier Muñoz Calle (Universidad de Sevilla, Dpto. Ingeniería Telemática).
 - **Línea:** el tutor ha dirigido TFG de detección de ataques de **red**; este lo lleva al **equipo** (HIDS).
 

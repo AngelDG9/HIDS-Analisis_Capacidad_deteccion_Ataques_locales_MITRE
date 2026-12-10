@@ -40,7 +40,7 @@ Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuer
 
 ## Contraseña y claves
 - La contraseña de las VMs **no se escribe nunca** en ficheros, git, registros, argumentos, tareas programadas ni memorias. Solo en la variable `TFG_MANAGER_PW` del proceso. No usar opciones que la guarden.
-- Hubo un incidente contenido: cuatro `*_logtest.txt` la guardaron en claro (nunca llegó al historial de git; se limpiaron y se corrigió la captura). **Recomendado cambiarla.** Cuidado con todo lo que capture entrada de programas.
+- Hubo un incidente contenido: cuatro `*_logtest.txt` la guardaron en claro (nunca llegó al historial de git; se limpiaron y se corrigió la captura). El autor decidió no cambiarla (10-dic-2026): las máquinas solo viven en una red aislada del PC. Cuidado con todo lo que capture entrada de programas.
 - `D:\TFG-VMs\velociraptor-server\` y sus zips **contienen claves**.
 - Rutas, nombre del equipo y direcciones privadas del laboratorio (por ejemplo, la IP de Tailscale) aparecen en documentos antiguos: no son secretos y no hay claves en git.
 

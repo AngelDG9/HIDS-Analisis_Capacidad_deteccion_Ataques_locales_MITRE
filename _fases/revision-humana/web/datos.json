@@ -1,0 +1,1044 @@
+{
+ "ataques": {
+  "ATA014_ataque_rev.sh": {
+   "titulo": "Robar el correo guardado en el equipo",
+   "que_hace": "El atacante busca un buzón de correo guardado como fichero en el equipo. Apunta los asuntos de los mensajes y hace una copia del buzón entero en su propia carpeta.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Antes de empezar se crea un buzón de juguete con tres correos.",
+     "lineas": "28-51",
+     "orden": "cat > \"$BOX\" <<'MBOX'"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Cuenta los mensajes del buzón y crea la carpeta donde guardar lo robado.",
+     "lineas": "61-63",
+     "orden": "grep -c '^From ' \"$BOX\"; mkdir -p \"$OUT\""
+    },
+    {
+     "fase": "ataque",
+     "texto": "Extrae los asuntos y copia el buzón completo.",
+     "lineas": "64-65",
+     "orden": "grep -a '^Subject:' \"$BOX\" > asuntos.txt; cp -f \"$BOX\" \"$OUT/...\""
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Comprueba que la copia es idéntica al original.",
+     "lineas": "67-77",
+     "orden": "sha256sum \"$BOX\"; ls -l"
+    }
+   ]
+  },
+  "ATA021_ataque.sh": {
+   "titulo": "Programar un envío automático de datos",
+   "que_hace": "El atacante deja una tarea programada (cron, el 'despertador' de Linux) para que un pequeño programa se ejecute solo cada minuto y envíe datos. Cuando se ha disparado, quita la tarea.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Revisa que todo esté listo y que no haya ya tareas programadas del usuario.",
+     "lineas": "47-73",
+     "orden": "crontab -l; rm -f fired.ok"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Crea el fichero de datos de juguete si no existe.",
+     "lineas": "76-84",
+     "orden": "printf ... > \"$DATA\""
+    },
+    {
+     "fase": "ataque",
+     "texto": "Instala la tarea programada.",
+     "lineas": "88",
+     "orden": "printf '%s\\n' \"$LINES\" | crontab -"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Espera (hasta 100 segundos) a que la tarea se ejecute sola. Lo que hace ese programa (cron_job.sh) no se ve en este guion.",
+     "lineas": "92-96",
+     "orden": "[ -f fired.ok ] && break; sleep 1"
+    },
+    {
+     "fase": "limpieza",
+     "texto": "Borra la tarea programada.",
+     "lineas": "100-101",
+     "orden": "crontab -r"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Mira si la tarea llegó a ejecutarse.",
+     "lineas": "104-111",
+     "orden": "ls -l \"$DATA\"; cat fired.ok"
+    }
+   ]
+  },
+  "ATA024_ataque.sh": {
+   "titulo": "Quitar el acceso a una cuenta",
+   "que_hace": "El atacante deja a un usuario sin poder entrar: primero bloquea su cuenta y después la borra. Se hace con un usuario de usar y tirar creado para la prueba.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Crea el usuario de prueba que va a ser la víctima.",
+     "lineas": "105-108",
+     "orden": "useradd -m -s /bin/bash \"$DUSER\""
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Mira el estado de la cuenta antes y después de bloquearla (solo lee).",
+     "lineas": "111, 114",
+     "orden": "passwd -S \"$DUSER\""
+    },
+    {
+     "fase": "ataque",
+     "texto": "Bloquea la contraseña de la cuenta.",
+     "lineas": "112",
+     "orden": "passwd -l \"$DUSER\""
+    },
+    {
+     "fase": "ataque",
+     "texto": "Borra la cuenta y su carpeta personal.",
+     "lineas": "117",
+     "orden": "userdel -r \"$DUSER\""
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Comprueba que la cuenta ya no existe.",
+     "lineas": "120-140",
+     "orden": "id \"$DUSER\"; grep -c '^tfg-' /etc/passwd"
+    },
+    {
+     "fase": "limpieza",
+     "texto": "Solo si algo falla, borra el usuario que haya quedado.",
+     "lineas": "88-95",
+     "orden": "userdel -r (en trap EXIT)"
+    }
+   ]
+  },
+  "ATA024_ataque_rev.sh": {
+   "titulo": "Cambiar la contraseña de una cuenta",
+   "que_hace": "El atacante cambia la contraseña de un usuario para que su dueño ya no pueda entrar. Se usa un usuario de usar y tirar creado antes de la prueba.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Antes de empezar se crea el usuario de prueba y se guarda su estado.",
+     "lineas": "56-60",
+     "orden": "useradd -m -s /bin/bash \"$DUSER\""
+    },
+    {
+     "fase": "ataque",
+     "texto": "Cambia la contraseña del usuario.",
+     "lineas": "68",
+     "orden": "sudo -S passwd \"$DUSER\""
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Comprueba que la contraseña guardada ha cambiado.",
+     "lineas": "70-80",
+     "orden": "passwd -S; grep ... /etc/shadow"
+    },
+    {
+     "fase": "limpieza",
+     "texto": "Después se borra el usuario de prueba.",
+     "lineas": "84-91",
+     "orden": "userdel -r \"$DUSER\""
+    }
+   ]
+  },
+  "ATA027_ataque.sh": {
+   "titulo": "Destruir la estructura de un disco",
+   "que_hace": "El atacante borra las 'marcas' que permiten al sistema reconocer un disco y abrirlo. Para no romper nada real, se usa un disco de mentira: un fichero que se comporta como disco.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Fabrica el disco de mentira y le da formato.",
+     "lineas": "91-102",
+     "orden": "dd if=/dev/zero of=\"$IMG\"; sfdisk; mkfs.ext4"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Lo conecta como disco, lo abre, escribe una marca y lo desconecta.",
+     "lineas": "104-113",
+     "orden": "losetup --find --show; mount; umount; losetup -d"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Borra las marcas del disco y escribe ceros al principio.",
+     "lineas": "119-120",
+     "orden": "wipefs -a \"$IMG\"; dd if=/dev/zero of=\"$IMG\" conv=notrunc"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Comprueba que el disco ya no se reconoce ni se puede abrir.",
+     "lineas": "121-155",
+     "orden": "blkid; losetup; mount"
+    },
+    {
+     "fase": "limpieza",
+     "texto": "Desconecta el disco de mentira.",
+     "lineas": "87-89, 139",
+     "orden": "losetup -d \"$LOOP\""
+    }
+   ]
+  },
+  "ATA037_ataque.sh": {
+   "titulo": "Machacar el contenido de un disco",
+   "que_hace": "El atacante escribe basura encima de los datos de un disco para que no se puedan recuperar. Se usa un disco de mentira: un fichero que se comporta como disco.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Fabrica el disco de mentira y le da formato.",
+     "lineas": "99-115",
+     "orden": "dd if=/dev/zero of=\"$IMG\"; mkfs.ext4"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Lo conecta, lo abre, da permisos y crea un fichero 'confidencial'.",
+     "lineas": "117-128",
+     "orden": "losetup --find --show; mount; chown; dd ... of=\"$DATA\""
+    },
+    {
+     "fase": "ataque",
+     "texto": "Escribe datos al azar encima del fichero confidencial.",
+     "lineas": "132",
+     "orden": "dd if=/dev/urandom of=\"$DATA\" conv=notrunc"
+    },
+    {
+     "fase": "limpieza",
+     "texto": "Cierra y desconecta el disco.",
+     "lineas": "137-138",
+     "orden": "umount; losetup -d"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Vuelve a conectarlo para ver que el disco sigue abriendo aunque los datos cambiaron.",
+     "lineas": "139-170",
+     "orden": "blkid; losetup; mount; umount"
+    }
+   ]
+  },
+  "ATA037_ataque_rev.sh": {
+   "titulo": "Machacar el contenido de un disco (repetición)",
+   "que_hace": "Lo mismo que el anterior: escribir basura encima de los datos de un disco de mentira. Aquí el disco y los datos se preparan antes de empezar a medir.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Antes de empezar se fabrica el disco con su fichero confidencial.",
+     "lineas": "75-106",
+     "orden": "mkfs.ext4; losetup; mount; chown; dd; umount"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Ya en la prueba, conecta el disco, lo abre y ajusta permisos.",
+     "lineas": "118-125",
+     "orden": "losetup --find --show; mount; chown"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Escribe datos al azar encima del fichero confidencial.",
+     "lineas": "128",
+     "orden": "dd if=/dev/urandom of=\"$DATA\" conv=notrunc"
+    },
+    {
+     "fase": "limpieza",
+     "texto": "Cierra y desconecta el disco.",
+     "lineas": "132-133",
+     "orden": "umount; losetup -d"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Vuelve a conectarlo para ver que sigue abriendo.",
+     "lineas": "134-165",
+     "orden": "blkid; losetup; mount; umount"
+    }
+   ]
+  },
+  "ATA038_ataque.sh": {
+   "titulo": "Reiniciar el equipo",
+   "que_hace": "El atacante ordena reiniciar el ordenador víctima dentro de un minuto, para interrumpir su funcionamiento. Al reiniciar, todo se apaga y vuelve a arrancar.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Comprueba que está en la máquina de pruebas correcta.",
+     "lineas": "56-82",
+     "orden": "hostname; hostname -I"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Anota cómo está el equipo antes de reiniciar.",
+     "lineas": "87-94",
+     "orden": "uptime -p > pre_reboot.txt"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Programa el reinicio para dentro de un minuto.",
+     "lineas": "98",
+     "orden": "shutdown -r +1"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Confirma que la orden de reinicio se aceptó.",
+     "lineas": "99-106",
+     "orden": "echo \"shutdown_rc=${rc}\""
+    }
+   ]
+  },
+  "ATA038_ataque_rev.sh": {
+   "titulo": "Reiniciar el equipo (repetición)",
+   "que_hace": "El atacante ordena reiniciar el ordenador víctima dentro de un minuto. Al reiniciar, todo se apaga y vuelve a arrancar.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Comprueba que está en la máquina de pruebas correcta.",
+     "lineas": "41-64",
+     "orden": "hostname; hostname -I"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Antes de empezar anota cómo está el equipo.",
+     "lineas": "68-80",
+     "orden": "uptime -p > pre_reboot.txt"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Programa el reinicio para dentro de un minuto.",
+     "lineas": "95",
+     "orden": "shutdown -r +1"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Confirma que la orden de reinicio se aceptó.",
+     "lineas": "96-103",
+     "orden": "echo \"shutdown_rc=${rc}\""
+    }
+   ]
+  },
+  "ATA041_ataque.sh": {
+   "titulo": "Sacar datos cifrados por la red",
+   "que_hace": "El atacante cifra (pone en clave) un fichero con datos de clientes y lo envía a otro ordenador por la red, para que nadie vea qué se está llevando.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Crea el fichero de clientes de juguete si no existe.",
+     "lineas": "73-85",
+     "orden": "printf ... > \"$PLAIN\""
+    },
+    {
+     "fase": "ataque",
+     "texto": "Fabrica un par de claves y cifra el fichero.",
+     "lineas": "87-91",
+     "orden": "openssl genpkey; openssl pkeyutl -encrypt"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Envía el fichero cifrado a otro equipo.",
+     "lineas": "94-100",
+     "orden": "curl --request POST --data-binary \"@${ENC}\""
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Descifra una copia para comprobar que coincide con el original.",
+     "lineas": "103-119",
+     "orden": "openssl pkeyutl -decrypt; sha256sum"
+    }
+   ]
+  },
+  "ATA065_ataque.ps1": {
+   "titulo": "Borrar una cuenta de usuario en Windows",
+   "que_hace": "El atacante borra una cuenta para que su dueño no pueda volver a entrar. Se usa una cuenta de juguete creada justo antes.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Crea la carpeta de pruebas y quita restos de otras veces.",
+     "lineas": "5-9",
+     "orden": "New-Item ... evidencias; Remove-LocalUser (si ya existía)"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Crea la cuenta de juguete.",
+     "lineas": "11",
+     "orden": "New-LocalUser -Name $user -NoPassword"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Borra la cuenta.",
+     "lineas": "13",
+     "orden": "Remove-LocalUser -Name $user"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Comprueba que existía antes y ya no existe, y lo apunta.",
+     "lineas": "12, 14-22",
+     "orden": "Get-LocalUser; Out-File efecto_local.txt"
+    }
+   ]
+  },
+  "ATA067_ataque.ps1": {
+   "titulo": "Reiniciar un equipo Windows",
+   "que_hace": "El atacante fuerza el reinicio del ordenador en 5 segundos, cerrando los programas a la fuerza, para interrumpir su funcionamiento.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Copia el programa de apagado a la carpeta de pruebas.",
+     "lineas": "5-8",
+     "orden": "Copy-Item shutdown.exe"
+    },
+    {
+     "fase": "preparacion",
+     "texto": "Anota cuándo arrancó el equipo por última vez.",
+     "lineas": "9-17",
+     "orden": "Get-CimInstance Win32_OperatingSystem"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Ordena el reinicio forzado.",
+     "lineas": "18",
+     "orden": "shutdown /r /t 5 /f"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Guarda la respuesta de la orden.",
+     "lineas": "19",
+     "orden": "Out-File shutdown.out"
+    }
+   ]
+  },
+  "ATA083_ataque.ps1": {
+   "titulo": "Inundar un buzón de correos",
+   "que_hace": "El atacante llena un buzón con muchos mensajes basura para estorbar a la víctima. Aquí se simula creando 25 ficheros de correo en una carpeta.",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Crea las carpetas del buzón y de evidencias.",
+     "lineas": "7-10",
+     "orden": "New-Item -ItemType Directory"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Crea 25 correos basura.",
+     "lineas": "12-22",
+     "orden": "1..25 | ForEach-Object { ... Set-Content -Path $eml }"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Cuenta los ficheros creados y lo apunta.",
+     "lineas": "24-29",
+     "orden": "Get-ChildItem $mailbox -File; Out-File efecto_local.txt"
+    }
+   ]
+  },
+  "ATA102_ataque.ps1": {
+   "titulo": "Llevarse datos en un USB",
+   "que_hace": "El atacante copia ficheros a una memoria externa para sacarlos del equipo. El USB se simula con un disco de mentira (un fichero VHD que Windows trata como un disco).",
+   "pasos": [
+    {
+     "fase": "preparacion",
+     "texto": "Comprueba el disco de mentira y crea 20 ficheros para robar.",
+     "lineas": "6-12, 103-105",
+     "orden": "1..20 | ... Set-Content loot_XX.txt"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Conecta el disco (como enchufar el USB).",
+     "lineas": "111",
+     "orden": "Mount-LabVhd $vhd (Mount-DiskImage)"
+    },
+    {
+     "fase": "ataque",
+     "texto": "Copia los ficheros al disco.",
+     "lineas": "112-115",
+     "orden": "Copy-Item ... -Destination $exfil"
+    },
+    {
+     "fase": "limpieza",
+     "texto": "Desconecta el disco.",
+     "lineas": "118-120",
+     "orden": "Dismount-DiskImage -ImagePath $vhd"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Lo vuelve a conectar para ver que los ficheros siguen ahí y lo desconecta.",
+     "lineas": "122-130",
+     "orden": "Mount-LabVhd; Get-ChildItem; Dismount-DiskImage"
+    },
+    {
+     "fase": "comprobacion",
+     "texto": "Apunta el resultado.",
+     "lineas": "132-136",
+     "orden": "Out-File efecto_local.txt"
+    }
+   ]
+  }
+ },
+ "casos": [
+  {
+   "num": 1,
+   "clave": "Cbc5edcc5a3",
+   "id": "Cbc5edcc5a3",
+   "sistema": "Linux",
+   "ata": "ATA014",
+   "guion": "ATA014_ataque_rev.sh",
+   "aviso": "Audit: Deleted: /var/lib/upower/.",
+   "objeto": "/var/lib/upower/history-charge-generic_id.dat.39VRY3 /var/lib/upower/history-charge-generic_id.dat /var/lib/upower/history-charge-generic_id.dat",
+   "quien": "un proceso del sistema [upowerd]",
+   "cuando": "+10 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El servicio de energía (upowerd) renovó su historial de batería, sustituyendo el fichero antiguo por uno nuevo.",
+    "recomendacion": "NO",
+    "motivo": "Es actividad normal del sistema, sin relación con copiar el correo.",
+    "linea": "",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 2,
+   "clave": "Cb51d117780",
+   "id": "Cb51d117780",
+   "sistema": "Linux",
+   "ata": "ATA021",
+   "guion": "ATA021_ataque.sh",
+   "aviso": "Crontab entry changed.",
+   "objeto": "crontab: (angel) REPLACE (angel)",
+   "quien": "un programa lanzado por el guion [crontab]",
+   "cuando": "-0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Se cambió la lista de tareas programadas (crontab) del usuario angel, usando el programa 'crontab'.",
+    "recomendacion": "SI",
+    "motivo": "Es justo la orden con la que el guion instala la tarea programada del ataque (la retirada posterior saldría como borrado, no como cambio).",
+    "linea": "88",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 3,
+   "clave": "Cd6e6c06d98",
+   "id": "Cd6e6c06d98",
+   "sistema": "Linux",
+   "ata": "ATA021",
+   "guion": "ATA021_ataque.sh",
+   "aviso": "Audit: Deleted: /tmp/tmp.FW4QRjrrkD.",
+   "objeto": "/tmp/tmp.FW4QRjrrkD",
+   "quien": "un proceso del sistema [rm]",
+   "cuando": "+11 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'rm' borró un fichero temporal en /tmp, 11 segundos después de empezar, mientras el guion esperaba a que saltara la tarea programada.",
+    "recomendacion": "DUDA",
+    "motivo": "Puede ser del programa que lanza la tarea programada (cron_job.sh), que no se ve, o de otra rutina del sistema.",
+    "linea": "92-96",
+    "confianza": "baja"
+   }
+  },
+  {
+   "num": 4,
+   "clave": "Cc9d1654cba",
+   "id": "Cc9d1654cba",
+   "sistema": "Linux",
+   "ata": "ATA024",
+   "guion": "ATA024_ataque.sh",
+   "aviso": "Audit: Watch - Write access: /etc/.pwd.lock.",
+   "objeto": "/etc/.pwd.lock",
+   "quien": "un programa lanzado por el guion [passwd]",
+   "cuando": "+0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'passwd' escribió en '.pwd.lock', el cerrojo general que impide que dos programas cambien cuentas a la vez.",
+    "recomendacion": "SI",
+    "motivo": "Se abre al bloquear la cuenta, que es parte del ataque; consultar el estado no necesita el cerrojo.",
+    "linea": "112",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 5,
+   "clave": "Cc5bc2f011a",
+   "id": "Cc5bc2f011a",
+   "sistema": "Linux",
+   "ata": "ATA024",
+   "guion": "ATA024_ataque_rev.sh",
+   "aviso": "Integrity checksum changed.",
+   "objeto": "/etc/shadow",
+   "quien": "sin proceso conocido",
+   "cuando": "-0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El vigilante de ficheros vio que había cambiado 'shadow', el fichero donde Linux guarda las contraseñas (cifradas).",
+    "recomendacion": "SI",
+    "motivo": "A esa hora el guion cambia la contraseña del usuario de prueba, que es el ataque. También en preparación (al crear el usuario).",
+    "linea": "68",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 6,
+   "clave": "C25a6460aca",
+   "id": "C25a6460aca",
+   "sistema": "Linux",
+   "ata": "ATA024",
+   "guion": "ATA024_ataque.sh",
+   "aviso": "New user added to the system.",
+   "objeto": "useradd: new user: name=tfg-victim01, UID=1001, GID=1001, home=/home/tfg-victim01, shell=/bin/bash, from=none",
+   "quien": "un programa lanzado por el guion [useradd]",
+   "cuando": "-0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Se registró que se había creado un usuario nuevo en el sistema (tfg-victim01), con el programa 'useradd'.",
+    "recomendacion": "NO",
+    "motivo": "Crear la cuenta víctima es preparación; el ataque es bloquearla y borrarla.",
+    "linea": "105",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 7,
+   "clave": "Cdd0c5f8d3b",
+   "id": "Cdd0c5f8d3b",
+   "sistema": "Linux",
+   "ata": "ATA024",
+   "guion": "ATA024_ataque.sh",
+   "aviso": "Audit: Created: /etc/shadow+.",
+   "objeto": "/etc/shadow+",
+   "quien": "un programa lanzado por el guion [userdel]",
+   "cuando": "+0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'userdel' (borrar usuarios) creó 'shadow+', una copia temporal del fichero donde Linux guarda las contraseñas (shadow), para reescribirlo sin el usuario.",
+    "recomendacion": "SI",
+    "motivo": "Lo provoca el borrado de la cuenta, que es el ataque. El fichero también se había tocado en preparación al crear el usuario, pero con otro programa.",
+    "linea": "117",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 8,
+   "clave": "C6f64df4034",
+   "id": "C6f64df4034",
+   "sistema": "Linux",
+   "ata": "ATA024",
+   "guion": "ATA024_ataque.sh",
+   "aviso": "Audit: Created: /etc/shadow.3390.",
+   "objeto": "/etc/shadow.3390",
+   "quien": "un programa lanzado por el guion [passwd]",
+   "cuando": "+0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'passwd' creó un fichero-cerrojo ('shadow.3390') para que nadie más toque las contraseñas mientras él las modifica.",
+    "recomendacion": "SI",
+    "motivo": "Solo el bloqueo de la cuenta modifica contraseñas con 'passwd'; las otras llamadas ('passwd -S') solo miran.",
+    "linea": "112",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 9,
+   "clave": "C74a1ce679c",
+   "id": "C74a1ce679c",
+   "sistema": "Linux",
+   "ata": "ATA027",
+   "guion": "ATA027_ataque.sh",
+   "aviso": "Audit: Deleted: /dev/disk/by-uuid/.",
+   "objeto": "/dev/disk/by-uuid/.#b0db9970-cc23-4eaf-b7fa-d6799897484208f89a1affa8532f /dev/disk/by-uuid/b0db9970-cc23-4eaf-b7fa-d67998974842",
+   "quien": "un proceso del sistema [udevadm]",
+   "cuando": "+1 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'udevadm' actualizó el acceso directo que identifica un disco por su número único (UUID), sustituyendo uno temporal por el definitivo.",
+    "recomendacion": "NO",
+    "motivo": "Ese número solo existe mientras el disco de mentira está intacto, o sea al conectarlo en la preparación; tras el borrado ya no lo tiene.",
+    "linea": "105-112",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 10,
+   "clave": "C55f83a6ab1",
+   "id": "C55f83a6ab1",
+   "sistema": "Linux",
+   "ata": "ATA037",
+   "guion": "ATA037_ataque.sh",
+   "aviso": "Audit: Deleted: 31.",
+   "objeto": "/31",
+   "quien": "un proceso del sistema [udevadm]",
+   "cuando": "+0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'udevadm' (el que reconoce dispositivos) borró un fichero interno llamado '31' mientras se conectaba o desconectaba el disco de mentira.",
+    "recomendacion": "NO",
+    "motivo": "Los movimientos de dispositivos salen de conectar y desconectar el disco (preparación, cierre y comprobación), no de escribir basura en un fichero.",
+    "linea": "118, 138, 148",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 11,
+   "clave": "C9075d7cb99",
+   "id": "C9075d7cb99",
+   "sistema": "Linux",
+   "ata": "ATA037",
+   "guion": "ATA037_ataque_rev.sh",
+   "aviso": "Successful sudo to ROOT executed.",
+   "objeto": "sudo: angel : PWD=/home/angel/lab-attack/ATA037 ; USER=root ; COMMAND=/usr/bin/chown 1000:1000 /home/angel/lab-attack/ATA037/mnt",
+   "quien": "un programa lanzado por el guion [sudo]",
+   "cuando": "-0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Se registró que angel usó permisos de administrador (sudo) para hacerse dueño de la carpeta donde se abrió el disco de mentira (chown).",
+    "recomendacion": "NO",
+    "motivo": "Es un ajuste de permisos previo al ataque; el ataque es la orden siguiente que escribe basura sobre el fichero.",
+    "linea": "124",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 12,
+   "clave": "Ca7fef9bf02",
+   "id": "Ca7fef9bf02",
+   "sistema": "Linux",
+   "ata": "ATA037",
+   "guion": "ATA037_ataque.sh",
+   "aviso": "Successful sudo to ROOT executed.",
+   "objeto": "sudo: angel : PWD=/home/angel/lab-attack/ATA037 ; USER=root ; COMMAND=/usr/sbin/losetup --find --show /home/angel/lab-attack/ATA037/disk.img",
+   "quien": "un proceso lanzado por un servicio que nombra la carpeta del ataque [sudo]",
+   "cuando": "-0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Se registró que el usuario angel usó permisos de administrador (sudo) para conectar el fichero de mentira como si fuera un disco (losetup).",
+    "recomendacion": "NO",
+    "motivo": "Conectar el disco es preparación (y luego se repite para comprobar). El ataque es solo escribir basura encima del fichero.",
+    "linea": "118",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 13,
+   "clave": "Cfce41b2f88",
+   "id": "Cfce41b2f88",
+   "sistema": "Linux",
+   "ata": "ATA037",
+   "guion": "ATA037_ataque.sh",
+   "aviso": "Successful sudo to ROOT executed.",
+   "objeto": "sudo: angel : PWD=/home/angel/lab-attack/ATA037 ; USER=root ; COMMAND=/usr/bin/chown 1000:1000 /home/angel/lab-attack/ATA037/mnt",
+   "quien": "un programa lanzado por el guion [sudo]",
+   "cuando": "-0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Se registró que angel usó permisos de administrador (sudo) para hacerse dueño de la carpeta donde se abrió el disco de mentira (chown).",
+    "recomendacion": "NO",
+    "motivo": "Dar permisos es preparación para poder crear el fichero de prueba; el ataque es escribir basura encima.",
+    "linea": "124",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 14,
+   "clave": "C9b80e19648",
+   "id": "C9b80e19648",
+   "sistema": "Linux",
+   "ata": "ATA037",
+   "guion": "ATA037_ataque.sh",
+   "aviso": "Audit: Deleted: /dev/disk/by-diskseq/13.",
+   "objeto": "/dev/disk/by-diskseq/13",
+   "quien": "un proceso del sistema [udevadm]",
+   "cuando": "+0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'udevadm' borró un acceso directo a un disco (en /dev/disk, la lista de discos conectados), al desaparecer el disco de mentira.",
+    "recomendacion": "NO",
+    "motivo": "Se quita al desconectar el disco, que es cierre o comprobación; el ataque solo escribe en un fichero.",
+    "linea": "138, 155",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 15,
+   "clave": "Cd33dc5d7eb",
+   "id": "Cd33dc5d7eb",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque.sh",
+   "aviso": "Audit: Deleted: /run/user/1000/systemd/units/.",
+   "objeto": "/run/user/1000/systemd/units/.#invocation:gpg-agent-ssh.socket387178e9247a2527 /run/user/1000/systemd/units/invocation:gpg-agent-ssh.socket",
+   "quien": "un proceso del sistema [systemd]",
+   "cuando": "+79 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El sistema anotó que había encendido para el usuario angel una pieza de su sesión (la que guarda las claves SSH, gpg-agent), 19 segundos después del reinicio.",
+    "recomendacion": "DUDA",
+    "motivo": "Se debe a que alguien abrió sesión tras reiniciar; no se sabe si fue automático o la reconexión de quien hacía la prueba (eso no contaría).",
+    "linea": "98",
+    "confianza": "baja"
+   }
+  },
+  {
+   "num": 16,
+   "clave": "C086c9883ea",
+   "id": "C086c9883ea",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque_rev.sh",
+   "aviso": "Wazuh agent stopped.",
+   "objeto": "Wazuh agent stopped.",
+   "quien": "sin proceso conocido",
+   "cuando": "sin hora",
+   "rec": {
+    "que_paso": "Se registró que el agente de Wazuh (el programa vigilante instalado en el equipo) se había detenido.",
+    "recomendacion": "SI",
+    "motivo": "Al reiniciar el equipo se paran todos los programas, incluido el vigilante. El aviso no trae hora, pero el guion no hace otra cosa que lo detenga.",
+    "linea": "95",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 17,
+   "clave": "Cb8a17bf533",
+   "id": "Cb8a17bf533",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque.sh",
+   "aviso": "Audit: Deleted: /tmp/systemd-private-3830165b988544408f962dafb7c5a615-systemd-timedated.service-02cY8g.",
+   "objeto": "/tmp/systemd-private-3830165b988544408f962dafb7c5a615-systemd-timedated.service-02cY8g",
+   "quien": "un proceso del sistema [systemd]",
+   "cuando": "+105 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El sistema borró la carpeta temporal del servicio de fecha y hora (timedated) al pararse este, unos 45 segundos después del reinicio.",
+    "recomendacion": "DUDA",
+    "motivo": "Ese servicio se enciende cuando alguien lo pide y se apaga solo al rato; probablemente por el arranque, pero no es seguro.",
+    "linea": "98",
+    "confianza": "baja"
+   }
+  },
+  {
+   "num": 18,
+   "clave": "C0245a3cbc3",
+   "id": "C0245a3cbc3",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque.sh",
+   "aviso": "Audit: Deleted: /var/tmp/systemd-private-e0546a645dfd4e15ab8cb1d15ffa5dba-systemd-logind.service-xCxTca.",
+   "objeto": "/var/tmp/systemd-private-e0546a645dfd4e15ab8cb1d15ffa5dba-systemd-logind.service-xCxTca",
+   "quien": "un proceso del sistema [systemd]",
+   "cuando": "+60 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El sistema (systemd, el que arranca y para los servicios) borró la carpeta temporal privada del gestor de sesiones al pararlo. Fue a los 60 segundos, al apagar.",
+    "recomendacion": "SI",
+    "motivo": "El servicio se para porque el equipo se está reiniciando, que es lo que ordena el guion.",
+    "linea": "98",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 19,
+   "clave": "Ce4196daed9",
+   "id": "Ce4196daed9",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque_rev.sh",
+   "aviso": "Audit: Deleted: b8:0.",
+   "objeto": "/b8:0",
+   "quien": "un proceso del sistema [udevadm]",
+   "cuando": "+93 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'udevadm' borró un fichero interno sobre el disco principal (b8:0 es su número de identificación), durante el nuevo arranque.",
+    "recomendacion": "SI",
+    "motivo": "Al arrancar se vuelven a reconocer los discos, y el arranque lo provocó el reinicio del guion. Depende de contar el arranque como efecto del ataque.",
+    "linea": "95",
+    "confianza": "baja"
+   }
+  },
+  {
+   "num": 20,
+   "clave": "C7482a30d47",
+   "id": "C7482a30d47",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque_rev.sh",
+   "aviso": "Audit: Deleted: /run/systemd/inhibit/1.",
+   "objeto": "/run/systemd/inhibit/1",
+   "quien": "un proceso del sistema [systemd-logind]",
+   "cuando": "+60 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El gestor de sesiones (systemd-logind) borró un 'permiso para retrasar el apagado' que algún programa tenía reservado. Pasó justo a los 60 segundos, al empezar el apagado.",
+    "recomendacion": "SI",
+    "motivo": "Esos permisos se sueltan al apagar, y el apagado lo ordenó el guion con un minuto de espera.",
+    "linea": "95",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 21,
+   "clave": "C2af9143816",
+   "id": "C2af9143816",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque_rev.sh",
+   "aviso": "Audit: Deleted: /var/log//.",
+   "objeto": "/var/log/dmesg.1.gz /var/log/dmesg.2.gz",
+   "quien": "un proceso del sistema [mv]",
+   "cuando": "+80 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'mv' (mover o renombrar) cambió el nombre de un registro antiguo de arranque comprimido (dmesg.1.gz pasa a dmesg.2.gz). Es la rotación de registros que se hace en cada arranque.",
+    "recomendacion": "SI",
+    "motivo": "Esa rotación se hace al arrancar, y este arranque lo provocó el reinicio del guion. Depende de contar el arranque como efecto del ataque.",
+    "linea": "95",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 22,
+   "clave": "C49c3111729",
+   "id": "C49c3111729",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque_rev.sh",
+   "aviso": "Audit: Watch - Write access: /var/log/.",
+   "objeto": "mv /",
+   "quien": "un proceso del sistema [mv]",
+   "cuando": "+80 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'mv' escribió en la carpeta de registros del sistema (/var/log) al renombrar ficheros antiguos, 80 segundos después de empezar, durante el nuevo arranque.",
+    "recomendacion": "SI",
+    "motivo": "Es la rotación de registros del arranque, que ocurre porque el guion reinició el equipo. Depende de contar el arranque como efecto del ataque.",
+    "linea": "95",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 23,
+   "clave": "C77ff635e2e",
+   "id": "C77ff635e2e",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque_rev.sh",
+   "aviso": "Audit: Deleted: /var/lib/snapd/.",
+   "objeto": "/var/lib/snapd/state.json.YPDNfSDjHRSs~ /var/lib/snapd/state.json /var/lib/snapd/state.json",
+   "quien": "un proceso del sistema [snapd]",
+   "cuando": "+114 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El gestor de aplicaciones 'snap' (snapd) volvió a guardar su fichero de estado, casi un minuto después del reinicio.",
+    "recomendacion": "DUDA",
+    "motivo": "snapd guarda ese fichero al arrancar pero también a menudo en funcionamiento normal; no se puede saber cuál es el caso.",
+    "linea": "95",
+    "confianza": "baja"
+   }
+  },
+  {
+   "num": 24,
+   "clave": "C36a8c20446",
+   "id": "C36a8c20446",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque_rev.sh",
+   "aviso": "Audit: Deleted: 23.",
+   "objeto": "/23",
+   "quien": "un proceso del sistema [udevadm]",
+   "cuando": "+83 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'udevadm' (parte de udev, el encargado de reconocer los dispositivos) borró un pequeño fichero interno llamado '23'. Ocurrió 83 segundos después de empezar, cuando el equipo estaba volviendo a arrancar.",
+    "recomendacion": "SI",
+    "motivo": "Es trabajo propio del arranque, y ese arranque solo existe porque el guion ordenó reiniciar (shutdown -r +1). Depende de contar el arranque como efecto del ataque.",
+    "linea": "95",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 25,
+   "clave": "Caac70b2917",
+   "id": "Caac70b2917",
+   "sistema": "Linux",
+   "ata": "ATA038",
+   "guion": "ATA038_ataque.sh",
+   "aviso": "Audit: Deleted: /tmp/aurules.ms0OgPz6.",
+   "objeto": "/tmp/aurules.ms0OgPz6",
+   "quien": "un proceso del sistema [rm]",
+   "cuando": "+83 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El programa 'rm' (borrar) eliminó un fichero temporal usado para cargar las reglas de auditoría (la lista de cosas que el sistema vigila). Ocurre en cada arranque.",
+    "recomendacion": "SI",
+    "motivo": "Se hace al arrancar, y este arranque lo provocó el reinicio del guion. Depende de contar el arranque como efecto del ataque.",
+    "linea": "98",
+    "confianza": "media"
+   }
+  },
+  {
+   "num": 26,
+   "clave": "C2a3729bf2b",
+   "id": "C2a3729bf2b",
+   "sistema": "Linux",
+   "ata": "ATA041",
+   "guion": "ATA041_ataque.sh",
+   "aviso": "Audit: Deleted: var/run/.",
+   "objeto": "/var/ossec/var/run/wazuh-agentd.state.temp /var/ossec/var/run/wazuh-agentd.state",
+   "quien": "un proceso del sistema [wazuh-agentd]",
+   "cuando": "+22 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "El propio agente de Wazuh (el vigilante) renovó su fichero de estado, sustituyendo el antiguo por uno nuevo.",
+    "recomendacion": "NO",
+    "motivo": "Es el funcionamiento normal del vigilante, que lo hace cada cierto tiempo con cualquier guion.",
+    "linea": "",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 27,
+   "clave": "C7f44a22a0e",
+   "id": "C7f44a22a0e",
+   "sistema": "Windows",
+   "ata": "ATA065",
+   "guion": "ATA065_ataque.ps1",
+   "aviso": "Registry Key Integrity Checksum Changed",
+   "objeto": "HKEY_LOCAL_MACHINE\\Security\\SAM\\Domains\\Builtin ",
+   "quien": "sin proceso conocido",
+   "cuando": "+1 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Cambió una zona del registro de Windows dentro de la SAM (la base de datos de cuentas), la parte de los grupos que trae Windows de serie.",
+    "recomendacion": "DUDA",
+    "motivo": "El guion crea la cuenta (preparación) y la borra (ataque) casi a la vez, y no se puede saber cuál de las dos cambió esa zona.",
+    "linea": "11, 13",
+    "confianza": "baja"
+   }
+  },
+  {
+   "num": 28,
+   "clave": "C1db487b2b3",
+   "id": "C1db487b2b3",
+   "sistema": "Windows",
+   "ata": "ATA067",
+   "guion": "ATA067_ataque.ps1",
+   "aviso": "Evidence of new service creation found in registry under HKLM\\\\System\\\\CurrentControlSet\\\\Services\\\\DevicesFlowUserSvc_5c24c\\\\ImagePath binary is: C:\\\\Windows\\\\system32\\\\svchost.exe -k DevicesFlow",
+   "objeto": "Sysmon/Operational/13 targetObject=HKLM\\\\System\\\\CurrentControlSet\\\\Services\\\\DevicesFlowUserSvc_5c24c\\\\ImagePath",
+   "quien": "un proceso del sistema [c:\\windows\\system32\\services.exe]",
+   "cuando": "+71 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Windows (services.exe) creó un servicio 'por usuario' llamado DevicesFlowUserSvc, algo que hace automáticamente cada vez que alguien inicia sesión. Ocurrió 71 segundos después de empezar, tras el reinicio.",
+    "recomendacion": "DUDA",
+    "motivo": "Solo pasó porque hubo un nuevo inicio de sesión tras el reinicio del ataque, pero es rutina de Windows y la instrucción dice que abrir sesión no cuenta.",
+    "linea": "18",
+    "confianza": "baja"
+   }
+  },
+  {
+   "num": 29,
+   "clave": "C56ef909089",
+   "id": "C56ef909089",
+   "sistema": "Windows",
+   "ata": "ATA083",
+   "guion": "ATA083_ataque.ps1",
+   "aviso": "Powershell script searching filesystem",
+   "objeto": "TEXTO DE GUION POWERSHELL; lineas que disparan la regla: linea 24: $files = Get-ChildItem $mailbox -File",
+   "quien": "el propio proceso del guion [powershell -noprofile -executionpolicy bypass -file \\\"c:\\lab-attack\\ata083\\ata083_ataque.ps1\\\"]",
+   "cuando": "+0 s desde el arranque del guion",
+   "rec": {
+    "que_paso": "Se avisó de que un guion de PowerShell buscaba ficheros, por la línea que lista los correos de la carpeta del buzón.",
+    "recomendacion": "NO",
+    "motivo": "Esa línea solo cuenta los correos ya creados para apuntar el resultado; es comprobación, no el bombardeo.",
+    "linea": "24",
+    "confianza": "alta"
+   }
+  },
+  {
+   "num": 30,
+   "clave": "Ccc20e60f53",
+   "id": "Ccc20e60f53",
+   "sistema": "Windows",
+   "ata": "ATA102",
+   "guion": "ATA102_ataque.ps1",
+   "aviso": "Registry Value Entry Added to the System",
+   "objeto": "HKEY_LOCAL_MACHINE\\System\\CurrentControlSet\\Services\\VSS\\Diag\\VolSnap Volume{992cc553-0000-0000-0000-010000000000}Dismount (Leave)",
+   "quien": "sin proceso conocido",
+   "cuando": "sin hora",
+   "rec": {
+    "que_paso": "Apareció un apunte en el registro de Windows (su base de datos de ajustes) hecho por el servicio de copias de seguridad instantáneas (VSS), anotando que se desconectó un disco.",
+    "recomendacion": "NO",
+    "motivo": "Lo causa desconectar el disco de mentira, que es cierre y comprobación; el robo es conectar y copiar. Discutible si se considera que 'sacar el USB' es parte del ataque.",
+    "linea": "119, 129",
+    "confianza": "media"
+   }
+  }
+ ]
+}
