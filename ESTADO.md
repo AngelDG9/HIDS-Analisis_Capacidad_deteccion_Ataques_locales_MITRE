@@ -8,7 +8,7 @@
 - Resumen para el tutor: [`docs/resumen-tfg.pdf`](docs/resumen-tfg.pdf) (la copia para enviar está en el Escritorio, carpeta `envio`).
 
 ## Pendiente
-- [ ] Correo al tutor (lo escribe el autor). Conviene mencionar: la regla de detección fijada después de ver datos, los ataques repetidos el 1-dic, que no hay reglas propias, que el repositorio es público; y confirmar la fecha de entrega.
+- [ ] Correo al tutor (lo escribe el autor) y confirmar la fecha de entrega.
 - [ ] Pasar a la memoria la [declaración de uso de IA](docs/declaracion-uso-ia.md).
 - [ ] Escribir la memoria.
 

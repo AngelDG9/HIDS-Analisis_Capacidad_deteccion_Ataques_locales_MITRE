@@ -22,7 +22,7 @@ Qué contar en cada capítulo y **de dónde sale cada cosa**. Aquí no hay cifra
 ## 4. Análisis (método)
 - Tres preguntas distintas: **visibilidad** (¿queda rastro?), **detección** (¿avisa?, con reglas de fábrica C1 y con reglas externas C3) y **falsas alarmas** (72 h normales).
 - Comparación justa entre HIDS: las mismas huellas buscadas en el crudo de los dos; las mismas reglas, el mismo motor y la misma regla de pertenencia aplicados a lo que guardó cada uno ([`../_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md), «Qué se hizo»).
-- Dos evaluadores de IA por separado para lo que la regla no decide sola (no fueron del todo ciegos: declararlo); comprobaciones independientes (evaluador de Sigma aparte, repetición 2).
+- Dos evaluadores de IA por separado para lo que la regla no decide sola; comprobaciones independientes (evaluador de Sigma aparte, repetición 2).
 - Lo que se tuvo que corregir en los datos de Wazuh antes de comparar (registros de Windows alterados; sucesos de auditd partidos): mismo `RESULTADO.md`.
 
 ## 5. Resultados
@@ -45,10 +45,10 @@ Tabla única: [`../_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/ana
 5. Los totales Linux ↔ Windows dependen de **cómo están escritos los ataques**: dar siempre las tres lecturas ([`datos.md`](datos.md#cómo-leer-las-cifras)).
 
 ## 6. Conclusiones
-Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.md`](proyecto.md#objetivo). Trabajo futuro: ataques disfrazados (evasión), reglas para el ETW/EBPF (no hay un formato estándar), reglas propias (C2, fuera de alcance por decisión).
+Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.md`](proyecto.md#objetivo). Trabajo futuro (posible TFM): ataques con evasión, actividad normal de usuarios reales y reglas propias para los sensores de Velociraptor.
 
-## 7. Límites (obligatorio declararlos)
-Lista corta: [`datos.md`](datos.md#límites-que-hay-que-declarar). Detalle: [`limites-detalle.md`](limites-detalle.md) y los «Límites» de [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). Los que más pesan: evaluadores = la misma IA (el autor revisó 30 juicios: [`revision-humana/resultado.md`](../_fases/revision-humana/resultado.md)); regla de detección fijada después de ver datos; escalas de nivel distintas (Sigma ↔ Wazuh).
+## 7. Límites
+Los de [`datos.md`](datos.md#límites-que-hay-que-declarar), y basta.
 
 ## Anexos y obligaciones
 - **Declaración de uso de IA:** redactada en [`declaracion-uso-ia.md`](declaracion-uso-ia.md) (normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)).

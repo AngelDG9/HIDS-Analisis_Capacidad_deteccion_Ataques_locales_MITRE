@@ -108,22 +108,27 @@ def visibilidad_por_tipo(so):
 
 
 def sin_fim():
-    """% de huellas que ve Wazuh en Windows sin la vigilancia de ficheros añadida sobre la carpeta de ataques."""
-    r = [x for x in leer(os.path.join(DATOS, "visibilidad_windows_wazuh_sin_fim.csv"))
-         if x["vigilancia_sobre_la_carpeta_de_ataques"] == "sin" and x["tipo"] == "TOTAL"][0]
-    return round(100.0 * int(r["huellas_vistas"]) / int(r["huellas"]))
+    """{tipo: huellas que ve Wazuh en Windows sin la vigilancia de ficheros añadida sobre la carpeta de ataques}."""
+    return {x["tipo"]: int(x["huellas_vistas"]) for x in leer(os.path.join(DATOS, "visibilidad_windows_wazuh_sin_fim.csv"))
+            if x["vigilancia_sobre_la_carpeta_de_ataques"] == "sin"}
 
 
 def g2(sal):
     fig, axs = plt.subplots(1, 2, figsize=(8.6, 4.2), sharey=True)
     for ax, so in zip(axs, ("Linux", "Windows")):
         v = visibilidad_por_tipo(so)
+        nota = ""
+        if so == "Windows":
+            con = round(100.0 * sum(x[0] for x in v.values()) / sum(x[2] for x in v.values()))
+            nota = "\n(Wazuh con vigilancia extra: %d %%)" % con
+            for t, vistas in sin_fim().items():
+                if t in v:
+                    v[t][0] = vistas
         tipos = [t for t in ("linea_de_comandos", "texto_de_guion", "proceso", "fichero", "red", "servicio_o_tarea", "registro") if v.get(t, [0, 0, 0])[2] >= (10 if t == "texto_de_guion" else 3)]
         vals = [[round(100.0 * v[t][i] / v[t][2]) for t in tipos] for i in (0, 1)]
         barras(ax, ["%s\n(%d)" % (TIPOS[t], v[t][2]) for t in tipos], vals, (SERIES[0], ("Velociraptor (registros + sensores propios)", AGUAMARINA)),
                fmt="{:g}", ancho=0.36, maximo=112)
         tw = sum(x[0] for x in v.values()), sum(x[1] for x in v.values()), sum(x[2] for x in v.values())
-        nota = "\n(Wazuh sin la vigilancia añadida: %d %%)" % sin_fim() if so == "Windows" else ""
         ax.set_title("%s (%d huellas)\nWazuh %d %% · Velociraptor %d %%%s" % (so, tw[2], round(100.0 * tw[0] / tw[2]), round(100.0 * tw[1] / tw[2]), nota),
                      loc="left")
         ax.tick_params(axis="x", labelsize=7.5)

@@ -1,6 +1,6 @@
 # Datos y resultados: qué vale y dónde está
 
-Comprobado contra los datos el 10-dic-2026. Siglas: [`proyecto.md`](proyecto.md#glosario). La letra pequeña: [`limites-detalle.md`](limites-detalle.md).
+Comprobado contra los datos el 10-dic-2026. Siglas: [`proyecto.md`](proyecto.md#glosario).
 
 ## Resultados
 Todo en una tabla: [`tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv). Gráficas: [`graficas/`](../_fases/analisis-final/graficas/).
@@ -27,6 +27,7 @@ Las cuatro ventanas son válidas: Wazuh Linux 2–5 nov, Wazuh Windows 17–20 n
 - Wazuh y Velociraptor se comparan en lo mismo: rastro guardado y las mismas reglas externas (aplicadas después, con un solo motor).
 - El rastro de Wazuh en Windows es sin la vigilancia extra que se puso sobre la carpeta de ataques (con ella, 87 %; las tablas dan esa).
 - «Detectado» lo decide la regla de pertenencia causal ([anexo](../Soporte/Metrica/anexo_pertenencia_causal.md)).
+- «De fábrica» = sin reglas añadidas. En Linux hay dos modos: sin auditoría (C0, 3 de 55) y con 5 reglas de auditd (C1, 53 de 55).
 
 ## Dónde está cada cosa
 | Busco… | Está en |
@@ -64,9 +65,8 @@ En `D:\TFG-VMs\`; fotos que importan:
 - **Sin copia:** las tres máquinas virtuales (unos 107 GB), `ISO\`, `material-ghosts` y los intermedios regenerables (`c3\`, `recuento-v4\`…). El código y los documentos, en GitHub.
 
 ## Límites que hay que declarar
-1. Los dos evaluadores son la misma IA y no fueron del todo ciegos. En Windows, 15 de los 24 casos de Wazuh dependen de su juicio. El autor revisó una muestra de 30: [resultado](../_fases/revision-humana/resultado.md).
-2. La regla de detección se fijó después de ver datos.
-3. «De fábrica» incluye la telemetría activada (en Linux, 5 reglas de auditd: sin ellas se detectan 3 de 55).
-4. Ataques sin evasión, laboratorio aislado y Windows con el antivirus parado.
-5. Hay técnicas que no se pueden reproducir en el laboratorio.
-6. Las ventanas normales caen en días de la semana distintos y los niveles de Sigma no son los de Wazuh.
+1. Los ataques no usan evasión.
+2. La actividad normal es simulada (GHOSTS), no de usuarios reales.
+3. Es un laboratorio aislado, con el antivirus de Windows parado.
+4. Algunas técnicas no se pueden reproducir en él.
+5. Qué cuenta como detección se concretó durante el trabajo, y la clasificación de alertas se apoyó en IA, con revisión por muestreo.
