@@ -325,7 +325,7 @@ mas_m = det('linux', VRS, 'c3_medio+') - det('linux', VR, 'c3_medio+')
 p4 = f"""
 <div class="page">
  <h2>Wazuh frente a Velociraptor, en igualdad de condiciones</h2>
- <p>Velociraptor no trae reglas de aviso. Para compararlos apliqué después, a lo que guardó cada uno, <b>las mismas reglas públicas</b> (dos colecciones, SigmaHQ y Hayabusa) con el mismo programa.</p>
+ <p>Velociraptor no trae reglas de aviso. Para compararlos apliqué después, a lo que guardó cada uno, <b>las mismas reglas públicas</b> (las colecciones SigmaHQ y, solo en Windows, Hayabusa), todas juntas y con el mismo programa; cada ataque cuenta una vez.</p>
  <h3>Ataques detectados con las mismas reglas</h3>
  {leyenda()}
  <div class="dos"><div><p class="nota" style="margin-left:48px"><b>Cualquier nivel</b></p>{panel('c3_bajo+')}</div><div><p class="nota" style="margin-left:48px"><b>Nivel medio o más</b></p>{panel('c3_medio+')}</div></div>
