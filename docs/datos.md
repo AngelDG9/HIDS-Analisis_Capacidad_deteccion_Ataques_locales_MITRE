@@ -31,6 +31,7 @@ Acciones lanzadas en cada ventana: 504 (Wazuh Linux), 502 (Wazuh Windows), 504 (
 - **Nunca dar «Linux 53 / Windows 24» solo.** La primera fila sigue a cómo están escritos los ataques (abren otro programa 54 de 55 en Linux y 9 de 54 en Windows): dar siempre las tres lecturas (cualquier alerta · regla que no salta en lo normal · nivel 7+) y comparar por técnica.
 - **Wazuh y Velociraptor se comparan en lo mismo:** visibilidad y mismas reglas (C3). Con las mismas reglas detectan los mismos casos.
 - **Las columnas `n_acciones_k` y `n_acciones_m` de las T2 están vacías**: no se contó el número de acciones por caso; la unidad de los ataques es el caso.
+- **Lectura «alta» (basta un evaluador), Linux a nivel 7+:** da 2, pero el segundo (ATA038) sale de una comprobación de configuración que Wazuh repite al arrancar: léase 1, como en la principal ([comprobación](../_fases/revision-humana/comprobacion_dudas.md)).
 - **Lo normal se compara por hora o por acción**, nunca por número bruto de eventos. A nivel bajo casi todo evento de Linux da alarma: lo comparable es nivel 7+ (o medio+ en C3).
 - **Qué es detección** lo decide la regla de pertenencia causal (R1–R5; [anexo](../Soporte/Metrica/anexo_pertenencia_causal.md)), no las hojas `ATA<NNN>_esperado.csv`. Se fijó después de ver datos.
 - Casos a recordar: sin detectar en Linux ATA013 y ATA034; ATA098–102 (borrar disco) no se detectan porque su rastro cae en la carpeta del laboratorio; ATA091 se detecta por el texto de Inveigh; ATA073 y ATA097 solo por un efecto de compilar. La forma de hacerlo decide (archivar con una utilidad se ve, con `python3` no, solo con `bash` interno no hay nada que ver).
@@ -74,7 +75,7 @@ En `D:\TFG-VMs\`; fotos que importan:
 ## Límites que hay que declarar
 | Límite | Fuente |
 |---|---|
-| Los dos evaluadores son la misma IA y la regla de detección se fijó después de ver datos. El autor revisó 30 juicios (con apoyo de IA para entenderlos): en su primera respuesta, sin ayuda, coincidió en 19 de 23 en que los evaluadores opinaban igual; tras repasar, en 22 de 24 y ninguna contraria | [`revision-humana/resultado.md`](../_fases/revision-humana/resultado.md), `_fases/recuento-wazuh/RESULTADO.md` §4 |
+| Los dos evaluadores son la misma IA y la regla de detección se fijó después de ver datos. El autor revisó 30 juicios (con apoyo de IA para entenderlos): donde los evaluadores opinaban igual, coincidió en 22 de 24 y en ninguno les llevó la contraria (19 de 23 en su primera respuesta, sin haber leído la recomendación) | [`revision-humana/resultado.md`](../_fases/revision-humana/resultado.md), `_fases/recuento-wazuh/RESULTADO.md` §4 |
 | A nivel bajo la detección de fábrica se apoya en avisos genéricos (Linux: 47 de 53 casos solo por «se ha ejecutado un programa») | `_fases/recuento-wazuh/RESULTADO.md` §3 |
 | El número de avisos (precisión, usabilidad) es menos sólido que el de casos | ídem |
 | «Válido» = el guion dice que consiguió su efecto o lo prueba un receptor; no hay prueba independiente dentro de la máquina | `_fases/repetir-windows/validez.md` |

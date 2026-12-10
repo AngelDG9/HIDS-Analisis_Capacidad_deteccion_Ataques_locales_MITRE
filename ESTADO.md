@@ -19,10 +19,11 @@ La ventana de 72 h de Velociraptor Windows (lun 7 → jue 10-dic; Wazuh Windows 
 
 ## Pendientes del autor
 - [ ] **Correo al tutor** con el resumen de lo hecho y los resultados (lo escribe el autor). Temas: la regla de detección fijada tras ver datos, los ataques repetidos el 1-dic, que no hay C2 y cómo se hizo C3, que el repositorio es público, y confirmar unidad de actividad normal, hitos, umbrales de la poda y fecha de entrega.
-- [ ] Declaración de uso de IA para la memoria ([`Soporte/Normativa_IA.md`](Soporte/Normativa_IA.md)).
+- [ ] **Revisar la declaración de uso de IA** ya redactada ([`docs/declaracion-uso-ia.md`](docs/declaracion-uso-ia.md)) y pasarla a la memoria.
 
 ## Pendientes menores
 - Opcional: borrar `D:\TFG-VMs\revision-vr-windows\` (22 GB, copia de la VM Windows para mirar dentro).
-- Deudas técnicas, sin efecto en los resultados: finales de línea y huellas; el filtro de Wazuh no trata las reglas `19010/19011`; dos ficheros protegidos conservan un carácter de control antiguo (comprobado el 4-dic).
+- Deudas técnicas, sin efecto en los resultados: finales de línea y huellas; dos ficheros protegidos conservan un carácter de control antiguo (comprobado el 4-dic).
+- El filtro de Wazuh no trata las reglas `19010–19014` (comprobaciones del propio agente): solo mueve **un** número de la lectura «alta» (Linux, nivel 7+: 2 → 1); las cifras principales no cambian ([comprobación](_fases/revision-humana/comprobacion_dudas.md)).
 - Decidir si se quita del PC la política que bloquea las actualizaciones automáticas de Windows.
 - Trabajo futuro (¿TFM?): los mismos ataques con evasión; reglas para el ETW/EBPF.

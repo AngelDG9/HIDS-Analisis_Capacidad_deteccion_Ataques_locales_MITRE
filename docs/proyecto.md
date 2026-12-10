@@ -97,7 +97,7 @@ No son los «Requisitos de estudios» de la hoja de cálculo. Los informes antig
 
 ## Memoria
 - **Esqueleto:** Introducción y estado del arte → Base teórica → Ataques → Análisis → Resultados → Conclusiones → Anexos.
-- **Uso de IA:** hay que declararlo ([`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)). Dato para la declaración: primero se trabajó con agentes de **opencode** (guardados en `../_archivo/opencode/`) y desde mediados de noviembre de 2026 con **Claude Code**.
+- **Uso de IA:** hay que declararlo ([`declaracion-uso-ia.md`](declaracion-uso-ia.md); normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)). Dato para la declaración: primero se trabajó con agentes de **opencode** (guardados en `../_archivo/opencode/`) y desde mediados de noviembre de 2026 con **Claude Code**.
 - **Qué declarar sobre las medidas:** [`datos.md`](datos.md#límites-que-hay-que-declarar).
 
 ## Material de referencia

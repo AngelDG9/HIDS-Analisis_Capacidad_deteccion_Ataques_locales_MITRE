@@ -51,6 +51,6 @@ Las cinco ideas anteriores, respondiendo a los objetivos O1–O8 de [`proyecto.m
 Lista completa: [`datos.md`](datos.md#límites-que-hay-que-declarar) y los «Límites» de [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). Los que más pesan: evaluadores = la misma IA (el autor revisó 30 juicios: [`revision-humana/resultado.md`](../_fases/revision-humana/resultado.md)); regla de detección fijada después de ver datos; escalas de nivel distintas (Sigma ↔ Wazuh).
 
 ## Anexos y obligaciones
-- **Declaración de uso de IA:** [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md) (qué herramientas se usaron: [`proyecto.md`](proyecto.md#memoria)).
+- **Declaración de uso de IA:** redactada en [`declaracion-uso-ia.md`](declaracion-uso-ia.md) (normativa: [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md)).
 - Hoja de cálculo final (con Requisitos y Leyenda): [`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`](../Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx) (se regenera con `exportar_hoja_final.py`). Las tablas T1–T5 de Wazuh están en `Hojas/`.
 - Reproducibilidad: programas en `_artefactos/scripts/` (con pruebas) y crudo fuera de git ([`datos.md`](datos.md#datos-crudos)).
