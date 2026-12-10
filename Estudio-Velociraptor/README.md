@@ -10,4 +10,4 @@ Carpeta de presentación por herramienta (misma estructura que los trabajos herm
 | Tabla comparativa con Wazuh y gráficas | [`../_fases/analisis-final/`](../_fases/analisis-final/plan.md) |
 | Qué vale y cifras | [`../docs/datos.md`](../docs/datos.md) |
 
-La hoja de cálculo final (`TFG_HIDS_Velociraptor_*.xlsx`) se generará al cerrar el análisis (pendiente en `_fases/analisis-final/plan.md`, A7). La unidad común con Wazuh sigue siendo la del texto original: acción de GHOSTS u hora en lo normal y caso (técnica) en los ataques; nunca el número bruto de eventos (`Soporte/Metrica/metrica_hids.md` §10).
+La hoja de cálculo final está aquí: [`TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`](TFG_HIDS_Wazuh_vs_Velociraptor.xlsx) (Wazuh y Velociraptor, Linux y Windows; se regenera con `_artefactos/scripts/exportar_hoja_final.py`). La unidad común con Wazuh sigue siendo la del texto original: acción de GHOSTS u hora en lo normal y caso (técnica) en los ataques; nunca el número bruto de eventos (`Soporte/Metrica/metrica_hids.md` §10).

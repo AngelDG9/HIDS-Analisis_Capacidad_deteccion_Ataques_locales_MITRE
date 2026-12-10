@@ -11,30 +11,30 @@ windows,wazuh,S3_hayabusa,high+,1,1,1,1,1,ATA063
 windows,wazuh,TODOS,low+,20,21,20,20,19,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA069 ATA070 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
 windows,wazuh,TODOS,medium+,18,19,18,18,18,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
 windows,wazuh,TODOS,high+,5,5,5,5,5,ATA058 ATA063 ATA079 ATA091 ATA106
-windows,velociraptor,S1_sigma_core,low+,15,17,15,15,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
-windows,velociraptor,S1_sigma_core,medium+,15,17,15,15,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
-windows,velociraptor,S1_sigma_core,high+,5,5,5,5,pendiente (72 h sin grabar),ATA058 ATA063 ATA079 ATA091 ATA106
-windows,velociraptor,S2_sigma_threat_hunting,low+,7,7,7,7,pendiente (72 h sin grabar),ATA069 ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
-windows,velociraptor,S2_sigma_threat_hunting,medium+,6,6,6,6,pendiente (72 h sin grabar),ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
-windows,velociraptor,S2_sigma_threat_hunting,high+,0,0,,,pendiente (72 h sin grabar),
-windows,velociraptor,S3_hayabusa,low+,7,7,7,7,pendiente (72 h sin grabar),ATA063 ATA067 ATA070 ATA073 ATA079 ATA097 ATA106
-windows,velociraptor,S3_hayabusa,medium+,4,4,4,4,pendiente (72 h sin grabar),ATA063 ATA073 ATA079 ATA097
-windows,velociraptor,S3_hayabusa,high+,1,1,1,1,pendiente (72 h sin grabar),ATA063
-windows,velociraptor,TODOS,low+,20,20,20,20,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA069 ATA070 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
-windows,velociraptor,TODOS,medium+,18,18,18,18,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
-windows,velociraptor,TODOS,high+,5,5,5,5,pendiente (72 h sin grabar),ATA058 ATA063 ATA079 ATA091 ATA106
-windows,velociraptor_etw,S1_sigma_core,low+,15,17,15,15,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
-windows,velociraptor_etw,S1_sigma_core,medium+,15,17,15,15,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
-windows,velociraptor_etw,S1_sigma_core,high+,5,5,5,5,pendiente (72 h sin grabar),ATA058 ATA063 ATA079 ATA091 ATA106
-windows,velociraptor_etw,S2_sigma_threat_hunting,low+,7,7,7,7,pendiente (72 h sin grabar),ATA069 ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
-windows,velociraptor_etw,S2_sigma_threat_hunting,medium+,6,6,6,6,pendiente (72 h sin grabar),ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
-windows,velociraptor_etw,S2_sigma_threat_hunting,high+,0,0,,,pendiente (72 h sin grabar),
-windows,velociraptor_etw,S3_hayabusa,low+,7,7,7,7,pendiente (72 h sin grabar),ATA063 ATA067 ATA070 ATA073 ATA079 ATA097 ATA106
-windows,velociraptor_etw,S3_hayabusa,medium+,4,4,4,4,pendiente (72 h sin grabar),ATA063 ATA073 ATA079 ATA097
-windows,velociraptor_etw,S3_hayabusa,high+,1,1,1,1,pendiente (72 h sin grabar),ATA063
-windows,velociraptor_etw,TODOS,low+,20,20,20,20,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA069 ATA070 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
-windows,velociraptor_etw,TODOS,medium+,18,18,18,18,pendiente (72 h sin grabar),ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
-windows,velociraptor_etw,TODOS,high+,5,5,5,5,pendiente (72 h sin grabar),ATA058 ATA063 ATA079 ATA091 ATA106
+windows,velociraptor,S1_sigma_core,low+,15,17,15,15,15,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
+windows,velociraptor,S1_sigma_core,medium+,15,17,15,15,15,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
+windows,velociraptor,S1_sigma_core,high+,5,5,5,5,5,ATA058 ATA063 ATA079 ATA091 ATA106
+windows,velociraptor,S2_sigma_threat_hunting,low+,7,7,7,7,6,ATA069 ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
+windows,velociraptor,S2_sigma_threat_hunting,medium+,6,6,6,6,4,ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
+windows,velociraptor,S2_sigma_threat_hunting,high+,0,0,,,0,
+windows,velociraptor,S3_hayabusa,low+,7,7,7,7,2,ATA063 ATA067 ATA070 ATA073 ATA079 ATA097 ATA106
+windows,velociraptor,S3_hayabusa,medium+,4,4,4,4,1,ATA063 ATA073 ATA079 ATA097
+windows,velociraptor,S3_hayabusa,high+,1,1,1,1,1,ATA063
+windows,velociraptor,TODOS,low+,20,20,20,20,19,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA069 ATA070 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
+windows,velociraptor,TODOS,medium+,18,18,18,18,18,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
+windows,velociraptor,TODOS,high+,5,5,5,5,5,ATA058 ATA063 ATA079 ATA091 ATA106
+windows,velociraptor_etw,S1_sigma_core,low+,15,17,15,15,15,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
+windows,velociraptor_etw,S1_sigma_core,medium+,15,17,15,15,15,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA074 ATA076 ATA079 ATA089 ATA091 ATA106 ATA107
+windows,velociraptor_etw,S1_sigma_core,high+,5,5,5,5,5,ATA058 ATA063 ATA079 ATA091 ATA106
+windows,velociraptor_etw,S2_sigma_threat_hunting,low+,7,7,7,7,6,ATA069 ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
+windows,velociraptor_etw,S2_sigma_threat_hunting,medium+,6,6,6,6,4,ATA073 ATA074 ATA079 ATA091 ATA096 ATA097
+windows,velociraptor_etw,S2_sigma_threat_hunting,high+,0,0,,,0,
+windows,velociraptor_etw,S3_hayabusa,low+,7,7,7,7,2,ATA063 ATA067 ATA070 ATA073 ATA079 ATA097 ATA106
+windows,velociraptor_etw,S3_hayabusa,medium+,4,4,4,4,1,ATA063 ATA073 ATA079 ATA097
+windows,velociraptor_etw,S3_hayabusa,high+,1,1,1,1,1,ATA063
+windows,velociraptor_etw,TODOS,low+,20,20,20,20,19,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA069 ATA070 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
+windows,velociraptor_etw,TODOS,medium+,18,18,18,18,18,ATA056 ATA057 ATA058 ATA059 ATA063 ATA065 ATA067 ATA071 ATA073 ATA074 ATA076 ATA079 ATA089 ATA091 ATA096 ATA097 ATA106 ATA107
+windows,velociraptor_etw,TODOS,high+,5,5,5,5,5,ATA058 ATA063 ATA079 ATA091 ATA106
 linux,wazuh,S1_sigma_core,low+,22,24,22,22,11,ATA002 ATA004 ATA005 ATA008 ATA009 ATA010 ATA018 ATA020 ATA021 ATA023 ATA024 ATA027 ATA028 ATA037 ATA038 ATA041 ATA045 ATA046 ATA047 ATA050 ATA051 ATA052
 linux,wazuh,S1_sigma_core,medium+,10,10,10,10,4,ATA004 ATA008 ATA009 ATA010 ATA020 ATA021 ATA023 ATA024 ATA041 ATA050
 linux,wazuh,S1_sigma_core,high+,0,0,,,0,

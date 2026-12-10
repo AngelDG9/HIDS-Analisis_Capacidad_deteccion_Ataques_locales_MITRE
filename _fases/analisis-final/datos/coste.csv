@@ -3,4 +3,4 @@ linux,wazuh,archives (todo lo que recibe el manager),3,755012586,394742,10.49,54
 windows,wazuh,archives (todo lo que recibe el manager),3,120631021,73670,1.68,1023.2,72.0
 linux,velociraptor,sensor EBPF (monitoring),3,7138107676,10657882,99.14,148026.1,72.0
 linux,velociraptor,estadisticas del cliente (monitoring),3,5426974,25912,0.08,359.9,72.0
-windows,velociraptor,ETW + .evtx,,pendiente (ventana 7-10 dic),,,,
+windows,velociraptor,sensores ETW (monitoring),12,5035808417,3515012,69.94,48819.6,72.0

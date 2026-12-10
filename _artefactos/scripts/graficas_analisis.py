@@ -144,7 +144,7 @@ def g3(maestra, sal):
         ax.set_ylim(0, max(v for f in vals for v in f if isinstance(v, float)) * 1.22)
     axs[0].set_ylabel("avisos por hora (72 h normales)")
     leyenda_arriba(fig, axs[0], 3)
-    fig.suptitle("Falsas alarmas con las reglas externas («pendiente»: Velociraptor Windows, ventana del 7 al 10 de diciembre)", x=0.01,
+    fig.suptitle("Falsas alarmas con las reglas externas en 72 h de actividad normal", x=0.01,
                  ha="left", fontsize=10, color=TEXTO)
     fig.tight_layout(rect=(0, 0, 1, 0.9))
     fig.savefig(os.path.join(sal, "g3_falsas_alarmas.png"), dpi=200)

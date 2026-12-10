@@ -52,5 +52,5 @@ Lista completa: [`datos.md`](datos.md#límites-que-hay-que-declarar) y los «Lí
 
 ## Anexos y obligaciones
 - **Declaración de uso de IA:** [`../Soporte/Normativa_IA.md`](../Soporte/Normativa_IA.md) (qué herramientas se usaron: [`proyecto.md`](proyecto.md#memoria)).
-- Tablas del profesor (T1–T5 + Requisitos + Leyenda) y hoja de cálculo final: pendiente (A7 en [`analisis-final/plan.md`](../_fases/analisis-final/plan.md)).
+- Hoja de cálculo final (con Requisitos y Leyenda): [`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`](../Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx) (se regenera con `exportar_hoja_final.py`). Las tablas T1–T5 de Wazuh están en `Hojas/`.
 - Reproducibilidad: programas en `_artefactos/scripts/` (con pruebas) y crudo fuera de git ([`datos.md`](datos.md#datos-crudos)).

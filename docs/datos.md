@@ -22,8 +22,8 @@ Validez de los ataques: Windows 54 de 54 ejecutados (parciales declarados: ATA06
 | Wazuh Linux (lun 2 → jue 5 nov) | ✅ | 342 966 eventos; nivel 3+: 85,80 % con alarma (4 087/h); nivel 7+: 2 (0,03/h) | `Hojas/T3_legitimo.csv` |
 | Wazuh Windows (mar 17 → vie 20 nov) | ✅ | 21 589 eventos; nivel 3+: 29,39 % (88/h); nivel 7+: 143 (1,99/h) | `Hojas/T3_legitimo_windows.csv` |
 | Velociraptor Linux (mié 25 → sáb 28 nov) | ✅ válida (V1–V9) | 504 acciones; EBPF 10,7 M filas; auditd 247 309 eventos. Falsas alarmas: solo con C3 | `Soporte/Laboratorio/legitimo_72h_vr/ventana_real/` |
-| Velociraptor Windows | ✅ grabada (lun 7 → jue 10-dic, 2026), **válida** (V1–V10); sin analizar | — | [plan §8](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución) |
-| Falsas alarmas con reglas externas (C3) | ✅ (falta VR Windows) | por hora, por acción y por origen | [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) |
+| Velociraptor Windows (lun 7 → jue 10-dic) | ✅ válida (V1–V10) | 502 acciones; ETW 3,5 M eventos (70 MB/h). Falsas alarmas: solo con C3 | [plan §8](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución) |
+| Falsas alarmas con reglas externas (C3) | ✅ las cuatro ventanas | por hora, por acción y por origen: bajo+ 45 · medio+ 14 por hora en Wazuh Windows y 37 · 10 en Velociraptor Windows; la diferencia es el propio agente de Wazuh | [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) |
 
 Acciones comprobadas una a una en lo grabado: 504, 504 y 502 (en Wazuh Windows 2 no se lanzaron: no cabían en su tramo) — [registro](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución).
 

@@ -8,15 +8,14 @@
 | Wazuh Linux | ✅ | ✅ |
 | Wazuh Windows | ✅ (10 casos repetidos el 1-dic) | ✅ |
 | Velociraptor Linux | ✅ | ✅ |
-| Velociraptor Windows | ✅ | ✅ grabada (7–10 dic) y **válida**; sin analizar |
-| Reglas externas (C3), los dos HIDS | ✅ | ✅ salvo Velociraptor Windows (por analizar) |
-| Análisis final (tablas y gráficas) | ✅ | ✅ salvo Velociraptor Windows (por analizar); falta la hoja de cálculo |
+| Velociraptor Windows | ✅ | ✅ (7–10 dic, válida) |
+| Reglas externas (C3), los dos HIDS | ✅ | ✅ |
+| Análisis final (tablas, gráficas y hoja de cálculo) | ✅ | ✅ |
 
-## Qué falta (no empezar nada sin que se pida)
-1. ~~Ventana de 72 h de Velociraptor Windows~~ **HECHA** (lun 7 → jue 10-dic 00:00Z; Wazuh Windows fue de martes a viernes: diferencia declarada). **Válida: V1–V10 en PASS**, 502 acciones (441 comprobadas, 60 fallos programados, 1 sin prueba del efecto), recogida auditada y con segunda copia en el pendrive ([plan §8](_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución)).
-2. **Analizar esa ventana**: falsas alarmas con reglas externas, tablas y gráficas con las órdenes de [`analisis-final/plan.md` §5](_fases/analisis-final/plan.md#5-al-terminar-la-ventana-de-velociraptor-windows-órdenes) (no empezar sin que se pida).
-3. Hoja de cálculo final (A7 de `analisis-final`) y hoja de requisitos.
-4. **Memoria** (aún sin texto): [`docs/guia-memoria.md`](docs/guia-memoria.md).
+## Qué falta
+**La parte técnica está terminada** (10-dic-2026). Solo queda la **memoria** (aún sin texto): [`docs/guia-memoria.md`](docs/guia-memoria.md). Resumen visual para el tutor: [`docs/resumen-tfg.pdf`](docs/resumen-tfg.pdf).
+
+La ventana de 72 h de Velociraptor Windows (lun 7 → jue 10-dic; Wazuh Windows fue de martes a viernes: diferencia declarada) es **válida** (V1–V10 en PASS), con 502 acciones (441 comprobadas, 60 fallos programados, 1 sin prueba del efecto), recogida auditada y segunda copia en el pendrive ([plan §8](_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución)). Ya está analizada: tablas, gráficas y hoja de cálculo ([`analisis-final`](_fases/analisis-final/plan.md)).
 
 ## Lo que te toca a ti
 - [ ] **Revisar 10 de los 30 juicios** de los evaluadores automáticos (media hora): [`revision_humana.md`](_fases/repetir-windows/revision_humana.md). Lo haces tú con ayuda de la IA para entender cada caso: se te presenta **sin** el veredicto de los evaluadores, decides tú y luego se compara. Quita el punto débil de que los evaluadores sean una IA.

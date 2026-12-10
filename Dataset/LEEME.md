@@ -25,4 +25,4 @@ Mapa para no perderse (4-dic-2026). Cifras y estado: [`../docs/datos.md`](../doc
 | `legitimo_72h/` | **Wazuh Linux** (2–5 nov) | ✅ |
 | `windows/legitimo_72h/` | **Wazuh Windows** (17–20 nov) | ✅ |
 | `baseline_*`, `windows/baseline_*`, `ruleids_legitimos_v1/_v2`, `resumen_por_origen_v1/_v2` | Línea base y tablas de pruebas anteriores | 🕰️ antiguo |
-| Velociraptor (Linux 25–28 nov; Windows, por grabar) | Sus ventanas están en `Soporte/Laboratorio/` y su análisis en `_fases/` (ver [`../docs/datos.md`](../docs/datos.md#actividad-normal-72-h)) | — |
+| Velociraptor (Linux 25–28 nov; Windows 7–10 dic) | Sus ventanas están en `Soporte/Laboratorio/` y su análisis en `_fases/` (ver [`../docs/datos.md`](../docs/datos.md#actividad-normal-72-h)) | — |

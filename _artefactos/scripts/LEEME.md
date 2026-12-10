@@ -93,7 +93,7 @@ Notas para leer las tablas:
 | `tabla5_pruning.py` | Tabla 5: poda de reglas | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T5_pruning*_v4.csv`, `T5_steps*_v4.csv` |
 | `cruzar_doble_uso.py` | Reglas que saltan en ataques y en actividad normal (doble uso) | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T5_doble_uso*_v4.csv` |
 | `requisitos_leyenda.py` | Hojas «Requisitos» y «Leyenda» | vigente | `Hojas/requisitos_estudio.csv`, `Hojas/leyenda.csv` (en `Hojas/LEEME.md`); `ESTADO.md` pide completar la de requisitos |
-| `exportar_excel.py` | Exporta las tablas a un `.xlsx` | **dudoso** | tiene fijadas las tablas v1; `Hojas/LEEME.md` dice «adaptarlo», `_fases/analisis-final/plan.md` (A7) dice «se escribe uno nuevo sin tocar el viejo» |
+| `exportar_excel.py` | Exporta las tablas v1 de Wazuh a un `.xlsx` | histórico | tiene fijadas las tablas v1; lo sustituye `exportar_hoja_final.py` (no se tocó) |
 | `sensibilidades_tpr.py` | Variantes del TPR (sin entrega, sin doble uso…) | histórico | `Hojas/T2_sensibilidades_comparadas.csv`, antigua según `Hojas/LEEME.md` |
 | `comparar_t2_m1b.py` | Compara la T2 M1b con la M1a | histórico | `Dataset/Ataques/Resultados/Wazuh/linux/M1b/README.md` (`T2_M1b_vs_M1a.csv`, antigua) |
 | `mapa_origen_detecciones_linux.py` | Revisión del 29-nov: qué provoca cada detección v2 en Linux | histórico | `_fases/velociraptor-windows/mapa.md` (cifras v2, «no usar» según `docs/datos.md`); sustituido por `recuento_procedencia.py` |
@@ -161,7 +161,8 @@ Notas para leer las tablas:
 | `analisis_visibilidad_windows.py` | Lo mismo en Windows | vigente | `_fases/velociraptor-windows/comprobadores/resumen_visibilidad.py`; `_fases/analisis-final/comprobadores/resumen_visibilidad.py` |
 | `visibilidad_comun.py` | Criterio común de visibilidad (biblioteca) | vigente | lo importan los dos `analisis_visibilidad_*.py` |
 | `inventario_ataques.py` | Origen de cada ataque y cobertura P1 de Windows | vigente | `_fases/analisis-final/plan.md` |
-| `graficas_analisis.py` | Gráficas para la memoria | vigente | `_fases/analisis-final/plan.md` (A7; faltan datos de Velociraptor Windows) |
+| `graficas_analisis.py` | Gráficas para la memoria | vigente | `_fases/analisis-final/plan.md` (A7) |
+| `exportar_hoja_final.py` | Hoja de cálculo final (`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`): exporta las tablas vigentes; necesita `openpyxl` | vigente | `_fases/analisis-final/plan.md` (A7) |
 
 ## Utilidades comunes
 
@@ -173,6 +174,5 @@ Notas para leer las tablas:
 ## Dudosos
 
 1. `preflight_enmascaramiento.py`: el índice lo da por vigente «para C2/C3», pero C2 no existe (decisión del usuario) y C3 no usa reglas de Wazuh. Decidir si se declara histórico.
-2. `exportar_excel.py`: usa tablas v1. Un documento dice «adaptarlo» (`Hojas/LEEME.md`) y otro «escribir uno nuevo» (`_fases/analisis-final/plan.md`). Decidir cuál.
-3. `extraer_campana_windows.py`: preparado para la ventana de Windows, pero solo consta usado en la prueba T4b; no hay tabla de campaña de la ventana válida.
-4. `mapa_vr_linux_solo_arbol.py`: un dato suyo sigue en `docs/datos.md`, pero sale de la revisión del 29-nov y de datos de la prueba provisional. Conviene rehacerlo con lo vigente o citarlo con esa advertencia.
+2. `extraer_campana_windows.py`: preparado para la ventana de Windows, pero solo consta usado en la prueba T4b; no hay tabla de campaña de la ventana válida.
+3. `mapa_vr_linux_solo_arbol.py`: un dato suyo sigue en `docs/datos.md`, pero sale de la revisión del 29-nov y de datos de la prueba provisional. Conviene rehacerlo con lo vigente o citarlo con esa advertencia.
