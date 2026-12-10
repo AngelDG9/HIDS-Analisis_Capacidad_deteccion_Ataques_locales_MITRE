@@ -4,7 +4,7 @@
 
 **La parte técnica está terminada.** Queda la **memoria** (aún sin texto): [`docs/guia-memoria.md`](docs/guia-memoria.md).
 
-- Resultados: [`docs/datos.md`](docs/datos.md).
+- Resultados: [`docs/datos.md`](docs/datos.md). Tablas 1–5 que se entregan: [`Estudio-Comparativo/`](Estudio-Comparativo/LEEME.md).
 - Resumen para el tutor: [`docs/resumen-tfg.pdf`](docs/resumen-tfg.pdf) (la copia para enviar está en el Escritorio, carpeta `envio`).
 
 ## Pendiente

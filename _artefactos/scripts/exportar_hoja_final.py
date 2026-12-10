@@ -29,7 +29,6 @@ HOJAS = [
     ("Por_caso", AF, "por_caso.csv", "Una fila por cada ataque (ATA001 a ATA109)."),
     ("Falsas_alarmas", RE, "falsas_alarmas_c3.csv", "Alarmas de las reglas externas durante el uso normal, y quién las provocó."),
     ("Deteccion_C3", RE, "deteccion_c3.csv", "Ataques detectados con cada conjunto de reglas externas."),
-    ("Metricas_reglas_externas", AF, "t4_reglas_externas.csv", "TPR, precisión, F1 y usabilidad de las reglas externas."),
     ("Volumen", AF, "coste.csv", "Cuántos datos guarda cada programa."),
     ("Origen_ataques", AF, "origen_ataques.csv", "De dónde sale cada ataque."),
     ("Requisitos", AF, "requisitos_estudio_v2.csv", "Requisitos del estudio y cómo los cumple cada programa."),

@@ -22,7 +22,7 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 | O7 | Homogeneidad con los trabajos hermanos | Hojas «Requisitos de estudios» y «Leyenda» |
 | O8 | Redactar la memoria | Memoria |
 
-**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**. T1–T5 existen solo para Wazuh (`Hojas/`); la hoja de cálculo final, con los dos HIDS, Requisitos y Leyenda, está en `Estudio-Velociraptor/`.
+**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**. Las tablas que se entregan, con los dos HIDS lado a lado, están en `Estudio-Comparativo/`; las de Wazuh en CSV, en `Hojas/`; la comparativa (rastro, coste), en `Estudio-Velociraptor/`.
 
 ## Alcance
 - **Técnicas:** solo P1. Aplicables a un equipo: **89** (72 de Linux y 17 que no son de Linux). Catálogo: `Hojas/corpus_host.csv` (697 técnicas, 625 aplicables a un equipo).

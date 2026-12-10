@@ -22,3 +22,6 @@ Programa nuevo `_artefactos/scripts/tablas_profesor.py` → `Estudio-Comparativo
 - Fórmulas del Excel recalculadas con LibreOffice e iguales a las de Python.
 
 ## Registro
+- **10-dic:** hecho. `tablas_profesor.py` → `Estudio-Comparativo/` (3 Excel). Comprobado: Wazuh idéntico a T2–T5 v4 (incluida la poda, rehecha desde cero); reglas externas iguales a `deteccion_c3`, `falsas_alarmas_c3` y `t4_reglas_externas` (90 cifras); 650 celdas de T4 recalculadas con LibreOffice sin errores; eventos de Velociraptor Linux = 247 309, como constaba.
+- Corregido al revisar: en la Tabla 1, las P1 con ataque en Linux son 54 (por etiquetas salían 48).
+- La FPR de las reglas externas usa como unidad los eventos que las reglas pueden leer; con los sensores propios hay más eventos y la FPR baja aunque las falsas alarmas sean las mismas: comparar **por hora**.

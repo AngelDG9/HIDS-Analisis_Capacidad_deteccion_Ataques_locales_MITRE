@@ -421,7 +421,7 @@ p6 = f"""
   <li>Escribir reglas propias que aprovechen los sensores de Velociraptor.</li>
  </ul>
  <h3>Junto a este resumen</h3>
- <p>La carpeta <b>resultados</b> tiene las tablas T1 a T5, la comparación entre los dos programas y las gráficas. El código y la documentación están en<br>github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE</p>
+ <p>La carpeta <b>resultados</b> tiene las Tablas 1 a 5 con las herramientas lado a lado, la comparación entre los dos programas y las gráficas. El código y la documentación están en<br>github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE</p>
  {pie(6)}
 </div>"""
 

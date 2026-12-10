@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""preparar_envio.py - carpeta para enviar al tutor: el resumen en PDF y los resultados (Excel, tablas y graficas).
+"""preparar_envio.py - carpeta para enviar al tutor: el resumen en PDF y los resultados (Tablas 1-5, comparativa y graficas).
 
 Solo copia (y reune en Excel) ficheros vigentes del repositorio; no calcula nada nuevo. Uso:
 python preparar_envio.py [carpeta]   (por defecto Escritorio\\envio). Necesita openpyxl.
@@ -34,23 +34,20 @@ T = [  # (fichero en Hojas/, nombre de la pestaña)
     ("T5_doble_uso_v4.csv", "T5_doble_uso_Linux"), ("T5_doble_uso_windows_v4.csv", "T5_doble_uso_Windows"),
     ("comparacion_linux_windows_v4.csv", "Linux_vs_Windows"),
 ]
-COMPARATIVA = [os.path.join(AF, "datos", n) for n in (
-    "tabla_maestra.csv", "por_tactica.csv", "por_caso.csv", "coste.csv", "t4_reglas_externas.csv", "origen_ataques.csv",
-    "cobertura_p1_windows.csv")] + [os.path.join(RE, n) for n in ("deteccion_c3.csv", "falsas_alarmas_c3.csv", "por_caso_c3.csv")]
+TABLAS = ("Tabla 1 - Matriz MITRE Enterprise v19 (HIDS).xlsx", "Tablas 2, 3, 4, 5 - Linux.xlsx", "Tablas 2, 3, 4, 5 - Windows.xlsx")
 
 LEEME = """RESULTADOS DEL TFG - Angel Donet Granado
-Primero, el PDF de la carpeta de arriba.
+Primero, el PDF.
 
-  Comparativa_Wazuh_vs_Velociraptor.xlsx   Los dos programas: detección, falsas alarmas, espacio y cada ataque.
-  Wazuh_tablas_T1-T5.xlsx                  Las tablas T1 a T5 de Wazuh, con requisitos y leyenda.
-  tablas_T1-T5/                            Las mismas tablas de Wazuh, una por fichero (CSV).
-  comparativa/                             Los datos de la comparación (CSV).
-  graficas/                                Las cinco gráficas.
+  Tabla 1 - Matriz MITRE Enterprise v19 (HIDS).xlsx   Clasificación de las técnicas.
+  Tablas 2, 3, 4, 5 - Linux.xlsx
+  Tablas 2, 3, 4, 5 - Windows.xlsx    Ataques, actividad normal, métricas y poda, con las herramientas lado a lado
+                                      y una hoja por nivel de gravedad. Cada Excel empieza con una hoja que lo explica.
+  Comparativa_Wazuh_vs_Velociraptor.xlsx   Además: rastro que queda de cada ataque, espacio y falsas alarmas.
+  graficas/                           Las cinco gráficas.
 
-Dos cosas al leer las tablas:
-  - Rastro que ve Wazuh en Windows: 87 % contando la vigilancia extra que se puso sobre la carpeta de los ataques;
-    sin ella, 61 % (la cifra del resumen).
-  - Una usabilidad de 0 cuando no se detecta nada significa «no aplica».
+El rastro que ve Wazuh en Windows sale como 87 % en la comparativa: cuenta la vigilancia extra que se puso sobre la
+carpeta de los ataques. Sin ella es el 61 %, la cifra del resumen.
 
 Código y documentación: https://github.com/AngelDG9/HIDS-Analisis_Capacidad_deteccion_Ataques_locales_MITRE
 """
@@ -91,11 +88,6 @@ def valor(v):
     return "'" + v if v.startswith("=") else llano(v)
 
 
-def copiar_csv(ruta, destino, filas=None):
-    with open(os.path.join(destino, os.path.basename(ruta)), "w", encoding="utf-8-sig", newline="") as f:
-        csv.writer(f).writerows([[llano(v) for v in fila] for fila in (filas or filas_csv(ruta))])
-
-
 def excel_t(destino):
     wb = Workbook()
     wb.remove(wb.active)
@@ -124,19 +116,18 @@ def excel_t(destino):
 def main():
     envio = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.expanduser("~"), "Desktop", "envio")
     res = os.path.join(envio, "resultados")
-    tablas, comp, graf = (os.path.join(res, d) for d in ("tablas_T1-T5", "comparativa", "graficas"))
-    shutil.rmtree(os.path.join(res, "datos_csv"), ignore_errors=True)   # nombre de una version anterior
-    for d in (tablas, comp, graf):
-        os.makedirs(d, exist_ok=True)
+    graf = os.path.join(res, "graficas")
+    # restos de versiones anteriores de este programa
+    for d in ("datos_csv", "tablas_T1-T5", "comparativa"):
+        shutil.rmtree(os.path.join(res, d), ignore_errors=True)
+    if os.path.isfile(os.path.join(res, "Wazuh_tablas_T1-T5.xlsx")):
+        os.remove(os.path.join(res, "Wazuh_tablas_T1-T5.xlsx"))
+    os.makedirs(graf, exist_ok=True)
     shutil.copy2(os.path.join(REPO, "docs", "resumen-tfg.pdf"), os.path.join(envio, PDF))
+    for t in TABLAS:   # las genera tablas_profesor.py
+        shutil.copy2(os.path.join(REPO, "Estudio-Comparativo", t), os.path.join(res, t))
     shutil.copy2(os.path.join(REPO, "Estudio-Velociraptor", "TFG_HIDS_Wazuh_vs_Velociraptor.xlsx"),
                  os.path.join(res, "Comparativa_Wazuh_vs_Velociraptor.xlsx"))
-    excel_t(os.path.join(res, "Wazuh_tablas_T1-T5.xlsx"))
-    for fichero, _ in T:
-        ruta = os.path.join(HOJAS, fichero)
-        copiar_csv(ruta, tablas, con_windows(filas_csv(ruta)) if fichero.startswith("T1_") else None)
-    for ruta in COMPARATIVA:
-        copiar_csv(ruta, comp)
     for f in sorted(os.listdir(os.path.join(AF, "graficas"))):
         if f.endswith(".png"):
             shutil.copy2(os.path.join(AF, "graficas", f), os.path.join(graf, f))

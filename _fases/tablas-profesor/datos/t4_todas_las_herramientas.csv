@@ -1,0 +1,51 @@
+sistema,herramienta,nivel_wazuh,nivel_externas,casos,casos_TP,alertas_TP,unidades_M,unidades_FP,alertas_FP,TPR,FPR,GM,Precision,F1,Usabilidad,FP_por_hora
+linux,Wazuh C0 (reglas base),0,bajo,55,3,5,342966,50,50,0.054545,0.000146,0.233533,0.090909,0.068182,10.0,0.694
+linux,Wazuh C0 (reglas base),3,bajo,55,3,5,342966,50,50,0.054545,0.000146,0.233533,0.090909,0.068182,10.0,0.694
+linux,Wazuh C0 (reglas base),7,medio,55,1,1,342966,0,0,0.018182,0.0,0.13484,1.0,0.035714,0.0,0.0
+linux,Wazuh C0 (reglas base),10,alto,55,0,0,342966,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+linux,Wazuh C0 (reglas base),12,crítico,55,0,0,342966,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+linux,Wazuh C1 (de fábrica),0,bajo,55,53,2016,342966,294252,294252,0.963636,0.857963,0.369963,0.006805,0.013514,145.9583,4086.833
+linux,Wazuh C1 (de fábrica),3,bajo,55,53,2016,342966,294252,294252,0.963636,0.857963,0.369963,0.006805,0.013514,145.9583,4086.833
+linux,Wazuh C1 (de fábrica),7,medio,55,1,1,342966,2,2,0.018182,6e-06,0.13484,0.333333,0.034483,2.0,0.028
+linux,Wazuh C1 (de fábrica),10,alto,55,0,0,342966,2,2,0.0,6e-06,0.0,0.0,0.0,N/A,0.028
+linux,Wazuh C1 (de fábrica),12,crítico,55,0,0,342966,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+linux,Wazuh + reglas externas,0,bajo,55,22,474,299904,12757,13595,0.4,0.042537,0.618858,0.033691,0.062148,28.6814,188.819
+linux,Wazuh + reglas externas,3,bajo,55,22,474,299904,12757,13595,0.4,0.042537,0.618858,0.033691,0.062148,28.6814,188.819
+linux,Wazuh + reglas externas,7,medio,55,10,14,299904,76,97,0.181818,0.000253,0.426347,0.126126,0.148936,6.9286,1.347
+linux,Wazuh + reglas externas,10,alto,55,0,0,299904,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+linux,Wazuh + reglas externas,12,crítico,55,0,0,299904,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+linux,Velociraptor + reglas externas,0,bajo,55,22,475,247309,9604,9722,0.4,0.038834,0.620054,0.046582,0.083447,20.4674,135.028
+linux,Velociraptor + reglas externas,3,bajo,55,22,475,247309,9604,9722,0.4,0.038834,0.620054,0.046582,0.083447,20.4674,135.028
+linux,Velociraptor + reglas externas,7,medio,55,10,14,247309,70,91,0.181818,0.000283,0.426341,0.133333,0.153846,6.5,1.264
+linux,Velociraptor + reglas externas,10,alto,55,0,0,247309,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+linux,Velociraptor + reglas externas,12,crítico,55,0,0,247309,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+linux,Velociraptor + externas + sensores propios,0,bajo,55,25,791,562220,9604,9722,0.454545,0.017082,0.668417,0.07524,0.129109,12.2908,135.028
+linux,Velociraptor + externas + sensores propios,3,bajo,55,25,791,562220,9604,9722,0.454545,0.017082,0.668417,0.07524,0.129109,12.2908,135.028
+linux,Velociraptor + externas + sensores propios,7,medio,55,11,28,562220,70,91,0.2,0.000125,0.447186,0.235294,0.216216,3.25,1.264
+linux,Velociraptor + externas + sensores propios,10,alto,55,1,1,562220,0,0,0.018182,0.0,0.13484,1.0,0.035714,0.0,0.0
+linux,Velociraptor + externas + sensores propios,12,crítico,55,1,1,562220,0,0,0.018182,0.0,0.13484,1.0,0.035714,0.0,0.0
+windows,Wazuh C0 (reglas base),0,bajo,54,24,82,21589,6344,6344,0.444444,0.293853,0.560217,0.012761,0.024809,77.3659,88.111
+windows,Wazuh C0 (reglas base),3,bajo,54,24,82,21589,6344,6344,0.444444,0.293853,0.560217,0.012761,0.024809,77.3659,88.111
+windows,Wazuh C0 (reglas base),7,medio,54,7,9,21589,143,143,0.12963,0.006624,0.358847,0.059211,0.08129,15.8889,1.986
+windows,Wazuh C0 (reglas base),10,alto,54,6,8,21589,88,88,0.111111,0.004076,0.332653,0.083333,0.095238,11.0,1.222
+windows,Wazuh C0 (reglas base),12,crítico,54,4,6,21589,88,88,0.074074,0.004076,0.27161,0.06383,0.068571,14.6667,1.222
+windows,Wazuh C1 (de fábrica),0,bajo,54,24,82,21589,6344,6344,0.444444,0.293853,0.560217,0.012761,0.024809,77.3659,88.111
+windows,Wazuh C1 (de fábrica),3,bajo,54,24,82,21589,6344,6344,0.444444,0.293853,0.560217,0.012761,0.024809,77.3659,88.111
+windows,Wazuh C1 (de fábrica),7,medio,54,7,9,21589,143,143,0.12963,0.006624,0.358847,0.059211,0.08129,15.8889,1.986
+windows,Wazuh C1 (de fábrica),10,alto,54,6,8,21589,88,88,0.111111,0.004076,0.332653,0.083333,0.095238,11.0,1.222
+windows,Wazuh C1 (de fábrica),12,crítico,54,4,6,21589,88,88,0.074074,0.004076,0.27161,0.06383,0.068571,14.6667,1.222
+windows,Wazuh + reglas externas,0,bajo,54,20,207,16995,2386,3248,0.37037,0.140394,0.564245,0.059913,0.103142,15.6908,45.111
+windows,Wazuh + reglas externas,3,bajo,54,20,207,16995,2386,3248,0.37037,0.140394,0.564245,0.059913,0.103142,15.6908,45.111
+windows,Wazuh + reglas externas,7,medio,54,18,172,16995,805,1005,0.333333,0.047367,0.563511,0.146134,0.20319,5.843,13.958
+windows,Wazuh + reglas externas,10,alto,54,5,63,16995,32,32,0.092593,0.001883,0.304004,0.663158,0.162497,0.5079,0.444
+windows,Wazuh + reglas externas,12,crítico,54,0,0,16995,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+windows,Velociraptor + reglas externas,0,bajo,54,20,190,12728,1970,2670,0.37037,0.154777,0.559505,0.066434,0.112659,14.0526,37.083
+windows,Velociraptor + reglas externas,3,bajo,54,20,190,12728,1970,2670,0.37037,0.154777,0.559505,0.066434,0.112659,14.0526,37.083
+windows,Velociraptor + reglas externas,7,medio,54,18,158,12728,505,699,0.333333,0.039676,0.565781,0.184364,0.237415,4.4241,9.708
+windows,Velociraptor + reglas externas,10,alto,54,5,51,12728,20,20,0.092593,0.001571,0.304051,0.71831,0.16404,0.3922,0.278
+windows,Velociraptor + reglas externas,12,crítico,54,0,0,12728,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0
+windows,Velociraptor + externas + sensores propios,0,bajo,54,20,191,27343,1987,2687,0.37037,0.072669,0.586051,0.066366,0.112562,14.0681,37.319
+windows,Velociraptor + externas + sensores propios,3,bajo,54,20,191,27343,1987,2687,0.37037,0.072669,0.586051,0.066366,0.112562,14.0681,37.319
+windows,Velociraptor + externas + sensores propios,7,medio,54,18,158,27343,518,712,0.333333,0.018945,0.571855,0.181609,0.235119,4.5063,9.889
+windows,Velociraptor + externas + sensores propios,10,alto,54,5,51,27343,31,31,0.092593,0.001134,0.304118,0.621951,0.161188,0.6078,0.431
+windows,Velociraptor + externas + sensores propios,12,crítico,54,0,0,27343,0,0,0.0,0.0,0.0,0.0,0.0,N/A,0.0

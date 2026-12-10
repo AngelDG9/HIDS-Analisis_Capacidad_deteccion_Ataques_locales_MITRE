@@ -3,7 +3,7 @@
 Comprobado contra los datos el 10-dic-2026. Siglas: [`proyecto.md`](proyecto.md#glosario).
 
 ## Resultados
-Todo en una tabla: [`tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv). Gráficas: [`graficas/`](../_fases/analisis-final/graficas/).
+**Tablas finales (formato del profesor, con métricas y poda de los dos HIDS):** [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md). Todo en una tabla: [`tabla_maestra.csv`](../_fases/analisis-final/datos/tabla_maestra.csv). Gráficas: [`graficas/`](../_fases/analisis-final/graficas/).
 
 ### Ataques
 | Qué | Linux (55) | Windows (54) |
@@ -32,7 +32,8 @@ Las cuatro ventanas son válidas: Wazuh Linux 2–5 nov, Wazuh Windows 17–20 n
 ## Dónde está cada cosa
 | Busco… | Está en |
 |---|---|
-| Tablas de Wazuh T1–T5 (cuál vale) | [`Hojas/LEEME.md`](../Hojas/LEEME.md) (protegido; dice que Velociraptor no tiene tablas: las suyas están en `_fases/velociraptor-windows/datos/`, `_fases/reglas-externas/datos/` y `_fases/analisis-final/datos/`) |
+| Tablas 1–5 finales (las que se entregan) | [`Estudio-Comparativo/`](../Estudio-Comparativo/LEEME.md) |
+| Tablas de Wazuh T1–T5 en CSV (cuál vale) | [`Hojas/LEEME.md`](../Hojas/LEEME.md) (protegido; dice que Velociraptor no tiene tablas: las suyas están en `_fases/velociraptor-windows/datos/`, `_fases/reglas-externas/datos/` y `_fases/analisis-final/datos/`) |
 | Qué carpeta de resultados de ataques vale | [`Dataset/LEEME.md`](../Dataset/LEEME.md) |
 | De dónde sale cada ataque (Atomic Red Team o propio) · cobertura de técnicas | [`origen_ataques.csv`](../_fases/analisis-final/datos/origen_ataques.csv) · `Hojas/cobertura_p1_linux.csv` y [`cobertura_p1_windows.csv`](../_fases/analisis-final/datos/cobertura_p1_windows.csv) |
 | Qué programa sirve para qué | [`_artefactos/scripts/LEEME.md`](../_artefactos/scripts/LEEME.md) |
