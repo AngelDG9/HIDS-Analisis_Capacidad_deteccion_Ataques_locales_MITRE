@@ -10,24 +10,24 @@ depende_de: _fases/recuento-wazuh, _fases/repetir-windows (Wazuh C1 vigente, v4)
 
 ## 1. Qué produce
 Un único sitio con **todas las cifras comparables**, sacadas por programa de los datos vigentes, y las gráficas para la memoria:
-| # | Pieza | Estado de los datos |
+| # | Pieza | Estado |
 |---|---|---|
-| A1 | **Visibilidad en Linux** con la misma «verdad común» que Windows (huellas de los dos evaluadores, `senales_evaluador*.csv`, que ya cubren los guiones de Linux) buscadas en Wazuh (`archives`: auditd) y en Velociraptor (auditd subido y EBPF) | falta: los lectores de Linux en `visibilidad_comun.py` |
+| A1 | **Visibilidad en Linux** con la misma «verdad común» que Windows (huellas de los dos evaluadores, `senales_evaluador*.csv`, que ya cubren los guiones de Linux) buscadas en Wazuh (`archives`: auditd) y en Velociraptor (auditd subido y EBPF) | hecho |
 | A2 | **Visibilidad en Windows** completa (108 ventanas) | hecho (`_fases/velociraptor-windows/RESULTADO.md`) |
 | A3 | **Detección**: Wazuh C1 (de fábrica, v4) y C3 (reglas externas) de los dos HIDS; tres lecturas y variante alta | hecho (`Hojas/*_v4`, `_fases/reglas-externas/datos/`) |
 | A4 | **Falsas alarmas** de las 72 h: Wazuh C1 (T3), C3 de las cuatro combinaciones | hecho (10-dic) |
-| A5 | **Por técnica y táctica de MITRE**: qué combinación ve/detecta cada técnica | por hacer (programa) |
-| A6 | **Coste**: volumen de datos por hora, ruido propio del HIDS (efecto del observador), recursos | parcial (medidas sueltas en cada bloque) |
-| A7 | **Tabla maestra** (CSV y hoja de cálculo) + gráficas | por hacer; `exportar_excel.py` usa tablas v1: se escribe uno nuevo sin tocar el viejo |
+| A5 | **Por técnica y táctica de MITRE**: qué combinación ve/detecta cada técnica | hecho |
+| A6 | **Coste**: volumen de datos por hora, ruido propio del HIDS (efecto del observador), recursos | hecho (volumen y ruido propio; CPU y RAM no se midieron de forma comparable) |
+| A7 | **Tabla maestra** (CSV y hoja de cálculo) + gráficas | hecho (`exportar_hoja_final.py`, nuevo; el viejo no se tocó) |
 
 ## 2. Reglas
 - Cada cifra sale de un programa que lee los ficheros vigentes (los de `docs/datos.md`); nada se copia a mano.
 - Comparaciones **por caso y por técnica**, nunca solo totales (los totales Linux/Windows dependen de cómo están escritos los ataques).
-- Lo que falte (Velociraptor Windows normal) queda marcado «pendiente» y se rellena con una orden cuando exista.
+- Lo que faltaba (Velociraptor Windows normal) se marcó «pendiente» y se rellenó con una orden al existir.
 - Límites declarados en la propia tabla (evaluadores = misma IA; escalas de nivel distintas; atribución de falsas alarmas aproximada).
 
 ## 3. Orden
-A1 (lo único que necesita código nuevo de lectura) → A5 → A6 → A7 → al terminar la ventana de Velociraptor Windows, A4 y regenerar todo.
+Seguido: A1 (lo único que necesitaba código nuevo de lectura) → A5 → A6 → A7 → al terminar la ventana de Velociraptor Windows, A4 y regenerar todo.
 
 ## 4. Registro de avance
 **3-dic (tarde).** Programa único `_artefactos/scripts/analisis_final.py` (lee los ficheros vigentes; nada a mano) → [`datos/`](datos/):
@@ -47,10 +47,11 @@ A1 (lo único que necesita código nuevo de lectura) → A5 → A6 → A7 → al
 **10-dic, tras la ventana real de Velociraptor Windows (7–10 dic, válida):** ejecutadas las órdenes del §5.
 - Falsas alarmas con las reglas externas, sin y con ETW (`D:\TFG-VMs\c3\legitimo\`; las filas de las otras fuentes no cambian: comprobado contra la copia de la tabla anterior). Velociraptor Windows: 2 670 avisos bajo+ (37 por hora), 699 medio+ (9,7) y 20 alto+; con ETW, 2 687 · 712 · 31. Wazuh Windows: 3 248 · 1 005 · 32. Lo que da la receta es idéntico en los dos (2 291 bajo+); la diferencia está en el propio agente de Wazuh (426 avisos).
 - Solo reglas que no saltan en lo normal: Velociraptor Windows 19 / 18 / 5, igual que Wazuh Windows.
-- Volumen: Velociraptor Windows 69,9 MB por hora (solo ETW) frente a 1,7 de Wazuh Windows (unas 40 veces más); en Linux, 99,1 frente a 10,5 (unas 9 veces).
+- Volumen: Velociraptor Windows 69,9 MB por hora (solo ETW) frente a 1,7 de Wazuh Windows (unas 40 veces más); en Linux, 99,1 frente a 10,5 (casi diez veces).
 - Tabla maestra, gráficas (el título de la de falsas alarmas decía «pendiente») y hoja de cálculo final regeneradas.
 
-## 5. Al terminar la ventana de Velociraptor Windows (órdenes; ejecutadas el 10-dic)
+## 5. Al terminar la ventana de Velociraptor Windows (órdenes)
+*(Ejecutadas el 10-dic-2026.)*
 Con `C=D:\TFG-VMs\legitimo-vr-windows-<fecha>\crudo_vr` y `PY=D:\TFG-VMs\material-sigma\venv\Scripts\python.exe` (tiene PyYAML y matplotlib):
 1. Falsas alarmas con las reglas externas, sin y con ETW: `%PY% _artefactos/scripts/c3_legitimo.py --dir D:\TFG-VMs\c3\legitimo --fuentes vr_windows,vr_windows_ojo --fase eventos --vr-windows %C%\evtx_vr --t0 <t0> --t1 <t1>`, lo mismo con `--fase sigma`, y `--fase resumen` con **todas** las fuentes (`wazuh_windows,wazuh_linux,vr_linux,vr_linux_ojo,vr_windows,vr_windows_ojo`): el resumen reescribe la tabla entera. Probado con el mini-ensayo (`D:\TFG-VMs\c3\legitimo_mini_vrw\`).
 2. Tablas C3: `%PY% _artefactos/scripts/c3_tablas.py --windows D:\TFG-VMs\c3\windows --linux D:\TFG-VMs\c3\linux --legitimo D:\TFG-VMs\c3\legitimo --salida _fases/reglas-externas/datos`

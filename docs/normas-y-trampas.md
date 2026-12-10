@@ -12,7 +12,7 @@ Las normas básicas para agentes están en [`../CLAUDE.md`](../CLAUDE.md). Aquí
 7. Comprobar que no se ha modificado el crudo, lo sellado ni ficheros previos.
 8. Actualizar `ESTADO.md`, `_fases/INDICE.md` y, si toca, `docs/datos.md`. Commit y push.
 
-**Commits sin firmas de herramientas:** nada de líneas `Co-Authored-By` ni enlaces de sesión (decisión del usuario, 1-dic).
+**Commits sin firmas de herramientas:** nada de líneas `Co-Authored-By` ni enlaces de sesión (decisión del autor, 1-dic).
 
 **Criterios de calidad:** el resultado manda sobre el plan; lo sencillo antes; **un fallo es un fallo**; nunca se cambia un programa para que pase una prueba; las capturas de pantalla como prueba de un ataque las valida una persona; no se firman conclusiones sin revisar los datos; ninguna cita sin fuente consultada. La decisión de repetir una ventana se toma **antes** de mirar sus resultados.
 
@@ -42,6 +42,7 @@ Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuer
 - La contraseña de las VMs **no se escribe nunca** en ficheros, git, registros, argumentos, tareas programadas ni memorias. Solo en la variable `TFG_MANAGER_PW` del proceso. No usar opciones que la guarden.
 - Hubo un incidente contenido: cuatro `*_logtest.txt` la guardaron en claro (nunca llegó al historial de git; se limpiaron y se corrigió la captura). **Recomendado cambiarla.** Cuidado con todo lo que capture entrada de programas.
 - `D:\TFG-VMs\velociraptor-server\` y sus zips **contienen claves**.
+- Rutas, nombre del equipo y direcciones privadas del laboratorio (por ejemplo, la IP de Tailscale) aparecen en documentos antiguos: no son secretos y no hay claves en git.
 
 ## Datos
 - **Guardar el crudo completo** (en Wazuh, `archives` y `alerts`; en Velociraptor, todo lo que suben los dos sensores), con `sha256`, en `D:\TFG-VMs`. Sin él hay que repetir.
@@ -56,7 +57,7 @@ Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuer
 - Servidor de Velociraptor: no arranca solo; usar `Soporte/Laboratorio/velociraptor/arrancar_servidor.ps1`.
 
 ## Trampas ya sufridas
-**Antes de Velociraptor en Windows**, leer además los apartados 6 y 7 de [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (cómo es la máquina y qué debe ser igual), Ojo: Wazuh descartaba **13** tipos de evento del registro Security (el mapa se [corrigió](../_fases/limpieza-documentacion/correcciones.md) el 1-dic). Velociraptor Windows ya se ha usado en marcha (campaña de ataques, 2–3 dic; ensayos de las 72 h, 3–4 dic): sus trampas están en las tablas de abajo, en el §8 de [`velociraptor-windows-legit/plan.md`](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución) y en [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) («Qué se hizo»).
+**Si se repite Velociraptor en Windows**, leer antes los apartados 6 y 7 de [`../_fases/velociraptor-windows/mapa.md`](../_fases/velociraptor-windows/mapa.md) (cómo es la máquina y qué debe ser igual). Ojo: Wazuh descartaba **13** tipos de evento del registro Security (el mapa se [corrigió](../_fases/limpieza-documentacion/correcciones.md) el 1-dic). Velociraptor Windows ya se usó (campaña de ataques, 2–3 dic; 72 h, 7–10 dic): sus trampas están en las tablas de abajo, en el §8 de [`velociraptor-windows-legit/plan.md`](../_fases/velociraptor-windows-legit/plan.md#8-registro-de-ejecución) y en [`reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md) («Qué se hizo»).
 
 ### Al medir
 | Trampa | Qué hacer |
@@ -87,9 +88,10 @@ Solo si algún día se **despliegan** reglas en Wazuh (hoy no: C3 se aplica fuer
 |---|---|
 | El artifact `Windows.Sysinternals.SysmonLogForward` de Velociraptor puede **desinstalar y reinstalar Sysmon** con una configuración de internet | No usarlo tal cual |
 | `Linux.Events.ProcessExecutions` **añade su propia regla** a auditd | Cambia la telemetría: no usarlo para comparar |
-| Según las notas de entonces: los avisos de ataques se sacan del **fichero diario** del servidor (no de `alerts.json`), las horas van en **UTC** y el extractor del servidor debe ser el del repositorio | Comprobarlo antes de medir |
+| Notas del montaje de Wazuh: los avisos de ataques se sacan del **fichero diario** del servidor (no de `alerts.json`), las horas van en **UTC** y el extractor del servidor debe ser el del repositorio | Comprobarlo antes de medir |
 | La receta de actividad normal de un día depende de los anteriores | No volver a una foto **entre días** |
 | Registros de Windows pequeños (20 MB) que se pisan | Ampliarlos al empezar una ventana larga y comprobarlo |
+| `test_ejecucion_windows.py` falla si se lanza desde Git Bash: su `tar` (GNU) toma una ruta con letra de unidad por un equipo remoto | Lanzar las pruebas desde PowerShell (653 en verde el 10-dic) |
 | `logall_json=yes` a veces **no escribe** tras reiniciar el servidor de Wazuh; apagarlo borra `archives.json` | Comprobar con un evento de prueba antes de cada ventana y copiar antes de apagar |
 | Un log sin tope **llenó el disco** y mató el agente; el vigilante solo miraba que el proceso siguiera vivo | Poner topes y vigilar **que haga cosas**, además del disco |
 | La Windows invitada **se suspendía** a los 30 min | Suspensión desactivada y comprobada dentro de la foto |

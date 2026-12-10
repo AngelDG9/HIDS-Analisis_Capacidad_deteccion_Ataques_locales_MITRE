@@ -3,7 +3,7 @@
 Plan: [`plan.md`](plan.md). Programas: `_artefactos/scripts/c3_*.py` (con pruebas). Datos: [`datos/`](datos/). Intermedios (regenerables, fuera de git): `D:\TFG-VMs\c3\`.
 
 ## Qué se hizo
-- **Sin reglas propias (no hay C2)**, por decisión del usuario. **C3 = conjuntos de reglas publicados**, aplicados **fuera de línea al crudo ya guardado**, con **un solo motor** (`sigma()` de Velociraptor 0.77.3) para los dos HIDS:
+- **Sin reglas propias (no hay C2)**, por decisión del autor. **C3 = conjuntos de reglas publicados**, aplicados **fuera de línea al crudo ya guardado**, con **un solo motor** (`sigma()` de Velociraptor 0.77.3) para los dos HIDS:
   - **S1** SigmaHQ «core» y **S2** SigmaHQ «threat hunting» (commit `ddf1d4f`, 28-nov) · **S3** reglas propias de Hayabusa (commit `c12b721`, 2-dic). En Windows se usan las versiones de SigmaHQ **traducidas por Hayabusa** a los registros reales (canal y evento): es lo que usa Velociraptor y evita escribir esa traducción a mano. 3 814 + 190 + 197 reglas en Windows; 188 en Linux (S1+S2 de creación de procesos, auditd y ficheros).
   - Fuera (declarado): reglas obsoletas, de campañas concretas y de plantilla; las de nivel **informativo** (según la especificación de Sigma, sirven para etiquetar eventos y «no deben generar alertas»); en Linux, las de red y las de palabras sueltas de syslog (no salen de auditd).
 - **Datos de cada HIDS al mismo formato de evento.** Windows: Velociraptor = `.evtx` subidos; Wazuh = `archives`. Linux: los dos = auditd (Wazuh `archives`, Velociraptor `audit.log`).
@@ -45,4 +45,4 @@ Plan: [`plan.md`](plan.md). Programas: `_artefactos/scripts/c3_*.py` (con prueba
 3. Linux: Velociraptor ejecutó el guion original en 9 casos que en Wazuh C1 tienen una versión revisada como ventana oficial; C3 usa en los dos HIDS las ventanas del guion original (comparables entre sí).
 4. Las traducciones del ojo propio son nuestras (declaradas y con pruebas): no hay un formato estándar de Sigma para ETW ni EBPF de Velociraptor. Cubren ficheros, red y DNS; no el registro de Windows (su sensor no se activó en la campaña).
 5. Velociraptor Windows normal: ventana del 7 al 10-dic (válida, V1–V10), analizada el 10-dic con las órdenes de [`../analisis-final/plan.md` §5](../analisis-final/plan.md#5-al-terminar-la-ventana-de-velociraptor-windows-órdenes) (el resumen se rehace con **todas** las fuentes). El ETW de procesos no trae hora propia en el 97 % de sus filas (199 599 de 204 754): se usa la hora de recepción en el servidor, suficiente para contar por hora.
-6. «Receta por acción» divide siempre entre 504; en Wazuh Windows se lanzaron 502 (efecto 0,4 %).
+6. «Receta por acción» divide siempre entre 504; en las dos ventanas de Windows se lanzaron 502 (efecto 0,4 %).

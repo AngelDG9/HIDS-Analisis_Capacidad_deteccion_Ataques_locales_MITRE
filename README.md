@@ -2,13 +2,13 @@
 
 Trabajo Fin de Grado · Universidad de Sevilla, Dpto. Ingeniería Telemática.
 
-Mide qué ataques locales (Impact, Exfiltration y Collection; 109 casos) detectan **Wazuh** y **Velociraptor** en **Linux** y **Windows**, y cuántas falsas alarmas dan con 72 h de actividad normal simulada. Tres miradas: lo que avisan **de fábrica**, lo que avisan con las **mismas reglas externas publicadas** (SigmaHQ y Hayabusa) y la **visibilidad** (qué rastro de cada ataque guarda cada uno).
+Mide qué ataques locales (109 casos, casi todos de Impact, Exfiltration y Collection; 3 incluyen Credential Access) detectan **Wazuh** y **Velociraptor** en **Linux** y **Windows**, y cuántas falsas alarmas dan con 72 h de actividad normal simulada. Tres miradas: lo que avisan **de fábrica**, lo que avisan con las **mismas reglas externas publicadas** (SigmaHQ y Hayabusa) y la **visibilidad** (qué rastro de cada ataque guarda cada uno).
 
 ## El resultado en cuatro líneas
-1. **De fábrica**, Wazuh avisa de casi todos los ataques de Linux, pero con avisos genéricos; con avisos serios (nivel 7+), de muy pocos.
-2. **Con las mismas reglas**, Wazuh y Velociraptor detectan **los mismos casos**: la diferencia entre ellos está en qué datos recogen, no en el motor.
-3. **Velociraptor ve más** (ficheros y red con sus sensores propios), a cambio de guardar más datos (unas diez veces más en Linux y unas cuarenta en Windows). En falsas alarmas no hay diferencia por las reglas, sino porque el agente de Wazuh genera avisos propios.
-4. La **exfiltración** es lo que mejor se detecta con reglas externas; el **impacto** y la **recolección**, lo que menos.
+1. **De fábrica**, Wazuh avisa de casi todos los ataques de Linux, pero con avisos genéricos; con avisos serios (nivel 7 o más en la escala de Wazuh), de muy pocos.
+2. **Con las mismas reglas**, Wazuh y Velociraptor detectan **los mismos casos** (en Linux, con su sensor propio, Velociraptor suma 3): la diferencia entre ellos está en qué datos recogen, no en el motor.
+3. **Velociraptor ve más** (ficheros y red con sus sensores propios), a cambio de guardar más datos (casi diez veces más en Linux y unas cuarenta en Windows). En falsas alarmas no hay diferencia por las reglas, sino porque el agente de Wazuh genera avisos propios.
+4. La **exfiltración** es lo que mejor se detecta con reglas externas; el **impacto** y la **recolección**, lo que menos (sobre todo la recolección en Linux y el impacto en Windows).
 
 Cifras y fuentes: [`docs/datos.md`](docs/datos.md) · gráficas: [`_fases/analisis-final/graficas/`](_fases/analisis-final/graficas/).
 
@@ -31,9 +31,9 @@ Los agentes (Claude Code) leen [`CLAUDE.md`](CLAUDE.md).
 | `Hojas/` | tablas T1–T5 de Wazuh y catálogos | [`Hojas/LEEME.md`](Hojas/LEEME.md) |
 | `_fases/` | plan y resultado de cada bloque de trabajo | [`_fases/INDICE.md`](_fases/INDICE.md) |
 | `_artefactos/` | programas (con pruebas) y matriz MITRE | [`_artefactos/scripts/LEEME.md`](_artefactos/scripts/LEEME.md) |
-| `Soporte/` | laboratorio, configuración de Wazuh, métrica congelada | `Soporte/Laboratorio/README.md` |
+| `Soporte/` | laboratorio, configuración de Wazuh, métrica congelada | montaje: `Soporte/Laboratorio/README.md` (Wazuh en Linux), `Soporte/Laboratorio/windows/README.md` y `Soporte/Laboratorio/velociraptor/MONTAJE_V0.md` |
 | `Bitacora/` | registro por ataque `ATA<NNN>` | — |
-| `Estudio-*/` | carpetas de presentación (estructura de los trabajos hermanos) | — |
+| `Estudio-*/` | presentación por herramienta (estructura de los trabajos hermanos); la hoja de cálculo final está en `Estudio-Velociraptor/` | [`Estudio-Velociraptor/`](Estudio-Velociraptor/README.md) · [`Estudio-Wazuh/`](Estudio-Wazuh/LEEME.md) |
 | `_archivo/` | lo retirado: **no usar** | — |
 
 La estructura imita la de los TFG hermanos del grupo. **Antes de tocar nada:** muchos ficheros están sellados con huellas ([normas](docs/normas-y-trampas.md#huellas-y-finales-de-línea)).

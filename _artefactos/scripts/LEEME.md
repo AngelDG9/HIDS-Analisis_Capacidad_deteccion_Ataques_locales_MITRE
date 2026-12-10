@@ -1,4 +1,4 @@
-# Programas de `_artefactos/scripts/` (índice, 4-dic-2026)
+# Programas de `_artefactos/scripts/` (índice, 10-dic-2026)
 
 Qué hace cada programa de esta carpeta (los de primer nivel, sin `tests/`) y si sirve para algo que vale hoy (**vigente**), si es de una versión anterior o una prueba (**histórico**) o si no está claro (**dudoso**). Qué datos valen hoy lo dice [`docs/datos.md`](../../docs/datos.md).
 
@@ -92,7 +92,7 @@ Notas para leer las tablas:
 | `tabla4_rendimiento.py` | Tabla 4: métricas (TPR, FPR…) | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T4_rendimiento*_v4.csv` |
 | `tabla5_pruning.py` | Tabla 5: poda de reglas | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T5_pruning*_v4.csv`, `T5_steps*_v4.csv` |
 | `cruzar_doble_uso.py` | Reglas que saltan en ataques y en actividad normal (doble uso) | vigente | la ejecuta `recuento_tablas.py` → `Hojas/T5_doble_uso*_v4.csv` |
-| `requisitos_leyenda.py` | Hojas «Requisitos» y «Leyenda» | vigente | `Hojas/requisitos_estudio.csv`, `Hojas/leyenda.csv` (en `Hojas/LEEME.md`); `ESTADO.md` pide completar la de requisitos |
+| `requisitos_leyenda.py` | Hojas «Requisitos» y «Leyenda» | vigente | `Hojas/requisitos_estudio.csv`, `Hojas/leyenda.csv` (en `Hojas/LEEME.md`); la hoja de cálculo final lleva su propia pestaña de requisitos (`exportar_hoja_final.py`) |
 | `exportar_excel.py` | Exporta las tablas v1 de Wazuh a un `.xlsx` | histórico | tiene fijadas las tablas v1; lo sustituye `exportar_hoja_final.py` (no se tocó) |
 | `sensibilidades_tpr.py` | Variantes del TPR (sin entrega, sin doble uso…) | histórico | `Hojas/T2_sensibilidades_comparadas.csv`, antigua según `Hojas/LEEME.md` |
 | `comparar_t2_m1b.py` | Compara la T2 M1b con la M1a | histórico | `Dataset/Ataques/Resultados/Wazuh/linux/M1b/README.md` (`T2_M1b_vs_M1a.csv`, antigua) |
@@ -133,7 +133,7 @@ Notas para leer las tablas:
 | `prueba_sigma_resumir.py` | Ídem: resumen orientativo | histórico | ídem |
 | `prueba_sigma_origen.py` | Ídem: quién provoca cada aviso | histórico | ídem |
 | `prueba_sigma_arbol_ataque.py` | Ídem: avisos del propio ataque | histórico | ídem |
-| `mapa_vr_linux_solo_arbol.py` | ¿Se ven los casos mirando solo los procesos del ataque? | **dudoso** | su resultado («54 de 54») sigue en `docs/datos.md`, pero sale de la revisión del 29-nov (`_fases/velociraptor-windows/mapa.md`) y usa datos de la prueba provisional |
+| `mapa_vr_linux_solo_arbol.py` | ¿Se ven los casos mirando solo los procesos del ataque? | **dudoso** | su resultado («54 de 54») sale de la revisión del 29-nov (`_fases/velociraptor-windows/mapa.md`) y usa datos de la prueba provisional |
 | `probar_ojos_windows.py` | Sondas sin ataques para elegir los sensores en Windows | vigente | `_fases/velociraptor-windows/datos/w0_w1/sondas.json`; `_fases/velociraptor-windows/RESULTADO_W0_W1.md` (no lo cita por nombre) |
 | `vr_windows_comun.py` | Piezas comunes de Velociraptor Windows (misma máquina, marcas, horas) | vigente (biblioteca) | lo importan `orquestar_velociraptor_windows.py`, `legit_vr_windows.py`, `visibilidad_comun.py` |
 | `orquestar_velociraptor_windows.py` | Campaña de 108 ventanas de Velociraptor en Windows | vigente | `_fases/velociraptor-windows/RESULTADO.md`; `Dataset/Ataques/Resultados/Velociraptor/windows_v1/` |
@@ -148,7 +148,7 @@ Notas para leer las tablas:
 | `c3_sigma.py` | Aplica reglas Sigma con el motor de Velociraptor | vigente | lo importan `c3_windows.py`, `c3_linux.py`, `c3_legitimo.py` |
 | `c3_windows.py` | C3 en los ataques de Windows (Wazuh y Velociraptor) | vigente | `_fases/reglas-externas/RESULTADO.md` |
 | `c3_linux.py` | C3 en los ataques de Linux | vigente | `_fases/reglas-externas/RESULTADO.md` |
-| `c3_legitimo.py` | Mismas reglas sobre las 72 h normales | vigente | `_fases/reglas-externas/RESULTADO.md`; `ESTADO.md` (falta añadir Velociraptor Windows) |
+| `c3_legitimo.py` | Mismas reglas sobre las 72 h normales | vigente | `_fases/reglas-externas/RESULTADO.md`; `docs/datos.md` |
 | `c3_tablas.py` | Tablas de C3 | vigente | `_fases/reglas-externas/datos/` |
 | `c3_verificar.py` | Comprueba el motor con un evaluador de Sigma escrito aparte | vigente | `_fases/reglas-externas/RESULTADO.md` («evaluador de Sigma escrito aparte»; no lo cita por nombre) |
 
@@ -163,6 +163,7 @@ Notas para leer las tablas:
 | `inventario_ataques.py` | Origen de cada ataque y cobertura P1 de Windows | vigente | `_fases/analisis-final/plan.md` |
 | `graficas_analisis.py` | Gráficas para la memoria | vigente | `_fases/analisis-final/plan.md` (A7) |
 | `exportar_hoja_final.py` | Hoja de cálculo final (`Estudio-Velociraptor/TFG_HIDS_Wazuh_vs_Velociraptor.xlsx`): exporta las tablas vigentes; necesita `openpyxl` | vigente | `_fases/analisis-final/plan.md` (A7) |
+| `resumen_pdf.py` | Resumen visual del TFG (`docs/resumen-tfg.pdf`, 6 páginas): lee las cifras de las tablas y lo imprime con Edge | vigente | `docs/resumen-tfg.pdf` |
 
 ## Utilidades comunes
 
@@ -173,6 +174,4 @@ Notas para leer las tablas:
 
 ## Dudosos
 
-1. `preflight_enmascaramiento.py`: el índice lo da por vigente «para C2/C3», pero C2 no existe (decisión del usuario) y C3 no usa reglas de Wazuh. Decidir si se declara histórico.
-2. `extraer_campana_windows.py`: preparado para la ventana de Windows, pero solo consta usado en la prueba T4b; no hay tabla de campaña de la ventana válida.
-3. `mapa_vr_linux_solo_arbol.py`: un dato suyo sigue en `docs/datos.md`, pero sale de la revisión del 29-nov y de datos de la prueba provisional. Conviene rehacerlo con lo vigente o citarlo con esa advertencia.
+Los marcados **dudoso** en las tablas de arriba no entran en ningún resultado vigente. Decidir si se archivan queda para el nivel 2 de la limpieza (mover lo viejo), aplazado: no se mueve ni se borra nada sellado.

@@ -40,7 +40,7 @@ Tabla única: [`../_fases/analisis-final/datos/tabla_maestra.csv`](../_fases/ana
 **Ideas que sostienen los datos** (comprobadas; cada una con su fuente arriba):
 1. Con las **mismas reglas**, Wazuh y Velociraptor detectan **los mismos casos**: la diferencia entre ellos está en **qué datos recogen**, no en el motor.
 2. Cada fuente tiene su fuerte: líneas de órdenes y texto de PowerShell en los registros del sistema; ficheros y red en los sensores propios de Velociraptor (en Windows, Wazuh también ve casi todos los ficheros).
-3. Ver más **cuesta**: el sensor propio de Velociraptor en Linux guarda unas diez veces más datos por hora que Wazuh.
+3. Ver más **cuesta**: el sensor propio de Velociraptor en Linux guarda casi diez veces más datos por hora que Wazuh (unas cuarenta en Windows).
 4. Las reglas externas **suben la gravedad** de lo detectado; a nivel bajo, la detección de fábrica de Wazuh se apoya en avisos genéricos.
 5. Los totales Linux ↔ Windows dependen de **cómo están escritos los ataques**: dar siempre las tres lecturas ([`datos.md`](datos.md#cómo-leer-las-cifras)).
 

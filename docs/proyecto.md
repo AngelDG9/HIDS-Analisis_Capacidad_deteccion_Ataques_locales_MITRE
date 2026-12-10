@@ -8,7 +8,7 @@ Qué es el TFG y las decisiones que no cambian de un día para otro. El estado v
 - **Línea:** el tutor ha dirigido TFG de detección de ataques de **red**; este lo lleva al **equipo** (HIDS).
 
 ## Objetivo
-Analizar la capacidad de detección de ataques locales del subconjunto **P1** (Impact, Exfiltration, Collection; en la guía del profesor: ransomware, exfiltración y sabotaje) con **Wazuh** y **Velociraptor** **«vírgenes»** (de fábrica), midiendo la detección (**TPR**) y el error sobre la actividad legítima (**FP**), en **Linux** y **Windows**, y, para comparar los dos HIDS en lo mismo, la **visibilidad** (qué huellas de cada ataque guarda cada uno) y la detección con las **mismas reglas externas publicadas** (C3); con tablas homogéneas con los TFG hermanos.
+Analizar la capacidad de detección de ataques locales del subconjunto **P1** (Impact, Exfiltration, Collection; en la guía del profesor: ransomware, exfiltración y sabotaje) con **Wazuh** y **Velociraptor** **«vírgenes»** (de fábrica), en **Linux** y **Windows**. Se mide la detección (**TPR**) y el error sobre la actividad legítima (**FP**). Para comparar los dos HIDS en lo mismo se añaden la **visibilidad** (qué huellas de cada ataque guarda cada uno) y la detección con las **mismas reglas externas publicadas** (C3). Las tablas son homogéneas con las de los TFG hermanos.
 
 | # | Objetivo | Se ve en |
 |---|---|---|
@@ -21,7 +21,7 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 | O7 | Homogeneidad con los trabajos hermanos | Hojas «Requisitos de estudios» y «Leyenda» |
 | O8 | Redactar la memoria | Memoria |
 
-**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**.
+**Entregable:** tablas **T1–T5 + Requisitos + Leyenda** (estructura del Excel del profesor) y la **memoria**. T1–T5 existen solo para Wazuh (`Hojas/`); la hoja de cálculo final, con los dos HIDS, Requisitos y Leyenda, está en `Estudio-Velociraptor/`.
 
 ## Alcance
 - **Técnicas:** solo P1. Aplicables a un equipo: **89** (72 de Linux y 17 que no son de Linux). Catálogo: `Hojas/corpus_host.csv` (697 técnicas, 625 aplicables a un equipo).
@@ -50,7 +50,7 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 ## Configuraciones
 - **Virgen:** de fábrica, sin reglas propias ni de terceros. La telemetría estándar (auditd en Linux; Sysmon y registros en Windows) **sí** se activa: es la fuente, no una regla.
 - **Wazuh:** `C0` = RS1 (de fábrica) · `C1` = RS1+RS2 (auditd) = **virgen** · `C2` = +RS3 · `C3` = +RS4. En Windows C0 = C1. Umbral: nivel de regla ≥ N.
-- **Reglas añadidas** (decidido el 3-dic): **sin C2** (sin reglas propias, decisión del usuario). **C3** = reglas publicadas (SigmaHQ core y threat hunting, Hayabusa) aplicadas **fuera de línea** a lo que guardó cada HIDS, con el mismo motor y la misma regla de pertenencia: [`../_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). No se despliega nada en Wazuh.
+- **Reglas añadidas** (decidido el 3-dic): **sin C2** (sin reglas propias, decisión del autor). **C3** = reglas publicadas (SigmaHQ core y threat hunting, Hayabusa) aplicadas **fuera de línea** a lo que guardó cada HIDS, con el mismo motor y la misma regla de pertenencia: [`../_fases/reglas-externas/RESULTADO.md`](../_fases/reglas-externas/RESULTADO.md). No se despliega nada en Wazuh.
 
 ## Decisiones fijadas
 | Tema | Decisión |
@@ -62,8 +62,8 @@ Analizar la capacidad de detección de ataques locales del subconjunto **P1** (I
 | Identificadores | `ATA<NNN>`: Linux ATA001–ATA055, Windows ATA056–ATA109 |
 | Ojo principal de Velociraptor Linux | auditd (mismo origen que Wazuh), guardando también su sensor propio (EBPF) |
 
-## Requisitos
-Los informes antiguos los citan por su código.
+## Requisitos del proyecto (RF/RNF)
+No son los «Requisitos de estudios» de la hoja de cálculo. Los informes antiguos los citan por su código.
 
 | Código | Requisito |
 |---|---|
@@ -85,12 +85,12 @@ Los informes antiguos los citan por su código.
 | RNF-05 | No mezclar HIDS ni plataformas |
 | RNF-06 | Nada se descarta en silencio (`dudosa`); cada desviación se declara |
 | RNF-07 | Sencillez, homogeneidad y reutilización |
-| RNF-08 | Todo en git; `_recursos/` solo lectura. *(La norma antigua «el push lo hace el humano» ya no rige: commit y push por hito.)* |
+| RNF-08 | Todo en git (commit y push por hito); `_recursos/` solo lectura. |
 
 ## Tutor
 **Guía del profesor** (`guia_profesor.txt`): rige en lo esencial (filtro de técnicas y prioridad ransomware/exfiltración/sabotaje). **Desfasada** en: tercer HIDS, Snort o convertir registros en pcap, actividad sintética de pocas horas (ahora GHOSTS 72 h). FortiEDR y `ait-aecid`/`kyoushi` solo como cita.
 
-**Hitos planteados** (H3–H5 por confirmar): H0 planificación · H1 clasificación · H2 laboratorio · H3 Wazuh Linux · H4 Wazuh Windows, Velociraptor y comparativa · H5 memoria.
+**Hitos planteados:** H0 planificación · H1 clasificación · H2 laboratorio · H3 Wazuh Linux · H4 Wazuh Windows, Velociraptor y comparativa (**hechos**) · H5 memoria (fechas por confirmar con el tutor).
 
 **Prioridad del tutor:** si algo no se reaprovecha, dejar ficheros equivalentes en la misma línea que los trabajos hermanos.
 
